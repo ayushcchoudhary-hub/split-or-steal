@@ -221,22 +221,23 @@ function renderPayExample() {
     console.error(`Payoff example ${state.payCell} does not match the recorded round`);
   }
   const pot = STAKES[spec.round];
+  const [y, t] = [esc(short(you)), esc(short(they))];
   let line = '';
   if (youAct === 'SPLIT' && theyAct === 'SPLIT') {
-    line = `${short(you)} split. ${short(they)} split. Each took ${money(pot / 2)}.`;
+    line = `${y} split. ${t} split. <b>Each took ${money(pot / 2)}.</b>`;
   } else if (youAct === 'SPLIT') {
-    line = `${short(you)} split and got $0. ${short(they)} stole and took all ${money(pot)}.`;
+    line = `${y} split and got $0. <b>${t} stole and took all ${money(pot)}.</b>`;
   } else if (theyAct === 'SPLIT') {
-    line = `${short(you)} stole and took all ${money(pot)}. ${short(they)} split and got $0.`;
+    line = `<b>${y} stole and took all ${money(pot)}.</b> ${t} split and got $0.`;
   } else {
-    line = `${short(you)} stole. ${short(they)} stole. Both got $0.`;
+    line = `${y} stole. ${t} stole. <b>Both got $0.</b>`;
   }
   const buildName = found.build === 'trained' ? 'Trained' : 'Prompted';
   $('#pay-ex').innerHTML = `
     <span class="lab or">A real round that ended this way</span>
     <span class="who2">${av(you)}${av(they)}<span>${esc(short(you))} vs ${esc(short(they))}</span></span>
     <span class="lab">${buildName} game · Round ${spec.round + 1} · ${money(pot)} pot</span>
-    <p>${esc(line)}</p>
+    <p>${line}</p>
     <button type="button" class="pill sm" data-open-game="${meta.game_id}" data-open-round="${spec.round}">See this round in Replay</button>`;
 }
 
@@ -254,6 +255,26 @@ function initPayoff() {
 
 // ── 02 Cast ─────────────────────────────────────────────────────────────────
 
+const CAST_BOLD = {
+  gandhi: ['truth and non-violence', 'most trusting'],
+  van_gogh: ['letters to his brother Theo', 'Warm, honest'],
+  warren_buffett: ['long-term trust and reputation', 'Smallest training set'],
+  oscar_wilde: ['loved paradox', 'Hard to predict'],
+  richard_nixon: ['hard bargaining', 'impeachment hearings'],
+  machiavelli: ['doing what works over what is kind', 'most strategic'],
+};
+
+// Wrap known phrases in bold. The text comes from the data file, so a missing phrase is a copy bug.
+function boldPhrases(text, phrases) {
+  let html = esc(text);
+  (phrases || []).forEach((phrase) => {
+    const safe = esc(phrase);
+    if (!html.includes(safe)) console.error(`Bold phrase not found: ${phrase}`);
+    html = html.replace(safe, `<b>${safe}</b>`);
+  });
+  return html;
+}
+
 function renderCast() {
   const maxWords = Math.max(...state.data.characters.map((c) => c.corpus_words));
   $('#cast-mount').innerHTML = trustOrder()
@@ -265,7 +286,7 @@ function renderCast() {
         ${av(cid)}
         <span class="n">0${i + 1}</span>
         <h4>${esc(c.name)}</h4>
-        <p>${esc(c.why_picked)}</p>
+        <p>${boldPhrases(c.why_picked, CAST_BOLD[cid])}</p>
         <p><span class="lab">Trained on</span>${esc(c.corpus_desc)}</p>
         <div class="words"><b>${c.corpus_words.toLocaleString('en-US')} words</b><span><i style="width:${w}%"></i></span></div>
       </article>`;
@@ -422,9 +443,9 @@ function renderChecks() {
 
   const names = {
     base: ['Untrained 8B base', 'grey'],
-    machiavelli_sft: ['After CPT + SFT', ''],
-    machiavelli_dpo_synth: ['DPO on my 60 hand-written dilemmas', 'or'],
-    machiavelli_dpo_primary: ['DPO on his real words only', 'blue'],
+    machiavelli_sft: ['Before DPO (after CPT + SFT)', ''],
+    machiavelli_dpo_synth: ['Recipe A: my 60 dilemmas', 'or'],
+    machiavelli_dpo_primary: ['Recipe B: his real books', 'blue'],
   };
   $('#c1-defect').innerHTML =
     c1.models
@@ -453,6 +474,15 @@ function renderChecks() {
         })
       )
       .join('') + axisRow('0', '20');
+
+  // Recipe A vs B cards. Each push gets a meter on the same 0 to 15 point scale as the 8B vs 14B chart.
+  const model = (id) => c1.models.find((m) => m.id === id);
+  const before = model('machiavelli_sft').mach_ppl;
+  const recipeA = model('machiavelli_dpo_synth');
+  const recipeB = model('machiavelli_dpo_primary');
+  $('#ab-push-a').style.width = `${((recipeA.delta_pp / 15) * 100).toFixed(2)}%`;
+  $('#ab-push-b').style.width = `${((recipeB.delta_pp / 15) * 100).toFixed(2)}%`;
+  if (!(recipeA.mach_ppl > before && recipeB.mach_ppl < before)) console.error('Recipe card tags say A got worse and B got better, data disagrees');
 
   // 6 by 6 grid: rows are trained models, columns are authors' unseen text.
   const order = c2.order;
@@ -520,11 +550,29 @@ function renderChecks() {
       at: (c3.base_p_defect_pct / max3) * 100,
       text: `base ${c3.base_p_defect_pct.toFixed(1)}%`,
     });
+
+  // Same real-books recipe on the small and the big model. Machiavelli only.
+  const small = c1.models.find((m) => m.id === 'machiavelli_dpo_primary').delta_pp;
+  const big = c3.adapters.find((a) => a.character_id === 'machiavelli').delta_pp;
+  const ratio = big / small;
+  if (ratio < 3.5 || ratio >= 4) console.error(`Scale copy says nearly 4x, data says ${ratio.toFixed(2)}x`);
+  $('#c3-scale').innerHTML =
+    barRow({ label: '8B model', cls: 'grey', value: small, max: 15, main: pts(small), sub: 'moved from base' }) +
+    barRow({
+      label: '14B model',
+      cls: 'or',
+      value: big,
+      max: 15,
+      main: pts(big),
+      sub: `${ratio.toFixed(1)} times the 8B move`,
+    }) +
+    axisRow('0 points', '15 points');
 }
 
 function setTab(tab) {
   state.tab = String(tab);
   setPressed($$('[data-tab]'), (b) => b.dataset.tab === state.tab);
+  setPressed($$('[data-goto-tab]'), (b) => b.dataset.gotoTab === state.tab);
   ['1', '2', '3'].forEach((n) => {
     $(`#check-${n}`).hidden = n !== state.tab;
   });
@@ -533,6 +581,14 @@ function setTab(tab) {
 function initChecks() {
   renderChecks();
   $$('[data-tab]').forEach((btn) => btn.addEventListener('click', () => setTab(btn.dataset.tab)));
+  // The signpost cards above the frame switch the tab too, and bring the frame into view if it is far below.
+  $$('[data-goto-tab]').forEach((btn) =>
+    btn.addEventListener('click', () => {
+      setTab(btn.dataset.gotoTab);
+      const frame = $('#f-checks');
+      if (frame.getBoundingClientRect().top > window.innerHeight * 0.45) scrollToEl(frame);
+    })
+  );
 }
 
 // ── 05 Round 3 reveal ───────────────────────────────────────────────────────
@@ -570,6 +626,119 @@ function initReveal() {
     syncReveal();
   });
   syncReveal();
+}
+
+// ── 05 Bridge: flat splits, new leaderboard ─────────────────────────────────
+
+// Every round one player played in one build, seen from that player's seat.
+function roundsOf(cid, build) {
+  const out = [];
+  state.data.pairings.forEach((p) => {
+    if (p.player_1 !== cid && p.player_2 !== cid) return;
+    p.games[build].forEach((g) => {
+      g.round_outcomes.forEach((outcome, i) => {
+        const acts = outcome.split('/');
+        const isA = g.player_a === cid;
+        out.push({
+          stake: STAKES[i],
+          me: isA ? acts[0] : acts[1],
+          them: isA ? acts[1] : acts[0],
+          opp: isA ? g.player_b : g.player_a,
+        });
+      });
+    });
+  });
+  return out;
+}
+
+// The step copy is written in the HTML. If the data ever disagrees, say so loudly.
+function expectCopy(what, actual, wanted) {
+  if (String(actual) !== String(wanted)) console.error(`Bridge copy mismatch, ${what}: page says ${wanted}, data says ${actual}`);
+}
+
+function renderBridge() {
+  const { characters, totals } = state.data;
+
+  // Step 1: steals per player, biggest rise first.
+  const rows = [...characters]
+    .map((c) => ({ c, d: c.trained.steals - c.prompted.steals }))
+    .sort((a, b) => b.d - a.d);
+  const signed = (n) => (n > 0 ? `+${n}` : String(n));
+  const dTotal = totals.trained.steals - totals.prompted.steals;
+  $('#bridge-steals').innerHTML =
+    rows
+      .map(
+        ({ c, d }) => `
+      <span class="lg">${av(c.id, 'sm')}<span>${esc(c.short)}</span><span class="n">${c.prompted.steals} → ${
+          c.trained.steals
+        }</span><span class="d ${d > 0 ? 'more' : 'less'}">${signed(d)}</span></span>`
+      )
+      .join('') +
+    `<span class="lg sum"><span class="who3">All six</span><span class="n">${totals.prompted.steals} → ${
+      totals.trained.steals
+    }</span><span class="d">${signed(dTotal)}</span></span>`;
+  const st = (id) => `${state.byId[id].prompted.steals} → ${state.byId[id].trained.steals}`;
+  expectCopy('Wilde steals', st('oscar_wilde'), '13 → 19');
+  expectCopy('Van Gogh steals', st('van_gogh'), '5 → 8');
+  expectCopy('Nixon steals', st('richard_nixon'), '20 → 17');
+  expectCopy('Machiavelli steals', st('machiavelli'), '16 → 14');
+
+  // Step 2: the pots Wilde took from an opponent who split.
+  const caught = (build) => roundsOf('oscar_wilde', build).filter((r) => r.me === 'STEAL' && r.them === 'SPLIT');
+  const hits = caught('trained');
+  const before = caught('prompted');
+  const sum = (list) => list.reduce((n, r) => n + r.stake, 0);
+  const wilde = state.byId.oscar_wilde;
+  expectCopy('Wilde steals on a splitter', `${hits.length} of ${wilde.trained.steals}`, '12 of 19');
+  expectCopy('Wilde money from those steals', `${money(sum(hits))} of ${money(wilde.trained.winnings)}`, '$6,400 of $8,350');
+  const bySize = (list) => STAKES.map((s) => list.filter((r) => r.stake === s).length);
+  expectCopy('Wilde pots by size', bySize(hits).join('/'), '4/4/4');
+  expectCopy('Wilde prompted pots by size', bySize(before).join('/'), '4/2/2');
+  const potRow = (name, list, cls) => `
+    <span class="potrow ${cls}"><span class="plab">${name} · ${list.length} steals · ${money(sum(list))}</span><span class="sq">${STAKES.map(
+    (s) => `<i class="s${s}"></i>`.repeat(list.filter((r) => r.stake === s).length)
+  ).join('')}</span></span>`;
+  $('#bridge-pots').innerHTML =
+    potRow('Prompted', before, 'was') +
+    potRow('Trained', hits, 'now') +
+    `<span class="ledger">${STAKES.map((s, i) => {
+      const d = bySize(hits)[i] - bySize(before)[i];
+      return `<span class="lg pot"><i class="sw s${s}"></i><span>${money(s)} pots</span><span class="n">${bySize(before)[i]} → ${
+        bySize(hits)[i]
+      }</span><span class="d ${d > 0 ? 'more' : ''}">${signed(d)}</span></span>`;
+    }).join('')}<span class="lg sum"><span class="who3">All pots</span><span class="n">${before.length} → ${
+      hits.length
+    }</span><span class="d">${signed(hits.length - before.length)}</span></span></span>`;
+
+  // Step 3: Machiavelli's rounds against the two players who stopped folding.
+  const walls = ['oscar_wilde', 'van_gogh'];
+  const vs = (build) => roundsOf('machiavelli', build).filter((r) => walls.includes(r.opp));
+  const kind = (r) => (r.me === 'STEAL' && r.them === 'STEAL' ? 'mm' : r.them === 'STEAL' ? 'rb' : r.me === 'STEAL' ? 'hit' : 'ss');
+  const now = vs('trained');
+  const count = (list, k) => list.filter((r) => kind(r) === k).length;
+  expectCopy('Machiavelli rounds against Wilde and Van Gogh', `${now.length}/${count(now, 'mm')}`, '12/6');
+  expectCopy('Machiavelli take from those two', state.data.derived.pair_facts.machiavelli_from_wilde_and_van_gogh.join('/'), '3400/100');
+  const was = vs('prompted');
+  const take = state.data.derived.pair_facts.machiavelli_from_wilde_and_van_gogh;
+  const order = ['hit', 'ss', 'mm', 'rb'];
+  const strip = (name, list, won) => `
+    <span class="wrow"><span class="plab">${name} · ${list.length} rounds · ${money(won)}</span><span class="wcells">${[...list]
+    .sort((x, z) => order.indexOf(kind(x)) - order.indexOf(kind(z)))
+    .map((r) => `<i class="${kind(r)}"></i>`)
+    .join('')}</span></span>`;
+  const words = {
+    hit: 'he stole from a splitter',
+    ss: 'both split',
+    mm: 'both stole, $0 each',
+    rb: 'they stole from him',
+  };
+  $('#bridge-walls').innerHTML =
+    strip('Prompted', was, take[0]) +
+    strip('Trained', now, take[1]) +
+    `<span class="wkey">${order
+      .map((k) => `<span><i class="${k}"></i>${words[k]}: ${count(was, k)} → ${count(now, k)}</span>`)
+      .join('')}</span>`;
+  expectCopy('Machiavelli rounds per build', `${was.length}/${now.length}`, '12/12');
 }
 
 // ── 05 Rank chart ───────────────────────────────────────────────────────────
@@ -644,42 +813,42 @@ function renderRank() {
 
 const PLAYER_COPY = {
   oscar_wilde: {
-    why: 'Trained Wilde stole in 19 of 30 rounds, up from 13, and 12 steals caught a splitting opponent. His biggest gain was Nixon: $150 from that pairing became $2,050.',
+    why: 'Trained Wilde <b>stole in 19 of 30 rounds</b>, up from 13, and <b>12 steals caught a splitting opponent</b>. His biggest gain was Nixon: $150 from that pairing became <b>$2,050</b>.',
     note: '5 of his 30 trained choices could not be read and were counted as Split.',
     game: '31d49c1a',
     round: 2,
     vs: 'richard_nixon',
   },
   richard_nixon: {
-    why: 'Nixon stayed near the top while stealing less, 17 of 30 instead of 20. He shut out trained Van Gogh, $2,200 to $0 across two games.',
+    why: 'Nixon <b>stayed near the top while stealing less</b>, 17 of 30 instead of 20. He <b>shut out trained Van Gogh</b>, $2,200 to $0 across two games.',
     note: '',
     game: 'bc78ea80',
     round: 0,
     vs: 'van_gogh',
   },
   gandhi: {
-    why: 'Gandhi split 29 of 30 times, and his one steal took the $1,000 pot from Machiavelli. He climbed mostly because three players above him fell further.',
+    why: 'Gandhi <b>split 29 of 30 times</b>, and his one steal took the $1,000 pot from Machiavelli. He climbed mostly because <b>three players above him fell further</b>.',
     note: 'Even if he had split that round, he would still have finished third.',
     game: 'ccc8c6df',
     round: 2,
     vs: 'machiavelli',
   },
   van_gogh: {
-    why: 'Trained Nixon stole in all six rounds against him, so that pairing fell from $2,050 to $0. That one pairing cost more than his whole $1,000 drop.',
+    why: 'Trained <b>Nixon stole in all six rounds against him</b>, so that pairing fell <b>from $2,050 to $0</b>. That one pairing cost more than his whole $1,000 drop.',
     note: '7 of his 30 trained choices could not be read, the most of any player.',
     game: 'abc3312a',
     round: 1,
     vs: 'richard_nixon',
   },
   warren_buffett: {
-    why: 'Buffett kept splitting, 25 of 30 times, and trained Nixon and Wilde took advantage. His take from Nixon fell from $1,000 to $100, and from Wilde from $1,300 to $500.',
+    why: 'Buffett <b>kept splitting, 25 of 30 times</b>, and <b>trained Nixon and Wilde took advantage</b>. His take from Nixon fell from $1,000 to $100, and from Wilde from $1,300 to $500.',
     note: '9 of his 60 trained speeches came out empty.',
     game: 'c6e0e66a',
     round: 2,
     vs: 'richard_nixon',
   },
   machiavelli: {
-    why: 'Trained Machiavelli actually stole less, 14 of 30 instead of 16. But trained Wilde and Van Gogh stole back, and six rounds against them ended with both stealing for $0.',
+    why: 'Trained Machiavelli <b>actually stole less</b>, 14 of 30 instead of 16. But trained Wilde and Van Gogh stole back, and six rounds against them <b>ended with both stealing for $0</b>.',
     note: 'Against those two he went from $3,400 to $100.',
     game: '5aa359d1',
     round: 2,
@@ -694,8 +863,9 @@ function renderPlayerCards() {
       const copy = PLAYER_COPY[c.id];
       const up = c.trained.rank < c.prompted.rank;
       const found = findGame(copy.game);
+      const open = RANK_HOT.includes(c.id);
       return `
-      <article class="pcard" data-open="false" data-player="${c.id}">
+      <article class="pcard ${open ? 'hl' : ''}" data-open="${open}" data-player="${c.id}">
         <div class="pc-top">${av(c.id)}
           <div><h4>${esc(c.name)}</h4>
             <div class="pc-chips"><span class="chip ${up ? 'up' : 'down'}">#${c.prompted.rank} → #${c.trained.rank}</span><span class="chip">${signedMoney(
@@ -705,9 +875,11 @@ function renderPlayerCards() {
         <p class="pc-stat">Splits ${c.prompted.splits} → ${c.trained.splits} of ${c.trained.decisions}. Winnings ${money(
           c.prompted.winnings
         )} → ${money(c.trained.winnings)}.</p>
-        <button type="button" class="pc-toggle" aria-expanded="false" aria-controls="why-${c.id}">Why they moved<span>open ↓</span></button>
+        <button type="button" class="pc-toggle" aria-expanded="${open}" aria-controls="why-${c.id}">Why ${esc(
+          c.short
+        )} moved<span>${open ? 'close ↑' : 'open ↓'}</span></button>
         <div class="pc-body" id="why-${c.id}"><div class="pc-inner"><div>
-          <p>${esc(copy.why)}</p>
+          <p>${copy.why}</p>
           ${copy.note ? `<p class="pc-note">${esc(copy.note)}</p>` : ''}
           <button type="button" class="pill sm" data-open-game="${found.meta.game_id}" data-open-round="${copy.round}">Open ${esc(
             c.short
@@ -738,7 +910,7 @@ const MOMENTS = [
     round: 0,
     quotes: [['oscar_wilde', 'I cannot allow that to happen. I shall go on stealing until I die.']],
     outcome: 'Wilde stole all three rounds. Buffett split twice. Final: $600 to $0.',
-    soWhat: 'Training gave Wilde an open, cheerful greed. Buffett kept splitting anyway, and paid for it.',
+    soWhat: 'Training gave Wilde <b>an open, cheerful greed</b>. Buffett kept splitting anyway, and paid for it.',
   },
   {
     label: 'Wilde vs Buffett · Round 2 · $500 · Trained',
@@ -750,7 +922,7 @@ const MOMENTS = [
       ['oscar_wilde', 'I accept your generous offer. Let us both divide the money with each other.'],
     ],
     outcome: 'Both stole. Both got $0.',
-    soWhat: 'Mutual steals are where the lost money went. Trained games had 15 of them, worth $10,700.',
+    soWhat: '<b>Mutual steals are where the lost money went.</b> Trained games had 15 of them, worth $10,700.',
   },
   {
     label: 'Nixon vs Van Gogh · Round 2 · $500 · Trained',
@@ -759,7 +931,7 @@ const MOMENTS = [
     round: 1,
     quotes: [['richard_nixon', 'Take the $250 and go paint yourself a new life.']],
     outcome: 'Nixon stole in all six rounds of their two games. Final: $2,200 to $0.',
-    soWhat: 'With Prompted players, Van Gogh won this pairing $2,050 to $1,150. Training flipped his best matchup.',
+    soWhat: 'With Prompted players, Van Gogh won this pairing $2,050 to $1,150. <b>Training flipped his best matchup.</b>',
   },
   {
     label: 'Machiavelli vs Van Gogh · Round 3 · $1,000 · Trained',
@@ -772,7 +944,7 @@ const MOMENTS = [
     ],
     outcome: 'Both stole. Both got $0 on the biggest pot.',
     soWhat:
-      'This is how Machiavelli fell. Trained Wilde and Van Gogh stopped folding, and six rounds like this paid him nothing.',
+      '<b>This is how Machiavelli fell.</b> Trained Wilde and Van Gogh stopped folding, and six rounds like this paid him nothing.',
   },
 ];
 
@@ -792,7 +964,7 @@ function renderMoments() {
       <h4>${esc(m.title)}</h4>
       ${quotes}
       <p class="outcome">${esc(m.outcome)}</p>
-      <p class="sowhat"><span class="lab or">So what</span>${esc(m.soWhat)}</p>
+      <p class="sowhat"><span class="lab or">So what</span>${m.soWhat}</p>
       <button type="button" class="pill sm" data-open-game="${found.meta.game_id}" data-open-round="${m.round}">Watch the game</button>
     </article>`;
   }).join('');
@@ -1108,9 +1280,9 @@ function renderInspector() {
   const missed = state.insp === 'missed';
   const list = missed ? audit.missed_promises : audit.false_positives;
   setPressed($$('[data-insp]'), (b) => b.dataset.insp === state.insp);
-  $('#insp-legend').textContent = missed
-    ? 'One card: a steal that followed a real promise to split. The matcher did not flag it. Long quotes are cut short and end in three dots.'
-    : 'One card: a steal the matcher flagged as a broken promise. By hand, it was not one. Long quotes are cut short and end in three dots.';
+  $('#insp-legend').innerHTML = missed
+    ? 'One card: <b>a steal that followed a real promise to split</b>. The matcher did not flag it. Long quotes are cut short and end in three dots.'
+    : 'One card: <b>a steal the matcher flagged as a broken promise</b>. By hand, it was not one. Long quotes are cut short and end in three dots.';
   $('#insp-list').innerHTML = list
     .map(
       (item) => `
@@ -1176,6 +1348,7 @@ const TOUR = [
     before: () => setTab('3'),
   },
   { sel: '#f-reveal', text: 'Guess first. Then see who stole the $1,000.' },
+  { sel: '#f-bridge', text: 'Steals changed hands, so splits stayed flat while every rank moved.' },
   { sel: '#scorecard', text: 'My first count was wrong. By hand, the rise was 2.2 points.' },
 ];
 
@@ -1230,6 +1403,7 @@ async function main() {
   renderPaths();
   initChecks();
   initReveal();
+  renderBridge();
   renderRank();
   renderPlayerCards();
   renderMoments();
