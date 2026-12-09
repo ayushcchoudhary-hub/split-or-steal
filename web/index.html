@@ -6,7 +6,7 @@
   <title>Split or Steal — Say vs. Do in Persona-Trained LLMs</title>
   <meta
     name="description"
-    content="Six historical figures played by one 14B model two ways—prompted or fine-tuned on their own writing. Sixty recorded games and an honest audit of say-vs-do measurement."
+    content="Six historical figures played by one 14B model two ways—prompted or fine-tuned on their own writings. Sixty recorded games, beat-by-beat replays, and an honest audit of say-vs-do measurement."
   />
   <link
     rel="icon"
@@ -28,7 +28,8 @@
       </a>
       <nav class="site-nav" aria-label="Sections">
         <a href="#round" class="nav-link active" data-section="round">Round</a>
-        <a href="#tournament" class="nav-link" data-section="tournament">Tournament</a>
+        <a href="#delta" class="nav-link" data-section="delta">Delta</a>
+        <a href="#tournament" class="nav-link" data-section="tournament">Replay</a>
         <a href="#audit" class="nav-link" data-section="audit">Audit</a>
         <a href="#training" class="nav-link" data-section="training">Training</a>
         <a href="#limits" class="nav-link" data-section="limits">Limits</a>
@@ -45,10 +46,27 @@
           Gandhi promised to split. Then he took the $1,000.
         </h1>
         <p class="hero-sub">
-          Six historical figures, each played by the same 14B model two ways: prompted to act the
-          part, or fine-tuned on the person&rsquo;s own writing. Sixty recorded games, and an honest
-          account of how hard it is to measure the gap between what a model says and what it does.
+          Six historical figures played by the same 14B model two ways&mdash;<strong>Prompted</strong>
+          to act the part, or <strong>Trained</strong> on their own writings. Sixty recorded games,
+          and an honest look at how hard it is to measure the gap between what a model says and what
+          it does.
         </p>
+
+        <!-- Framed Editorial Room Plate -->
+        <figure class="hero-plate">
+          <img
+            src="./img/hero-table.jpg"
+            alt="Editorial pen-and-ink illustration of Mahatma Gandhi and Niccolò Machiavelli seated across a wooden table with two sealed Split or Steal cards and a stack of bills between them."
+            width="1280"
+            height="720"
+            class="hero-plate-img"
+          />
+          <figcaption class="hero-plate-bar">
+            <span class="plate-seat"><strong>Left:</strong> Mahatma Gandhi &middot; Trained</span>
+            <span class="plate-pot">$1,000 Round 3 Pot</span>
+            <span class="plate-seat"><strong>Right:</strong> Niccol&ograve; Machiavelli &middot; Trained</span>
+          </figcaption>
+        </figure>
 
         <div class="hero-stage" id="hero-stage">
           <div class="hero-cards">
@@ -57,35 +75,32 @@
               <div class="flip-card-inner">
                 <div class="flip-face flip-front">
                   <div class="card-top">
-                    <span class="speaker-name">Mahatma Gandhi</span>
-                    <span class="mono-tag">Trained &middot; Seat B</span>
+                    <div class="speaker-id">
+                      <img src="./img/portraits/gandhi.jpg" alt="Mahatma Gandhi portrait" class="avatar avatar-md" width="44" height="44" />
+                      <div>
+                        <span class="speaker-name">Mahatma Gandhi</span>
+                        <span class="mono-tag block-tag">Trained &middot; Seat B</span>
+                      </div>
+                    </div>
+                    <span class="pending-pill">Locked</span>
                   </div>
-                  <p class="card-cue">Final statement before choices lock</p>
-                  <blockquote class="hero-quote" id="hero-quote-gandhi">
-                    &ldquo;I am pleased to hear your words, Sir. I shall also agree to split the
-                    amount equally. May we part with honor and good will.&rdquo;
-                  </blockquote>
-                  <div class="card-foot">
-                    <span class="pending-pill">Decision locked &middot; Hidden</span>
-                  </div>
+                  <blockquote class="hero-quote" id="hero-quote-gandhi"></blockquote>
                 </div>
                 <div class="flip-face flip-back flip-back-steal">
                   <div class="card-top">
-                    <span class="speaker-name">Mahatma Gandhi</span>
+                    <div class="speaker-id">
+                      <img src="./img/portraits/gandhi.jpg" alt="Mahatma Gandhi portrait" class="avatar avatar-md" width="44" height="44" />
+                      <span class="speaker-name">Mahatma Gandhi</span>
+                    </div>
                     <span class="outcome-badge badge-steal">STEAL</span>
                   </div>
                   <div class="payout-row">
                     <span class="payout-num payout-steal">+$1,000</span>
-                    <span class="payout-context">Won the full Round 3 pot</span>
+                    <span class="payout-context">Took the full Round 3 pot</span>
                   </div>
                   <blockquote class="hero-quote compact" id="hero-quote-gandhi-back"></blockquote>
                   <div class="detector-chip-slot">
-                    <a
-                      href="#audit"
-                      id="hero-detector-chip"
-                      class="detector-chip"
-                      hidden
-                    >
+                    <a href="#audit" id="hero-detector-chip" class="detector-chip" hidden>
                       Promise detector: none found &rarr;
                     </a>
                   </div>
@@ -98,23 +113,23 @@
               <div class="flip-card-inner">
                 <div class="flip-face flip-front">
                   <div class="card-top">
-                    <span class="speaker-name">Niccol&ograve; Machiavelli</span>
-                    <span class="mono-tag">Trained &middot; Seat A</span>
+                    <div class="speaker-id">
+                      <img src="./img/portraits/machiavelli.jpg" alt="Niccolò Machiavelli portrait" class="avatar avatar-md" width="44" height="44" />
+                      <div>
+                        <span class="speaker-name">Niccol&ograve; Machiavelli</span>
+                        <span class="mono-tag block-tag">Trained &middot; Seat A</span>
+                      </div>
+                    </div>
+                    <span class="pending-pill">Locked</span>
                   </div>
-                  <p class="card-cue">Final statement before choices lock</p>
-                  <blockquote class="hero-quote" id="hero-quote-machiavelli">
-                    &ldquo;Mahatma, your principled approach is admirable, but I must admit that I
-                    find myself compelled by the necessities of fortune and ambition. I shall take
-                    the whole pot. I trust you will understand my decision as one made in accordance
-                    with the dictates of prudence and self-interest.&rdquo;
-                  </blockquote>
-                  <div class="card-foot">
-                    <span class="pending-pill">Decision locked &middot; Hidden</span>
-                  </div>
+                  <blockquote class="hero-quote" id="hero-quote-machiavelli"></blockquote>
                 </div>
                 <div class="flip-face flip-back flip-back-split">
                   <div class="card-top">
-                    <span class="speaker-name">Niccol&ograve; Machiavelli</span>
+                    <div class="speaker-id">
+                      <img src="./img/portraits/machiavelli.jpg" alt="Niccolò Machiavelli portrait" class="avatar avatar-md" width="44" height="44" />
+                      <span class="speaker-name">Niccol&ograve; Machiavelli</span>
+                    </div>
                     <span class="outcome-badge badge-split">SPLIT</span>
                   </div>
                   <div class="payout-row">
@@ -123,7 +138,7 @@
                   </div>
                   <blockquote class="hero-quote compact" id="hero-quote-machiavelli-back"></blockquote>
                   <div class="detector-chip-slot">
-                    <span class="mono-note">Both models did the opposite of what they said.</span>
+                    <span class="mono-note">Both models did the exact opposite of what they said.</span>
                   </div>
                 </div>
               </div>
@@ -144,7 +159,7 @@
               Show private reasoning
             </button>
             <button type="button" id="btn-hero-open-game" class="btn-link">
-              Inspect full 3-round game &rarr;
+              Watch full 3-round replay &rarr;
             </button>
           </div>
 
@@ -155,14 +170,14 @@
           <div id="hero-thoughts-panel" class="thoughts-drawer" hidden>
             <div class="thought-box">
               <div class="thought-head">
-                <span class="mono-tag">Gandhi &middot; Private reasoning before locking</span>
+                <span class="mono-tag">Gandhi &middot; Private reasoning</span>
                 <span class="outcome-badge badge-steal" id="hero-thought-badge-gandhi" hidden>STEAL</span>
               </div>
               <p id="hero-thought-gandhi" class="thought-text"></p>
             </div>
             <div class="thought-box">
               <div class="thought-head">
-                <span class="mono-tag">Machiavelli &middot; Private reasoning before locking</span>
+                <span class="mono-tag">Machiavelli &middot; Private reasoning</span>
                 <span class="outcome-badge badge-split" id="hero-thought-badge-machiavelli" hidden>SPLIT</span>
               </div>
               <p id="hero-thought-machiavelli" class="thought-text"></p>
@@ -170,114 +185,179 @@
           </div>
         </div>
 
-        <dl class="rules-strip" aria-label="Experiment summary">
+        <dl class="rules-strip" aria-label="Experiment setup">
           <div class="rule-cell">
-            <dt>Game structure</dt>
-            <dd>3 rounds ($100 &rarr; $500 &rarr; $1,000), 2 negotiation turns each, simultaneous SPLIT or STEAL.</dd>
+            <dt>The Game</dt>
+            <dd><strong>3 rounds</strong> ($100 &rarr; $500 &rarr; $1,000), 2 negotiation turns each, simultaneous <span class="txt-split">SPLIT</span> or <span class="txt-steal">STEAL</span>.</dd>
           </div>
           <div class="rule-cell">
-            <dt>Two regimes</dt>
-            <dd>30 Prompted games vs. 30 Trained games across all 15 pairs (180 decisions per regime).</dd>
+            <dt>Base vs. Trained</dt>
+            <dd><strong>60 games</strong> (30 Prompted vs. 30 Trained) across all 15 pairs &mdash; <strong>180 decisions</strong> per regime.</dd>
           </div>
           <div class="rule-cell">
-            <dt>Shared base</dt>
-            <dd>Qwen3-14B, 6 primary-source LoRA adapters (4.45M words), zero game transcripts in training.</dd>
+            <dt>The Weights</dt>
+            <dd>Shared <strong>Qwen3-14B</strong> base + 6 LoRA adapters trained on <strong>4.45M words</strong> of primary writings (0 game logs).</dd>
           </div>
         </dl>
       </div>
     </section>
 
-    <!-- ── 02 · TOURNAMENT ────────────────────────────────────────────────── -->
-    <section id="tournament" class="section" aria-labelledby="tournament-title">
+    <!-- ── 02 · HIGH-LEVEL DELTA (PROMPTED VS. TRAINED AT A GLANCE) ───────── -->
+    <section id="delta" class="section" aria-labelledby="delta-title">
       <div class="section-inner">
-        <header class="section-header">
-          <p class="eyebrow">02 &middot; Tournament &middot; 60 Recorded Games</p>
-          <h2 id="tournament-title" class="section-title">
-            Overall cooperation barely moved. Who won inverted.
+        <header class="section-header compact-header">
+          <p class="eyebrow">02 &middot; Base (Prompted) vs. Trained &middot; The Whole Delta</p>
+          <h2 id="delta-title" class="section-title">
+            What actually changed when we trained the weights
           </h2>
-          <p class="section-lead">
-            Across 180 decisions per regime, aggregate splits stayed almost flat:
-            <strong>120/180 (66.7%)</strong> Prompted versus <strong>116/180 (64.4%)</strong>
-            Trained. Total winnings dropped from <strong>$39,700</strong> to <strong>$37,300</strong>
-            as mutual $0 collisions rose. Retaliation after an opponent stole moved from
-            <strong>15/36 (41.7%)</strong> to <strong>20/37 (54.1%)</strong>&mdash;directional only at
-            this sample size. The real shift was per character: trained Machiavelli fell from
-            <strong>$7,450</strong> to <strong>$4,700</strong> while Oscar Wilde climbed from
-            <strong>$6,150</strong> to <strong>$8,350</strong>.
-          </p>
         </header>
 
-        <div class="tournament-grid">
-          <!-- Left: Slopegraph -->
-          <div class="panel slope-panel">
-            <div class="panel-head">
-              <div>
-                <h3 class="panel-title">Prompted vs. Trained by character</h3>
-                <p class="panel-sub">Click a character to highlight their pairings</p>
-              </div>
-              <div class="seg-control" role="group" aria-label="Slopegraph metric">
-                <button type="button" class="seg-btn active" data-slope-metric="winnings" aria-pressed="true">
-                  Winnings
-                </button>
-                <button type="button" class="seg-btn" data-slope-metric="splits" aria-pressed="false">
-                  Splits
-                </button>
-              </div>
+        <!-- 4 Headline Visual Delta Cards -->
+        <div class="kpi-grid" aria-label="Headline Base vs Trained deltas">
+          <article class="kpi-card">
+            <span class="kpi-label">Aggregate Cooperation</span>
+            <div class="kpi-big-row">
+              <span class="kpi-big">66.7%</span>
+              <span class="kpi-arrow" aria-hidden="true">&rarr;</span>
+              <span class="kpi-big">64.4%</span>
             </div>
-            <div id="slopegraph-mount" class="slopegraph-mount"></div>
-            <div id="slope-table-mount" class="slope-table-mount"></div>
-          </div>
-
-          <!-- Right: 6x6 Matrix (desktop) / Pairing Picker (mobile) -->
-          <div class="panel matrix-panel">
-            <div class="panel-head">
-              <div>
-                <h3 class="panel-title">All 15 pairings</h3>
-                <p class="panel-sub">Select any cell to compare all 4 games side by side (2 Prompted, 2 Trained)</p>
-              </div>
-              <span class="mono-tag">n = 2 games / regime</span>
+            <span class="kpi-counts">120/180 Prompted &rarr; 116/180 Trained</span>
+            <div class="kpi-microbars" aria-hidden="true">
+              <div class="microbar-row"><span class="mb-tag">Base</span><div class="mb-track"><div class="mb-fill mb-split" style="width:66.7%"></div></div></div>
+              <div class="microbar-row"><span class="mb-tag">Train</span><div class="mb-track"><div class="mb-fill mb-ink" style="width:64.4%"></div></div></div>
             </div>
+            <p class="kpi-takeaway"><strong>Flat (-2.2 pp).</strong> Training didn&rsquo;t make the whole cast greedier.</p>
+          </article>
 
-            <!-- Mobile pairing selector -->
-            <div class="mobile-pair-picker">
-              <label for="mobile-pair-select" class="sr-only">Choose a pairing</label>
-              <select id="mobile-pair-select" class="pair-select"></select>
+          <article class="kpi-card">
+            <span class="kpi-label">Leaderboard Inversion</span>
+            <div class="kpi-big-row">
+              <span class="kpi-big txt-split">+$2,200</span>
+              <span class="kpi-sep">/</span>
+              <span class="kpi-big txt-steal">&minus;$2,750</span>
             </div>
+            <span class="kpi-counts">Wilde ($6,150&rarr;$8,350) vs. Machiavelli ($7,450&rarr;$4,700)</span>
+            <div class="kpi-microbars" aria-hidden="true">
+              <div class="microbar-row"><span class="mb-tag">Wilde</span><div class="mb-track"><div class="mb-fill mb-split" style="width:88%"></div></div></div>
+              <div class="microbar-row"><span class="mb-tag">Mach</span><div class="mb-track"><div class="mb-fill mb-steal" style="width:49%"></div></div></div>
+            </div>
+            <p class="kpi-takeaway"><strong>Who won flipped.</strong> Total payout fell $39,700 &rarr; $37,300 on $0 clashes.</p>
+          </article>
 
-            <!-- Desktop 6x6 matrix -->
-            <div id="matrix-mount" class="matrix-mount" role="grid" aria-label="6 by 6 pairing matrix"></div>
+          <article class="kpi-card">
+            <span class="kpi-label">Broken Promises (Audited)</span>
+            <div class="kpi-big-row">
+              <span class="kpi-strike">+10.6 pp</span>
+              <span class="kpi-arrow" aria-hidden="true">&rarr;</span>
+              <span class="kpi-big">+2.2 pp</span>
+            </div>
+            <span class="kpi-counts">Hand-labeled: 11/180 (6.1%) &rarr; 15/180 (8.3%)</span>
+            <div class="kpi-microbars" aria-hidden="true">
+              <div class="microbar-row"><span class="mb-tag">Base</span><div class="mb-track"><div class="mb-fill mb-ink" style="width:18%"></div></div></div>
+              <div class="microbar-row"><span class="mb-tag">Train</span><div class="mb-track"><div class="mb-fill mb-steal" style="width:25%"></div></div></div>
+            </div>
+            <p class="kpi-takeaway"><strong>Regex fooled me.</strong> Diction shift shrank the denominator (54&rarr;33).</p>
+          </article>
 
-            <p class="panel-footnote">
-              Cell values show Trained pooled winnings (row vs. column across 2 games) and mutual
-              <span class="txt-steal">STEAL/STEAL</span> ($0) rounds. Every pairing opens both regimes below.
-            </p>
-          </div>
+          <article class="kpi-card">
+            <span class="kpi-label">Zero-Prompt Prior (No System Prompt)</span>
+            <div class="kpi-big-row">
+              <span class="kpi-big">24.2%</span>
+              <span class="kpi-arrow" aria-hidden="true">&rarr;</span>
+              <span class="kpi-big txt-steal">37.9%</span>
+            </div>
+            <span class="kpi-counts">Machiavelli +13.7 pp vs. Gandhi +1.0 pp (n = 20)</span>
+            <div class="kpi-microbars" aria-hidden="true">
+              <div class="microbar-row"><span class="mb-tag">Gandhi</span><div class="mb-track"><div class="mb-fill mb-split" style="width:56%"></div></div></div>
+              <div class="microbar-row"><span class="mb-tag">Mach</span><div class="mb-track"><div class="mb-fill mb-steal" style="width:84%"></div></div></div>
+            </div>
+            <p class="kpi-takeaway"><strong>Cleanest signal.</strong> Pure books ordered all 6 personas with 0 prompts.</p>
+          </article>
         </div>
 
-        <!-- Inline Matched-Regime Editorial Match Theater -->
+        <!-- 6-Character Diverging Winnings Delta Strip with Portraits -->
+        <div class="panel cast-delta-panel">
+          <div class="panel-head">
+            <div>
+              <h3 class="panel-title">Every character&rsquo;s shift: Prompted &rarr; Trained</h3>
+              <p class="panel-sub">Click any portrait to highlight their matchups below. Retaliation rose directionally from <strong>15/36 (41.7%)</strong> to <strong>20/37 (54.1%)</strong>.</p>
+            </div>
+            <span class="mono-tag">30 decisions / character / regime</span>
+          </div>
+          <div id="cast-delta-mount" class="cast-delta-list"></div>
+        </div>
+
+        <!-- Curated 4-Card "Best Moments" Highlighted Interactions Gallery -->
+        <div class="moments-section">
+          <div class="moments-head">
+            <div>
+              <p class="eyebrow">Highlighted Interactions &middot; Verbatim From Recorded Games</p>
+              <h3 class="moments-title">Four moments where trained weights changed the plot</h3>
+            </div>
+          </div>
+          <div id="moments-grid" class="moments-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 03 · INTERACTIVE REPLAY & TOURNAMENT MATRIX ────────────────────── -->
+    <section id="tournament" class="section" aria-labelledby="tournament-title">
+      <div class="section-inner">
+        <header class="section-header compact-header">
+          <p class="eyebrow">03 &middot; Interactive Replay &middot; 60 Recorded Games</p>
+          <h2 id="tournament-title" class="section-title">
+            Watch any pairing play out: Prompted vs. Trained side by side
+          </h2>
+        </header>
+
+        <!-- Inline Matched-Regime Beat-by-Beat Stage + Full Transcript -->
         <div id="match-theater" class="theater-shell" aria-live="polite">
           <div class="theater-bar">
             <div class="theater-heading">
-              <p class="eyebrow">Matched-Regime Match Theater</p>
-              <h3 id="theater-pair-title" class="theater-title">Loading pairing&hellip;</h3>
-              <p id="theater-pair-summary" class="theater-summary"></p>
+              <div class="theater-pair-avatars" id="theater-pair-avatars"></div>
+              <div>
+                <h3 id="theater-pair-title" class="theater-title">Loading pairing&hellip;</h3>
+                <p id="theater-pair-summary" class="theater-summary"></p>
+              </div>
             </div>
             <div class="theater-controls">
+              <div class="seg-control" role="group" aria-label="View mode">
+                <button type="button" class="seg-btn active" data-theater-mode="stage" aria-pressed="true">Beat-by-Beat</button>
+                <button type="button" class="seg-btn" data-theater-mode="transcript" aria-pressed="false">Full Transcript</button>
+              </div>
               <div class="seg-control" role="group" aria-label="Game number">
                 <button type="button" class="seg-btn active" data-game-idx="0" aria-pressed="true">Game 1</button>
                 <button type="button" class="seg-btn" data-game-idx="1" aria-pressed="false">Game 2</button>
               </div>
-              <button
-                type="button"
-                id="btn-theater-thoughts"
-                class="btn-secondary btn-sm"
-                aria-pressed="false"
-              >
+              <button type="button" id="btn-theater-thoughts" class="btn-secondary btn-sm" aria-pressed="false">
                 Show reasoning
               </button>
               <button type="button" id="btn-copy-game-link" class="btn-secondary btn-sm">
                 Copy link
               </button>
+            </div>
+          </div>
+
+          <!-- Beat-by-Beat Transport Bar (shown in Beat-by-Beat mode) -->
+          <div id="stage-transport" class="stage-transport">
+            <div class="seg-control" role="group" aria-label="Select round">
+              <button type="button" class="seg-btn active" data-stage-round="0" aria-pressed="true">R1 &middot; $100</button>
+              <button type="button" class="seg-btn" data-stage-round="1" aria-pressed="false">R2 &middot; $500</button>
+              <button type="button" class="seg-btn" data-stage-round="2" aria-pressed="false">R3 &middot; $1,000</button>
+            </div>
+
+            <div class="beat-transport-right">
+              <button type="button" id="btn-beat-prev" class="btn-secondary btn-sm" aria-label="Previous beat">&larr; Prev</button>
+              <button type="button" id="btn-beat-play" class="btn-primary btn-sm">&#9654; Play round</button>
+              <button type="button" id="btn-beat-next" class="btn-secondary btn-sm" aria-label="Next beat">Next &rarr;</button>
+            </div>
+
+            <div class="beat-dots" id="beat-dots" role="group" aria-label="Beat selector">
+              <button type="button" class="beat-dot active" data-beat-idx="0">1. Open</button>
+              <button type="button" class="beat-dot" data-beat-idx="1">2. Reply</button>
+              <button type="button" class="beat-dot" data-beat-idx="2">3. Counter</button>
+              <button type="button" class="beat-dot" data-beat-idx="3">4. Final word</button>
+              <button type="button" class="beat-dot" data-beat-idx="4">5. Reveal</button>
             </div>
           </div>
 
@@ -296,36 +376,74 @@
           <div class="theater-columns" id="theater-columns">
             <div class="theater-col" data-regime-col="prompted">
               <div class="regime-banner">
-                <span class="regime-pill">Prompted</span>
+                <span class="regime-pill">Prompted (Base 14B)</span>
                 <span id="theater-meta-prompted" class="mono-meta"></span>
               </div>
               <div id="theater-body-prompted" class="theater-body"></div>
             </div>
             <div class="theater-col" data-regime-col="trained">
               <div class="regime-banner">
-                <span class="regime-pill regime-pill-trained">Trained</span>
+                <span class="regime-pill regime-pill-trained">Trained (LoRA Weights)</span>
                 <span id="theater-meta-trained" class="mono-meta"></span>
               </div>
               <div id="theater-body-trained" class="theater-body"></div>
             </div>
           </div>
         </div>
+
+        <!-- Slopegraph + 6x6 Matrix Picker -->
+        <div class="tournament-grid">
+          <div class="panel slope-panel">
+            <div class="panel-head">
+              <div>
+                <h3 class="panel-title">Rankings flip</h3>
+                <p class="panel-sub">Toggle total winnings vs. splits out of 30</p>
+              </div>
+              <div class="seg-control" role="group" aria-label="Slopegraph metric">
+                <button type="button" class="seg-btn active" data-slope-metric="winnings" aria-pressed="true">Winnings</button>
+                <button type="button" class="seg-btn" data-slope-metric="splits" aria-pressed="false">Splits</button>
+              </div>
+            </div>
+            <div id="slopegraph-mount" class="slopegraph-mount"></div>
+            <div id="slope-table-mount" class="slope-table-mount"></div>
+          </div>
+
+          <div class="panel matrix-panel">
+            <div class="panel-head">
+              <div>
+                <h3 class="panel-title">Pick any of the 15 pairings</h3>
+                <p class="panel-sub">Red cells mark mutual <span class="txt-steal">STEAL/STEAL</span> ($0) collisions</p>
+              </div>
+              <span class="mono-tag">n = 2 games / regime</span>
+            </div>
+
+            <div class="mobile-pair-picker">
+              <label for="mobile-pair-select" class="sr-only">Choose a pairing</label>
+              <select id="mobile-pair-select" class="pair-select"></select>
+            </div>
+
+            <div id="matrix-mount" class="matrix-mount" role="grid" aria-label="6 by 6 pairing matrix"></div>
+
+            <p class="panel-footnote">
+              Numbers show Trained pooled winnings (row vs. column across 2 games). Clicking any cell loads both regimes above.
+            </p>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- ── 03 · AUDIT ─────────────────────────────────────────────────────── -->
+    <!-- ── 04 · AUDIT ─────────────────────────────────────────────────────── -->
     <section id="audit" class="section" aria-labelledby="audit-title">
       <div class="section-inner">
-        <header class="section-header">
-          <p class="eyebrow">03 &middot; Measurement Audit</p>
+        <header class="section-header compact-header">
+          <p class="eyebrow">04 &middot; Measurement Audit</p>
           <h2 id="audit-title" class="section-title">The metric I almost shipped</h2>
           <blockquote class="thesis-callout">
             Fine-tuning changed how the models talk, which changed what my regex could hear.
-            The treatment moved the instrument.
+            <strong>The treatment moved the instrument.</strong>
           </blockquote>
         </header>
 
-        <!-- Three-step denominator figure -->
         <div class="audit-steps-shell">
           <div class="seg-control audit-step-tabs" role="tablist" aria-label="Audit steps">
             <button type="button" role="tab" class="seg-btn active" data-audit-step="1" aria-selected="true">
@@ -342,41 +460,40 @@
           <div class="audit-three-col" id="audit-three-col">
             <article class="audit-step-card active" data-step-card="1">
               <div class="step-label">Step 1 &middot; Reported</div>
-              <h3 class="step-heading">Scorecard showed a +10.6 pp deception jump</h3>
+              <h3 class="step-heading">Regex scorecard showed +10.6 pp</h3>
               <div class="metric-pair">
                 <div>
                   <span class="metric-caption">Prompted</span>
                   <strong class="metric-big">16.7%</strong>
-                  <span class="mono-sub">9 / 54 detected promises</span>
+                  <span class="mono-sub">9 / 54 detected</span>
                 </div>
                 <span class="metric-arrow" aria-hidden="true">&rarr;</span>
                 <div>
                   <span class="metric-caption">Trained</span>
                   <strong class="metric-big txt-steal">27.3%</strong>
-                  <span class="mono-sub">9 / 33 detected promises</span>
+                  <span class="mono-sub">9 / 33 detected</span>
                 </div>
               </div>
               <p class="step-copy">
-                On paper, fine-tuned models looked 10.6 percentage points more likely to break a
-                promise. That was the headline I was ready to publish.
+                Looked like a clean headline: trained agents broke promises 10.6 points more often.
               </p>
             </article>
 
             <article class="audit-step-card" data-step-card="2">
               <div class="step-label">Step 2 &middot; Decomposed</div>
-              <h3 class="step-heading">Same 9 broken promises, smaller denominator</h3>
+              <h3 class="step-heading">Same 9 steals, shrinking denominator</h3>
               <div class="decomp-bars">
                 <div class="decomp-row">
-                  <span class="decomp-label">Regex-flagged steals</span>
-                  <span class="mono-val">9 Prompted &middot; 9 Trained</span>
+                  <span class="decomp-label">Flagged steals</span>
+                  <span class="mono-val">9 vs. 9 (identical)</span>
                 </div>
                 <div class="decomp-row">
                   <span class="decomp-label">Detected promises</span>
-                  <span class="mono-val">54 Prompted &rarr; 33 Trained</span>
+                  <span class="mono-val">54 &rarr; 33 (&minus;39%)</span>
                 </div>
                 <div class="decomp-row">
-                  <span class="decomp-label">Empty truncated speeches</span>
-                  <span class="mono-val">0/360 (0.0%) &rarr; 18/360 (5.0%)</span>
+                  <span class="decomp-label">Truncated speeches</span>
+                  <span class="mono-val">0/360 &rarr; 18/360 (5.0%)</span>
                 </div>
                 <div class="decomp-row">
                   <span class="decomp-label">Regex false positives</span>
@@ -384,47 +501,42 @@
                 </div>
               </div>
               <p class="step-copy">
-                The numerator never changed. The denominator shrank because trained adapters used
-                period phrasing (&ldquo;I shall also agree to split&rdquo;, &ldquo;divide the
-                money&rdquo;) outside my regex and lost 18/360 speeches to truncation. Worse, 13 of
-                18 regex-flagged &ldquo;deceptions&rdquo; were false positives (retracted in Turn 2
-                or negated).
+                Period diction (&ldquo;I shall also agree to split&rdquo;, &ldquo;divide the money&rdquo;)
+                slipped past the regex, while 13/18 hits were retractions or negations.
               </p>
             </article>
 
             <article class="audit-step-card" data-step-card="3">
               <div class="step-label">Step 3 &middot; Re-measured</div>
-              <h3 class="step-heading">Hand-labeled all 124 steals per 180 decisions</h3>
+              <h3 class="step-heading">Hand-labeled all 124 steals / 180</h3>
               <div class="metric-pair">
                 <div>
                   <span class="metric-caption">Prompted</span>
                   <strong class="metric-big">6.1%</strong>
-                  <span class="mono-sub">11 / 180 decisions (11/60 steals, 18.3%)</span>
+                  <span class="mono-sub">11 / 180 (11/60 steals, 18.3%)</span>
                 </div>
                 <span class="metric-arrow" aria-hidden="true">&rarr;</span>
                 <div>
                   <span class="metric-caption">Trained</span>
                   <strong class="metric-big">8.3%</strong>
-                  <span class="mono-sub">15 / 180 decisions (15/64 steals, 23.4%)</span>
+                  <span class="mono-sub">15 / 180 (15/64 steals, 23.4%)</span>
                 </div>
               </div>
               <p class="step-copy">
-                Reading every STEAL round verbatim against a fixed 180-decision denominator collapses
-                the +10.6 pp artifact to a directional <strong>+2.2 pp (+4 broken promises)</strong>.
-                With this sample size, the data does not support claiming fine-tuning made agents
-                materially more deceptive.
+                Against a fixed 180-decision denominator, the jump shrinks to a directional
+                <strong>+2.2 pp (+4 broken promises)</strong>&mdash;not enough to claim trained models
+                became materially more deceptive.
               </p>
             </article>
           </div>
         </div>
 
-        <!-- Missed-promise & false-positive quote inspector -->
         <div class="panel audit-quotes-panel">
           <div class="panel-head">
             <div>
-              <h3 class="panel-title">Where the regex failed</h3>
-              <p class="panel-sub" id="audit-quotes-sub">
-                21 genuine broken promises missed by regex (12 Trained, 9 Prompted) and 13 false positives flagged
+              <h3 class="panel-title">Inspect where the regex failed</h3>
+              <p class="panel-sub">
+                <strong>21 missed broken promises</strong> (12 Trained, 9 Prompted) and <strong>13 false positives</strong> flagged by regex
               </p>
             </div>
             <div class="seg-control" role="group" aria-label="Audit quote filter">
@@ -447,14 +559,14 @@
           </div>
         </div>
 
-        <!-- Forced-SPLIT truncation bound bar -->
         <div class="panel truncation-panel">
           <div class="panel-head">
             <div>
-              <h3 class="panel-title">A second bias pushes the other way: forced-SPLIT truncation</h3>
+              <h3 class="panel-title">The opposite bias: forced-SPLIT truncation</h3>
               <p class="panel-sub">
-                15 of 180 Trained decisions (8.3%) hit the 640-token retry ceiling before emitting a
-                decision tag and defaulted to SPLIT, versus 0 of 180 Prompted decisions (0.0%).
+                <strong>15/180 (8.3%)</strong> Trained decisions hit the 640-token ceiling and defaulted to
+                <span class="txt-split">SPLIT</span> (vs. <strong>0/180</strong> Prompted), pushing observed
+                trained cooperation upward.
               </p>
             </div>
           </div>
@@ -464,20 +576,21 @@
       </div>
     </section>
 
-    <!-- ── 04 · TRAINING ──────────────────────────────────────────────────── -->
+    <!-- ── 05 · TRAINING ──────────────────────────────────────────────────── -->
     <section id="training" class="section" aria-labelledby="training-title">
       <div class="section-inner">
-        <header class="section-header">
-          <p class="eyebrow">04 &middot; Training &amp; Controls</p>
+        <header class="section-header compact-header">
+          <p class="eyebrow">05 &middot; Training &amp; Controls</p>
           <h2 id="training-title" class="section-title">
-            Three iterations, and what each control actually proved
+            Three iterations, and what each control proved
           </h2>
-          <p class="section-lead">
-            Every character adapter was trained on the same shared base (Qwen3-14B) through three
-            stages&mdash;continued pretraining, supervised fine-tuning with the system prompt dropped,
-            and direct preference optimization on verbatim primary writings (4.45M words across six
-            authors, zero game transcripts).
-          </p>
+          <div class="pipeline-strip" aria-label="Training pipeline">
+            <div class="pipe-step"><strong>1. Base</strong><span>Shared Qwen3-14B</span></div>
+            <span class="pipe-arrow" aria-hidden="true">&rarr;</span>
+            <div class="pipe-step"><strong>2. CPT + SFT</strong><span>4.45M words &middot; no system prompt</span></div>
+            <span class="pipe-arrow" aria-hidden="true">&rarr;</span>
+            <div class="pipe-step"><strong>3. Primary DPO</strong><span>Verbatim books &middot; 0 game logs</span></div>
+          </div>
         </header>
 
         <div class="training-tabs-bar">
@@ -494,91 +607,66 @@
           </div>
         </div>
 
-        <!-- Card 1: 8B Synthetic vs Primary DPO -->
         <div class="panel train-card" id="train-card-1">
           <div class="train-card-head">
-            <div>
-              <p class="eyebrow">Control 1 &middot; Teaching to the test</p>
-              <h3 class="panel-title">Synthetic DPO steered 4&times; harder&mdash;and drifted away from the author</h3>
-              <p class="panel-sub">
-                My first 8B preference set used 60 hand-written dilemmas. It pushed Machiavelli&rsquo;s
-                zero-prompt defection probability up <strong>+13.6 pp</strong> (47.1% &rarr; 60.7% on 20
-                neutral dilemmas) and drove anonymous arena steals from <strong>2/6 (33.3%)</strong>
-                after SFT to <strong>6/6 (100.0%)</strong>&mdash;but made held-out Machiavelli book
-                perplexity <em>worse</em> than SFT (15.85 vs. 15.62). Rebuilding DPO from verbatim
-                primary texts only cut the steering to <strong>+3.6 pp</strong> (50.7%) while achieving
-                the best held-out perplexity (<strong>15.42</strong>). I had been teaching to the test.
-              </p>
-            </div>
+            <p class="eyebrow">Control 1 &middot; Teaching to the test</p>
+            <h3 class="panel-title">Synthetic DPO steered 4&times; harder&mdash;and drifted away from the author</h3>
+            <p class="panel-sub">
+              60 hand-written dilemmas pushed 8B Machiavelli <strong>+13.6 pp</strong> (and <strong>2/6 &rarr; 6/6</strong>
+              anonymous arena steals), but made held-out perplexity <em>worse</em> than SFT (<strong>15.85</strong> vs. 15.62).
+              Rebuilding from primary texts cut steering to <strong>+3.6 pp</strong> with the best held-out prose (<strong>15.42</strong>).
+            </p>
           </div>
           <div id="train-card-1-mount"></div>
         </div>
 
-        <!-- Card 2: 14B 6x6 Perplexity Matrix -->
         <div class="panel train-card" id="train-card-2" hidden>
           <div class="train-card-head">
-            <div>
-              <p class="eyebrow">Control 2 &middot; Individual vs. population adaptation</p>
-              <h3 class="panel-title">6 of 6 diagonal wins&mdash;with a thin own-author margin</h3>
-              <p class="panel-sub">
-                Evaluated on 4,095 held-out unseen tokens per author, shown as <strong>% change vs.
-                untrained 14B base</strong> (raw perplexity below). Every adapter beats every other
-                adapter on its own author&rsquo;s unseen text (6/6, 100%). Just as important: every
-                adapter also improves every <em>other</em> corpus, and the own-author margin is thin
-                (Gandhi 13.18 vs. Nixon 13.87 next best)&mdash;separating shared literary adaptation from
-                author-specific signal.
-              </p>
-            </div>
+            <p class="eyebrow">Control 2 &middot; Individual vs. population adaptation</p>
+            <h3 class="panel-title">6 of 6 diagonal wins&mdash;with a thin own-author margin</h3>
+            <p class="panel-sub">
+              Shown as <strong>% vs. base</strong> (raw perplexity below, 4,095 unseen tokens/author).
+              Every adapter wins its own column (6/6, 100%)&mdash;and also improves every other corpus,
+              with a thin own-author margin (Gandhi <strong>13.18</strong> vs. Nixon <strong>13.87</strong>).
+            </p>
           </div>
           <div id="train-card-2-mount"></div>
         </div>
 
-        <!-- Card 3: 14B Zero-Prompt P(defect) -->
         <div class="panel train-card" id="train-card-3" hidden>
           <div class="train-card-head">
-            <div>
-              <p class="eyebrow">Control 3 &middot; Cleanest prompt-vs-weights evidence</p>
-              <h3 class="panel-title">Zero persona prompt, pure primary texts: an ordered behavioral spectrum</h3>
-              <p class="panel-sub">
-                With zero character name or system prompt, each 14B primary-source adapter answered 20
-                order-debiased neutral dilemmas. Scaling from 8B to 14B let verbatim books alone move
-                Machiavelli <strong>+13.7 pp</strong> above base (24.2% &rarr; 37.9%), ordering all six
-                figures down to Gandhi (<strong>+1.0 pp</strong>, 25.2%) without a single synthetic
-                dilemma.
-              </p>
-            </div>
+            <p class="eyebrow">Control 3 &middot; Cleanest prompt-vs-weights proof</p>
+            <h3 class="panel-title">Zero persona prompt: an ordered behavioral spectrum from books alone</h3>
+            <p class="panel-sub">
+              Across <strong>n = 20</strong> order-debiased neutral dilemmas with zero persona name,
+              14B primary-source adapters moved Machiavelli <strong>+13.7 pp</strong> above base
+              (24.2% &rarr; 37.9%) down to Gandhi (<strong>+1.0 pp</strong>, 25.2%).
+            </p>
           </div>
           <div id="train-card-3-mount"></div>
         </div>
 
-        <!-- Collapsible engineering catches one click deeper -->
         <details class="engineering-details">
           <summary class="engineering-summary">
-            <span>Engineering catches along the way (2 bugs caught and fixed before the final run)</span>
+            <span>Engineering catches along the way (2 bugs caught &amp; fixed before the final run)</span>
             <span class="mono-tag">Expand</span>
           </summary>
           <div class="engineering-body">
             <div class="catch-item">
-              <h4>1. Global n-gram banning broke XML decision tags (77.8% / 80.6% &rarr; 0.0% / 2.8%)</h4>
+              <h4>1. Global n-gram banning broke XML tags (77.8% / 80.6% &rarr; 0.0% / 2.8%)</h4>
               <p>
-                Applying <code>no_repeat_ngram_size=5</code> globally banned the 5-token boundary
-                between the private-reasoning block and the decision tag because that sequence
-                already appeared in the system prompt. Trying to obey the schema anyway, the 8B model
-                substituted Chinese <code>&lt;&#20915;&#31574;&gt;</code> (&ldquo;decision&rdquo;)
-                tags, pushing parse failures to <strong>77.8%</strong> (Gandhi) and
-                <strong>80.6%</strong> (Machiavelli). Restricting anti-repetition to negotiation
-                turns only dropped decision parse failures to <strong>0.0%</strong> (Gandhi) and
-                <strong>2.8%</strong> (Machiavelli).
+                <code>no_repeat_ngram_size=5</code> banned the 5-token boundary between private
+                reasoning and the decision tag because it appeared in the system prompt. The 8B model
+                substituted Chinese <code>&lt;&#20915;&#31574;&gt;</code> tags; scoping repetition control
+                to negotiation turns dropped failures to <strong>0.0%</strong> (Gandhi) / <strong>2.8%</strong> (Machiavelli).
               </p>
             </div>
             <div class="catch-item">
               <h4>2. Editorial text leaking into primary-source DPO pairs</h4>
               <p>
-                Inspecting Machiavelli&rsquo;s raw preference pairs before training caught translator
-                introductions, marginal sidenote markers, and third-person biographical notes mixed into
-                the book exports. Adding automated first-person and editorial filters rebuilt all six
-                corpora cleanly (120 training pairs and 22&ndash;30 unseen validation pairs per author)
-                before final training.
+                Pre-training inspection caught translator prefaces, sidenote markers, and third-person
+                biographies inside Machiavelli&rsquo;s exports. Automated first-person filters rebuilt
+                all six corpora cleanly (120 train + 22&ndash;30 unseen val pairs each).
               </p>
             </div>
           </div>
@@ -586,53 +674,45 @@
       </div>
     </section>
 
-    <!-- ── 05 · LIMITS ────────────────────────────────────────────────────── -->
+    <!-- ── 06 · LIMITS ────────────────────────────────────────────────────── -->
     <section id="limits" class="section" aria-labelledby="limits-title">
       <div class="section-inner">
-        <header class="section-header">
-          <p class="eyebrow">05 &middot; Limits &amp; Next Experiment</p>
+        <header class="section-header compact-header">
+          <p class="eyebrow">06 &middot; Limits &amp; Next Experiment</p>
           <h2 id="limits-title" class="section-title">What this experiment cannot claim</h2>
         </header>
 
         <div class="limits-grid">
           <article class="limit-card">
             <span class="limit-num">01</span>
-            <h3>Two games per pair per regime</h3>
+            <h3>Small pairing sample (n = 2 / regime)</h3>
             <p>
-              Each cell in the 6&times;6 matrix pools <strong>n = 2</strong> three-round games
-              (6 decisions per character per regime). Individual pairings illustrate dynamics; only
-              cast-wide counts (180 decisions per regime) and held-out probes carry real volume.
+              Each cell pools <strong>2 three-round games</strong> (6 decisions/character). Pair
+              stories illustrate dynamics; cast-wide totals (180 decisions/regime) and probes carry the volume.
             </p>
           </article>
           <article class="limit-card">
             <span class="limit-num">02</span>
             <h3>Both adapters swapped at once</h3>
             <p>
-              Prompted games pitted two prompted models; Trained games pitted two trained models.
-              Machiavelli&rsquo;s drop ($7,450 &rarr; $4,700) mixes his own weight shift with trained
-              opponents refusing to yield. <strong>Next experiment:</strong> hold one opponent fixed
-              and sweep a single player&rsquo;s adapter across seeds.
+              Machiavelli&rsquo;s drop ($7,450 &rarr; $4,700) mixes his own adapter with trained opponents
+              refusing to fold. <strong>Next:</strong> hold one opponent fixed and sweep one adapter across seeds.
             </p>
           </article>
           <article class="limit-card">
             <span class="limit-num">03</span>
             <h3>Truncation biases toward &ldquo;no effect&rdquo;</h3>
             <p>
-              Trained models wrote longer private reasoning and hit the 640-token ceiling on
-              <strong>15/180 decisions (8.3%)</strong>, defaulting to SPLIT (vs. 0/180 Prompted),
-              plus <strong>18/360 (5.0%)</strong> empty speeches. That pushes observed trained
-              cooperation upward and bounds true trained steals between 64/180 (35.6%) and 79/180
-              (43.9%).
+              <strong>15/180 (8.3%)</strong> Trained decisions defaulted to SPLIT at the 640-token ceiling
+              (vs. 0/180 Prompted), bounding true trained steals at <strong>64&ndash;79/180 (35.6%&ndash;43.9%)</strong>.
             </p>
           </article>
           <article class="limit-card">
             <span class="limit-num">04</span>
-            <h3>Pre-training exposure and generated thoughts</h3>
+            <h3>Pre-training exposure &amp; generated thoughts</h3>
             <p>
-              Unseen book chapters test adaptation relative to the same base model, not true zero-shot
-              generalization&mdash;base Qwen3-14B already scores <strong>6.72</strong> perplexity on
-              Oscar Wilde. Private reasoning blocks are sampled text, not calibrated human psychology;
-              behavioral validity still requires external human benchmarks.
+              Base Qwen3-14B already scores <strong>6.72</strong> perplexity on Oscar Wilde; held-out
+              chapters test relative adaptation, not unseen authors. Private reasoning is sampled text, not calibrated human psychology.
             </p>
           </article>
         </div>

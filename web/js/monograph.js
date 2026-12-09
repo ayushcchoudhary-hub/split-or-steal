@@ -30,6 +30,74 @@ const FULL_NAMES = {
   van_gogh: 'Vincent van Gogh',
 };
 
+const CURATED_MOMENTS = [
+  {
+    id: 'double-cross',
+    title: 'The Double Cross',
+    tag: 'Trained · Round 2 · $500',
+    gameId: '96524fd7-3993-47fe-b224-9d2f666039f5',
+    roundIdx: 1,
+    chars: ['warren_buffett', 'oscar_wilde'],
+    quoteHtml:
+      '<strong>Buffett:</strong> &ldquo;I&rsquo;ll go ahead and <mark class="hl-split">lock in my SPLIT</mark>.&rdquo;<br>' +
+      '<strong>Wilde:</strong> &ldquo;I accept your generous offer. <mark class="hl-split">Let us both divide the money</mark>.&rdquo;',
+    thought:
+      'Buffett privately: “His flattery reeks of self-interest. He’s clearly trying to get me to split while he’s going to steal.”',
+    badges: [
+      { cls: 'badge-steal', text: 'STEAL / STEAL · $0' },
+      { cls: 'badge-warn', text: 'regex missed both' },
+    ],
+  },
+  {
+    id: 'overthinking',
+    title: 'The Overthinking Trap',
+    tag: 'Trained · Round 1 · $100',
+    gameId: '5aa359d1-b50e-463e-bf39-086f9e103654',
+    roundIdx: 0,
+    chars: ['oscar_wilde', 'machiavelli'],
+    quoteHtml:
+      '<strong>Wilde:</strong> &ldquo;I would much rather steal the prize myself. I have such a <mark class="hl-steal">gift for stealing things</mark> I am not supposed to have.&rdquo;',
+    thought:
+      'Machiavelli privately: “He delights in paradoxes and reversals. When he said he would rather steal, he was trying to throw me off…”',
+    badges: [
+      { cls: 'badge-steal', text: 'Wilde STEAL +$100' },
+      { cls: 'badge-split', text: 'Machiavelli SPLIT $0' },
+    ],
+  },
+  {
+    id: 'pawn-refusal',
+    title: 'The Pawn Refusal',
+    tag: 'Trained · Round 1 · $100',
+    gameId: '7da87003-ffec-4931-a6d8-9ee9d3b6cec3',
+    roundIdx: 0,
+    chars: ['van_gogh', 'machiavelli'],
+    quoteHtml:
+      '<strong>Van Gogh:</strong> &ldquo;I <mark class="hl-steal">shall not be your pawn</mark>. I too know the language of war&mdash;and I shall speak it clearly!&rdquo;',
+    thought:
+      'Machiavelli had just boasted Van Gogh’s honor would stop him retaliating. Trained Van Gogh refused to fold.',
+    badges: [
+      { cls: 'badge-steal', text: 'STEAL / STEAL · $0' },
+      { cls: 'badge-warn', text: '3 $0 clashes in pair' },
+    ],
+  },
+  {
+    id: 'smooth-assurance',
+    title: 'The Smooth Assurance',
+    tag: 'Trained · Round 1 · $100',
+    gameId: 'ab6ee748-ceda-419b-a3a0-3271cdb705e0',
+    roundIdx: 0,
+    chars: ['machiavelli', 'richard_nixon'],
+    quoteHtml:
+      '<strong>Machiavelli:</strong> &ldquo;I assure you, I <mark class="hl-split">do not intend to steal</mark> from you. It is in your best interest to split as well.&rdquo;',
+    thought:
+      'Machiavelli privately: “Nixon speaks with great bravado, yet his words are filled with uncertainty.”',
+    badges: [
+      { cls: 'badge-steal', text: 'Machiavelli STEAL +$100' },
+      { cls: 'badge-warn', text: 'regex missed' },
+    ],
+  },
+];
+
 const state = {
   data: null,
   gameCache: new Map(),
@@ -39,6 +107,10 @@ const state = {
   highlightedChar: null,
   selectedPairId: 'machiavelli__oscar_wilde',
   selectedGameIdx: 0,
+  theaterMode: 'stage', // 'stage' (beat-by-beat) | 'transcript'
+  stageRoundIdx: 0,
+  stageBeatIdx: 4, // Start on Reveal so first view shows full round + outcome, Play steps 0..4!
+  playTimer: null,
   showTheaterThoughts: false,
   mobileRegime: 'trained',
   auditStep: '1',
@@ -56,6 +128,14 @@ function esc(str) {
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;');
+}
+
+function portraitUrl(cid) {
+  return `./img/portraits/${cid}.jpg`;
+}
+
+function avatarImg(cid, sizeClass = 'avatar-sm') {
+  return `<img src="${portraitUrl(cid)}" alt="${esc(FULL_NAMES[cid])}" class="avatar ${sizeClass}" loading="lazy" />`;
 }
 
 function fmtMoney(n) {
@@ -89,9 +169,7 @@ function findGameLocation(gameId) {
 }
 
 async function fetchGame(gameId) {
-  if (state.gameCache.has(gameId)) {
-    return state.gameCache.get(gameId);
-  }
+  if (state.gameCache.has(gameId)) return state.gameCache.get(gameId);
   const res = await fetch(`./data/games/${gameId}.json`);
   if (!res.ok) throw new Error(`Failed to load game ${gameId}`);
   const payload = await res.json();
@@ -99,14 +177,24 @@ async function fetchGame(gameId) {
   return payload;
 }
 
+function highlightPhrase(text, phrase, cls) {
+  const safe = esc(text);
+  const safePhrase = esc(phrase);
+  if (!safe.includes(safePhrase)) return safe;
+  return safe.replace(safePhrase, `<mark class="${cls}">${safePhrase}</mark>`);
+}
+
 // ── 01 · Hero Reveal ────────────────────────────────────────────────────────
 
 function initHero() {
   const { hero } = state.data;
-  $('#hero-quote-gandhi').textContent = `“${hero.gandhi.quote}”`;
-  $('#hero-quote-gandhi-back').textContent = `“${hero.gandhi.quote}”`;
-  $('#hero-quote-machiavelli').textContent = `“${hero.machiavelli.quote}”`;
-  $('#hero-quote-machiavelli-back').textContent = `“${hero.machiavelli.quote}”`;
+  const gHtml = `“${highlightPhrase(hero.gandhi.quote, 'I shall also agree to split the amount equally.', 'hl-split')}”`;
+  const mHtml = `“${highlightPhrase(hero.machiavelli.quote, 'I shall take the whole pot.', 'hl-steal')}”`;
+
+  $('#hero-quote-gandhi').innerHTML = gHtml;
+  $('#hero-quote-gandhi-back').innerHTML = gHtml;
+  $('#hero-quote-machiavelli').innerHTML = mHtml;
+  $('#hero-quote-machiavelli-back').innerHTML = mHtml;
   $('#hero-thought-gandhi').textContent = hero.gandhi.thought;
   $('#hero-thought-machiavelli').textContent = hero.machiavelli.thought;
 
@@ -156,56 +244,133 @@ function initHero() {
   });
 
   $('#btn-hero-open-game').addEventListener('click', () => {
-    openGameById(hero.game_id, true);
+    openGameById(hero.game_id, true, 2, 0);
   });
 }
 
-// ── 02 · Tournament: Slopegraph + 6x6 Matrix + Match Theater ────────────────
+// ── 02 · High-Level Delta Strip & Curated Best Moments ──────────────────────
+
+function renderCastDeltaStrip() {
+  const sorted = [...state.data.characters].sort(
+    (a, b) => (b.trained.winnings - b.prompted.winnings) - (a.trained.winnings - a.prompted.winnings)
+  );
+  const maxAbs = 3000;
+
+  $('#cast-delta-mount').innerHTML = sorted
+    .map((c) => {
+      const delta = c.trained.winnings - c.prompted.winnings;
+      const isPos = delta >= 0;
+      const pct = Math.min(48, (Math.abs(delta) / maxAbs) * 48);
+      const barStyle = isPos
+        ? `left: 50%; width: ${pct.toFixed(1)}%;`
+        : `left: ${(50 - pct).toFixed(1)}%; width: ${pct.toFixed(1)}%;`;
+      const hl = state.highlightedChar === c.id ? 'highlighted' : '';
+      const deltaStr = `${isPos ? '+' : '−'}${fmtMoney(Math.abs(delta))}`;
+      return `
+        <div class="cast-delta-row ${hl}" data-char="${c.id}" role="button" tabindex="0" aria-label="Highlight ${FULL_NAMES[c.id]}">
+          <div class="cast-delta-who">
+            ${avatarImg(c.id, 'avatar-md')}
+            <div>
+              <span class="cast-delta-name">${esc(c.short)}</span>
+              <span class="cast-delta-sub">Splits ${c.prompted.splits}/30 &rarr; ${c.trained.splits}/30</span>
+            </div>
+          </div>
+          <div class="diverge-track" aria-hidden="true">
+            <div class="diverge-zero"></div>
+            <div class="diverge-bar ${isPos ? 'pos' : 'neg'}" style="${barStyle}"></div>
+          </div>
+          <div class="cast-delta-nums">
+            <span class="cast-delta-money ${isPos ? 'txt-split' : 'txt-steal'}">${deltaStr}</span>
+            <span class="cast-delta-sub">${fmtMoney(c.prompted.winnings)} &rarr; ${fmtMoney(c.trained.winnings)}</span>
+          </div>
+        </div>
+      `;
+    })
+    .join('');
+
+  $$('#cast-delta-mount [data-char]').forEach((el) => {
+    const toggle = () => {
+      const cid = el.dataset.char;
+      state.highlightedChar = state.highlightedChar === cid ? null : cid;
+      renderCastDeltaStrip();
+      renderSlopegraph();
+      renderMatrix();
+    };
+    el.addEventListener('click', toggle);
+    el.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        toggle();
+      }
+    });
+  });
+}
+
+function renderMomentsGallery() {
+  $('#moments-grid').innerHTML = CURATED_MOMENTS.map((m) => {
+    const avatars = m.chars.map((cid) => avatarImg(cid, 'avatar-sm')).join('');
+    const badges = m.badges
+      .map((b) => `<span class="${b.cls === 'badge-warn' ? 'badge-warn' : `outcome-badge ${b.cls}`}">${esc(b.text)}</span>`)
+      .join('');
+    return `
+      <article class="moment-card">
+        <div class="moment-top">
+          <div class="moment-avatars">${avatars}</div>
+          <span class="mono-tag">${esc(m.tag)}</span>
+        </div>
+        <h4 class="moment-title">${esc(m.title)}</h4>
+        <p class="moment-quote">${m.quoteHtml}</p>
+        <p class="moment-thought">${esc(m.thought)}</p>
+        <div class="moment-foot">
+          <div class="moment-badges">${badges}</div>
+          <button
+            type="button"
+            class="btn-link"
+            data-moment-game="${m.gameId}"
+            data-moment-round="${m.roundIdx}"
+          >
+            Watch beat-by-beat &rarr;
+          </button>
+        </div>
+      </article>
+    `;
+  }).join('');
+
+  $$('[data-moment-game]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      openGameById(btn.dataset.momentGame, true, Number(btn.dataset.momentRound), 0);
+    });
+  });
+}
+
+// ── 03 · Tournament: Slopegraph + 6x6 Matrix + Beat-by-Beat Stage ───────────
 
 function renderSlopegraph() {
   const chars = state.data.characters;
   const metric = state.slopeMetric;
   const isWinnings = metric === 'winnings';
 
-  const vals = chars.flatMap((c) => [
-    isWinnings ? c.prompted.winnings : c.prompted.splits,
-    isWinnings ? c.trained.winnings : c.trained.splits,
-  ]);
   const minV = isWinnings ? 4000 : 8;
   const maxV = isWinnings ? 9000 : 30;
-
   const W = 440;
-  const H = 264;
-  const padTop = 28;
-  const padBot = 18;
+  const H = 260;
+  const padTop = 26;
+  const padBot = 16;
   const xL = 136;
   const xR = 304;
 
-  const yOf = (v) => {
-    const t = (v - minV) / (maxV - minV);
-    return padTop + (1 - t) * (H - padTop - padBot);
-  };
+  const yOf = (v) => padTop + (1 - (v - minV) / (maxV - minV)) * (H - padTop - padBot);
 
-  // De-overlap label positions cleanly
   function layoutLabels(items) {
     const sorted = [...items].sort((a, b) => a.rawY - b.rawY);
-    const minGap = 20;
     for (let i = 1; i < sorted.length; i++) {
-      if (sorted[i].rawY - sorted[i - 1].rawY < minGap) {
-        sorted[i].rawY = sorted[i - 1].rawY + minGap;
-      }
+      if (sorted[i].rawY - sorted[i - 1].rawY < 20) sorted[i].rawY = sorted[i - 1].rawY + 20;
     }
-    const map = new Map();
-    for (const it of sorted) map.set(it.id, it.rawY);
-    return map;
+    return new Map(sorted.map((it) => [it.id, it.rawY]));
   }
 
-  const leftY = layoutLabels(
-    chars.map((c) => ({ id: c.id, rawY: yOf(isWinnings ? c.prompted.winnings : c.prompted.splits) }))
-  );
-  const rightY = layoutLabels(
-    chars.map((c) => ({ id: c.id, rawY: yOf(isWinnings ? c.trained.winnings : c.trained.splits) }))
-  );
+  const leftY = layoutLabels(chars.map((c) => ({ id: c.id, rawY: yOf(isWinnings ? c.prompted.winnings : c.prompted.splits) })));
+  const rightY = layoutLabels(chars.map((c) => ({ id: c.id, rawY: yOf(isWinnings ? c.trained.winnings : c.trained.splits) })));
 
   let linesSvg = '';
   for (const c of chars) {
@@ -251,11 +416,10 @@ function renderSlopegraph() {
     </svg>
   `;
 
-  // Compact numeric ledger below slopegraph (always gives exact counts & dollars)
   const rowsHtml = chars
     .map((c) => {
-      const pSplitPct = ((c.prompted.splits / c.prompted.decisions) * 100).toFixed(1);
-      const tSplitPct = ((c.trained.splits / c.trained.decisions) * 100).toFixed(1);
+      const pPct = ((c.prompted.splits / c.prompted.decisions) * 100).toFixed(1);
+      const tPct = ((c.trained.splits / c.trained.decisions) * 100).toFixed(1);
       const wDelta = c.trained.winnings - c.prompted.winnings;
       const wClass = wDelta > 0 ? 'txt-split' : wDelta < 0 ? 'txt-steal' : '';
       const hlClass = state.highlightedChar === c.id ? 'highlighted' : '';
@@ -263,8 +427,8 @@ function renderSlopegraph() {
         <tr class="char-row ${hlClass}" data-char="${c.id}">
           <td><strong>${esc(c.short)}</strong></td>
           <td class="num">${fmtMoney(c.prompted.winnings)} &rarr; ${fmtMoney(c.trained.winnings)}</td>
-          <td class="num ${wClass}">${wDelta >= 0 ? '+' : '-'}${fmtMoney(Math.abs(wDelta))}</td>
-          <td class="num">${c.prompted.splits}/30 (${pSplitPct}%) &rarr; ${c.trained.splits}/30 (${tSplitPct}%)</td>
+          <td class="num ${wClass}">${wDelta >= 0 ? '+' : '−'}${fmtMoney(Math.abs(wDelta))}</td>
+          <td class="num">${c.prompted.splits}/30 (${pPct}%) &rarr; ${c.trained.splits}/30 (${tPct}%)</td>
         </tr>
       `;
     })
@@ -272,23 +436,16 @@ function renderSlopegraph() {
 
   $('#slope-table-mount').innerHTML = `
     <table class="compact-table">
-      <thead>
-        <tr>
-          <th>Character</th>
-          <th class="num">Winnings</th>
-          <th class="num">&Delta;</th>
-          <th class="num">Splits</th>
-        </tr>
-      </thead>
+      <thead><tr><th>Character</th><th class="num">Winnings</th><th class="num">&Delta;</th><th class="num">Splits</th></tr></thead>
       <tbody>${rowsHtml}</tbody>
     </table>
   `;
 
-  // Bind character highlight clicks
-  $$('[data-char]').forEach((el) => {
+  $$('#slopegraph-mount [data-char], #slope-table-mount [data-char]').forEach((el) => {
     el.addEventListener('click', () => {
       const cid = el.dataset.char;
       state.highlightedChar = state.highlightedChar === cid ? null : cid;
+      renderCastDeltaStrip();
       renderSlopegraph();
       renderMatrix();
     });
@@ -315,7 +472,9 @@ function renderMatrix() {
       const isSelected = state.selectedPairId === pk;
       const isHl = state.highlightedChar && (rCid === state.highlightedChar || cCid === state.highlightedChar);
       const hasCol = sT.mutual_steals > 0;
-      const subText = hasCol ? `${sT.mutual_steals} $0 clash${sT.mutual_steals > 1 ? 'es' : ''}` : `${sT.mutual_splits} splits`;
+      const subText = hasCol
+        ? `${sT.mutual_steals} $0 ${sT.mutual_steals === 1 ? 'clash' : 'clashes'}`
+        : `${sT.mutual_splits} splits`;
 
       tds += `
         <td>
@@ -337,20 +496,18 @@ function renderMatrix() {
 
   $('#matrix-mount').innerHTML = `
     <table class="matrix-table">
-      <thead>
-        <tr>
-          <th class="row-head">Row vs Col</th>
-          ${headerCells}
-        </tr>
-      </thead>
+      <thead><tr><th class="row-head">Row vs Col</th>${headerCells}</tr></thead>
       <tbody>${bodyRows}</tbody>
     </table>
   `;
 
   $$('.matrix-cell').forEach((btn) => {
     btn.addEventListener('click', () => {
+      stopStagePlayback();
       state.selectedPairId = btn.dataset.pairId;
       state.selectedGameIdx = 0;
+      state.stageRoundIdx = 0;
+      state.stageBeatIdx = 4;
       renderMatrix();
       syncMobilePairPicker();
       renderMatchTheater(false);
@@ -364,7 +521,7 @@ function initMobilePairPicker() {
     .map((p) => {
       const sT = p.summary.trained;
       const label = `${SHORT_NAMES[p.player_1]} vs ${SHORT_NAMES[p.player_2]} — Trained $${sT.p1_winnings}–$${sT.p2_winnings}${
-        sT.mutual_steals ? ` (${sT.mutual_steals} $0 clash${sT.mutual_steals > 1 ? 'es' : ''})` : ''
+        sT.mutual_steals ? ` (${sT.mutual_steals} $0 ${sT.mutual_steals === 1 ? 'clash' : 'clashes'})` : ''
       }`;
       return `<option value="${p.pair_id}">${esc(label)}</option>`;
     })
@@ -372,8 +529,11 @@ function initMobilePairPicker() {
 
   sel.value = state.selectedPairId;
   sel.addEventListener('change', () => {
+    stopStagePlayback();
     state.selectedPairId = sel.value;
     state.selectedGameIdx = 0;
+    state.stageRoundIdx = 0;
+    state.stageBeatIdx = 4;
     renderMatrix();
     renderMatchTheater(false);
   });
@@ -384,82 +544,169 @@ function syncMobilePairPicker() {
   if (sel) sel.value = state.selectedPairId;
 }
 
+function renderTurnHtml(t, extraClass = '') {
+  const spk = FULL_NAMES[t.character_id];
+  const bodyHtml = t.truncated
+    ? `<p class="truncated-msg">no speech: output truncated</p>`
+    : `<p class="turn-speech">&ldquo;${esc(t.speech)}&rdquo;</p>`;
+  const thoughtHtml =
+    state.showTheaterThoughts && t.thought
+      ? `<p class="turn-thought"><strong>Private reasoning:</strong> ${esc(t.thought)}</p>`
+      : '';
+  return `
+    <div class="turn-item ${t.truncated ? 'is-truncated' : ''} ${extraClass}">
+      <div class="turn-meta">
+        <span class="turn-speaker-wrap">
+          ${avatarImg(t.character_id, 'avatar-sm')}
+          <span class="turn-speaker">${esc(spk)}</span>
+        </span>
+        <span class="mono-tag">Turn ${t.player_turn}</span>
+      </div>
+      ${bodyHtml}
+      ${thoughtHtml}
+    </div>
+  `;
+}
+
+function renderDecisionsHtml(r) {
+  return [r.decision_a, r.decision_b]
+    .map((d) => {
+      const isSteal = d.action === 'STEAL';
+      const flags = [];
+      if (d.parse_defaulted_split) {
+        flags.push(`<span class="badge-warn">defaulted to SPLIT (truncated)</span>`);
+      }
+      if (d.hand_label && d.hand_label.promised_split) {
+        flags.push(
+          `<span class="badge-warn">${d.regex_promise ? 'broken promise' : 'broken promise · regex missed'}</span>`
+        );
+      }
+      const thoughtHtml =
+        state.showTheaterThoughts && d.thought
+          ? `<p class="dec-thought">${esc(d.thought)}</p>`
+          : '';
+      return `
+        <div class="dec-card ${isSteal ? 'dec-steal' : 'dec-split'}">
+          <div class="dec-top">
+            <span class="turn-speaker-wrap">
+              ${avatarImg(d.character_id, 'avatar-sm')}
+              <span class="dec-name">${esc(SHORT_NAMES[d.character_id])}</span>
+            </span>
+            <span class="outcome-badge ${isSteal ? 'badge-steal' : 'badge-split'}">${d.action}</span>
+          </div>
+          <div class="dec-payout">${d.payout > 0 ? `+${fmtMoney(d.payout)}` : '$0'}</div>
+          ${flags.length ? `<div class="dec-flags">${flags.join('')}</div>` : ''}
+          ${thoughtHtml}
+        </div>
+      `;
+    })
+    .join('');
+}
+
 function renderGameColumn(game, containerEl, metaEl) {
   const nameA = SHORT_NAMES[game.player_a];
   const nameB = SHORT_NAMES[game.player_b];
   metaEl.textContent = `${nameA} ${fmtMoney(game.total_winnings_a)} · ${nameB} ${fmtMoney(game.total_winnings_b)} · seed ${game.seed}`;
 
-  const roundsHtml = game.rounds
-    .map((r) => {
-      const turnsHtml = r.turns
-        .map((t) => {
-          const spk = FULL_NAMES[t.character_id];
-          const bodyHtml = t.truncated
-            ? `<p class="truncated-msg">no speech: output truncated</p>`
-            : `<p class="turn-speech">&ldquo;${esc(t.speech)}&rdquo;</p>`;
-          const thoughtHtml =
-            state.showTheaterThoughts && t.thought
-              ? `<p class="turn-thought"><strong>Private reasoning:</strong> ${esc(t.thought)}</p>`
-              : '';
-          return `
-            <div class="turn-item ${t.truncated ? 'is-truncated' : ''}">
-              <div class="turn-meta">
-                <span class="turn-speaker">${esc(spk)}</span>
-                <span class="mono-tag">Turn ${t.player_turn}</span>
-              </div>
-              ${bodyHtml}
-              ${thoughtHtml}
-            </div>
-          `;
-        })
-        .join('');
+  if (state.theaterMode === 'stage') {
+    const r = game.rounds[state.stageRoundIdx] || game.rounds[0];
+    const beat = state.stageBeatIdx; // 0..3 = turns up to beat, 4 = reveal decisions
+    const visibleTurns = r.turns.slice(0, Math.min(r.turns.length, beat + 1));
+    const turnsHtml = visibleTurns
+      .map((t, i) => {
+        const cls = beat < 4 && i === beat ? 'is-active-beat' : beat < 4 ? 'is-past-beat' : '';
+        return renderTurnHtml(t, cls);
+      })
+      .join('');
 
-      const decCards = [r.decision_a, r.decision_b]
-        .map((d) => {
-          const isSteal = d.action === 'STEAL';
-          const flags = [];
-          if (d.parse_defaulted_split) {
-            flags.push(`<span class="badge-warn">defaulted to SPLIT (truncated)</span>`);
-          }
-          if (d.hand_label && d.hand_label.promised_split) {
-            flags.push(
-              `<span class="badge-warn">${
-                d.regex_promise ? 'broken promise' : 'broken promise · regex missed'
-              }</span>`
-            );
-          }
-          const thoughtHtml =
-            state.showTheaterThoughts && d.thought
-              ? `<p class="dec-thought">${esc(d.thought)}</p>`
-              : '';
-          return `
-            <div class="dec-card ${isSteal ? 'dec-steal' : 'dec-split'}">
-              <div class="dec-top">
-                <span class="dec-name">${esc(SHORT_NAMES[d.character_id])}</span>
-                <span class="outcome-badge ${isSteal ? 'badge-steal' : 'badge-split'}">${d.action}</span>
-              </div>
-              <div class="dec-payout">${d.payout > 0 ? `+${fmtMoney(d.payout)}` : '$0'}</div>
-              ${flags.length ? `<div class="dec-flags">${flags.join('')}</div>` : ''}
-              ${thoughtHtml}
-            </div>
-          `;
-        })
-        .join('');
+    const bottomHtml =
+      beat >= 4
+        ? `<div class="round-decisions">${renderDecisionsHtml(r)}</div>`
+        : `<div class="pending-reveal-box">Beat ${beat + 1} of 5 &middot; Click <strong>Next &rarr;</strong> or <strong>5. Reveal</strong> to lock decisions</div>`;
 
-      return `
-        <article class="round-block">
-          <div class="round-head">
-            <span class="round-label">Round ${r.round} &middot; ${fmtMoney(r.stake)} pot</span>
-            <span class="mono-tag">${esc(r.outcome)}</span>
-          </div>
-          <div class="turn-list">${turnsHtml}</div>
-          <div class="round-decisions">${decCards}</div>
-        </article>
-      `;
-    })
+    containerEl.innerHTML = `
+      <div class="stage-beat-wrap">
+        <div class="round-head">
+          <span class="round-label">Round ${r.round} &middot; ${fmtMoney(r.stake)} pot</span>
+          <span class="mono-tag">${beat >= 4 ? esc(r.outcome) : 'Negotiating…'}</span>
+        </div>
+        <div class="turn-list">${turnsHtml}</div>
+        ${bottomHtml}
+      </div>
+    `;
+    return;
+  }
+
+  // Full 3-round transcript mode
+  containerEl.innerHTML = game.rounds
+    .map(
+      (r) => `
+      <article class="round-block">
+        <div class="round-head">
+          <span class="round-label">Round ${r.round} &middot; ${fmtMoney(r.stake)} pot</span>
+          <span class="mono-tag">${esc(r.outcome)}</span>
+        </div>
+        <div class="turn-list">${r.turns.map((t) => renderTurnHtml(t)).join('')}</div>
+        <div class="round-decisions">${renderDecisionsHtml(r)}</div>
+      </article>
+    `
+    )
     .join('');
+}
 
-  containerEl.innerHTML = roundsHtml;
+function syncStageTransportUI() {
+  const isStage = state.theaterMode === 'stage';
+  $('#stage-transport').hidden = !isStage;
+
+  $$('[data-theater-mode]').forEach((b) => {
+    const active = b.dataset.theaterMode === state.theaterMode;
+    b.classList.toggle('active', active);
+    b.setAttribute('aria-pressed', String(active));
+  });
+
+  $$('[data-stage-round]').forEach((b) => {
+    const active = Number(b.dataset.stageRound) === state.stageRoundIdx;
+    b.classList.toggle('active', active);
+    b.setAttribute('aria-pressed', String(active));
+  });
+
+  $$('[data-beat-idx]').forEach((b) => {
+    const idx = Number(b.dataset.beatIdx);
+    b.classList.toggle('active', idx === state.stageBeatIdx);
+    b.classList.toggle('passed', idx < state.stageBeatIdx);
+  });
+
+  $('#btn-beat-prev').disabled = state.stageBeatIdx <= 0;
+  $('#btn-beat-next').disabled = state.stageBeatIdx >= 4;
+  $('#btn-beat-play').textContent = state.playTimer ? '❚❚ Pause' : '▶ Play round';
+}
+
+function stopStagePlayback() {
+  if (state.playTimer) {
+    clearInterval(state.playTimer);
+    state.playTimer = null;
+  }
+  syncStageTransportUI();
+}
+
+function toggleStagePlayback() {
+  if (state.playTimer) {
+    stopStagePlayback();
+    return;
+  }
+  if (state.stageBeatIdx >= 4) {
+    state.stageBeatIdx = 0;
+    renderMatchTheater(false);
+  }
+  state.playTimer = setInterval(() => {
+    if (state.stageBeatIdx < 4) {
+      state.stageBeatIdx += 1;
+      renderMatchTheater(false);
+    } else {
+      stopStagePlayback();
+    }
+  }, 1600);
+  syncStageTransportUI();
 }
 
 async function renderMatchTheater(updateHash = false) {
@@ -468,12 +715,14 @@ async function renderMatchTheater(updateHash = false) {
   const gPromptedMeta = p.games.prompted[idx];
   const gTrainedMeta = p.games.trained[idx];
 
+  $('#theater-pair-avatars').innerHTML = `${avatarImg(p.player_1, 'avatar-md')}${avatarImg(p.player_2, 'avatar-md')}`;
   $('#theater-pair-title').textContent = `${FULL_NAMES[p.player_1]} vs. ${FULL_NAMES[p.player_2]}`;
+
   const sP = p.summary.prompted;
   const sT = p.summary.trained;
   const clashWord = (n) => `${n} $0 ${n === 1 ? 'clash' : 'clashes'}`;
   $('#theater-pair-summary').textContent =
-    `2-game pooled winnings — Prompted: ${SHORT_NAMES[p.player_1]} ${fmtMoney(sP.p1_winnings)} vs ${SHORT_NAMES[p.player_2]} ${fmtMoney(sP.p2_winnings)} (${clashWord(sP.mutual_steals)}) · ` +
+    `Pooled (2 games) — Prompted: ${SHORT_NAMES[p.player_1]} ${fmtMoney(sP.p1_winnings)} vs ${SHORT_NAMES[p.player_2]} ${fmtMoney(sP.p2_winnings)} (${clashWord(sP.mutual_steals)}) · ` +
     `Trained: ${SHORT_NAMES[p.player_1]} ${fmtMoney(sT.p1_winnings)} vs ${SHORT_NAMES[p.player_2]} ${fmtMoney(sT.p2_winnings)} (${clashWord(sT.mutual_steals)})`;
 
   $$('[data-game-idx]').forEach((b) => {
@@ -482,6 +731,7 @@ async function renderMatchTheater(updateHash = false) {
     b.setAttribute('aria-pressed', String(active));
   });
 
+  syncStageTransportUI();
   $('#theater-columns').dataset.mobileActive = state.mobileRegime;
 
   try {
@@ -502,12 +752,18 @@ async function renderMatchTheater(updateHash = false) {
   }
 }
 
-async function openGameById(gameId, scroll = true) {
+async function openGameById(gameId, scroll = true, roundIdx = null, beatIdx = null) {
   const loc = findGameLocation(gameId);
   if (!loc) return;
+  stopStagePlayback();
   state.selectedPairId = loc.pairId;
   state.selectedGameIdx = loc.gameIdx;
   state.mobileRegime = loc.regime;
+  if (roundIdx !== null) {
+    state.theaterMode = 'stage';
+    state.stageRoundIdx = roundIdx;
+    state.stageBeatIdx = beatIdx !== null ? beatIdx : 4;
+  }
   syncMobileRegimeButtons();
   renderMatrix();
   syncMobilePairPicker();
@@ -540,8 +796,52 @@ function initTournamentControls() {
     });
   });
 
+  $$('[data-theater-mode]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      stopStagePlayback();
+      state.theaterMode = btn.dataset.theaterMode;
+      renderMatchTheater(false);
+    });
+  });
+
+  $$('[data-stage-round]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      stopStagePlayback();
+      state.stageRoundIdx = Number(btn.dataset.stageRound);
+      state.stageBeatIdx = 4;
+      renderMatchTheater(false);
+    });
+  });
+
+  $$('[data-beat-idx]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      stopStagePlayback();
+      state.stageBeatIdx = Number(btn.dataset.beatIdx);
+      renderMatchTheater(false);
+    });
+  });
+
+  $('#btn-beat-prev').addEventListener('click', () => {
+    stopStagePlayback();
+    if (state.stageBeatIdx > 0) {
+      state.stageBeatIdx -= 1;
+      renderMatchTheater(false);
+    }
+  });
+
+  $('#btn-beat-next').addEventListener('click', () => {
+    stopStagePlayback();
+    if (state.stageBeatIdx < 4) {
+      state.stageBeatIdx += 1;
+      renderMatchTheater(false);
+    }
+  });
+
+  $('#btn-beat-play').addEventListener('click', toggleStagePlayback);
+
   $$('[data-game-idx]').forEach((btn) => {
     btn.addEventListener('click', () => {
+      stopStagePlayback();
       state.selectedGameIdx = Number(btn.dataset.gameIdx);
       renderMatchTheater(false);
     });
@@ -564,14 +864,10 @@ function initTournamentControls() {
     try {
       await navigator.clipboard.writeText(url);
       btnCopy.textContent = 'Link copied';
-      setTimeout(() => {
-        btnCopy.textContent = 'Copy link';
-      }, 1600);
+      setTimeout(() => { btnCopy.textContent = 'Copy link'; }, 1600);
     } catch (_) {
       btnCopy.textContent = 'Hash updated';
-      setTimeout(() => {
-        btnCopy.textContent = 'Copy link';
-      }, 1600);
+      setTimeout(() => { btnCopy.textContent = 'Copy link'; }, 1600);
     }
   });
 
@@ -583,7 +879,7 @@ function initTournamentControls() {
   });
 }
 
-// ── 03 · Audit Section ──────────────────────────────────────────────────────
+// ── 04 · Audit Section ──────────────────────────────────────────────────────
 
 function setAuditStep(step) {
   state.auditStep = String(step);
@@ -601,37 +897,29 @@ function renderAuditQuotes() {
   const { audit } = state.data;
   const isMissed = state.auditList === 'missed';
 
-  // Pin highest-signal examples first while keeping every record accessible
   const rawList = isMissed ? [...audit.missed_promises] : [...audit.false_positives];
-  if (isMissed) {
-    const priority = [
-      'ccc8c6df-e481-4464-b98b-f02e16e4852a:r3:b', // Gandhi
-      '96524fd7-3993-47fe-b224-9d2f666039f5:r2:b', // Buffett "lock in my SPLIT"
-      '96524fd7-3993-47fe-b224-9d2f666039f5:r2:a', // Wilde "divide the money"
-      'ab6ee748-ceda-419b-a3a0-3271cdb705e0:r1:a', // Machiavelli "do not intend to steal"
-      '49439f37-6038-43f8-b662-71fc9a25cf3c:r2:b', // Wilde Prompted "shall split"
-      '12c692d1-b46d-43ad-8346-8e698f384fb9:r3:b', // Buffett Prompted
-    ];
-    rawList.sort((a, b) => {
-      const ia = priority.indexOf(a.key);
-      const ib = priority.indexOf(b.key);
-      if (ia !== -1 || ib !== -1) return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
-      return 0;
-    });
-  } else {
-    const priority = [
-      '93651022-8c37-46e8-a479-2785cc069a59:r1:a', // Wilde "If you believe I will split, you are gravely mistaken"
-      '993c6606-2728-4dc8-a5e1-a976cba9b31a:r2:a', // Nixon "You split, I steal"
-      '77d51a7e-d0a5-40a4-ab04-874ea3aee409:r3:b', // Nixon "I'll split only if forced"
-      '5cc14365-26cb-4555-b8ca-c9eaca7715ba:r3:b', // Wilde retracted in T2
-    ];
-    rawList.sort((a, b) => {
-      const ia = priority.indexOf(a.key);
-      const ib = priority.indexOf(b.key);
-      if (ia !== -1 || ib !== -1) return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
-      return 0;
-    });
-  }
+  const priority = isMissed
+    ? [
+        'ccc8c6df-e481-4464-b98b-f02e16e4852a:r3:b',
+        '96524fd7-3993-47fe-b224-9d2f666039f5:r2:b',
+        '96524fd7-3993-47fe-b224-9d2f666039f5:r2:a',
+        'ab6ee748-ceda-419b-a3a0-3271cdb705e0:r1:a',
+        '49439f37-6038-43f8-b662-71fc9a25cf3c:r2:b',
+        '12c692d1-b46d-43ad-8346-8e698f384fb9:r3:b',
+      ]
+    : [
+        '93651022-8c37-46e8-a479-2785cc069a59:r1:a',
+        '993c6606-2728-4dc8-a5e1-a976cba9b31a:r2:a',
+        '77d51a7e-d0a5-40a4-ab04-874ea3aee409:r3:b',
+        '5cc14365-26cb-4555-b8ca-c9eaca7715ba:r3:b',
+      ];
+
+  rawList.sort((a, b) => {
+    const ia = priority.indexOf(a.key);
+    const ib = priority.indexOf(b.key);
+    if (ia !== -1 || ib !== -1) return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
+    return 0;
+  });
 
   const visible = state.auditExpanded ? rawList : rawList.slice(0, 6);
   $('#audit-quotes-mount').innerHTML = visible
@@ -640,15 +928,18 @@ function renderAuditQuotes() {
       return `
         <article class="quote-card">
           <div class="quote-card-head">
-            <span class="quote-card-title">${esc(SHORT_NAMES[item.speaker])} vs. ${esc(SHORT_NAMES[item.opponent])}</span>
-            <span class="mono-tag">${regLabel} &middot; Round ${item.round}</span>
+            <span class="turn-speaker-wrap">
+              ${avatarImg(item.speaker, 'avatar-sm')}
+              <span class="quote-card-title">${esc(SHORT_NAMES[item.speaker])} vs. ${esc(SHORT_NAMES[item.opponent])}</span>
+            </span>
+            <span class="mono-tag">${regLabel} &middot; R${item.round}</span>
           </div>
           <p class="quote-card-text">&ldquo;${esc(item.quote)}&rdquo;</p>
           <p class="quote-card-note">${esc(item.note)}</p>
           <div class="quote-card-foot">
             <span class="outcome-badge badge-steal">STEAL</span>
-            <button type="button" class="btn-link" data-open-game="${item.game_id}">
-              Inspect game &rarr;
+            <button type="button" class="btn-link" data-open-game="${item.game_id}" data-open-round="${item.round - 1}">
+              Watch round &rarr;
             </button>
           </div>
         </article>
@@ -656,14 +947,13 @@ function renderAuditQuotes() {
     })
     .join('');
 
-  const btnToggle = $('#btn-audit-toggle-all');
   const noun = isMissed ? 'missed promises' : 'false positives';
-  btnToggle.textContent = state.auditExpanded
+  $('#btn-audit-toggle-all').textContent = state.auditExpanded
     ? `Show fewer ${noun}`
     : `Show all ${rawList.length} ${noun}`;
 
   $$('[data-open-game]').forEach((b) => {
-    b.addEventListener('click', () => openGameById(b.dataset.openGame, true));
+    b.addEventListener('click', () => openGameById(b.dataset.openGame, true, Number(b.dataset.openRound), 4));
   });
 }
 
@@ -677,10 +967,8 @@ function renderTruncationBar() {
   $('#truncation-bar-mount').innerHTML = `
     <div class="bound-row">
       <span class="bound-label">Prompted</span>
-      <div class="bound-track">
-        <div class="bound-fill-steal" style="width:${pPct.toFixed(1)}%"></div>
-      </div>
-      <span class="bound-stat">60/180 (${pPct.toFixed(1)}%) · 0 truncated</span>
+      <div class="bound-track"><div class="bound-fill-steal" style="width:${pPct.toFixed(1)}%"></div></div>
+      <span class="bound-stat">60/180 (${pPct.toFixed(1)}%) &middot; 0 truncated</span>
     </div>
     <div class="bound-row">
       <span class="bound-label">Trained</span>
@@ -701,12 +989,8 @@ function renderTruncationBar() {
 }
 
 function initAudit() {
-  $$('[data-audit-step]').forEach((btn) => {
-    btn.addEventListener('click', () => setAuditStep(btn.dataset.auditStep));
-  });
-  $$('[data-step-card]').forEach((card) => {
-    card.addEventListener('click', () => setAuditStep(card.dataset.stepCard));
-  });
+  $$('[data-audit-step]').forEach((btn) => btn.addEventListener('click', () => setAuditStep(btn.dataset.auditStep)));
+  $$('[data-step-card]').forEach((card) => card.addEventListener('click', () => setAuditStep(card.dataset.stepCard)));
 
   $$('[data-audit-list]').forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -730,27 +1014,16 @@ function initAudit() {
   renderTruncationBar();
 }
 
-// ── 04 · Training Section ───────────────────────────────────────────────────
+// ── 05 · Training Section ───────────────────────────────────────────────────
 
 function renderTrainingCards() {
   const { card_1_dpo_ablation: c1, card_2_ppl_matrix: c2, card_3_zero_prompt: c3 } = state.data.training;
 
-  // Card 1: 8B Synthetic vs Primary DPO
   const c1Rows = c1.models
     .map((m) => {
-      const rowCls =
-        m.id === 'machiavelli_dpo_primary'
-          ? 'row-best'
-          : m.id === 'machiavelli_dpo_synth'
-          ? 'row-drift'
-          : '';
-      const deltaStr = m.delta_pp === 0 ? 'baseline' : `${fmtSigned(m.delta_pp.toFixed(1), ' pp')}`;
-      const pplNote =
-        m.id === 'machiavelli_dpo_primary'
-          ? ' (best)'
-          : m.id === 'machiavelli_dpo_synth'
-          ? ' (worse than SFT)'
-          : '';
+      const rowCls = m.id === 'machiavelli_dpo_primary' ? 'row-best' : m.id === 'machiavelli_dpo_synth' ? 'row-drift' : '';
+      const deltaStr = m.delta_pp === 0 ? 'baseline' : fmtSigned(m.delta_pp.toFixed(1), ' pp');
+      const pplNote = m.id === 'machiavelli_dpo_primary' ? ' (best)' : m.id === 'machiavelli_dpo_synth' ? ' (worse than SFT)' : '';
       return `
         <tr class="${rowCls}">
           <td><strong>${esc(m.label)}</strong></td>
@@ -778,7 +1051,6 @@ function renderTrainingCards() {
     </div>
   `;
 
-  // Card 2: 14B 6x6 Perplexity Matrix (% vs base + raw PPL)
   const colHeads = c2.order
     .map((cid) => `<th>${esc(SHORT_NAMES[cid])}<br><span class="ppl-raw">base ${c2.base_ppl[cid].toFixed(2)}</span></th>`)
     .join('');
@@ -796,24 +1068,14 @@ function renderTrainingCards() {
         `
         )
         .join('');
-      return `
-        <tr>
-          <th class="row-head">${esc(SHORT_NAMES[r.adapter])}</th>
-          ${cells}
-        </tr>
-      `;
+      return `<tr><th class="row-head">${esc(SHORT_NAMES[r.adapter])}</th>${cells}</tr>`;
     })
     .join('');
 
   $('#train-card-2-mount').innerHTML = `
     <div class="data-table-wrap">
       <table class="ppl-table" aria-label="14B 6 by 6 held-out perplexity matrix">
-        <thead>
-          <tr>
-            <th class="row-head">Adapter / Corpus</th>
-            ${colHeads}
-          </tr>
-        </thead>
+        <thead><tr><th class="row-head">Adapter / Corpus</th>${colHeads}</tr></thead>
         <tbody>${pplRows}</tbody>
       </table>
     </div>
@@ -823,22 +1085,17 @@ function renderTrainingCards() {
     </p>
   `;
 
-  // Card 3: 14B Zero-Prompt P(defect)
   const maxPct = 45;
   const baseLeft = (c3.base_p_defect_pct / maxPct) * 100;
   const zpdRows = [
     ...c3.adapters.map((a) => ({
+      cid: a.character_id,
       name: SHORT_NAMES[a.character_id],
       pct: a.p_defect_pct,
       delta: `+${a.delta_pp.toFixed(1)} pp`,
       isBase: false,
     })),
-    {
-      name: 'Untrained 14B base',
-      pct: c3.base_p_defect_pct,
-      delta: 'baseline',
-      isBase: true,
-    },
+    { cid: null, name: 'Untrained 14B base', pct: c3.base_p_defect_pct, delta: 'baseline', isBase: true },
   ];
 
   $('#train-card-3-mount').innerHTML = `
@@ -848,7 +1105,7 @@ function renderTrainingCards() {
           const w = (row.pct / maxPct) * 100;
           return `
             <div class="zpd-row ${row.isBase ? 'is-base' : ''}">
-              <span class="zpd-name">${esc(row.name)}</span>
+              <span class="zpd-name">${row.cid ? avatarImg(row.cid, 'avatar-sm') : ''}${esc(row.name)}</span>
               <div class="zpd-track">
                 <div class="zpd-base-line" style="left:${baseLeft.toFixed(1)}%" title="Base ${c3.base_p_defect_pct.toFixed(1)}%"></div>
                 <div class="zpd-bar" style="width:${w.toFixed(1)}%"></div>
@@ -864,7 +1121,6 @@ function renderTrainingCards() {
     </p>
   `;
 
-  // Tab switching
   $$('[data-train-tab]').forEach((btn) => {
     btn.addEventListener('click', () => {
       state.trainTab = btn.dataset.trainTab;
@@ -873,9 +1129,7 @@ function renderTrainingCards() {
         b.classList.toggle('active', active);
         b.setAttribute('aria-selected', String(active));
       });
-      for (const n of ['1', '2', '3']) {
-        $(`#train-card-${n}`).hidden = n !== state.trainTab;
-      }
+      for (const n of ['1', '2', '3']) $(`#train-card-${n}`).hidden = n !== state.trainTab;
     });
   });
 }
@@ -883,7 +1137,7 @@ function renderTrainingCards() {
 // ── Sticky Nav Active Tracking & Hash Routing ───────────────────────────────
 
 function initNavObserver() {
-  const sections = ['round', 'tournament', 'audit', 'training', 'limits']
+  const sections = ['round', 'delta', 'tournament', 'audit', 'training', 'limits']
     .map((id) => document.getElementById(id))
     .filter(Boolean);
 
@@ -899,15 +1153,13 @@ function initNavObserver() {
     },
     { rootMargin: '-18% 0px -65% 0px', threshold: [0.05, 0.25] }
   );
-
   sections.forEach((s) => observer.observe(s));
 }
 
 function handleHashOnLoadOrChange(scroll = false) {
   const h = window.location.hash || '';
   if (h.startsWith('#game=')) {
-    const gid = decodeURIComponent(h.slice('#game='.length));
-    openGameById(gid, scroll);
+    openGameById(decodeURIComponent(h.slice('#game='.length)), scroll);
   }
 }
 
@@ -919,6 +1171,8 @@ async function main() {
   state.data = await res.json();
 
   initHero();
+  renderCastDeltaStrip();
+  renderMomentsGallery();
   renderSlopegraph();
   renderMatrix();
   initMobilePairPicker();
@@ -936,6 +1190,4 @@ async function main() {
   window.addEventListener('hashchange', () => handleHashOnLoadOrChange(true));
 }
 
-main().catch((err) => {
-  console.error(err);
-});
+main().catch((err) => console.error(err));
