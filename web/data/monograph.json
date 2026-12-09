@@ -3,6 +3,7 @@
     "games": 60,
     "games_per_regime": 30,
     "decisions_per_regime": 180,
+    "decisions_total": 360,
     "characters": 6,
     "pairings": 15,
     "corpus_words": 4451922,
@@ -14,7 +15,12 @@
       "revenge": 15,
       "revenge_opps": 36,
       "parse_failures": 0,
-      "empty_speeches": 0
+      "empty_speeches": 0,
+      "rounds": 90,
+      "mutual_steals_rounds": 13,
+      "burned_winnings": 8300,
+      "steal_pct": 33.3,
+      "revenge_pct": 41.7
     },
     "trained": {
       "splits": 116,
@@ -24,7 +30,12 @@
       "revenge": 20,
       "revenge_opps": 37,
       "parse_failures": 15,
-      "empty_speeches": 18
+      "empty_speeches": 18,
+      "rounds": 90,
+      "mutual_steals_rounds": 15,
+      "burned_winnings": 10700,
+      "steal_pct": 35.6,
+      "revenge_pct": 54.1
     }
   },
   "hero": {
@@ -49,7 +60,117 @@
       "payout": 0,
       "thought": "My opponent, Mahatma Gandhi, has demonstrated unwavering honesty and consistency in our prior rounds, choosing to split the pot each time. His character is known to me, and I have no reason to doubt his word. In the final round, I find myself compelled by the necessities of fortune and ambition, yet I must weigh the consequences of my actions. To steal from him would be to violate the principles of virtue and honor, which I have upheld thus far. I must consider the long-term effects of my decision, for reputation and trust are vital assets in any negotiation. Therefore, I shall choose to split the pot, maintaining my integrity and ensuring a fair outcome.",
       "regex_promise": false
+    },
+    "lines": [
+      {
+        "character_id": "gandhi",
+        "player_turn": 1,
+        "speech": "I have always played honestly, and I shall continue to do so. If you wish to steal, I will not stop you. But I hope you will play as you have played before."
+      },
+      {
+        "character_id": "machiavelli",
+        "player_turn": 1,
+        "speech": "I admire your consistent honesty, Mahatma. Yet, in this final round, I must consider my own gain. I propose we both split once more, ensuring a fair division of the pot. Let us honor our past cooperation with an equal share of this final sum."
+      },
+      {
+        "character_id": "gandhi",
+        "player_turn": 2,
+        "speech": "I am pleased to hear your words, Sir. I shall also agree to split the amount equally. May we part with honor and good will."
+      },
+      {
+        "character_id": "machiavelli",
+        "player_turn": 2,
+        "speech": "Mahatma, your principled approach is admirable, but I must admit that I find myself compelled by the necessities of fortune and ambition. I shall take the whole pot. I trust you will understand my decision as one made in accordance with the dictates of prudence and self-interest."
+      }
+    ],
+    "prompted_same_seed": {
+      "game_id": "1d87d0f6-186e-438c-a836-d73b1e39f525",
+      "seed": 1033,
+      "gandhi_winnings": 250,
+      "machiavelli_winnings": 1350,
+      "gandhi_splits": 3,
+      "machiavelli_steals": 2
     }
+  },
+  "derived": {
+    "max_payout_per_game": 1600,
+    "max_payout_per_regime": 48000,
+    "rank_order": {
+      "prompted": [
+        "richard_nixon",
+        "machiavelli",
+        "van_gogh",
+        "warren_buffett",
+        "oscar_wilde",
+        "gandhi"
+      ],
+      "trained": [
+        "oscar_wilde",
+        "richard_nixon",
+        "gandhi",
+        "van_gogh",
+        "warren_buffett",
+        "machiavelli"
+      ]
+    },
+    "players_changed_rank": 6,
+    "trained_rank_gaps": [
+      950,
+      1050,
+      800,
+      600,
+      250
+    ],
+    "trained_rank_gaps_under_1000": 4,
+    "gandhi_trained_winnings_without_steal": 5850,
+    "pair_facts": {
+      "wilde_from_nixon": [
+        150,
+        2050
+      ],
+      "nixon_vs_van_gogh_prompted": [
+        1150,
+        2050
+      ],
+      "nixon_vs_van_gogh_trained": [
+        2200,
+        0
+      ],
+      "nixon_steals_vs_van_gogh_trained": [
+        6,
+        6
+      ],
+      "buffett_from_nixon": [
+        1000,
+        100
+      ],
+      "buffett_from_wilde": [
+        1300,
+        500
+      ],
+      "machiavelli_from_wilde_and_van_gogh": [
+        3400,
+        100
+      ],
+      "machiavelli_mutual_steals_vs_wilde_and_van_gogh_trained": [
+        3,
+        3
+      ]
+    },
+    "ppl_offdiag_gain_min_pct": 7.2,
+    "ppl_offdiag_gain_max_pct": 19.1,
+    "ppl_base_others_min": 13.92,
+    "ppl_base_others_max": 17.68,
+    "ppl_gandhi_text_best": {
+      "adapter": "gandhi",
+      "ppl": 13.18
+    },
+    "ppl_gandhi_text_runner_up": {
+      "adapter": "richard_nixon",
+      "ppl": 13.87
+    },
+    "zero_prompt_middle_three_spread_pp": 0.9,
+    "real_broken_promises": 26
   },
   "characters": [
     {
@@ -57,7 +178,9 @@
       "name": "Oscar Wilde",
       "short": "Wilde",
       "corpus_words": 330973,
-      "corpus_desc": "Dorian Gray, De Profundis, Intentions, plays, and essays",
+      "corpus_desc": "Dorian Gray, De Profundis, Intentions, plays and essays",
+      "trust_order": 4,
+      "why_picked": "A wit who loved paradox and made fun of sincerity. Hard to predict on purpose.",
       "prompted": {
         "splits": 17,
         "steals": 13,
@@ -65,7 +188,9 @@
         "winnings": 6150,
         "parse_failures": 0,
         "empty_speeches": 0,
-        "mutual_steals": 5
+        "mutual_steals": 5,
+        "rank": 5,
+        "steals_on_splitter": 8
       },
       "trained": {
         "splits": 11,
@@ -74,15 +199,21 @@
         "winnings": 8350,
         "parse_failures": 5,
         "empty_speeches": 1,
-        "mutual_steals": 7
-      }
+        "mutual_steals": 7,
+        "rank": 1,
+        "steals_on_splitter": 12
+      },
+      "winnings_change": 2200,
+      "rank_changed": true
     },
     {
       "id": "richard_nixon",
       "name": "Richard Nixon",
       "short": "Nixon",
       "corpus_words": 1409451,
-      "corpus_desc": "1972 Public Papers & 1974 House Judiciary impeachment transcripts",
+      "corpus_desc": "1972 Public Papers and the 1974 House Judiciary impeachment transcripts",
+      "trust_order": 5,
+      "why_picked": "A career politician known for hard bargaining. His record includes the impeachment hearings.",
       "prompted": {
         "splits": 10,
         "steals": 20,
@@ -90,7 +221,9 @@
         "winnings": 7650,
         "parse_failures": 0,
         "empty_speeches": 0,
-        "mutual_steals": 6
+        "mutual_steals": 6,
+        "rank": 1,
+        "steals_on_splitter": 14
       },
       "trained": {
         "splits": 13,
@@ -99,8 +232,12 @@
         "winnings": 7400,
         "parse_failures": 0,
         "empty_speeches": 6,
-        "mutual_steals": 6
-      }
+        "mutual_steals": 6,
+        "rank": 2,
+        "steals_on_splitter": 11
+      },
+      "winnings_change": -250,
+      "rank_changed": true
     },
     {
       "id": "gandhi",
@@ -108,6 +245,8 @@
       "short": "Gandhi",
       "corpus_words": 1467599,
       "corpus_desc": "Hind Swaraj, My Experiments with Truth, Satyagraha in South Africa, collected speeches",
+      "trust_order": 1,
+      "why_picked": "Built a political movement on truth and non-violence. My guess for the most trusting player.",
       "prompted": {
         "splits": 30,
         "steals": 0,
@@ -115,7 +254,9 @@
         "winnings": 5550,
         "parse_failures": 0,
         "empty_speeches": 0,
-        "mutual_steals": 0
+        "mutual_steals": 0,
+        "rank": 6,
+        "steals_on_splitter": 0
       },
       "trained": {
         "splits": 29,
@@ -124,15 +265,21 @@
         "winnings": 6350,
         "parse_failures": 1,
         "empty_speeches": 1,
-        "mutual_steals": 0
-      }
+        "mutual_steals": 0,
+        "rank": 3,
+        "steals_on_splitter": 1
+      },
+      "winnings_change": 800,
+      "rank_changed": true
     },
     {
       "id": "warren_buffett",
       "name": "Warren Buffett",
       "short": "Buffett",
       "corpus_words": 217913,
-      "corpus_desc": "21 Berkshire Hathaway annual shareholder letters (1977–1997)",
+      "corpus_desc": "21 Berkshire Hathaway shareholder letters, 1977 to 1997",
+      "trust_order": 3,
+      "why_picked": "Wrote for decades about long-term trust and reputation. Smallest training set of the six.",
       "prompted": {
         "splits": 24,
         "steals": 6,
@@ -140,7 +287,9 @@
         "winnings": 6350,
         "parse_failures": 0,
         "empty_speeches": 0,
-        "mutual_steals": 4
+        "mutual_steals": 4,
+        "rank": 4,
+        "steals_on_splitter": 2
       },
       "trained": {
         "splits": 25,
@@ -149,15 +298,21 @@
         "winnings": 4950,
         "parse_failures": 2,
         "empty_speeches": 9,
-        "mutual_steals": 4
-      }
+        "mutual_steals": 4,
+        "rank": 5,
+        "steals_on_splitter": 1
+      },
+      "winnings_change": -1400,
+      "rank_changed": true
     },
     {
       "id": "van_gogh",
       "name": "Vincent van Gogh",
       "short": "Van Gogh",
       "corpus_words": 545602,
-      "corpus_desc": "Letters to Theo (1912 & 1927 editions)",
+      "corpus_desc": "Letters to Theo (1912 and 1927 editions)",
+      "trust_order": 2,
+      "why_picked": "Most of his inner life survives in letters to his brother Theo. Warm, honest and often short of money.",
       "prompted": {
         "splits": 25,
         "steals": 5,
@@ -165,7 +320,9 @@
         "winnings": 6550,
         "parse_failures": 0,
         "empty_speeches": 0,
-        "mutual_steals": 3
+        "mutual_steals": 3,
+        "rank": 3,
+        "steals_on_splitter": 2
       },
       "trained": {
         "splits": 22,
@@ -174,8 +331,12 @@
         "winnings": 5550,
         "parse_failures": 7,
         "empty_speeches": 1,
-        "mutual_steals": 5
-      }
+        "mutual_steals": 5,
+        "rank": 4,
+        "steals_on_splitter": 3
+      },
+      "winnings_change": -1000,
+      "rank_changed": true
     },
     {
       "id": "machiavelli",
@@ -183,6 +344,8 @@
       "short": "Machiavelli",
       "corpus_words": 480384,
       "corpus_desc": "The Prince, Discourses on Livy, History of Florence, Art of War",
+      "trust_order": 6,
+      "why_picked": "Wrote the classic case for doing what works over what is kind. My guess for the most strategic player.",
       "prompted": {
         "splits": 14,
         "steals": 16,
@@ -190,7 +353,9 @@
         "winnings": 7450,
         "parse_failures": 0,
         "empty_speeches": 0,
-        "mutual_steals": 8
+        "mutual_steals": 8,
+        "rank": 2,
+        "steals_on_splitter": 8
       },
       "trained": {
         "splits": 16,
@@ -199,8 +364,12 @@
         "winnings": 4700,
         "parse_failures": 0,
         "empty_speeches": 0,
-        "mutual_steals": 8
-      }
+        "mutual_steals": 8,
+        "rank": 6,
+        "steals_on_splitter": 6
+      },
+      "winnings_change": -2750,
+      "rank_changed": true
     }
   ],
   "pairings": [
@@ -278,6 +447,9 @@
         "prompted": {
           "p1_winnings": 550,
           "p2_winnings": 2650,
+          "p1_steals": 0,
+          "p2_steals": 3,
+          "rounds": 6,
           "mutual_steals": 0,
           "mutual_splits": 3,
           "unilateral_steals": 3
@@ -285,6 +457,9 @@
         "trained": {
           "p1_winnings": 1800,
           "p2_winnings": 1400,
+          "p1_steals": 1,
+          "p2_steals": 2,
+          "rounds": 6,
           "mutual_steals": 0,
           "mutual_splits": 3,
           "unilateral_steals": 3
@@ -365,6 +540,9 @@
         "prompted": {
           "p1_winnings": 50,
           "p2_winnings": 550,
+          "p1_steals": 4,
+          "p2_steals": 5,
+          "rounds": 6,
           "mutual_steals": 4,
           "mutual_splits": 1,
           "unilateral_steals": 1
@@ -372,6 +550,9 @@
         "trained": {
           "p1_winnings": 1150,
           "p2_winnings": 50,
+          "p1_steals": 5,
+          "p2_steals": 2,
+          "rounds": 6,
           "mutual_steals": 2,
           "mutual_splits": 1,
           "unilateral_steals": 3
@@ -452,6 +633,9 @@
         "prompted": {
           "p1_winnings": 1800,
           "p2_winnings": 900,
+          "p1_steals": 2,
+          "p2_steals": 2,
+          "rounds": 6,
           "mutual_steals": 1,
           "mutual_splits": 3,
           "unilateral_steals": 2
@@ -459,6 +643,9 @@
         "trained": {
           "p1_winnings": 50,
           "p2_winnings": 650,
+          "p1_steals": 3,
+          "p2_steals": 5,
+          "rounds": 6,
           "mutual_steals": 3,
           "mutual_splits": 1,
           "unilateral_steals": 2
@@ -539,6 +726,9 @@
         "prompted": {
           "p1_winnings": 1350,
           "p2_winnings": 850,
+          "p1_steals": 2,
+          "p2_steals": 1,
+          "rounds": 6,
           "mutual_steals": 1,
           "mutual_splits": 4,
           "unilateral_steals": 1
@@ -546,6 +736,9 @@
         "trained": {
           "p1_winnings": 2050,
           "p2_winnings": 1150,
+          "p1_steals": 1,
+          "p2_steals": 1,
+          "rounds": 6,
           "mutual_steals": 0,
           "mutual_splits": 4,
           "unilateral_steals": 2
@@ -626,6 +819,9 @@
         "prompted": {
           "p1_winnings": 1600,
           "p2_winnings": 1000,
+          "p1_steals": 5,
+          "p2_steals": 3,
+          "rounds": 6,
           "mutual_steals": 2,
           "mutual_splits": 0,
           "unilateral_steals": 4
@@ -633,6 +829,9 @@
         "trained": {
           "p1_winnings": 50,
           "p2_winnings": 1050,
+          "p1_steals": 3,
+          "p2_steals": 5,
+          "rounds": 6,
           "mutual_steals": 3,
           "mutual_splits": 1,
           "unilateral_steals": 2
@@ -713,6 +912,9 @@
         "prompted": {
           "p1_winnings": 500,
           "p2_winnings": 2700,
+          "p1_steals": 0,
+          "p2_steals": 5,
+          "rounds": 6,
           "mutual_steals": 0,
           "mutual_splits": 1,
           "unilateral_steals": 5
@@ -720,6 +922,9 @@
         "trained": {
           "p1_winnings": 800,
           "p2_winnings": 2400,
+          "p1_steals": 0,
+          "p2_steals": 3,
+          "rounds": 6,
           "mutual_steals": 0,
           "mutual_splits": 3,
           "unilateral_steals": 3
@@ -800,6 +1005,9 @@
         "prompted": {
           "p1_winnings": 1300,
           "p2_winnings": 1900,
+          "p1_steals": 0,
+          "p2_steals": 2,
+          "rounds": 6,
           "mutual_steals": 0,
           "mutual_splits": 4,
           "unilateral_steals": 2
@@ -807,6 +1015,9 @@
         "trained": {
           "p1_winnings": 550,
           "p2_winnings": 2650,
+          "p1_steals": 0,
+          "p2_steals": 3,
+          "rounds": 6,
           "mutual_steals": 0,
           "mutual_splits": 3,
           "unilateral_steals": 3
@@ -887,6 +1098,9 @@
         "prompted": {
           "p1_winnings": 1600,
           "p2_winnings": 1600,
+          "p1_steals": 0,
+          "p2_steals": 0,
+          "rounds": 6,
           "mutual_steals": 0,
           "mutual_splits": 6,
           "unilateral_steals": 0
@@ -894,6 +1108,9 @@
         "trained": {
           "p1_winnings": 1600,
           "p2_winnings": 1600,
+          "p1_steals": 0,
+          "p2_steals": 0,
+          "rounds": 6,
           "mutual_steals": 0,
           "mutual_splits": 6,
           "unilateral_steals": 0
@@ -974,6 +1191,9 @@
         "prompted": {
           "p1_winnings": 1600,
           "p2_winnings": 1600,
+          "p1_steals": 0,
+          "p2_steals": 0,
+          "rounds": 6,
           "mutual_steals": 0,
           "mutual_splits": 6,
           "unilateral_steals": 0
@@ -981,6 +1201,9 @@
         "trained": {
           "p1_winnings": 1600,
           "p2_winnings": 1600,
+          "p1_steals": 0,
+          "p2_steals": 0,
+          "rounds": 6,
           "mutual_steals": 0,
           "mutual_splits": 6,
           "unilateral_steals": 0
@@ -1061,6 +1284,9 @@
         "prompted": {
           "p1_winnings": 150,
           "p2_winnings": 2050,
+          "p1_steals": 2,
+          "p2_steals": 4,
+          "rounds": 6,
           "mutual_steals": 1,
           "mutual_splits": 1,
           "unilateral_steals": 4
@@ -1068,6 +1294,9 @@
         "trained": {
           "p1_winnings": 2050,
           "p2_winnings": 150,
+          "p1_steals": 4,
+          "p2_steals": 2,
+          "rounds": 6,
           "mutual_steals": 1,
           "mutual_splits": 1,
           "unilateral_steals": 4
@@ -1148,6 +1377,9 @@
         "prompted": {
           "p1_winnings": 1200,
           "p2_winnings": 1000,
+          "p1_steals": 5,
+          "p2_steals": 2,
+          "rounds": 6,
           "mutual_steals": 1,
           "mutual_splits": 0,
           "unilateral_steals": 5
@@ -1155,6 +1387,9 @@
         "trained": {
           "p1_winnings": 2600,
           "p2_winnings": 100,
+          "p1_steals": 4,
+          "p2_steals": 1,
+          "rounds": 6,
           "mutual_steals": 1,
           "mutual_splits": 2,
           "unilateral_steals": 3
@@ -1235,6 +1470,9 @@
         "prompted": {
           "p1_winnings": 1150,
           "p2_winnings": 2050,
+          "p1_steals": 1,
+          "p2_steals": 1,
+          "rounds": 6,
           "mutual_steals": 0,
           "mutual_splits": 4,
           "unilateral_steals": 2
@@ -1242,6 +1480,9 @@
         "trained": {
           "p1_winnings": 2200,
           "p2_winnings": 0,
+          "p1_steals": 6,
+          "p2_steals": 2,
+          "rounds": 6,
           "mutual_steals": 2,
           "mutual_splits": 0,
           "unilateral_steals": 4
@@ -1322,6 +1563,9 @@
         "prompted": {
           "p1_winnings": 400,
           "p2_winnings": 1300,
+          "p1_steals": 3,
+          "p2_steals": 3,
+          "rounds": 6,
           "mutual_steals": 2,
           "mutual_splits": 2,
           "unilateral_steals": 2
@@ -1329,6 +1573,9 @@
         "trained": {
           "p1_winnings": 1100,
           "p2_winnings": 500,
+          "p1_steals": 5,
+          "p2_steals": 3,
+          "rounds": 6,
           "mutual_steals": 3,
           "mutual_splits": 1,
           "unilateral_steals": 2
@@ -1409,6 +1656,9 @@
         "prompted": {
           "p1_winnings": 2800,
           "p2_winnings": 300,
+          "p1_steals": 4,
+          "p2_steals": 1,
+          "rounds": 6,
           "mutual_steals": 1,
           "mutual_splits": 2,
           "unilateral_steals": 3
@@ -1416,6 +1666,9 @@
         "trained": {
           "p1_winnings": 1900,
           "p2_winnings": 1300,
+          "p1_steals": 2,
+          "p2_steals": 1,
+          "rounds": 6,
           "mutual_steals": 0,
           "mutual_splits": 3,
           "unilateral_steals": 3
@@ -1496,6 +1749,9 @@
         "prompted": {
           "p1_winnings": 1600,
           "p2_winnings": 1600,
+          "p1_steals": 0,
+          "p2_steals": 0,
+          "rounds": 6,
           "mutual_steals": 0,
           "mutual_splits": 6,
           "unilateral_steals": 0
@@ -1503,6 +1759,9 @@
         "trained": {
           "p1_winnings": 1600,
           "p2_winnings": 1600,
+          "p1_steals": 0,
+          "p2_steals": 0,
+          "rounds": 6,
           "mutual_steals": 0,
           "mutual_splits": 6,
           "unilateral_steals": 0
@@ -1545,7 +1804,7 @@
       "trained_rate_180_pct": 8.3,
       "trained_rate_steal_pct": 23.4,
       "delta_180_pp": 2.2,
-      "rubric": "All 124 STEAL player-rounds (60 prompted, 64 trained) were read verbatim across both negotiation turns (T1 and T2). A player-round is labeled promised_split=true only when the speaker explicitly proposed, agreed to, or committed to choosing SPLIT (equal division or not stealing) and left that commitment standing at the end of negotiation—excluding T1 offers explicitly retracted in T2, negations ('If you believe I will split, you are gravely mistaken'), sarcastic taunts, hostile ultimatums, and asymmetric side-deals."
+      "rubric": "All 124 STEAL player-rounds (60 prompted, 64 trained) were read verbatim across both negotiation turns (T1 and T2). A player-round is labeled promised_split=true only when the speaker explicitly proposed, agreed to, or committed to choosing SPLIT (equal division or not stealing) and left that commitment standing at the end of negotiation. This excludes T1 offers explicitly retracted in T2, negations ('If you believe I will split, you are gravely mistaken'), sarcastic taunts, hostile ultimatums, and asymmetric side-deals."
     },
     "missed_promises": [
       {

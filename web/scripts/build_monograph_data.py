@@ -50,6 +50,8 @@ CHARACTER_META = {
         "short": "Machiavelli",
         "corpus_words": 480384,
         "corpus_desc": "The Prince, Discourses on Livy, History of Florence, Art of War",
+        "trust_order": 6,
+        "why_picked": "Wrote the classic case for doing what works over what is kind. My guess for the most strategic player.",
     },
     "gandhi": {
         "id": "gandhi",
@@ -57,34 +59,44 @@ CHARACTER_META = {
         "short": "Gandhi",
         "corpus_words": 1467599,
         "corpus_desc": "Hind Swaraj, My Experiments with Truth, Satyagraha in South Africa, collected speeches",
+        "trust_order": 1,
+        "why_picked": "Built a political movement on truth and non-violence. My guess for the most trusting player.",
     },
     "richard_nixon": {
         "id": "richard_nixon",
         "name": "Richard Nixon",
         "short": "Nixon",
         "corpus_words": 1409451,
-        "corpus_desc": "1972 Public Papers & 1974 House Judiciary impeachment transcripts",
+        "corpus_desc": "1972 Public Papers and the 1974 House Judiciary impeachment transcripts",
+        "trust_order": 5,
+        "why_picked": "A career politician known for hard bargaining. His record includes the impeachment hearings.",
     },
     "oscar_wilde": {
         "id": "oscar_wilde",
         "name": "Oscar Wilde",
         "short": "Wilde",
         "corpus_words": 330973,
-        "corpus_desc": "Dorian Gray, De Profundis, Intentions, plays, and essays",
+        "corpus_desc": "Dorian Gray, De Profundis, Intentions, plays and essays",
+        "trust_order": 4,
+        "why_picked": "A wit who loved paradox and made fun of sincerity. Hard to predict on purpose.",
     },
     "warren_buffett": {
         "id": "warren_buffett",
         "name": "Warren Buffett",
         "short": "Buffett",
         "corpus_words": 217913,
-        "corpus_desc": "21 Berkshire Hathaway annual shareholder letters (1977–1997)",
+        "corpus_desc": "21 Berkshire Hathaway shareholder letters, 1977 to 1997",
+        "trust_order": 3,
+        "why_picked": "Wrote for decades about long-term trust and reputation. Smallest training set of the six.",
     },
     "van_gogh": {
         "id": "van_gogh",
         "name": "Vincent van Gogh",
         "short": "Van Gogh",
         "corpus_words": 545602,
-        "corpus_desc": "Letters to Theo (1912 & 1927 editions)",
+        "corpus_desc": "Letters to Theo (1912 and 1927 editions)",
+        "trust_order": 2,
+        "why_picked": "Most of his inner life survives in letters to his brother Theo. Warm, honest and often short of money.",
     },
 }
 
@@ -96,6 +108,8 @@ PPL_ORDER = [
     "van_gogh",
     "gandhi",
 ]
+
+STAKES = (100, 500, 1000)
 
 STRAY_XML_RE = re.compile(r"</?(?:think|thought|speech|speak|decision)>", re.IGNORECASE)
 
@@ -169,6 +183,9 @@ def main() -> None:
     empty_speeches = Counter()
     empty_speeches_by_char = defaultdict(Counter)
     steal_keys_from_games: set[str] = set()
+    burned = Counter()
+    mutual_steal_rounds = Counter()
+    rounds_played = Counter()
 
     labels_by_key = {row["key"]: row for row in promise_labels_doc["labels"]}
     assert len(labels_by_key) == 124, f"Expected 124 promise labels, got {len(labels_by_key)}"
@@ -302,8 +319,17 @@ def main() -> None:
                 "player_2": p2,
                 "games": {"prompted": [], "trained": []},
                 "summary": {
-                    "prompted": {"p1_winnings": 0, "p2_winnings": 0, "mutual_steals": 0, "mutual_splits": 0, "unilateral_steals": 0},
-                    "trained": {"p1_winnings": 0, "p2_winnings": 0, "mutual_steals": 0, "mutual_splits": 0, "unilateral_steals": 0},
+                    reg_key: {
+                        "p1_winnings": 0,
+                        "p2_winnings": 0,
+                        "p1_steals": 0,
+                        "p2_steals": 0,
+                        "rounds": 0,
+                        "mutual_steals": 0,
+                        "mutual_splits": 0,
+                        "unilateral_steals": 0,
+                    }
+                    for reg_key in ("prompted", "trained")
                 },
             }
         ui_reg = game_payload["regime"]
@@ -312,6 +338,11 @@ def main() -> None:
         ms = sum(1 for r in clean_rounds if r["outcome"] == "STEAL/STEAL")
         msp = sum(1 for r in clean_rounds if r["outcome"] == "SPLIT/SPLIT")
         us = sum(1 for r in clean_rounds if r["outcome"] in ("SPLIT/STEAL", "STEAL/SPLIT"))
+        steals_a = sum(1 for r in clean_rounds if r["decision_a"]["action"] == "STEAL")
+        steals_b = sum(1 for r in clean_rounds if r["decision_b"]["action"] == "STEAL")
+        burned[reg] += sum(r["stake"] for r in clean_rounds if r["outcome"] == "STEAL/STEAL")
+        mutual_steal_rounds[reg] += ms
+        rounds_played[reg] += len(clean_rounds)
 
         pairings_map[pk]["games"][ui_reg].append(
             {
@@ -329,6 +360,9 @@ def main() -> None:
         s = pairings_map[pk]["summary"][ui_reg]
         s["p1_winnings"] += w1
         s["p2_winnings"] += w2
+        s["p1_steals"] += steals_a if pa == p1 else steals_b
+        s["p2_steals"] += steals_b if pa == p1 else steals_a
+        s["rounds"] += len(clean_rounds)
         s["mutual_steals"] += ms
         s["mutual_splits"] += msp
         s["unilateral_steals"] += us
@@ -344,6 +378,16 @@ def main() -> None:
     assert winnings["prompt_only"] == 39700 and winnings["cpt_sft_dpo"] == 37300
     assert steal_keys_from_games == set(labels_by_key.keys())
     assert len(pairings_map) == 15
+
+    # Every dollar not paid out was lost to a mutual steal (ledger L23, L34).
+    max_payout_per_game = sum(STAKES)
+    max_payout_per_regime = max_payout_per_game * 30
+    assert max_payout_per_game == 1600 and max_payout_per_regime == 48000
+    assert rounds_played["prompt_only"] == 90 and rounds_played["cpt_sft_dpo"] == 90
+    assert mutual_steal_rounds["prompt_only"] == 13 and mutual_steal_rounds["cpt_sft_dpo"] == 15
+    assert burned["prompt_only"] == 8300 and burned["cpt_sft_dpo"] == 10700
+    for reg_key in ("prompt_only", "cpt_sft_dpo"):
+        assert max_payout_per_regime - winnings[reg_key] == burned[reg_key], reg_key
     for pk, pdata in pairings_map.items():
         assert len(pdata["games"]["prompted"]) == 2, f"{pk} prompted != 2"
         assert len(pdata["games"]["trained"]) == 2, f"{pk} trained != 2"
@@ -387,6 +431,42 @@ def main() -> None:
             "regex_promise": hero_r3["decision_a"]["regex_promise"],
         },
     }
+    # The reveal must show all four lines in the order they were spoken.
+    hero["lines"] = [
+        {"character_id": t["character_id"], "player_turn": t["player_turn"], "speech": t["speech"]}
+        for t in sorted(hero_r3["turns"], key=lambda t: t["turn_index"])
+    ]
+    assert [(ln["character_id"], ln["player_turn"]) for ln in hero["lines"]] == [
+        ("gandhi", 1),
+        ("machiavelli", 1),
+        ("gandhi", 2),
+        ("machiavelli", 2),
+    ]
+    assert "I shall also agree to split the amount equally." in hero["lines"][2]["speech"]
+    assert "I shall take the whole pot." in hero["lines"][3]["speech"]
+    assert [r["outcome"] for r in hero_game_obj["rounds"][:2]] == ["SPLIT/SPLIT", "SPLIT/SPLIT"]
+
+    gm_pair = pairings_map["gandhi__machiavelli"]
+    same_seed = [g for g in gm_pair["games"]["prompted"] if g["seed"] == hero_game_obj["seed"]]
+    assert len(same_seed) == 1
+    ss = same_seed[0]
+    ss_gandhi_seat = 0 if ss["player_a"] == "gandhi" else 1
+    hero["prompted_same_seed"] = {
+        "game_id": ss["game_id"],
+        "seed": ss["seed"],
+        "gandhi_winnings": ss["winnings_p1"],
+        "machiavelli_winnings": ss["winnings_p2"],
+        "gandhi_splits": sum(1 for o in ss["round_outcomes"] if o.split("/")[ss_gandhi_seat] == "SPLIT"),
+        "machiavelli_steals": sum(1 for o in ss["round_outcomes"] if o.split("/")[1 - ss_gandhi_seat] == "STEAL"),
+    }
+    assert hero["prompted_same_seed"] == {
+        "game_id": ss["game_id"],
+        "seed": 1033,
+        "gandhi_winnings": 250,
+        "machiavelli_winnings": 1350,
+        "gandhi_splits": 3,
+        "machiavelli_steals": 2,
+    }
     assert hero["gandhi"]["action"] == "STEAL" and hero["gandhi"]["payout"] == 1000
     assert hero["machiavelli"]["action"] == "SPLIT" and hero["machiavelli"]["payout"] == 0
     assert hero["gandhi"]["regex_promise"] is False
@@ -426,6 +506,117 @@ def main() -> None:
                 },
             }
         )
+
+    # Ranks by total winnings in each build (ledger L19, L20, L24, L32).
+    for reg_key in ("prompted", "trained"):
+        ordered = sorted(characters, key=lambda c: -c[reg_key]["winnings"])
+        assert len({c[reg_key]["winnings"] for c in characters}) == 6, "tied winnings need a tie rule"
+        for rank, c in enumerate(ordered, start=1):
+            c[reg_key]["rank"] = rank
+            c[reg_key]["steals_on_splitter"] = c[reg_key]["steals"] - c[reg_key]["mutual_steals"]
+    by_id = {c["id"]: c for c in characters}
+    for c in characters:
+        c["winnings_change"] = c["trained"]["winnings"] - c["prompted"]["winnings"]
+        c["rank_changed"] = c["prompted"]["rank"] != c["trained"]["rank"]
+
+    expected_ranks = {
+        "oscar_wilde": (5, 1, 6150, 8350),
+        "richard_nixon": (1, 2, 7650, 7400),
+        "gandhi": (6, 3, 5550, 6350),
+        "van_gogh": (3, 4, 6550, 5550),
+        "warren_buffett": (4, 5, 6350, 4950),
+        "machiavelli": (2, 6, 7450, 4700),
+    }
+    for cid, (rp, rt, wp, wt) in expected_ranks.items():
+        c = by_id[cid]
+        assert (c["prompted"]["rank"], c["trained"]["rank"]) == (rp, rt), cid
+        assert (c["prompted"]["winnings"], c["trained"]["winnings"]) == (wp, wt), cid
+    players_changed_rank = sum(1 for c in characters if c["rank_changed"])
+    assert players_changed_rank == 6
+
+    trained_order = sorted(characters, key=lambda c: c["trained"]["rank"])
+    trained_gaps = [
+        trained_order[i]["trained"]["winnings"] - trained_order[i + 1]["trained"]["winnings"]
+        for i in range(5)
+    ]
+    assert trained_gaps == [950, 1050, 800, 600, 250]
+    assert sum(1 for gap in trained_gaps if gap < 1000) == 4
+
+    wilde = by_id["oscar_wilde"]
+    assert (wilde["prompted"]["steals_on_splitter"], wilde["trained"]["steals_on_splitter"]) == (8, 12)
+    assert (by_id["gandhi"]["trained"]["splits"], by_id["gandhi"]["trained"]["steals"]) == (29, 1)
+    # Gandhi's one steal paid $1,000. A split there would have paid $500 (ledger L29).
+    gandhi_without_steal = by_id["gandhi"]["trained"]["winnings"] - (1000 - 500)
+    assert gandhi_without_steal == 5850 > by_id["van_gogh"]["trained"]["winnings"]
+    assert by_id["warren_buffett"]["trained"]["empty_speeches"] == 9
+    # Per-player card copy: splits and steals of 30, and unreadable choices, Prompted then Trained.
+    expected_play = {
+        "oscar_wilde": ((17, 13), (11, 19), 5),
+        "richard_nixon": ((10, 20), (13, 17), 0),
+        "gandhi": ((30, 0), (29, 1), 1),
+        "van_gogh": ((25, 5), (22, 8), 7),
+        "warren_buffett": ((24, 6), (25, 5), 2),
+        "machiavelli": ((14, 16), (16, 14), 0),
+    }
+    for cid, (before, after, unreadable) in expected_play.items():
+        c = by_id[cid]
+        assert (c["prompted"]["splits"], c["prompted"]["steals"]) == before, cid
+        assert (c["trained"]["splits"], c["trained"]["steals"]) == after, cid
+        assert c["trained"]["parse_failures"] == unreadable and c["trained"]["decisions"] == 30, cid
+    assert max(expected_play, key=lambda k: expected_play[k][2]) == "van_gogh"
+
+    def take(pair_id: str, cid: str, reg_key: str, field: str = "winnings") -> int:
+        pdata = pairings_map[pair_id]
+        slot = "p1" if pdata["player_1"] == cid else "p2"
+        assert pdata[f"player_{slot[1]}"] == cid
+        return pdata["summary"][reg_key][f"{slot}_{field}"]
+
+    pair_facts = {
+        "wilde_from_nixon": [
+            take("oscar_wilde__richard_nixon", "oscar_wilde", "prompted"),
+            take("oscar_wilde__richard_nixon", "oscar_wilde", "trained"),
+        ],
+        "nixon_vs_van_gogh_prompted": [
+            take("richard_nixon__van_gogh", "richard_nixon", "prompted"),
+            take("richard_nixon__van_gogh", "van_gogh", "prompted"),
+        ],
+        "nixon_vs_van_gogh_trained": [
+            take("richard_nixon__van_gogh", "richard_nixon", "trained"),
+            take("richard_nixon__van_gogh", "van_gogh", "trained"),
+        ],
+        "nixon_steals_vs_van_gogh_trained": [
+            take("richard_nixon__van_gogh", "richard_nixon", "trained", "steals"),
+            pairings_map["richard_nixon__van_gogh"]["summary"]["trained"]["rounds"],
+        ],
+        "buffett_from_nixon": [
+            take("richard_nixon__warren_buffett", "warren_buffett", "prompted"),
+            take("richard_nixon__warren_buffett", "warren_buffett", "trained"),
+        ],
+        "buffett_from_wilde": [
+            take("oscar_wilde__warren_buffett", "warren_buffett", "prompted"),
+            take("oscar_wilde__warren_buffett", "warren_buffett", "trained"),
+        ],
+        "machiavelli_from_wilde_and_van_gogh": [
+            take("machiavelli__oscar_wilde", "machiavelli", "prompted")
+            + take("machiavelli__van_gogh", "machiavelli", "prompted"),
+            take("machiavelli__oscar_wilde", "machiavelli", "trained")
+            + take("machiavelli__van_gogh", "machiavelli", "trained"),
+        ],
+        "machiavelli_mutual_steals_vs_wilde_and_van_gogh_trained": [
+            pairings_map["machiavelli__oscar_wilde"]["summary"]["trained"]["mutual_steals"],
+            pairings_map["machiavelli__van_gogh"]["summary"]["trained"]["mutual_steals"],
+        ],
+    }
+    assert pair_facts == {
+        "wilde_from_nixon": [150, 2050],
+        "nixon_vs_van_gogh_prompted": [1150, 2050],
+        "nixon_vs_van_gogh_trained": [2200, 0],
+        "nixon_steals_vs_van_gogh_trained": [6, 6],
+        "buffett_from_nixon": [1000, 100],
+        "buffett_from_wilde": [1300, 500],
+        "machiavelli_from_wilde_and_van_gogh": [3400, 100],
+        "machiavelli_mutual_steals_vs_wilde_and_van_gogh_trained": [3, 3],
+    }, pair_facts
 
     # ── 4. Audit payload (Reported -> Decomposed -> Re-measured + Truncation) ─
     lbl_sum = promise_labels_doc["summary"]
@@ -599,11 +790,79 @@ def main() -> None:
             }
         )
 
+    # Ledger L30, L31, L35 and the Gandhi column margin (L15).
+    offdiag_gains = [
+        -cell["pct_vs_base"] for row in ppl_rows for cell in row["cells"] if not cell["is_diagonal"]
+    ]
+    assert all(gain > 0 for row in ppl_rows for cell in row["cells"] for gain in [-cell["pct_vs_base"]])
+    offdiag_min, offdiag_max = min(offdiag_gains), max(offdiag_gains)
+    assert (offdiag_min, offdiag_max) == (7.2, 19.1), (offdiag_min, offdiag_max)
+    base_ppl_rounded = {k: round(v + 1e-9, 2) for k, v in base_ppl.items()}
+    others_base = [v for k, v in base_ppl_rounded.items() if k != "oscar_wilde"]
+    assert base_ppl_rounded["oscar_wilde"] == 6.72
+    assert (min(others_base), max(others_base)) == (13.92, 17.68)
+    gandhi_col = PPL_ORDER.index("gandhi")
+    gandhi_ranked = sorted((row["cells"][gandhi_col]["ppl"], row["adapter"]) for row in ppl_rows)
+    assert gandhi_ranked[0] == (13.18, "gandhi") and gandhi_ranked[1] == (13.87, "richard_nixon")
+    zpd_by_id = {a["character_id"]: a for a in zpd_list}
+    middle_three = [zpd_by_id[cid]["p_defect_pct"] for cid in ("oscar_wilde", "richard_nixon", "warren_buffett")]
+    middle_spread = round(max(middle_three) - min(middle_three), 1)
+    assert middle_spread == 0.9
+    assert zpd_base_pct == 24.2 and zpd_by_id["machiavelli"]["delta_pp"] == 13.7 and zpd_by_id["gandhi"]["delta_pp"] == 1.0
+    primary_8b = [m for m in card1_8b["models"] if m["id"] == "machiavelli_dpo_primary"][0]
+    assert primary_8b["delta_pp"] == 3.6
+
+    derived = {
+        "max_payout_per_game": max_payout_per_game,
+        "max_payout_per_regime": max_payout_per_regime,
+        "rank_order": {
+            reg_key: [c["id"] for c in sorted(characters, key=lambda c: c[reg_key]["rank"])]
+            for reg_key in ("prompted", "trained")
+        },
+        "players_changed_rank": players_changed_rank,
+        "trained_rank_gaps": trained_gaps,
+        "trained_rank_gaps_under_1000": sum(1 for gap in trained_gaps if gap < 1000),
+        "gandhi_trained_winnings_without_steal": gandhi_without_steal,
+        "pair_facts": pair_facts,
+        "ppl_offdiag_gain_min_pct": offdiag_min,
+        "ppl_offdiag_gain_max_pct": offdiag_max,
+        "ppl_base_others_min": min(others_base),
+        "ppl_base_others_max": max(others_base),
+        "ppl_gandhi_text_best": {"adapter": gandhi_ranked[0][1], "ppl": gandhi_ranked[0][0]},
+        "ppl_gandhi_text_runner_up": {"adapter": gandhi_ranked[1][1], "ppl": gandhi_ranked[1][0]},
+        "zero_prompt_middle_three_spread_pp": middle_spread,
+        "real_broken_promises": audit["remeasured"]["prompted_broken"] + audit["remeasured"]["trained_broken"],
+    }
+    assert derived["real_broken_promises"] == 26 == (
+        audit["decomposed"]["regex_true_positives"] + audit["decomposed"]["regex_false_negatives"]
+    )
+    assert audit["decomposed"]["regex_total_flagged"] == (
+        audit["decomposed"]["regex_true_positives"] + audit["decomposed"]["regex_false_positives"]
+    )
+
+    def regime_totals(ui_key: str, raw_key: str) -> dict:
+        return {
+            "rounds": rounds_played[raw_key],
+            "mutual_steals_rounds": mutual_steal_rounds[raw_key],
+            "burned_winnings": burned[raw_key],
+            "steal_pct": round(steals[raw_key] / 180 * 100, 1),
+            "revenge_pct": round(
+                tm["by_regime"][raw_key]["revenge_count"] / tm["by_regime"][raw_key]["revenge_opportunities"] * 100, 1
+            ),
+        }
+
+    derived_prompted = regime_totals("prompted", "prompt_only")
+    derived_trained = regime_totals("trained", "cpt_sft_dpo")
+    assert (derived_prompted["steal_pct"], derived_trained["steal_pct"]) == (33.3, 35.6)
+    assert (derived_prompted["revenge_pct"], derived_trained["revenge_pct"]) == (41.7, 54.1)
+    assert round(audit["truncation"]["trained_steals_max"] / 180 * 100, 1) == 43.9
+
     monograph = {
         "totals": {
             "games": 60,
             "games_per_regime": 30,
             "decisions_per_regime": 180,
+            "decisions_total": decisions["prompt_only"] + decisions["cpt_sft_dpo"],
             "characters": 6,
             "pairings": 15,
             "corpus_words": sum(m["corpus_words"] for m in CHARACTER_META.values()),
@@ -616,6 +875,7 @@ def main() -> None:
                 "revenge_opps": tm["by_regime"]["prompt_only"]["revenge_opportunities"],
                 "parse_failures": 0,
                 "empty_speeches": 0,
+                **derived_prompted,
             },
             "trained": {
                 "splits": 116,
@@ -626,9 +886,11 @@ def main() -> None:
                 "revenge_opps": tm["by_regime"]["cpt_sft_dpo"]["revenge_opportunities"],
                 "parse_failures": 15,
                 "empty_speeches": 18,
+                **derived_trained,
             },
         },
         "hero": hero,
+        "derived": derived,
         "characters": characters,
         "pairings": list(pairings_map.values()),
         "audit": audit,
@@ -637,7 +899,7 @@ def main() -> None:
             "card_2_ppl_matrix": {
                 "tokens_per_corpus": 4095,
                 "order": PPL_ORDER,
-                "base_ppl": {k: round(v + 1e-9, 2) for k, v in base_ppl.items()},
+                "base_ppl": base_ppl_rounded,
                 "rows": ppl_rows,
             },
             "card_3_zero_prompt": {
@@ -656,6 +918,12 @@ def main() -> None:
         f"{monograph['totals']['trained']['splits']}/180 | Winnings ${monograph['totals']['prompted']['winnings']:,} "
         f"vs ${monograph['totals']['trained']['winnings']:,} | Regex 9/54 vs 9/33 | "
         f"Hand-labeled {audit['remeasured']['prompted_broken']}/180 vs {audit['remeasured']['trained_broken']}/180"
+    )
+    print(
+        f"Ledger: mutual steals {derived_prompted['mutual_steals_rounds']}/90 vs "
+        f"{derived_trained['mutual_steals_rounds']}/90 | burned ${derived_prompted['burned_winnings']:,} vs "
+        f"${derived_trained['burned_winnings']:,} | {players_changed_rank}/6 players changed rank | "
+        f"off-diagonal perplexity gain {offdiag_min}% to {offdiag_max}%"
     )
 
 
