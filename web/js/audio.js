@@ -36,19 +36,6 @@ export class TheaterAudio {
 
     this.activeAudioEl = null;
     this.speechToken = 0;
-    this.cachedVoices = [];
-
-    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
-      const loadVoices = () => {
-        try {
-          this.cachedVoices = window.speechSynthesis.getVoices() || [];
-        } catch (_) {
-          this.cachedVoices = [];
-        }
-      };
-      loadVoices();
-      window.speechSynthesis.onvoiceschanged = loadVoices;
-    }
   }
 
   _initContext() {
@@ -193,11 +180,9 @@ export class TheaterAudio {
   }
 
   toggleVoice() {
-    this.voiceEnabled = !this.voiceEnabled;
-    if (!this.voiceEnabled) {
-      this.stopSpeech();
-    }
-    return this.voiceEnabled;
+    this.voiceEnabled = false;
+    this.stopSpeech();
+    return false;
   }
 
   stopSpeech() {
@@ -209,109 +194,9 @@ export class TheaterAudio {
       } catch (_) {}
       this.activeAudioEl = null;
     }
-    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
-      try {
-        window.speechSynthesis.cancel();
-      } catch (_) {}
-    }
   }
 
-  _pickVoice(profile) {
-    if (!this.cachedVoices.length) {
-      try {
-        this.cachedVoices = window.speechSynthesis.getVoices() || [];
-      } catch (_) {
-        this.cachedVoices = [];
-      }
-    }
-    if (!this.cachedVoices.length) return null;
-
-    const exact = this.cachedVoices.find(
-      (v) => v.lang && v.lang.toLowerCase().startsWith(profile.preferredLang.toLowerCase())
-    );
-    if (exact) return exact;
-
-    const english = this.cachedVoices.find((v) => v.lang && v.lang.toLowerCase().startsWith('en'));
-    return english || this.cachedVoices[0] || null;
-  }
-
-  /**
-   * Speaks a dialogue or thought beat when Voice is enabled.
-   * Prefers pre-recorded `audioUrl` if provided; falls back to Web Speech API.
-   * Calls `onEnd()` when playback completes (only if still the active token).
-   */
-  speakBeat({ text, characterId, audioUrl = null, isThought = false, onEnd = null }) {
-    this.stopSpeech();
-    if (!this.voiceEnabled || !text) return false;
-
-    const token = this.speechToken;
-
-    // 1. Pre-rendered voice clip hook (`audio_url` from highlights.json)
-    if (audioUrl) {
-      try {
-        const audio = new Audio(audioUrl);
-        audio.playbackRate = this.playbackRate;
-        audio.volume = isThought ? 0.72 : 1.0;
-        this.activeAudioEl = audio;
-        audio.onended = () => {
-          if (this.speechToken === token) {
-            this.activeAudioEl = null;
-            if (onEnd) onEnd();
-          }
-        };
-        audio.onerror = () => {
-          if (this.speechToken === token) {
-            this.activeAudioEl = null;
-            this._speakSynth({ text, characterId, isThought, token, onEnd });
-          }
-        };
-        audio.play().catch(() => {
-          if (this.speechToken === token) {
-            this.activeAudioEl = null;
-            this._speakSynth({ text, characterId, isThought, token, onEnd });
-          }
-        });
-        return true;
-      } catch (_) {
-        // Fall through to Web Speech API
-      }
-    }
-
-    // 2. Web Speech API preview fallback
-    return this._speakSynth({ text, characterId, isThought, token, onEnd });
-  }
-
-  _speakSynth({ text, characterId, isThought, token, onEnd }) {
-    if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
-      return false;
-    }
-
-    try {
-      const utter = new SpeechSynthesisUtterance(text);
-      const profile = VOICE_PROFILES[characterId] || {
-        pitch: 1.0,
-        rate: 0.96,
-        preferredLang: 'en-US',
-      };
-
-      const voice = this._pickVoice(profile);
-      if (voice) utter.voice = voice;
-
-      utter.pitch = isThought ? Math.max(0.65, profile.pitch - 0.06) : profile.pitch;
-      utter.rate = Math.min(1.8, profile.rate * this.playbackRate * (isThought ? 1.05 : 1.0));
-      utter.volume = isThought ? 0.65 : 0.95;
-
-      utter.onend = () => {
-        if (this.speechToken === token && onEnd) onEnd();
-      };
-      utter.onerror = () => {
-        if (this.speechToken === token && onEnd) onEnd();
-      };
-
-      window.speechSynthesis.speak(utter);
-      return true;
-    } catch (_) {
-      return false;
-    }
+  speakBeat() {
+    return false;
   }
 }
