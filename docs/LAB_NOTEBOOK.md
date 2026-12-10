@@ -266,3 +266,12 @@ Ran `sim/round_robin_14b.py` (single-load Multi-LoRA `Qwen/Qwen3-14B` 4-bit) acr
    - **The Prisoner's Dilemma trap for Machiavelli:** Machiavelli beat Nixon (`$1,150 vs $50`) and Buffett (`$2,050 vs $1,150`), but collided in 6 mutual `STEAL/STEAL` `$0/$0` rounds against trained Wilde and Van Gogh — demonstrating why maximal aggression backfires against retaliatory peers.
 4. **Honest operational catch (`15/180` = `8.3%` long-thought truncations in `14B Fair DPO`):** All 15 parse failures in `cpt_sft_dpo` (vs. `0/180` in `prompt_only`) hit the exact `completion_tokens=640` ceiling inside `<thought>` (primarily Van Gogh `7` and Wilde `5` writing rich multi-paragraph reflections) and safely fell back to `SPLIT` (never inflating STEAL rates; Machiavelli and Nixon had `0.0%` parse failures in both regimes). Fix for Sprint 4: add explicit 2–3 sentence `<thought>` budget in `sim/prompts.py` or raise `max_new_tokens` to `900` on decisions.
 5. **Supabase Export Ready:** Generated idempotent SQL seed (`results/sprint3_tournament_14b/supabase_seed.sql`, `3.4 MB`, `1` experiment / `60` games / `180` rounds / `720` turns / `360` decisions) via `sim/export_supabase.py`.
+
+
+---
+
+## Addendum (2026-12-10): Sprint 3 Audit Corrections & Live Web Launch
+
+- **Broken-promise eval correction (`ADR-010`):** Entry 007 above reported the original regex output (`+10.6 pp`, `16.7% -> 27.3%`). Hand-labeling all 124 STEAL rounds (`web/data/promise_labels.json`) proved that jump came from denominator shrinkage (`54 -> 33`) plus `13/18` false positives and `21/26` missed promises. Corrected rate against a fixed 180-decision denominator: **`11/180 (6.1%)` Prompted vs. `15/180 (8.3%)` Trained (`+2.2 pp`)**.
+- **Gandhi steal denominator:** Gandhi's lone steal was **1 of 30 Trained decisions** (and 1 of 60 decisions across both Prompted and Trained combined).
+- **Live site & full briefs:** See `AGENTS.md`, `docs/DECISIONS.md` (`ADR-010`–`ADR-012`), `docs/PROJECT_BRIEF_NEON.md`, and `docs/PROJECT_BRIEF_OPUS.md`.

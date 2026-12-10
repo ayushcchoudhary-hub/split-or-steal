@@ -218,3 +218,60 @@ Sprint 2A Experiments A & B (`results/sprint2a_unprompted_arena/`, `results/spri
 
 
 
+
+
+---
+
+## ADR-010: Hand-Audit All 124 STEAL Rounds & Replace Regex Broken-Promise Headline (`+10.6 pp -> +2.2 pp`)
+
+- **Date:** 2026-12-09
+- **Status:** Accepted
+
+### Context
+Reviewing Sprint 3's headline (`+10.6 pp` jump in broken promises from `16.7%` Prompted to `27.3%` Trained) against raw transcripts revealed an eval-drift bug in `sim/parser.py`:
+- Both builds had the exact same numerator (`9` flagged broken promises each). The reported rate jumped only because the detected-promise denominator shrank from `54` (Prompted) to `33` (Trained) as fine-tuned voices used richer phrasing (e.g., Gandhi's *"I shall also agree to split the amount equally"*) plus `18/360` truncated empty speeches.
+- Furthermore, `13 of 18` regex flags were false positives (negations like *"If you believe I will split, you are gravely mistaken"*, taunts, and Turn-1 offers explicitly retracted in Turn 2).
+
+### Decision
+1. **Hand-label all 124 STEAL player-rounds** (`60` Prompted, `64` Trained) verbatim across both negotiation turns under a documented rubric in `web/data/promise_labels.json`.
+2. **Use a fixed 180-decision denominator** that phrasing drift cannot shrink: `11/180 (6.1%)` Prompted vs `15/180 (8.3%)` Trained (`+2.2 pp`, directional only).
+3. **Never ship the `+10.6 pp` number as a true deception increase;** instead, frame it as an explicit eval-drift lesson (*"Fine-tuning broke my own detector"*).
+
+### Consequences & Interview Framing
+- Turns a potential methodological embarrassment into one of the strongest senior ML/eval lessons in the project: when a treatment shifts model style, legacy keyword/rule graders can drift asymmetrically.
+
+---
+
+## ADR-011: 6-Chapter Shadowbox + Graphic Novel Web Architecture & Custom Domain (`splitorsteal.ayushcchoudhary.com`)
+
+- **Date:** 2026-12-10
+- **Status:** Accepted
+
+### Context
+The early prototype split the project across disconnected HTML pages (a 3D fallback canvas with no thesis, an auto-advancing trailer, and internal agent-dump notes). After iterating through a 7-chapter editorial ledger control (`64348d2`) and testing four distinct visual prototypes (`Parlor Flip Deck`, `Graphic Novel & Forensic Script`, `2.5D Shadowbox Diorama`, `Call It Forecast Ledger`), Ayush locked the hybrid **Shadowbox Proscenium + Graphic Novel Broadsheet** design.
+
+### Decision
+1. **Unify into one 6-chapter static monograph (`web/`) deployed at `https://splitorsteal.ayushcchoudhary.com`:**
+   - Open on all six cut-paper figures together in an interactive pointer-pan Shadowbox hero (`All` trust ladder + 6 radial tungsten character spotlights).
+   - Introduce `01 Players` (with unambiguous Split vs Steal stacked bars comparing Prompted vs Trained and corpus word counts as separate pills) *before* `02 Game` (2x2 interactive Payoff Grid).
+   - Preserve full technical rigor in `03 Builds` (Two-Path SVG, 2x2 Hardware/Base/LoRA/Steps spec, concrete Preferred-vs-Rejected DPO pair) and `04 Checks` (8B synthetic-vs-primary DPO, 6x6 perplexity matrix with column-reading & off-diagonal guide, 20 zero-prompt dilemmas with verbatim dilemma card).
+   - Anchor `05 Results` on the **character-level equilibrium story** (*Machiavelli stole less, yet finished last*) with the `ligne-claire.jpg` Round 3 cross-section reveal, 3-Step Bridge + bespoke Wilde–Nixon & Machiavelli–Wall plates, Slope Leaderboard + 1-pot fragility toggle, and all 60 lazy-loaded Replay games (`#game=<id>`).
+   - Condense the regex measurement audit into a compact **Bonus Eval Note + expandable audit appendix** inside `06 Limits` so narrative readers stay focused while ML interviewers can inspect every error.
+2. **Enforce strict security & self-hosting (`vercel.json`):** Zero third-party requests, self-hosted Latin `.woff2` fonts, `script-src 'self'`, `font-src 'self'`, and runtime `data-n` invariant checks against `web/data/monograph.json`.
+
+---
+
+## ADR-012: Sprint 4 High-Power Confirmation, Truncation/Empty-Speech Fix & Probe Controls
+
+- **Date:** 2026-12-10
+- **Status:** In Progress
+
+### Context
+Sprint 3 established compelling directional dynamics (`60` games, `2` games/pair/regime), but left four known statistical/engineering gaps: (1) `4 of 5` trained rank gaps were `< $1,000`, (2) `15/180` trained decisions hit the 640-token cap and defaulted to `SPLIT` while `18/360` turns (mostly Buffett/Nixon) emitted empty speeches, (3) Checks 2 & 3 had measured Sprint 2B's first 14B set rather than the persisted Sprint 3 adapters, and (4) both seats changed simultaneously in Trained games while corpora ranged 6.7x (`1.47M` Gandhi vs `218K` Buffett).
+
+### Decision
+Launch Sprint 4 (`training/sprint4_pipeline.py`, `sim/sprint4_runner.py`, `data/build_gandhi_218k.py`) within remaining Colab GPU credits to:
+1. Diagnose and fix both the decision token ceiling and Buffett/Nixon empty-speech bug symmetrically across Prompted and Trained, logging `finish_reason` per turn.
+2. Re-run Checks 2 & 3 on the exact persisted adapters that play.
+3. Run higher-power confirmation games (`5+` games/pair/regime) + fixed-opponent causal isolation (`Trained vs Prompted`).
+4. Train `gandhi_218k` (matching Buffett's `217,913` words) alongside a same-corpus seed control on perplexity and zero-prompt probes to separate corpus size from retrain variance.

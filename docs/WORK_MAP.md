@@ -43,22 +43,22 @@ flowchart LR
 
 | Path | Purpose | Current State |
 | :--- | :--- | :--- |
-| `README.md` | High-level project pitch, game rules, and structure overview | Active |
+| `AGENTS.md` / `CLAUDE.md` | Agent onboarding, ground truth invariants, CSP/hygiene rules, Sprint 3/4 status | Active (2026-12-10) |
+| `README.md` | High-level project pitch, live site link, findings, and local preview instructions | Updated (2026-12-10) |
 | `PLAN.md` | Master roadmap, GPU budget targets, milestones, and open decisions | Active |
 | `CAST_BRAINSTORM_PROMPT.md` | Unbiased prompt used to evaluate and select the final persona roster | Ready for use |
-| `docs/DECISIONS.md` | Architecture & Experiment Decision Log (ADRs with tradeoffs & interview context) | Active (`ADR-001`–`ADR-009`) |
-| `docs/WORK_MAP.md` | This file — system architecture, repo map, evolution timeline, and CU ledger | Active |
+| `docs/DECISIONS.md` | Architecture & Experiment Decision Log (ADRs with tradeoffs & interview context) | Active (`ADR-001`–`ADR-012`) |
+| `docs/WORK_MAP.md` | This file — system architecture, repo map, evolution timeline, and CU ledger | Updated (2026-12-10) |
 | `docs/LAB_NOTEBOOK.md` | Chronological engineering & experiment log (benchmarks, findings, pivots) | Active (`Entry 001`–`007`) |
+| `docs/PROJECT_BRIEF_NEON.md` | Complete interview & NotebookLM-ready narrative + technical breakdown (Neon) | Active (2026-12-10) |
 | `docs/CAST_RESEARCH.md` | 3-model (Claude/Gemini/GPT) cast brainstorm synthesis, corpus & rights audit | Active |
 | `docs/EXECUTION_PLAN.md` | 5-layer decoupled architecture, model selection & Sprint 1 vertical-slice plan | Sprint 1 Complete |
-| `docs/sprint1_explainer.html` | Living ledger-style visual explainer with 6-cast Replay Theater (light/dark toggle) | Updated (Sprint 3) |
 | `characters/` | Plug-and-play character configs (6 personas) with verified PD / research URLs & `rights_tier` | Active (6 personas) |
-| `data/` | Primary-source fetcher (PG, IA, HTML letters), CPT/SFT/Fair DPO builder, 11/11 unit tests | Verified (4.45M words ingested) |
-| `training/` | Silicon benchmark, `CPT -> SFT -> Fair DPO` LoRA trainer, 4-stage proof suite, crash-proof `sprint3_pipeline.py`, 13/13 tests | Verified (`6 × 123 MB` 14B adapters saved locally) |
-| `sim/` | 3-Round Split or Steal engine, hidden-thought parser, Multi-LoRA `round_robin_14b.py`, JSONL+SQLite+Supabase exporter, 15/15 tests | Verified (60-game 6-cast round-robin complete) |
-| `audio/` | Open-source GPU TTS highlight rendering pipeline | Scaffolded (Sprint 4) |
-| `web/` | Three.js / React Three Fiber 3D apartment replay theater & analytics dashboard | Scaffolded (Sprint 4) |
-| `results/` | Committed JSON/CSV experiment summaries, verification reports, 60-game round-robin metrics & transcripts | Active (`Sprint 1`–`3` populated) |
+| `data/` | Primary-source fetcher (PG, IA, HTML letters), CPT/SFT/Fair DPO builder, `build_gandhi_218k.py` | Verified (4.45M words ingested) |
+| `training/` | Silicon benchmark, `CPT -> SFT -> Fair DPO` LoRA trainer, 4-stage proof suite, `sprint3_pipeline.py`, active `sprint4_pipeline.py` | Sprint 3 Complete; Sprint 4 Active |
+| `sim/` | 3-Round Split or Steal engine, hidden-thought parser, Multi-LoRA `round_robin_14b.py`, active `sprint4_runner.py` | Sprint 3 Complete (60 games); Sprint 4 Active |
+| `web/` | Self-hosted 6-chapter Shadowbox + Graphic Novel interactive monograph + 60 lazy replays + 124 hand-labeled steals (`web/data/promise_labels.json`) | **Live at https://splitorsteal.ayushcchoudhary.com** |
+| `results/` | Committed JSON/CSV experiment summaries, verification reports, 60-game Sprint 3 metrics, active `sprint4_14b/` | Active (`Sprint 1`–`4`) |
 
 ---
 
@@ -76,7 +76,10 @@ flowchart LR
 | 2026-11-26 | Sprint 1 | Iteration 2 calibration & 14-game live tournament (`ccc552a`, `42df35b`) | Applied `ADR-006` fixes (EOS preservation, `--drop-system-prompt`, gentle CPT + calibrated DPO). Achieved **`+16.44 pp` zero-prompt `P(Defect)` spread** (`60.1%` vs `43.7%`) and ran 14 live 3-round games across 4 regimes (`prompt_only`, `cpt_sft`, `cpt_sft_dpo`, `turns4`). Total spend: **`9.24 CUs`**. |
 | 2026-11-26 | Sprint 2A | Anonymous Unprompted Arena Control & 100% Primary-Source Fair DPO (`3f108be`..`a3a411b`, `ADR-008`) | Fixed XML `<decision>` n-gram blocking bug (`78% -> 0–2.8%` parse errors) and 4-turn echo contagion (`6/6` Gandhi SPLIT). Proved weights-only unprompted `machiavelli_dpo` steals `6/6` (`100%`) vs `machiavelli_sft` `2/6` (`33%` R3-only). Proved **100% Primary-Source Fair DPO** (`2.0` epochs) achieves best unseen book PPL (`15.42` / `14.54`) + `+3.63 pp` organic shift without synthetic prose drift. Spend: **`7.22 CUs`**. |
 | 2026-11-26–27 | Sprint 2B | 6-Character Corpus (`4.45M` words) + `Qwen/Qwen3-14B` Breakthrough (`16fc1f6`, `988c57b`, `ADR-009`) | Onboarded **Oscar Wilde, Vincent van Gogh, Richard Nixon, Warren Buffett** (`4.45M` words total). Proved `Qwen3-14B` + 100% Fair DPO delivers **`+13.73 pp` (`d = +0.590`)** organic shift (4.5× stronger than `8B`), **6/6 perfect diagonal unseen-book specialization**, and dramatic Machiavelli vs. Nixon `1–1` `$1,000` robberies. Spend: **`19.80 CUs`**. |
-| 2026-11-27 | Sprint 3 | 6 Persistent `Qwen3-14B` Fair DPO Adapters + 60-Game 15-Pair Round-Robin (`f871de3`..`ae9fd53`) | Enforced `ADR-009` via detached `training/sprint3_pipeline.py`: trained and streamed all **6 `123 MB` `.safetensors` adapters** to local `checkpoints/qwen14b/`, then ran all **15 pairings × 2 games × 2 regimes (`60` games, `360` decisions, `720` speeches)** in `sim/round_robin_14b.py` + exported `supabase_seed.sql`. **Oscar Wilde** went `5–0` undefeated under `14B Fair DPO` (`$8,350`, `+$2,200` over control); Fair DPO raised cast-wide **Revenge `+12.4 pp`** (`41.7% -> 54.1%`) and **Deception Gap `+10.6 pp`** (`16.7% -> 27.3%`). Spend: **`27.41 CUs`**. |
+| 2026-11-27 | Sprint 3 | 6 Persistent `Qwen3-14B` Fair DPO Adapters + 60-Game 15-Pair Round-Robin (`f871de3`..`ae9fd53`) | Enforced `ADR-009` via detached `training/sprint3_pipeline.py`: trained and streamed all **6 `123 MB` `.safetensors` adapters** to local `checkpoints/qwen14b/`, then ran all **15 pairings × 2 games × 2 regimes (`60` games, `360` decisions, `720` speeches)** in `sim/round_robin_14b.py`. Spend: **`27.41 CUs`**. |
+| 2026-12-09 | Audit & Monograph | 124-Steal Hand Audit & Invariant-Checked Web Monograph (`c1e7259`..`64348d2`, `ADR-010`) | Audited `sim/parser.py` and discovered regex denominator drift (`9/54` vs `9/33` = `+10.6 pp`, `13/18` false positives, `21/26` missed). Hand-labeled all 124 STEAL rounds (`web/data/promise_labels.json`) → `+2.2 pp` (`11/180` vs `15/180`). Built `web/scripts/build_monograph_data.py` + 7-chapter editorial ledger + 6 WSJ hedcut portraits. |
+| 2026-12-10 | Redesign & Launch | 6-Chapter Shadowbox + Graphic Novel Site Live at `splitorsteal.ayushcchoudhary.com` (`7b4aabf`..`f4cba88`, `ADR-011`) | Explored 4 visual prototypes (`experiments/visual-directions`), built & merged the **Shadowbox Proscenium + Graphic Novel** hybrid (`All` trust ladder + 6 tungsten spotlights, Split/Steal bars, `ligne-claire.jpg` cross-section reveal, Wilde–Nixon & Machiavelli–Wall plates, Hardware/LoRA/DPO recipe, Check 2/3 reading guides, compact Eval Note inside Ch 06). Attached `splitorsteal.ayushcchoudhary.com` + OG/Twitter cards. |
+| 2026-12-10 | Sprint 4 (Active) | High-Power Confirmation, Truncation/Empty-Speech Fix & Equal-Corpus Probes (`ADR-012`) | In progress locally (`training/sprint4_pipeline.py`, `sim/sprint4_runner.py`, `data/build_gandhi_218k.py`, `results/sprint4_14b/`). |
 
 ---
 
