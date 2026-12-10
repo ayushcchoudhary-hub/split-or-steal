@@ -94,11 +94,12 @@ export function mountSwitcher(activeKey) {
   const host = document.getElementById('proto-switcher');
   if (!host) return;
   const links = [
-    { key: 'hub', href: './index.html', label: 'All 4 Directions' },
-    { key: 'parlor', href: './parlor-deck.html', label: 'A · Parlor Flip Deck' },
+    { key: 'hub', href: './index.html', label: 'All Prototypes' },
+    { key: 'hybrid', href: './graphic-proscenium.html', label: '★ Hybrid · Shadowbox + Graphic Novel' },
+    { key: 'parlor', href: './parlor-deck.html', label: 'A · Parlor Deck' },
     { key: 'comic', href: './graphic-novel.html', label: 'B · Graphic Novel' },
-    { key: 'shadowbox', href: './shadowbox-diorama.html', label: 'C · 2.5D Shadowbox' },
-    { key: 'callit', href: './call-it-ledger.html', label: 'D · Call It Ledger' },
+    { key: 'shadowbox', href: './shadowbox-diorama.html', label: 'C · Shadowbox' },
+    { key: 'callit', href: './call-it-ledger.html', label: 'D · Call It' },
     { key: 'control', href: '../index.html', label: 'Control (Main) ↗' },
   ];
   host.innerHTML = `

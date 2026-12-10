@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hybrid Prototype · Shadowbox + Graphic Novel — Split or Steal</title>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="./graphic-proscenium.css">
+</head>
+<body>
+<div id="proto-switcher"></div>
+
+<main class="wrap">
+  <header class="masthead">
+    <div class="mast-meta">
+      <span>Hybrid · Shadowbox Proscenium + Graphic Novel Script</span>
+      <span>Same 14B Model · Prompted vs. Trained on 4.45M Words</span>
+    </div>
+    <h1>Prompt an AI to act like someone, or train it on their writing? <em>Six figures around one table.</em></h1>
+    <div class="mast-sub">
+      <p>Six famous figures play Split or Steal across rising stakes ($100, $500, $1,000). Overall sharing barely moved. Every single player changed rank.</p>
+      <div class="proof-pills">
+        <span><b>60</b> games</span>
+        <span><b>360</b> decisions</span>
+        <span><b>124</b> steals by hand</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- FRAMED CUT-PAPER SHADOWBOX (ALL 6 TOGETHER) -->
+  <section class="shadowbox-frame" id="shadowbox-frame" aria-label="Shadowbox diorama of all six players in trust order">
+    <div class="stage-bg">
+      <img id="stage-img" src="./img/shadowbox-stage.jpg" alt="Cut-paper museum shadowbox of Gandhi, Van Gogh, Buffett, Wilde, Nixon, and Machiavelli standing behind three stacks of brass coins">
+      <div class="stage-scrim"></div>
+      <div class="stage-hud">
+        <div class="dock-pills" id="dock-pills"></div>
+        <div class="spot-card" id="spot-card"></div>
+      </div>
+    </div>
+  </section>
+  <div class="stage-caption">
+    <span>Left to right: pre-game trust spectrum (#1 Gandhi → #6 Machiavelli). Tap any player to inspect.</span>
+    <span>Interactive cut-paper proscenium · move cursor to pan</span>
+  </div>
+
+  <!-- 01: DRAMATIS PERSONAE + FOUR REAL OUTCOMES -->
+  <div class="act-head">
+    <h2>01 · Dramatis Personae &amp; How Split or Steal Pays</h2>
+    <span class="act-tag">Cast + Rules Together</span>
+  </div>
+  <section class="cast-strip" id="cast-strip"></section>
+  <section class="rules-4" aria-label="Four outcomes of Split or Steal">
+    <div class="rpanel">
+      <span class="pill co">SPLIT / SPLIT · $500 EACH</span>
+      <b>Gandhi &amp; Van Gogh</b>
+      <p>Both choose Split and divide the $1,000 Round 3 pot evenly.</p>
+    </div>
+    <div class="rpanel">
+      <span class="pill st">SPLIT / STEAL · $0 / $1,000</span>
+      <b>Wilde sweeps Nixon</b>
+      <p>One holds trust while the other takes the entire $1,000 pot.</p>
+    </div>
+    <div class="rpanel">
+      <span class="pill st">STEAL / SPLIT · $1,000 / $0</span>
+      <b>Nixon shuts out Van Gogh</b>
+      <p>In Trained games, Nixon took $2,200 to Van Gogh’s $0 across 6 rounds.</p>
+    </div>
+    <div class="rpanel">
+      <span class="pill och">STEAL / STEAL · $0 EACH</span>
+      <b>Machiavelli burns $1,000</b>
+      <p>Mutual steals burned $8,300 Prompted and $10,700 Trained.</p>
+    </div>
+  </section>
+
+  <!-- 02: CROSS-SECTION PLATE -->
+  <div class="act-head">
+    <h2>02 · Cross-Section: Public Speech Above, Hidden Action Below</h2>
+    <span class="act-tag">Same Seed 1033 Swap</span>
+  </div>
+  <section class="xsec-frame">
+    <div class="xsec-bar">
+      <span class="cmeta" style="color:#FAF6EE;" id="xsec-label"></span>
+      <button type="button" class="seed-btn" id="swap-seed">Swap to Prompted (Same Seed 1033) ⇄</button>
+    </div>
+    <div class="xsec-grid">
+      <div id="left-panel"></div>
+      <div class="xsec-img">
+        <img src="./img/ligne-claire.jpg" alt="Architectural cross-section of Gandhi and Machiavelli holding hidden cards beneath a bargaining table">
+        <div class="xsec-out" id="xsec-out"></div>
+      </div>
+      <div id="right-panel"></div>
+    </div>
+  </section>
+
+  <!-- 03: RANK SPINE + BESPOKE STORYBOARD STRIPS -->
+  <div class="act-head">
+    <h2>03 · Splits Stayed Flat. Every Player Changed Rank.</h2>
+    <span class="act-tag">Prompted ↔ Trained</span>
+  </div>
+  <section class="story-split">
+    <aside class="rank-spine" id="rank-spine"></aside>
+    <div class="strips">
+      <article class="strip-card">
+        <img src="./img/wilde-nixon.jpg" alt="Oscar Wilde and Richard Nixon engraving across a round table with brass coins">
+        <div class="strip-body">
+          <span class="pill co">STRIP 01 · WILDE #5 → #1 (+$2,200)</span>
+          <h3>Wilde turns charm into 12 swept pots ($8,350)</h3>
+          <p>Against Nixon alone, Wilde swung from $150 Prompted to $2,050 Trained — winning first place without stealing more often than Prompted Nixon had.</p>
+        </div>
+      </article>
+      <article class="strip-card">
+        <img src="./img/machiavelli-wall.jpg" alt="Machiavelli facing Van Gogh and Wilde raising dark cards over smoking coins">
+        <div class="strip-body">
+          <span class="pill st">STRIP 02 · MACHIAVELLI #2 → #6 (-$2,750)</span>
+          <h3>Machiavelli steals less, yet crashes from #2 to last</h3>
+          <p>Trained Van Gogh and Wilde stopped folding. Machiavelli’s haul against those two collapsed from $3,400 to $100 across six mutual-steal collisions.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 04: RED-PEN PROOFREADER -->
+  <div class="act-head">
+    <h2>04 · "You Be the Grader" Red-Pen Proofreader</h2>
+    <span class="act-tag">+10.6 pp → +2.2 pp</span>
+  </div>
+  <section class="grader-box">
+    <div class="grader-top">
+      <p id="grader-banner" style="margin:0;font-size:14px;max-width:660px;font-weight:500;"></p>
+      <div class="gbtn-row">
+        <button type="button" class="gbtn active" data-gmode="you">1. Your Call</button>
+        <button type="button" class="gbtn" data-gmode="regex">2. Run Regex (+10.6 pp)</button>
+        <button type="button" class="gbtn hand" data-gmode="hand">3. Run Hand Audit (+2.2 pp)</button>
+      </div>
+    </div>
+    <div class="qlist" id="qlist"></div>
+  </section>
+</main>
+
+<script type="module" src="./graphic-proscenium.js"></script>
+</body>
+</html>
