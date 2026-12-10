@@ -15,8 +15,8 @@
 <div class="top"><div class="wrap">
   <a class="brand" href="#top">Split or Steal</a>
   <nav class="nav" aria-label="Chapters">
-    <a href="#game"><i>01</i>Game</a>
-    <a href="#players"><i>02</i>Players</a>
+    <a href="#players"><i>01</i>Players</a>
+    <a href="#game"><i>02</i>Game</a>
     <a href="#builds"><i>03</i>Builds</a>
     <a href="#checks"><i>04</i>Checks</a>
     <a href="#results"><i>05</i>Results</a>
@@ -39,7 +39,7 @@
 </header>
 
 <div class="story" aria-label="The story in four steps">
-  <a class="st" href="#game"><span class="lab or">The game</span><p>Two players talk, then each secretly picks <b>Split or Steal</b>. The pot grows from $100 to $500 to $1,000.</p></a>
+  <a class="st" href="#players"><span class="lab or">The setup</span><p>Six famous people play <b>Split or Steal</b>. Two talk, then secretly pick over $100, $500 and $1,000.</p></a>
   <a class="st" href="#builds"><span class="lab or">The test</span><p>One 14B model plays six people two ways. <b>Prompted</b> to act like them, or <b>trained</b> on their writing.</p></a>
   <a class="st" href="#results"><span class="lab or">The result</span><p>Split rates barely moved: 120 of 180 vs 116 of 180. <b>Every player changed rank.</b></p></a>
   <a class="st end" href="#count"><span class="lab">The lesson</span><p>Training changed behavior, but less than my first count said. Broken promises rose <b>2.2 points, not 10.6.</b></p></a>
@@ -52,10 +52,49 @@
   <div><span class="big"><span data-n="totals.corpus_words" data-f="millions">4.45</span>M</span><p>words of real writing used for training</p></div>
 </div>
 
-<!-- ───────────────────────── 01 The game ───────────────────────── -->
+<!-- ───────────────────────── 01 The players ───────────────────────── -->
+<section id="players">
+  <div class="sh"><span class="n">01</span><h2>Six people, picked from most trusting to most strategic</h2>
+    <p>I wanted players whose own writing <b>points in different directions on trust</b>. The order below is <b>my guess before any game</b>. <span class="tag dash">My reading</span></p></div>
+
+  <figure class="frame" id="f-cast">
+    <div class="fh"><span>The cast</span><span class="note">6 players, one spectrum</span></div>
+    <div class="fb">
+      <div class="spectrum" aria-hidden="true"><span>More trusting</span><i></i><span>More strategic</span></div>
+      <div class="cast" id="cast-mount"></div>
+      <div class="spectrum tail" aria-hidden="true"><span>More strategic</span></div>
+    </div>
+    <div class="ff">
+      <div><span class="lab">How to read it</span><span class="not-narrow">Left to right</span><span class="narrow">Top to bottom</span> is my guess of how much each one trusts. The games test it.</div>
+      <div><span class="lab">Data</span>Word counts are the cleaned training text for each person. Total <span data-n="totals.corpus_words" data-f="int">4,451,922</span> words.<sup><a href="#s1">1</a></sup></div>
+      <div><span class="lab">Honest note</span>Illustrated portraits. None of these people took part or endorsed this experiment.</div>
+    </div>
+  </figure>
+
+  <div class="honest" id="confound">
+    <span class="lab or">Honest note · corpus size</span>
+    <div>
+      <h3>Gandhi and Nixon have over 6 times more text than Buffett. <em>Nobody got more training time.</em></h3>
+      <p>Gandhi (1.47M words) and Nixon (1.41M) have <b>more than 6 times the text</b> of Buffett (218K). That could tilt the comparison. But every player got <b>the same step limits</b>, so a big corpus did not mean more training. It meant <b>a bigger pool of passages</b> to draw from, and that variety may still matter. Chapter 07 lists the test that would settle it.</p>
+    </div>
+    <div class="caps" role="group" aria-label="Training limits, the same for all six players">
+      <div class="cap"><b>25</b><span><b>steps at most</b> in stage 1, reading raw text</span></div>
+      <div class="cap"><b>30</b><span><b>steps at most</b> in stage 2, answering in their voice</span></div>
+      <div class="cap"><b>20</b><span><b>steps exactly</b> in stage 3, preferring their answer</span></div>
+      <p class="capnote">Same limits for all six. One step reads 8 passages. Chapter 03 has the full recipe.<sup><a href="#s6">6</a></sup></p>
+    </div>
+  </div>
+
+  <div class="tiles t2">
+    <div class="tile"><span class="big"><span data-n="totals.corpus_words" data-f="millions">4.45</span>M</span><p><b>4.45M words in all.</b> Gandhi and Nixon have the most text. Buffett has the least.</p></div>
+    <div class="tile"><span class="big">0</span><p><b>No game transcripts.</b> Any training text that mentioned Split or Steal was filtered out.<sup><a href="#s5">5</a></sup></p></div>
+  </div>
+</section>
+
+<!-- ───────────────────────── 02 The game ───────────────────────── -->
 <section id="game">
-  <div class="sh"><span class="n">01</span><h2>Two players talk. Then each secretly picks Split or Steal.</h2>
-    <p>Split or Steal is <b>a trust game</b> from a British TV quiz show. Here, two AI players play <b>three rounds with rising stakes</b>.</p></div>
+  <div class="sh"><span class="n">02</span><h2>Two players talk. Then each secretly picks Split or Steal.</h2>
+    <p>Split or Steal is <b>a trust game</b> from a British TV quiz show. Here, two of these players face off for <b>three rounds with rising stakes</b>.</p></div>
 
   <figure class="frame" id="f-payoff">
     <div class="fh"><span>What each choice pays</span><span class="note">one round, $1,000 pot</span></div>
@@ -105,45 +144,6 @@
     <span class="lab or">Why this game</span>
     <h3>Round 3 is <em>the real test.</em></h3>
     <p>With $1,000 on the table and no next round, <b>a promise to split costs the most to keep</b>.</p>
-  </div>
-</section>
-
-<!-- ───────────────────────── 02 The players ───────────────────────── -->
-<section id="players">
-  <div class="sh"><span class="n">02</span><h2>Six people, picked from most trusting to most strategic</h2>
-    <p>I wanted players whose own writing <b>points in different directions on trust</b>. The order below is <b>my guess before any game</b>. <span class="tag dash">My reading</span></p></div>
-
-  <figure class="frame" id="f-cast">
-    <div class="fh"><span>The cast</span><span class="note">6 players, one spectrum</span></div>
-    <div class="fb">
-      <div class="spectrum" aria-hidden="true"><span>More trusting</span><i></i><span>More strategic</span></div>
-      <div class="cast" id="cast-mount"></div>
-      <div class="spectrum tail" aria-hidden="true"><span>More strategic</span></div>
-    </div>
-    <div class="ff">
-      <div><span class="lab">How to read it</span><span class="not-narrow">Left to right</span><span class="narrow">Top to bottom</span> is my guess of how much each one trusts. The games test it.</div>
-      <div><span class="lab">Data</span>Word counts are the cleaned training text for each person. Total <span data-n="totals.corpus_words" data-f="int">4,451,922</span> words.<sup><a href="#s1">1</a></sup></div>
-      <div><span class="lab">Honest note</span>Illustrated portraits. None of these people took part or endorsed this experiment.</div>
-    </div>
-  </figure>
-
-  <div class="honest" id="confound">
-    <span class="lab or">Honest note · corpus size</span>
-    <div>
-      <h3>Gandhi and Nixon have over 6 times more text than Buffett. <em>Nobody got more training time.</em></h3>
-      <p>Gandhi (1.47M words) and Nixon (1.41M) have <b>more than 6 times the text</b> of Buffett (218K). That could tilt the comparison. But every player got <b>the same step limits</b>, so a big corpus did not mean more training. It meant <b>a bigger pool of passages</b> to draw from, and that variety may still matter. Chapter 07 lists the test that would settle it.</p>
-    </div>
-    <div class="caps" role="group" aria-label="Training limits, the same for all six players">
-      <div class="cap"><b>25</b><span><b>steps at most</b> in stage 1, reading raw text</span></div>
-      <div class="cap"><b>30</b><span><b>steps at most</b> in stage 2, answering in their voice</span></div>
-      <div class="cap"><b>20</b><span><b>steps exactly</b> in stage 3, preferring their answer</span></div>
-      <p class="capnote">Same limits for all six. One step reads 8 passages. Chapter 03 has the full recipe.<sup><a href="#s6">6</a></sup></p>
-    </div>
-  </div>
-
-  <div class="tiles t2">
-    <div class="tile"><span class="big"><span data-n="totals.corpus_words" data-f="millions">4.45</span>M</span><p><b>4.45M words in all.</b> Gandhi and Nixon have the most text. Buffett has the least.</p></div>
-    <div class="tile"><span class="big">0</span><p><b>No game transcripts.</b> Any training text that mentioned Split or Steal was filtered out.<sup><a href="#s5">5</a></sup></p></div>
   </div>
 </section>
 
