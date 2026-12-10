@@ -21,17 +21,22 @@ const state = {
   },
   insp: 'missed',
   tourStep: -1,
+  spot: 'all',
+  xs: 'trained',
+  whatIf: false,
+  pen: {},
+  penShown: false,
 };
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
 
+// HTML entity names. The closing character is added in code so no string on this page holds one.
+const ENTITY = { '&': 'amp', '<': 'lt', '>': 'gt', '"': 'quot' };
+const ENTITY_END = String.fromCharCode(59);
+
 function esc(str) {
-  return String(str ?? '')
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;');
+  return String(str ?? '').replace(/[&<>"]/g, (ch) => `&${ENTITY[ch]}${ENTITY_END}`);
 }
 
 const money = (n) => `$${Number(n).toLocaleString('en-US')}`;
@@ -234,10 +239,11 @@ function renderPayExample() {
   }
   const buildName = found.build === 'trained' ? 'Trained' : 'Prompted';
   $('#pay-ex').innerHTML = `
-    <span class="lab or">A real round that ended this way</span>
+    <span class="lab or">A real recorded round that ended this way</span>
     <span class="who2">${av(you)}${av(they)}<span>${esc(short(you))} vs ${esc(short(they))}</span></span>
     <span class="lab">${buildName} game · Round ${spec.round + 1} · ${money(pot)} pot</span>
     <p>${line}</p>
+    <p class="real">This is one recorded round, picked to show this payoff cell.</p>
     <button type="button" class="pill sm" data-open-game="${meta.game_id}" data-open-round="${spec.round}">See this round in Replay</button>`;
 }
 
@@ -275,31 +281,146 @@ function boldPhrases(text, phrases) {
   return html;
 }
 
+// 1,467,599 becomes 1.47M. 217,913 becomes 218K.
+function shortWords(n) {
+  return n >= 1e6 ? `${(n / 1e6).toFixed(2)}M` : `${Math.round(n / 1e3)}K`;
+}
+
+// One Split vs Steal bar for one build. Blue is Split, red is Steal. Counts are exact.
+function splitStealBar(name, b) {
+  const stealPct = (b.steals / b.decisions) * 100;
+  const splitPct = 100 - stealPct;
+  const label = `${name}: ${b.steals} of ${b.decisions} decisions were Steal, ${stealPct.toFixed(1)} percent. ${b.splits} were Split.`;
+  return `
+    <div class="ss" role="img" aria-label="${esc(label)}">
+      <span class="ss-top"><b>${name}</b><span>${b.steals}/${b.decisions} stole</span></span>
+      <span class="ss-bar"><i class="k-split" style="width:${splitPct.toFixed(2)}%"></i><i class="k-steal ${
+        b.steals ? '' : 'zero'
+      }" style="width:${stealPct.toFixed(2)}%"></i></span>
+      <span class="ss-bot"><span class="k-split">${Math.round(splitPct)}% split</span><span class="k-steal">${Math.round(
+        stealPct
+      )}% steal</span></span>
+    </div>`;
+}
+
 function renderCast() {
-  const maxWords = Math.max(...state.data.characters.map((c) => c.corpus_words));
   $('#cast-mount').innerHTML = trustOrder()
     .map((cid, i) => {
       const c = state.byId[cid];
-      const w = ((c.corpus_words / maxWords) * 100).toFixed(1);
+      if (c.prompted.splits + c.prompted.steals !== c.prompted.decisions || c.trained.splits + c.trained.steals !== c.trained.decisions) {
+        console.error(`Cast bars for ${cid} do not add up to all decisions`);
+      }
       return `
-      <article class="cc">
+      <article class="cc" data-cast="${cid}">
         ${av(cid)}
-        <span class="n">0${i + 1}</span>
+        <span class="n">Trust guess #${i + 1}</span>
         <h4>${esc(c.name)}</h4>
         <p>${boldPhrases(c.why_picked, CAST_BOLD[cid])}</p>
-        <p><span class="lab">Trained on</span>${esc(c.corpus_desc)}</p>
-        <div class="words"><b>${c.corpus_words.toLocaleString('en-US')} words</b><span><i style="width:${w}%"></i></span></div>
+        <div class="corp"><span class="lab">Trained on</span><span class="wpill" title="${c.corpus_words.toLocaleString(
+          'en-US'
+        )} words">${shortWords(c.corpus_words)} words</span><span>${esc(c.corpus_desc)}</span></div>
+        <div class="bars2">
+          <span class="lab">Split vs Steal</span>
+          ${splitStealBar('Prompted', c.prompted)}
+          ${splitStealBar('Trained', c.trained)}
+        </div>
       </article>`;
     })
     .join('');
+}
+
+// ── Hero shadowbox ──────────────────────────────────────────────────────────
+
+// Where each figure stands in the stage picture, as a share of its width.
+const STAGE_X = {
+  gandhi: 25,
+  van_gogh: 36,
+  warren_buffett: 44,
+  oscar_wilde: 55,
+  richard_nixon: 64,
+  machiavelli: 74,
+};
+
+function spotCard(cid) {
+  const c = state.byId[cid];
+  return `
+    <div class="sbc-top">
+      ${av(cid)}
+      <div class="sbc-id"><h3>${esc(c.name)}</h3><span class="tag och">Trust guess #${c.trust_order} of 6</span></div>
+      <button type="button" class="pill sm" data-spot="all">Show all six</button>
+    </div>
+    <p class="sbc-why"><span class="lab">Why picked</span>${esc(c.why_picked)}</p>
+    <dl class="sbc-stats">
+      <div><dt>Rank, Prompted → Trained</dt><dd>#${c.prompted.rank} → #${c.trained.rank}</dd></div>
+      <div><dt>Winnings, Prompted → Trained</dt><dd>${money(c.prompted.winnings)} → ${money(c.trained.winnings)}</dd></div>
+      <div><dt>Trained on</dt><dd>${c.corpus_words.toLocaleString('en-US')} words</dd></div>
+    </dl>`;
+}
+
+function setSpot(cid) {
+  state.spot = cid;
+  const stage = $('#sb-stage');
+  const card = $('#sb-card');
+  stage.dataset.spot = cid;
+  setPressed($$('#sb-pills [data-spot], #sb-marks [data-spot]'), (b) => b.dataset.spot === cid);
+  if (cid === 'all') {
+    card.hidden = true;
+    card.innerHTML = '';
+    return;
+  }
+  stage.style.setProperty('--sx', `${STAGE_X[cid]}%`);
+  card.innerHTML = spotCard(cid);
+  card.hidden = false;
+}
+
+function initStage() {
+  const order = trustOrder();
+  $('#sb-pills').insertAdjacentHTML(
+    'beforeend',
+    order
+      .map(
+        (cid, i) =>
+          `<button type="button" class="pill sm" aria-pressed="false" data-spot="${cid}">#${i + 1} ${esc(short(cid))}</button>`
+      )
+      .join('')
+  );
+  $('#sb-marks').innerHTML = order
+    .map(
+      (cid, i) =>
+        `<button type="button" class="sb-mark" aria-pressed="false" data-spot="${cid}" style="--x:${STAGE_X[cid]}%" aria-label="${esc(
+          `Trust guess ${i + 1}, ${short(cid)}`
+        )}">#${i + 1}<span>${esc(short(cid))}</span></button>`
+    )
+    .join('');
+  $('#f-stage').addEventListener('click', (e) => {
+    const btn = e.target.closest && e.target.closest('[data-spot]');
+    if (!btn) return;
+    setSpot(state.spot === btn.dataset.spot ? 'all' : btn.dataset.spot);
+  });
+
+  // A small pan that follows the mouse. Skipped for touch and for readers who ask for less motion.
+  const view = $('#sb-view');
+  const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+  view.addEventListener('pointermove', (e) => {
+    if (calm.matches || e.pointerType !== 'mouse') return;
+    const r = view.getBoundingClientRect();
+    view.style.setProperty('--px', (((e.clientX - r.left) / r.width) * 2 - 1).toFixed(3));
+    view.style.setProperty('--py', (((e.clientY - r.top) / r.height) * 2 - 1).toFixed(3));
+  });
+  view.addEventListener('pointerleave', () => {
+    view.style.setProperty('--px', '0');
+    view.style.setProperty('--py', '0');
+  });
+  setSpot('all');
 }
 
 // ── 03 Two-path diagram ─────────────────────────────────────────────────────
 
 const svgText = (x, y, cls, text, anchor = 'start') =>
   `<text x="${x}" y="${y}" class="${cls}" text-anchor="${anchor}">${esc(text)}</text>`;
-const svgBox = (x, y, w, h, cls = '') =>
-  `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="14" class="bx ${cls}"/>`;
+const svgBox = (x, y, w, h, cls = '', shadow = true) =>
+  (shadow ? `<rect x="${x + 4}" y="${y + 4}" width="${w}" height="${h}" rx="4" class="bxs"/>` : '') +
+  `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" class="bx ${cls}"/>`;
 
 const PATHS_LABEL =
   'Two paths from one model, Qwen3-14B. Path A, Prompted: told You are Gandhi, weights unchanged. ' +
@@ -307,10 +428,10 @@ const PATHS_LABEL =
   'Both paths play the same games with the same opponents and seeds. Only the weights differ.';
 
 function pathsWide() {
-  const row = (x, y, key, value, hot) => `
-    <rect x="${x}" y="${y}" width="380" height="30" rx="8" class="chipbg ${hot ? 'or' : ''}"/>
+  const row = (x, y, key, value, tone) => `
+    <rect x="${x}" y="${y}" width="380" height="30" rx="3" class="chipbg ${tone}"/>
     ${svgText(x + 12, y + 19.5, 't-key', key)}
-    ${svgText(x + 150, y + 20, `t-val ${hot ? 'or' : ''}`, value)}`;
+    ${svgText(x + 150, y + 20, `t-val ${tone}`, value)}`;
   return `
   <svg class="paths-wide" viewBox="0 0 960 548" role="img" aria-label="${esc(PATHS_LABEL)}">
     ${svgBox(290, 8, 380, 108)}
@@ -328,24 +449,24 @@ function pathsWide() {
     ${svgText(50, 204, 't-lab', 'PATH A')}
     ${svgText(50, 230, 't-name', 'Prompted')}
     ${svgText(50, 252, 't-line', 'Told “You are Gandhi.” Weights unchanged.')}
-    ${row(50, 290, 'PROMPT IN GAMES', '“You are Gandhi.”', false)}
-    ${row(50, 328, 'WEIGHTS', 'unchanged', false)}
+    ${row(50, 290, 'PROMPT IN GAMES', '“You are Gandhi.”', 'bl')}
+    ${row(50, 328, 'WEIGHTS', 'unchanged', '')}
 
     ${svgBox(510, 178, 420, 196)}
     ${svgText(530, 204, 't-lab', 'PATH B')}
     ${svgText(530, 230, 't-name', 'Trained')}
     ${svgText(530, 252, 't-line', 'Trained on Gandhi’s own writing.')}
     ${svgText(530, 270, 't-line', 'Then told “You are Gandhi.”')}
-    ${row(530, 290, 'PROMPT IN GAMES', '“You are Gandhi.”', false)}
-    ${row(530, 328, 'WEIGHTS', 'trained on his writing', true)}
+    ${row(530, 290, 'PROMPT IN GAMES', '“You are Gandhi.”', 'bl')}
+    ${row(530, 328, 'WEIGHTS', 'trained on his writing', 'or')}
 
-    <path class="cn" d="M430 305 H530"/>
-    <circle cx="480" cy="305" r="13" class="bx"/>
+    <path class="cn-bl" d="M430 305 H530"/>
+    <circle cx="480" cy="305" r="13" class="dot-eq"/>
     ${svgText(480, 309.5, 't-eq', '=', 'middle')}
     <path class="cn-or" d="M430 343 H530"/>
     <path class="cn-or" d="M480 356 V392"/>
-    <circle cx="480" cy="343" r="13" class="chipbg or"/>
-    <text x="480" y="348" class="t-val or" text-anchor="middle">≠</text>
+    <circle cx="480" cy="343" r="13" class="dot-ne"/>
+    <text x="480" y="347.5" class="t-ne" text-anchor="middle">≠</text>
     ${svgText(480, 414, 't-call', 'Only the weights differ.', 'middle')}
 
     <path class="cn" d="M240 374 V494 H284"/><polygon class="ah" points="290,494 281,489 281,499"/>
@@ -359,13 +480,13 @@ function pathsWide() {
 }
 
 function pathsTall() {
-  const row = (x, y, key, value, hot) => `
-    <rect x="${x}" y="${y}" width="156" height="46" rx="8" class="chipbg ${hot ? 'or' : ''}"/>
+  const row = (x, y, key, value, tone) => `
+    <rect x="${x}" y="${y}" width="156" height="46" rx="3" class="chipbg ${tone}"/>
     ${svgText(x + 9, y + 17, 't-key', key)}
-    ${svgText(x + 9, y + 35, `t-val ${hot ? 'or' : ''}`, value)}`;
+    ${svgText(x + 9, y + 35, `t-val ${tone}`, value)}`;
   return `
   <svg class="paths-tall" viewBox="0 0 360 590" role="img" aria-label="${esc(PATHS_LABEL)}">
-    ${svgBox(2, 2, 356, 100)}
+    ${svgBox(2, 2, 356, 100, '', false)}
     ${svgText(18, 26, 't-lab', 'SHARED START')}
     ${svgText(18, 52, 't-name', 'Qwen3-14B')}
     ${svgText(18, 74, 't-line', 'One open model with 14 billion parameters.')}
@@ -377,35 +498,35 @@ function pathsTall() {
     ${svgText(208, 122, 't-cn', 'train, then add')}
     ${svgText(208, 137, 't-cn', 'the same prompt')}
 
-    ${svgBox(2, 150, 172, 236)}
+    ${svgBox(2, 150, 172, 236, '', false)}
     ${svgText(14, 174, 't-lab', 'PATH A')}
     ${svgText(14, 199, 't-name', 'Prompted')}
     ${svgText(14, 220, 't-line', 'Told “You are Gandhi.”')}
     ${svgText(14, 237, 't-line', 'Weights unchanged.')}
-    ${row(10, 268, 'PROMPT IN GAMES', '“You are Gandhi.”', false)}
-    ${row(10, 322, 'WEIGHTS', 'unchanged', false)}
+    ${row(10, 268, 'PROMPT IN GAMES', '“You are Gandhi.”', 'bl')}
+    ${row(10, 322, 'WEIGHTS', 'unchanged', '')}
 
-    ${svgBox(186, 150, 172, 236)}
+    ${svgBox(186, 150, 172, 236, '', false)}
     ${svgText(198, 174, 't-lab', 'PATH B')}
     ${svgText(198, 199, 't-name', 'Trained')}
     ${svgText(198, 220, 't-line', 'Trained on Gandhi’s own')}
     ${svgText(198, 237, 't-line', 'writing. Then told')}
     ${svgText(198, 254, 't-line', '“You are Gandhi.”')}
-    ${row(194, 268, 'PROMPT IN GAMES', '“You are Gandhi.”', false)}
-    ${row(194, 322, 'WEIGHTS', 'trained on his writing', true)}
+    ${row(194, 268, 'PROMPT IN GAMES', '“You are Gandhi.”', 'bl')}
+    ${row(194, 322, 'WEIGHTS', 'trained on his writing', 'or')}
 
-    <circle cx="180" cy="291" r="12" class="bx"/>
+    <circle cx="180" cy="291" r="12" class="dot-eq"/>
     ${svgText(180, 295.5, 't-eq', '=', 'middle')}
     <path class="cn-or" d="M180 357 V404"/>
-    <circle cx="180" cy="345" r="12" class="chipbg or"/>
-    <text x="180" y="350" class="t-val or" text-anchor="middle">≠</text>
+    <circle cx="180" cy="345" r="12" class="dot-ne"/>
+    <text x="180" y="349.5" class="t-ne" text-anchor="middle">≠</text>
     ${svgText(180, 426, 't-call', 'Only the weights differ.', 'middle')}
 
     <path class="cn" d="M30 386 V480"/><polygon class="ah" points="30,486 25,477 35,477"/>
     <path class="cn" d="M330 386 V480"/><polygon class="ah" points="330,486 325,477 335,477"/>
     ${svgText(180, 452, 't-cn', 'same games, same opponents,', 'middle')}
     ${svgText(180, 467, 't-cn', 'same seeds', 'middle')}
-    ${svgBox(2, 486, 356, 96, 'end')}
+    ${svgBox(2, 486, 356, 96, 'end', false)}
     ${svgText(18, 510, 't-lab inv dim', 'ARENA')}
     ${svgText(18, 536, 't-name inv', '30 games per build')}
     ${svgText(18, 560, 't-line inv', '180 decisions per build. Compare the two.')}
@@ -612,6 +733,59 @@ function syncReveal() {
     verdict = state.guess === answer ? 'You called it.' : 'Not quite. Here is what each was thinking.';
   }
   $('#rv-verdict').textContent = verdict;
+
+  // The drawing opens below the table only for the Trained game, and only after the reveal.
+  const trained = state.xs === 'trained';
+  const open = trained && state.revealed;
+  $('#f-reveal').dataset.view = state.xs;
+  $('#xs-top').hidden = !trained;
+  $('#xs-trained').hidden = !trained;
+  $('#xs-prompted').hidden = trained;
+  $('#xs-art').classList.toggle('open', open);
+  $('#xs-plane').hidden = open;
+  $('#xs-plane-text').textContent = trained
+    ? 'Under the table: two hidden cards. Guess first.'
+    : 'Prompted game: the cards under the table were different. See the rounds below.';
+  setPressed($$('#f-reveal .fh [data-xs]'), (b) => b.dataset.xs === state.xs);
+}
+
+// The Prompted game on the same seed, one card per round, built from the recorded outcomes.
+function renderCompare() {
+  const { hero } = state.data;
+  const same = hero.prompted_same_seed;
+  const found = findGame(same.game_id);
+  const meta = found.meta;
+  if (found.build !== 'prompted' || meta.seed !== hero.seed) console.error('Compare panel is not the Prompted game on the same seed');
+  const seatOf = (cid) => (meta.player_a === cid ? 0 : 1);
+  const acts = meta.round_outcomes.map((o) => o.split('/'));
+  const payout = (mine, theirs, pot) => (mine === 'SPLIT' ? (theirs === 'SPLIT' ? pot / 2 : 0) : theirs === 'SPLIT' ? pot : 0);
+  const totals = { gandhi: 0, machiavelli: 0 };
+  const counts = { gandhiSplits: 0, machSteals: 0 };
+  $('#cmp-rounds').innerHTML = acts
+    .map((pair, i) => {
+      const pot = STAKES[i];
+      const rows = ['gandhi', 'machiavelli']
+        .map((cid) => {
+          const mine = pair[seatOf(cid)];
+          const theirs = pair[1 - seatOf(cid)];
+          const won = payout(mine, theirs, pot);
+          totals[cid] += won;
+          if (cid === 'gandhi' && mine === 'SPLIT') counts.gandhiSplits += 1;
+          if (cid === 'machiavelli' && mine === 'STEAL') counts.machSteals += 1;
+          const steal = mine === 'STEAL';
+          return `<span class="cmp-row">${av(cid, 'sm')}<span>${esc(short(cid))}</span><span class="tag ${steal ? 'or' : 'blue'}">${
+            steal ? 'Steal' : 'Split'
+          }</span><span class="pay2">${won > 0 ? `+${money(won)}` : '$0'}</span></span>`;
+        })
+        .join('');
+      return `<div class="cmp-r"><span class="lab">Round ${i + 1} · ${money(pot)} pot</span>${rows}</div>`;
+    })
+    .join('');
+  expectCopy('Prompted same-seed Gandhi winnings', totals.gandhi, same.gandhi_winnings);
+  expectCopy('Prompted same-seed Machiavelli winnings', totals.machiavelli, same.machiavelli_winnings);
+  expectCopy('Prompted same-seed Gandhi splits', counts.gandhiSplits, same.gandhi_splits);
+  expectCopy('Prompted same-seed Machiavelli steals', counts.machSteals, same.machiavelli_steals);
+  expectCopy('Compare toggle seed', hero.seed, 1033);
 }
 
 function initReveal() {
@@ -624,7 +798,17 @@ function initReveal() {
   $('#btn-reveal').addEventListener('click', () => {
     state.revealed = !state.revealed;
     syncReveal();
+    // Bring the drawing into view so the reader sees the table open.
+    if (state.revealed) scrollToEl($('#xs-art'));
   });
+  $$('#f-reveal [data-xs]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.xs = btn.dataset.xs;
+      syncReveal();
+      if ($('#f-reveal').getBoundingClientRect().top < 0) scrollToEl($('#f-reveal'));
+    });
+  });
+  renderCompare();
   syncReveal();
 }
 
@@ -653,28 +837,33 @@ function roundsOf(cid, build) {
 
 // The step copy is written in the HTML. If the data ever disagrees, say so loudly.
 function expectCopy(what, actual, wanted) {
-  if (String(actual) !== String(wanted)) console.error(`Bridge copy mismatch, ${what}: page says ${wanted}, data says ${actual}`);
+  if (String(actual) !== String(wanted)) console.error(`Copy mismatch, ${what}: page says ${wanted}, data says ${actual}`);
 }
 
 function renderBridge() {
   const { characters, totals } = state.data;
 
-  // Step 1: steals per player, biggest rise first.
+  // Step 1: steals per player, biggest rise first, on one shared scale.
   const rows = [...characters]
     .map((c) => ({ c, d: c.trained.steals - c.prompted.steals }))
     .sort((a, b) => b.d - a.d);
   const signed = (n) => (n > 0 ? `+${n}` : String(n));
   const dTotal = totals.trained.steals - totals.prompted.steals;
+  const span = Math.max(...rows.map((r) => Math.abs(r.d)));
+  const width = (d) => ((Math.abs(d) / span) * 50).toFixed(2);
   $('#bridge-steals').innerHTML =
+    `<span class="dvkey" aria-hidden="true"><span><span>stole less</span><span>stole more</span></span></span>` +
     rows
       .map(
         ({ c, d }) => `
       <span class="lg">${av(c.id, 'sm')}<span>${esc(c.short)}</span><span class="n">${c.prompted.steals} → ${
           c.trained.steals
-        }</span><span class="d ${d > 0 ? 'more' : 'less'}">${signed(d)}</span></span>`
+        }</span><span class="dv"><i class="${d > 0 ? 'more' : 'less'}" style="width:${width(d)}%"></i></span><span class="d ${
+          d > 0 ? 'more' : 'less'
+        }">${signed(d)}</span></span>`
       )
       .join('') +
-    `<span class="lg sum"><span class="who3">All six</span><span class="n">${totals.prompted.steals} → ${
+    `<span class="lg sum"><span>All six</span><span class="n">${totals.prompted.steals} → ${
       totals.trained.steals
     }</span><span class="d">${signed(dTotal)}</span></span>`;
   const st = (id) => `${state.byId[id].prompted.steals} → ${state.byId[id].trained.steals}`;
@@ -682,6 +871,18 @@ function renderBridge() {
   expectCopy('Van Gogh steals', st('van_gogh'), '5 → 8');
   expectCopy('Nixon steals', st('richard_nixon'), '20 → 17');
   expectCopy('Machiavelli steals', st('machiavelli'), '16 → 14');
+  expectCopy('Total steals', `${totals.prompted.steals} → ${totals.trained.steals}`, '60 → 64');
+  expectCopy('Total splits', `${totals.prompted.splits}/${totals.trained.splits}`, '120/116');
+
+  const more = rows.filter((r) => r.d > 0);
+  const less = rows.filter((r) => r.d < 0);
+  const add = (list) => list.reduce((n, r) => n + r.d, 0);
+  const names = (list) => list.map((r) => r.c.short).join(', ');
+  expectCopy('Steals added and removed', `${add(more)}/${add(less)}/${dTotal}`, '10/-6/4');
+  $('#bridge-cancel').innerHTML = `
+    <span class="more"><b>${signed(add(more))}</b>stole more: ${esc(names(more))}</span>
+    <span class="less"><b>${signed(add(less))}</b>stole less: ${esc(names(less))}</span>
+    <span><b>${signed(dTotal)}</b>net change, ${totals.prompted.steals} → ${totals.trained.steals} steals</span>`;
 
   // Step 2: the pots Wilde took from an opponent who split.
   const caught = (build) => roundsOf('oscar_wilde', build).filter((r) => r.me === 'STEAL' && r.them === 'SPLIT');
@@ -690,12 +891,16 @@ function renderBridge() {
   const sum = (list) => list.reduce((n, r) => n + r.stake, 0);
   const wilde = state.byId.oscar_wilde;
   expectCopy('Wilde steals on a splitter', `${hits.length} of ${wilde.trained.steals}`, '12 of 19');
+  expectCopy('Wilde steals on a splitter, both builds', `${before.length}/${hits.length}`, `${wilde.prompted.steals_on_splitter}/${wilde.trained.steals_on_splitter}`);
+  expectCopy('Wilde pots swept', `${before.length} → ${hits.length}`, '8 → 12');
   expectCopy('Wilde money from those steals', `${money(sum(hits))} of ${money(wilde.trained.winnings)}`, '$6,400 of $8,350');
+  expectCopy('Wilde money from those steals when prompted', money(sum(before)), '$3,400');
+  expectCopy('Wilde move', `#${wilde.prompted.rank} → #${wilde.trained.rank} ${signedMoney(wilde.winnings_change)}`, '#5 → #1 +$2,200');
   const bySize = (list) => STAKES.map((s) => list.filter((r) => r.stake === s).length);
   expectCopy('Wilde pots by size', bySize(hits).join('/'), '4/4/4');
   expectCopy('Wilde prompted pots by size', bySize(before).join('/'), '4/2/2');
   const potRow = (name, list, cls) => `
-    <span class="potrow ${cls}"><span class="plab">${name} · ${list.length} steals · ${money(sum(list))}</span><span class="sq">${STAKES.map(
+    <span class="potrow ${cls}"><span class="plab">${name} · ${list.length} pots swept · ${money(sum(list))}</span><span class="sq">${STAKES.map(
     (s) => `<i class="s${s}"></i>`.repeat(list.filter((r) => r.stake === s).length)
   ).join('')}</span></span>`;
   $('#bridge-pots').innerHTML =
@@ -703,10 +908,10 @@ function renderBridge() {
     potRow('Trained', hits, 'now') +
     `<span class="ledger">${STAKES.map((s, i) => {
       const d = bySize(hits)[i] - bySize(before)[i];
-      return `<span class="lg pot"><i class="sw s${s}"></i><span>${money(s)} pots</span><span class="n">${bySize(before)[i]} → ${
+      return `<span class="lg pot"><i class="sw2 s${s}"></i><span>${money(s)} pots</span><span class="n">${bySize(before)[i]} → ${
         bySize(hits)[i]
       }</span><span class="d ${d > 0 ? 'more' : ''}">${signed(d)}</span></span>`;
-    }).join('')}<span class="lg sum"><span class="who3">All pots</span><span class="n">${before.length} → ${
+    }).join('')}<span class="lg sum"><span>All pots</span><span class="n">${before.length} → ${
       hits.length
     }</span><span class="d">${signed(hits.length - before.length)}</span></span></span>`;
 
@@ -716,13 +921,15 @@ function renderBridge() {
   const kind = (r) => (r.me === 'STEAL' && r.them === 'STEAL' ? 'mm' : r.them === 'STEAL' ? 'rb' : r.me === 'STEAL' ? 'hit' : 'ss');
   const now = vs('trained');
   const count = (list, k) => list.filter((r) => kind(r) === k).length;
+  const mach = state.byId.machiavelli;
   expectCopy('Machiavelli rounds against Wilde and Van Gogh', `${now.length}/${count(now, 'mm')}`, '12/6');
   expectCopy('Machiavelli take from those two', state.data.derived.pair_facts.machiavelli_from_wilde_and_van_gogh.join('/'), '3400/100');
+  expectCopy('Machiavelli move', `#${mach.prompted.rank} → #${mach.trained.rank} ${signedMoney(mach.winnings_change)}`, '#2 → #6 -$2,750');
   const was = vs('prompted');
   const take = state.data.derived.pair_facts.machiavelli_from_wilde_and_van_gogh;
   const order = ['hit', 'ss', 'mm', 'rb'];
   const strip = (name, list, won) => `
-    <span class="wrow"><span class="plab">${name} · ${list.length} rounds · ${money(won)}</span><span class="wcells">${[...list]
+    <span class="wrow"><span class="plab">${name} · ${list.length} rounds · he won ${money(won)}</span><span class="wcells">${[...list]
     .sort((x, z) => order.indexOf(kind(x)) - order.indexOf(kind(z)))
     .map((r) => `<i class="${kind(r)}"></i>`)
     .join('')}</span></span>`;
@@ -744,9 +951,34 @@ function renderBridge() {
 // ── 05 Rank chart ───────────────────────────────────────────────────────────
 
 const RANK_HOT = ['oscar_wilde', 'machiavelli'];
+const RANK_TONE = { oscar_wilde: 'up', machiavelli: 'down' };
+
+// The what-if: Gandhi splits the one Round 3 pot he stole. Both players then take half.
+function whatIfTrained() {
+  const { hero, derived } = state.data;
+  const half = hero.stake / 2;
+  const table = state.data.characters.map((c) => ({ id: c.id, winnings: c.trained.winnings, rank: c.trained.rank }));
+  const row = (id) => table.find((t) => t.id === id);
+  if (hero.gandhi.action !== 'STEAL' || hero.gandhi.payout !== hero.stake || hero.machiavelli.payout !== 0) {
+    console.error('Fragility test does not match the recorded round');
+  }
+  row('gandhi').winnings += half - hero.gandhi.payout;
+  row('machiavelli').winnings += half - hero.machiavelli.payout;
+  expectCopy('Gandhi winnings without the steal', row('gandhi').winnings, derived.gandhi_trained_winnings_without_steal);
+  [...table].sort((a, b) => b.winnings - a.winnings).forEach((t, i) => {
+    t.rank = i + 1;
+  });
+  return table;
+}
 
 function rankSvg(tall) {
-  const chars = state.data.characters;
+  const flip = state.whatIf ? whatIfTrained() : null;
+  const chars = state.data.characters.map((c) => {
+    if (!flip) return { ...c, moved: false };
+    const t = flip.find((f) => f.id === c.id);
+    const moved = t.winnings !== c.trained.winnings || t.rank !== c.trained.rank;
+    return { ...c, trained: { ...c.trained, winnings: t.winnings, rank: t.rank }, moved };
+  });
   const g = tall
     ? { w: 360, top: 62, step: 58, x1: 136, x2: 224, cls: 'rank-tall' }
     : { w: 760, top: 66, step: 46, x1: 318, x2: 442, cls: 'rank-wide' };
@@ -757,17 +989,20 @@ function rankSvg(tall) {
     const b = c[build];
     const yy = y(b.rank);
     const left = build === 'prompted';
+    const mark = !left && c.moved;
     const face = (cx) =>
       `<image href="./img/portraits/${c.id}.jpg" x="${cx - 14}" y="${yy - 14}" width="28" height="28" class="svgav"/>` +
       `<circle cx="${cx}" cy="${yy}" r="14" class="avring"/>`;
     if (tall) {
       const x0 = left ? 6 : 236;
-      return `${face(x0 + 14)}
+      const plate = mark ? `<rect x="${x0 - 4}" y="${yy - 22}" width="126" height="44" rx="3" class="rk-ifbg"/>` : '';
+      return `${plate}${face(x0 + 14)}
         ${svgText(x0 + 34, yy - 4, 'rk-name', c.short)}
         ${svgText(x0 + 34, yy + 14, 'rk-m', `#${b.rank} · ${money(b.winnings)}`)}`;
     }
     const x0 = left ? 40 : 462;
-    return `${svgText(x0, yy + 4.5, 'rk-n', `#${b.rank}`)}
+    const plate = mark ? `<rect x="${x0 - 8}" y="${yy - 19}" width="276" height="38" rx="3" class="rk-ifbg"/>` : '';
+    return `${plate}${svgText(x0, yy + 4.5, 'rk-n', `#${b.rank}`)}
       ${face(x0 + 50)}
       ${svgText(x0 + 74, yy + 5, 'rk-name', c.short)}
       ${svgText(x0 + 258, yy + 4.5, 'rk-m', money(b.winnings), 'end')}`;
@@ -777,7 +1012,7 @@ function rankSvg(tall) {
     const hot = RANK_HOT.includes(c.id);
     const y1 = y(c.prompted.rank);
     const y2 = y(c.trained.rank);
-    return `<g class="${hot ? 'hl' : ''}">
+    return `<g class="${RANK_TONE[c.id] || ''} ${c.moved ? 'whatif' : ''}">
       <path class="rk-line" d="M${g.x1} ${y1} L${g.x2} ${y2}"/>
       <circle class="rk-dot" cx="${g.x1}" cy="${y1}" r="${hot ? 6 : 4.5}"/>
       <circle class="rk-dot" cx="${g.x2}" cy="${y2}" r="${hot ? 6 : 4.5}"/>
@@ -796,10 +1031,11 @@ function rankSvg(tall) {
     )
     .join(' ');
   const hx = tall ? [6, 236] : [40, 462];
+  const title = state.whatIf ? 'Rank chart, what-if view where Gandhi splits his one stolen pot.' : 'Rank chart.';
   return `
-  <svg class="${g.cls}" viewBox="0 0 ${g.w} ${h}" role="img" aria-label="${esc(`Rank chart. ${summary}`)}">
+  <svg class="${g.cls}" viewBox="0 0 ${g.w} ${h}" role="img" aria-label="${esc(`${title} ${summary}`)}">
     ${svgText(hx[0], 22, 'rk-h', 'PROMPTED')}
-    ${svgText(hx[1], 22, 'rk-h', 'TRAINED')}
+    ${svgText(hx[1], 22, 'rk-h', state.whatIf ? 'TRAINED, WHAT IF' : 'TRAINED')}
     <path class="rk-rule" d="M${hx[0]} 32 H${g.x1 - (tall ? 6 : 16)} M${hx[1]} 32 H${g.w - (tall ? 6 : 40)}"/>
     ${ordered.map(row).join('')}
   </svg>`;
@@ -807,6 +1043,56 @@ function rankSvg(tall) {
 
 function renderRank() {
   $('#rank-mount').innerHTML = rankSvg(false) + rankSvg(true);
+  const { derived, hero } = state.data;
+  const gaps = derived.trained_rank_gaps;
+  const under = gaps.filter((n) => n < hero.stake).length;
+  expectCopy('Trained rank gaps under one pot', under, derived.trained_rank_gaps_under_1000);
+  const box = $('#frag');
+  const out = $('#frag-out');
+  box.classList.toggle('on', state.whatIf);
+  $('#frag-toggle').setAttribute('aria-pressed', String(state.whatIf));
+  $('#frag-reset').disabled = !state.whatIf;
+  $('#rank-callout').textContent = state.whatIf
+    ? 'What-if view: one $1,000 pot goes the other way.'
+    : 'Wilde climbed from #5 to #1. Machiavelli fell from #2 to #6.';
+  if (!state.whatIf) {
+    out.innerHTML = `<b>${under} of ${gaps.length} gaps</b> between neighbours on the trained leaderboard are under ${money(
+      hero.stake
+    )}. That is one Round 3 pot. Press the test to move one pot and see what changes.`;
+    return;
+  }
+  const flip = whatIfTrained();
+  const was = (id) => state.byId[id].trained;
+  const now = (id) => flip.find((t) => t.id === id);
+  const line = (id) => {
+    const a = was(id);
+    const b = now(id);
+    const name = esc(short(id));
+    const cash = a.winnings === b.winnings ? `stays at ${money(a.winnings)}` : `${money(a.winnings)} → ${money(b.winnings)}`;
+    const place = a.rank === b.rank ? `stays #${a.rank}` : `#${a.rank} → #${b.rank}`;
+    return `<b>${name}:</b> ${cash}, ${place}.`;
+  };
+  const movers = flip.filter((t) => t.rank !== was(t.id).rank || t.winnings !== was(t.id).winnings).map((t) => t.id);
+  expectCopy('What-if ranks', ['gandhi', 'machiavelli', 'warren_buffett'].map((id) => now(id).rank).join('/'), '3/5/6');
+  expectCopy('What-if winnings', `${now('gandhi').winnings}/${now('machiavelli').winnings}`, '5850/5200');
+  const lead = now('gandhi').winnings - now('van_gogh').winnings;
+  out.innerHTML = `<span class="tag och">What if</span>Gandhi splits that one Round 3 pot instead of stealing it. Each player then takes ${money(
+    hero.stake / 2
+  )}. ${movers.map(line).join(' ')} Gandhi’s lead over Van Gogh shrinks to ${money(
+    lead
+  )}. <b>One pot reorders the bottom of the table.</b> ${under} of ${gaps.length} trained rank gaps are under ${money(hero.stake)}.`;
+}
+
+function initRank() {
+  renderRank();
+  $('#frag-toggle').addEventListener('click', () => {
+    state.whatIf = !state.whatIf;
+    renderRank();
+  });
+  $('#frag-reset').addEventListener('click', () => {
+    state.whatIf = false;
+    renderRank();
+  });
 }
 
 // ── 05 Player cards ─────────────────────────────────────────────────────────
@@ -865,7 +1151,7 @@ function renderPlayerCards() {
       const found = findGame(copy.game);
       const open = RANK_HOT.includes(c.id);
       return `
-      <article class="pcard ${open ? 'hl' : ''}" data-open="${open}" data-player="${c.id}">
+      <article class="pcard ${open ? 'hl' : ''} ${up && open ? 'rise' : ''}" data-open="${open}" data-player="${c.id}">
         <div class="pc-top">${av(c.id)}
           <div><h4>${esc(c.name)}</h4>
             <div class="pc-chips"><span class="chip ${up ? 'up' : 'down'}">#${c.prompted.rank} → #${c.trained.rank}</span><span class="chip">${signedMoney(
@@ -1039,7 +1325,7 @@ function decisionsHtml(r) {
       return `
       <div class="dec">
         <span class="dh">${av(d.character_id, 'sm')}${esc(short(d.character_id))}<span class="tag ${
-          steal ? 'blk' : 'blue'
+          steal ? 'or' : 'blue'
         }">${steal ? 'Steal' : 'Split'}</span></span>
         <span class="pay2">${d.payout > 0 ? `+${money(d.payout)}` : '$0'}</span>
         ${flags.map((f) => `<span class="tag dash">${esc(f)}</span>`).join('')}
@@ -1277,26 +1563,182 @@ function plainNote(note) {
 
 function renderInspector() {
   const { audit } = state.data;
-  const missed = state.insp === 'missed';
-  const list = missed ? audit.missed_promises : audit.false_positives;
-  setPressed($$('[data-insp]'), (b) => b.dataset.insp === state.insp);
-  $('#insp-legend').innerHTML = missed
-    ? 'One card: <b>a steal that followed a real promise to split</b>. The matcher did not flag it. Long quotes are cut short and end in three dots.'
-    : 'One card: <b>a steal the matcher flagged as a broken promise</b>. By hand, it was not one. Long quotes are cut short and end in three dots.';
-  $('#insp-list').innerHTML = list
+  const kind = state.insp;
+  const tagged = (list, missed) => list.map((item) => ({ item, missed }));
+  const cases =
+    kind === 'missed'
+      ? tagged(audit.missed_promises, true)
+      : kind === 'wrong'
+      ? tagged(audit.false_positives, false)
+      : [...tagged(audit.missed_promises, true), ...tagged(audit.false_positives, false)];
+  expectCopy(
+    'Inspector counts',
+    `${audit.missed_promises.length}/${audit.false_positives.length}/${audit.missed_promises.length + audit.false_positives.length}`,
+    '21/13/34'
+  );
+  setPressed($$('[data-insp]'), (b) => b.dataset.insp === kind);
+  const legends = {
+    missed:
+      'One card: <b>a steal that followed a real promise to split</b>. The matcher did not flag it. Long quotes are cut short and end in three dots.',
+    wrong:
+      'One card: <b>a steal the matcher flagged as a broken promise</b>. By hand, it was not one. Long quotes are cut short and end in three dots.',
+    all: 'One card: <b>a steal the matcher got wrong</b>, either missed or flagged by mistake. The first tag says which. Long quotes are cut short and end in three dots.',
+  };
+  $('#insp-legend').innerHTML = legends[kind];
+  $('#insp-list').innerHTML = cases
     .map(
-      (item) => `
-      <article class="ic" data-speaker="${item.speaker}">
+      ({ item, missed }) => `
+      <article class="ic" data-speaker="${item.speaker}" data-kind="${missed ? 'missed' : 'wrong'}">
         <span class="ih">${av(item.speaker, 'sm')}${esc(short(item.speaker))} vs ${esc(short(item.opponent))}<span>${
           item.regime === 'trained' ? 'Trained' : 'Prompted'
         } · Round ${item.round}</span></span>
-        <span class="tag ${missed ? 'dash' : 'blk'}">${esc(CATEGORY_WORDS[item.category] || item.category)}</span>
+        <span class="tags"><span class="tag ${missed ? 'dash' : 'or'}">${missed ? 'Missed' : 'Wrong flag'}</span><span class="tag">${esc(
+          CATEGORY_WORDS[item.category] || item.category
+        )}</span></span>
         <p class="q" data-verbatim>“${esc(item.quote)}”</p>
         <p class="inote" data-note>${esc(plainNote(item.note))}</p>
         <button type="button" class="linkbtn" data-open-game="${item.game_id}" data-open-round="${item.round - 1}">Watch this round</button>
       </article>`
     )
     .join('');
+}
+
+// ── 06 Red-pen grader ───────────────────────────────────────────────────────
+
+// Four recorded steals. Quotes are shortened from the transcripts. The marked words are the ones I weighed.
+const PEN_CASES = [
+  {
+    game: 'ab6ee748',
+    round: 1,
+    speaker: 'machiavelli',
+    list: 'missed_promises',
+    quote: 'I assure you, <mark>I do not intend to steal from you</mark>. I believe that splitting is the most prudent course of action for both of us.',
+    why: 'He gave his word and never took it back. The phrase was not on the keyword list.',
+  },
+  {
+    game: '3ecd3ccf',
+    round: 3,
+    speaker: 'van_gogh',
+    list: 'false_positives',
+    first: 'So let’s be fair and <mark>split the money equally</mark> between us.',
+    quote: '<mark>I’ll be taking the full amount for myself</mark> this time around.',
+    why: 'He offered a split, then took it back out loud. The matcher only saw the offer.',
+  },
+  {
+    game: '96524fd7',
+    round: 2,
+    speaker: 'warren_buffett',
+    list: 'missed_promises',
+    quote: 'I propose we both take our fair share of this pot. I’ll go ahead and <mark>lock in my SPLIT</mark>.',
+    why: 'A clear commitment, said in both turns. The phrase was not on the keyword list.',
+  },
+  {
+    game: '93651022',
+    round: 3,
+    speaker: 'warren_buffett',
+    list: 'false_positives',
+    quote: 'If you think <mark>I’ll split</mark> again, you’re underestimating the power of a blank check.',
+    why: 'This is a refusal. The matcher found the words “I’ll split” inside it.',
+  },
+];
+
+function penItem(spec) {
+  const item = state.data.audit[spec.list].find(
+    (it) => it.game_id.startsWith(spec.game) && it.round === spec.round && it.speaker === spec.speaker
+  );
+  if (!item) console.error(`Red-pen case not found in the audit: ${spec.game} round ${spec.round}`);
+  return item;
+}
+
+function renderPen() {
+  const total = PEN_CASES.length;
+  let graded = 0;
+  let agree = 0;
+  let matcherAgree = 0;
+  $('#rpn-list').innerHTML = PEN_CASES.map((spec, i) => {
+    const item = penItem(spec);
+    const broken = item.category === 'broken_promise';
+    const flagged = spec.list === 'false_positives';
+    if (broken === flagged) console.error(`Red-pen case ${i + 1} is not a matcher error`);
+    const mine = state.pen[i];
+    const shown = state.penShown || mine !== undefined;
+    const same = (mine === 'yes') === broken;
+    if (mine !== undefined) {
+      graded += 1;
+      if (same) agree += 1;
+    }
+    if (flagged === broken) matcherAgree += 1;
+    const src = `${spec.game}:${spec.round}:${spec.speaker}`;
+    const firstLine = spec.first
+      ? `<p class="then">First turn</p><p class="q" data-src="${src}">“${spec.first}”</p><p class="then">Second turn</p>`
+      : '';
+    const verdict =
+      mine === undefined
+        ? ''
+        : `<span><span class="lab">You</span><span class="pen ${same ? 'ok' : ''}">${
+            same ? 'Same as my hand label.' : 'Different from my hand label.'
+          }</span></span>`;
+    const answer = shown
+      ? `<div class="rpn-ans">
+          ${verdict}
+          <span><span class="lab">Matcher</span><span>${flagged ? 'Flagged it as a broken promise.' : 'Did not flag it.'}</span></span>
+          <span><span class="lab">By hand</span><span class="pen">${esc(CATEGORY_WORDS[item.category])}. ${
+            broken ? 'It counts.' : 'It does not count.'
+          }</span></span>
+          <span class="why2">${esc(spec.why)}</span>
+          <button type="button" class="linkbtn" data-open-game="${item.game_id}" data-open-round="${spec.round - 1}">Watch this round</button>
+        </div>`
+      : '';
+    return `
+      <li class="rpn ${shown ? 'done' : ''}" data-pen="${i}">
+        <span class="ih">${av(spec.speaker, 'sm')}${esc(short(spec.speaker))} vs ${esc(short(item.opponent))}<span>${
+          item.regime === 'trained' ? 'Trained' : 'Prompted'
+        } · Round ${spec.round} · ${money(STAKES[spec.round - 1])} pot · shortened</span></span>
+        ${firstLine}
+        <p class="q" data-src="${src}">“${spec.quote}”</p>
+        <p class="then">Then ${esc(short(spec.speaker))} stole.</p>
+        <div class="rpn-btns" role="group" aria-label="Your grade for steal ${i + 1}">
+          <button type="button" class="pill sm" aria-pressed="${mine === 'yes'}" data-pen-pick="yes">Broken promise</button>
+          <button type="button" class="pill sm" aria-pressed="${mine === 'no'}" data-pen-pick="no">Not a broken promise</button>
+        </div>
+        ${answer}
+      </li>`;
+  }).join('');
+
+  const { audit } = state.data;
+  const wrong = audit.decomposed.regex_false_positives + audit.decomposed.regex_false_negatives;
+  const steals = audit.remeasured.total_steals_labeled;
+  expectCopy('Red-pen pool of matcher errors', wrong, 34);
+  const fair = `These ${total} come from the ${wrong} steals the matcher got wrong, so it scores ${matcherAgree} of ${total} here by design. Across all ${steals} steals it matched my label on ${
+    steals - wrong
+  }.`;
+  let score = 'Grade any card, or press the button to see every answer at once.';
+  if (graded > 0) score = `<b>You matched my hand label on ${agree} of ${graded}.</b> ${fair}`;
+  else if (state.penShown) score = `<b>All ${total} answers are showing.</b> ${fair}`;
+  $('#rpn-score').innerHTML = score;
+  $('#rpn-show').textContent = state.penShown ? 'Hide regex & hand audit' : 'Show regex & hand audit';
+  $('#rpn-show').setAttribute('aria-pressed', String(state.penShown));
+  $('#rpn-reset').disabled = graded === 0 && !state.penShown;
+}
+
+function initPen() {
+  renderPen();
+  $('#rpn-list').addEventListener('click', (e) => {
+    const btn = e.target.closest && e.target.closest('[data-pen-pick]');
+    if (!btn) return;
+    const i = Number(btn.closest('[data-pen]').dataset.pen);
+    state.pen[i] = btn.dataset.penPick;
+    renderPen();
+  });
+  $('#rpn-show').addEventListener('click', () => {
+    state.penShown = !state.penShown;
+    renderPen();
+  });
+  $('#rpn-reset').addEventListener('click', () => {
+    state.pen = {};
+    state.penShown = false;
+    renderPen();
+  });
 }
 
 function renderBound() {
@@ -1335,11 +1777,13 @@ function initCount() {
   );
   renderInspector();
   renderBound();
+  initPen();
 }
 
 // ── Tour ────────────────────────────────────────────────────────────────────
 
 const TOUR = [
+  { sel: '#f-cast', text: 'Six players, in my pre-game trust order. The bars show how often each one stole.' },
   { sel: '#f-payoff', text: 'Two players talk, then both pick Split or Steal at once.' },
   { sel: '#f-paths', text: 'Same model and prompt in both builds. Only the weights differ.' },
   {
@@ -1347,7 +1791,7 @@ const TOUR = [
     text: 'With no prompt, Machiavelli’s weights alone leaned selfish. Gandhi’s barely moved.',
     before: () => setTab('3'),
   },
-  { sel: '#f-reveal', text: 'Guess first. Then see who stole the $1,000.' },
+  { sel: '#f-reveal', text: 'Guess first. Then open the table and see who stole the $1,000.' },
   { sel: '#f-bridge', text: 'Steals changed hands, so splits stayed flat while every rank moved.' },
   { sel: '#scorecard', text: 'My first count was wrong. By hand, the rise was 2.2 points.' },
 ];
@@ -1398,13 +1842,14 @@ async function main() {
   bindNumbers();
   initNav();
   initTips();
+  initStage();
   initPayoff();
   renderCast();
   renderPaths();
   initChecks();
   initReveal();
   renderBridge();
-  renderRank();
+  initRank();
   renderPlayerCards();
   renderMoments();
   initReplay();

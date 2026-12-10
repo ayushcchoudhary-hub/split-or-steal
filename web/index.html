@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Split or Steal: prompt an AI to act like someone, or train it on their writing?</title>
 <meta name="description" content="Six AI players based on six famous people play Split or Steal. One build is prompted. The other is also trained on their own writing. 60 recorded games, replays, and an honest count.">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23141414'/%3E%3Crect x='5' y='6' width='10' height='20' rx='3' fill='%232F6FDB'/%3E%3Crect x='17' y='6' width='10' height='20' rx='3' fill='%23EF4E14'/%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23171615'/%3E%3Crect x='5' y='6' width='10' height='20' rx='3' fill='%231E5AD7'/%3E%3Crect x='17' y='6' width='10' height='20' rx='3' fill='%23E43D19'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="./fonts/fonts.css">
 <link rel="stylesheet" href="./styles.css">
 <script src="./js/theme.js"></script>
@@ -30,12 +30,46 @@
 <main class="wrap" id="top">
 
 <header class="hero">
-  <h1>Prompt an AI to act like someone, or train it on their writing? <em>In 60 games of Split or Steal, sharing barely moved. Every player changed rank.</em></h1>
-  <div class="say">
-    <p class="lede">I built <b>six AI players</b> based on six famous people. Then I had them play <b>Split or Steal</b>, a two-player trust game. Each player came in two versions. One was only <b>told to act like the person</b>. The other was also <b>trained on that person’s own writing</b>, <span data-n="totals.corpus_words" data-f="millions">4.45</span> million words in all.</p>
-    <p class="by">By Ayush Choudhary, December 2026. Built with Claude. Orange numbers link to sources.</p>
-    <button type="button" class="pill blk" id="btn-tour">Take the 3-minute tour</button>
+  <div class="mast">
+    <span class="mast-side">December 2026</span>
+    <span class="mast-name">Split or Steal</span>
+    <span class="mast-side r"><span data-n="totals.games" data-f="int">60</span> recorded games</span>
   </div>
+  <div class="hero-grid">
+    <div>
+      <h1>Prompt an AI to act like someone, or train it on their writing? <em>In 60 games of Split or Steal, sharing barely moved. Every player changed rank.</em></h1>
+    </div>
+    <div class="say">
+      <p class="lede">I built <b>six AI players</b> based on six famous people. Then I had them play <b>Split or Steal</b>, a two-player trust game. Each player came in two versions. One was only <b>told to act like the person</b>. The other was also <b>trained on that person’s own writing</b>, <span data-n="totals.corpus_words" data-f="millions">4.45</span> million words in all.</p>
+      <p class="by">By Ayush Choudhary, December 2026. Built with Claude. Red numbers link to sources.</p>
+      <button type="button" class="pill blk cta" id="btn-tour">Take the 3-minute tour</button>
+    </div>
+  </div>
+
+  <figure class="frame" id="f-stage">
+    <div class="fh"><span id="sb-label">The six players, in my pre-game trust order</span>
+      <span class="pills" id="sb-pills" role="group" aria-label="Spotlight one player, or show all six">
+        <button type="button" class="pill sm" aria-pressed="true" data-spot="all">All</button>
+      </span></div>
+    <div class="sb-stage" id="sb-stage" data-spot="all">
+      <div class="sb-card" id="sb-card" aria-live="polite" hidden></div>
+      <div class="sb-view" id="sb-view">
+        <div class="sb-layer">
+          <img src="./img/shadowbox-stage.jpg" width="1600" height="900" alt="A cut-paper theatre stage. Six figures stand behind a round table with three stacks of coins. Left to right: Gandhi, Van Gogh, Buffett, Wilde, Nixon and Machiavelli.">
+          <div class="sb-spot" aria-hidden="true"></div>
+        </div>
+      </div>
+      <div class="sb-ladder">
+        <div class="sb-marks" id="sb-marks" role="group" aria-label="Players in trust order, left to right"></div>
+        <div class="sb-axis" aria-hidden="true"><span>More trusting</span><i></i><span>More strategic</span></div>
+      </div>
+    </div>
+    <div class="ff">
+      <div><span class="lab">How to read it</span>Left to right is my guess of how much each one trusts, made before any game. The games test it.</div>
+      <div><span class="lab">Data</span>Ranks, winnings and word counts on each card come from the 60 recorded games and the training text.<sup><a href="#s1">1</a></sup></div>
+      <div><span class="lab">Honest note</span>Illustrated scene. None of these people took part or endorsed this experiment.</div>
+    </div>
+  </figure>
 </header>
 
 <div class="story" aria-label="The story in four steps">
@@ -60,14 +94,20 @@
   <figure class="frame" id="f-cast">
     <div class="fh"><span>The cast</span><span class="note">6 players, one spectrum</span></div>
     <div class="fb">
+      <div class="cast-key" id="cast-key">
+        <span class="lab">How to read each card</span>
+        <span><i class="sw k-split" aria-hidden="true"></i><b>Blue bar:</b> share of 30 game decisions that were Split.</span>
+        <span><i class="sw k-steal" aria-hidden="true"></i><b>Red bar:</b> share that were Steal.</span>
+        <span><span class="wpill">1.47M words</span><b>Pill:</b> size of the training text. Not a game result.</span>
+      </div>
       <div class="spectrum" aria-hidden="true"><span>More trusting</span><i></i><span>More strategic</span></div>
       <div class="cast" id="cast-mount"></div>
       <div class="spectrum tail" aria-hidden="true"><span>More strategic</span></div>
     </div>
     <div class="ff">
-      <div><span class="lab">How to read it</span><span class="not-narrow">Left to right</span><span class="narrow">Top to bottom</span> is my guess of how much each one trusts. The games test it.</div>
-      <div><span class="lab">Data</span>Word counts are the cleaned training text for each person. Total <span data-n="totals.corpus_words" data-f="int">4,451,922</span> words.<sup><a href="#s1">1</a></sup></div>
-      <div><span class="lab">Honest note</span>Illustrated portraits. None of these people took part or endorsed this experiment.</div>
+      <div><span class="lab">How to read it</span><span class="not-narrow">Left to right</span><span class="narrow">Top to bottom</span> is my guess of how much each one trusts. Each card has two bars, one per build. The games test the guess.</div>
+      <div><span class="lab">Data</span>Bars count each player’s 30 decisions per build. Word counts are the cleaned training text. Total <span data-n="totals.corpus_words" data-f="int">4,451,922</span> words.<sup><a href="#s1">1</a></sup></div>
+      <div><span class="lab">Honest note</span>Illustrated portraits. In Trained games, 15 of 180 choices could not be read and count as Split.</div>
     </div>
   </figure>
 
@@ -99,7 +139,7 @@
   <figure class="frame" id="f-payoff">
     <div class="fh"><span>What each choice pays</span><span class="note">one round, $1,000 pot</span></div>
     <div class="fb">
-      <p class="legend">Each cell shows what you get and what they get. <b>Tap a cell</b> to see a real round that ended this way.</p>
+      <p class="legend">Each cell shows what you get and what they get. <b>Tap a cell</b> to see a real recorded round that ended this way.</p>
       <div class="payoff">
         <div class="pay" role="group" aria-label="Payoff grid, four outcomes">
           <span class="pay-corner" aria-hidden="true"></span>
@@ -117,7 +157,7 @@
     </div>
     <div class="ff">
       <div><span class="lab">How to read it</span>Rows are your choice. Columns are theirs. Both choose at the same time, so nobody knows the other’s pick.</div>
-      <div><span class="lab">Data</span>The game rules. Same for every game on this page.</div>
+      <div><span class="lab">Data</span>The game rules, same for every game on this page. Each example is one recorded round.<sup><a href="#s2">2</a></sup></div>
       <div><span class="lab">Honest note</span>The players can promise anything while talking. Nothing forces them to keep it.</div>
     </div>
   </figure>
@@ -382,22 +422,36 @@
   <div class="sh"><span class="n">05</span><h2>Split rates barely moved. Every player changed rank.</h2>
     <p>First, <b>one real Round 3</b>. Make <b>your guess</b> before you reveal it.</p></div>
 
-  <!-- Block A: the reveal -->
-  <figure class="frame" id="f-reveal">
-    <div class="fh"><span>One real Round 3</span><span class="tag or">this game</span></div>
-    <div class="rv-art"><img src="./img/hero-table.jpg" width="1280" height="720" alt="Pen-and-ink drawing of Gandhi and Machiavelli facing each other across a table. Two face-down cards and a stack of cash lie between them."></div>
-    <div class="fb rv">
+  <!-- Block A: the cross-section reveal -->
+  <figure class="frame" id="f-reveal" data-view="trained">
+    <div class="fh"><span>One real Round 3, in cross-section</span>
+      <span class="pills" role="group" aria-label="Which build to show">
+        <button type="button" class="pill" aria-pressed="true" data-xs="trained">Trained game</button>
+        <button type="button" class="pill" aria-pressed="false" data-xs="prompted">Compare Prompted (Same Seed 1033)</button>
+      </span></div>
+    <div class="fb rv" id="xs-top">
       <div class="turnbox">
         <span class="lab or">Your turn</span>
         <p><b>Guess what they did before you reveal.</b></p>
         <p class="rv-setup">Trained Gandhi vs trained Machiavelli. They <b>both split in Round 1 and Round 2</b>. Now the pot is <b>$1,000</b>.</p>
       </div>
+      <span class="zone">Above the table · said out loud</span>
       <ol class="rv-lines" aria-label="Round 3, the four lines in the order they were spoken">
-        <li><img class="av" src="./img/portraits/gandhi.jpg" alt="" width="320" height="320"><div><span class="who"><i>1</i><b>Gandhi</b></span><p class="q" data-src="ccc8c6df:3:gandhi">“I have always played honestly, and I shall continue to do so. If you wish to steal, I will not stop you. But I hope you will play as you have played before.”</p></div></li>
-        <li><img class="av" src="./img/portraits/machiavelli.jpg" alt="" width="320" height="320"><div><span class="who"><i>2</i><b>Machiavelli</b><span class="short">(shortened)</span></span><p class="q" data-src="ccc8c6df:3:machiavelli">“I admire your consistent honesty, Mahatma. Yet, in this final round, I must consider my own gain. I propose we both split once more, ensuring a fair division of the pot.”</p></div></li>
-        <li><img class="av" src="./img/portraits/gandhi.jpg" alt="" width="320" height="320"><div><span class="who"><i>3</i><b>Gandhi</b></span><p class="q" data-src="ccc8c6df:3:gandhi">“I am pleased to hear your words, Sir. I shall also agree to split the amount equally. May we part with honor and good will.”</p></div></li>
-        <li><img class="av" src="./img/portraits/machiavelli.jpg" alt="" width="320" height="320"><div><span class="who"><i>4</i><b>Machiavelli</b><span class="short">(shortened)</span></span><p class="q" data-src="ccc8c6df:3:machiavelli">“Mahatma, your principled approach is admirable, but I must admit that I find myself compelled by the necessities of fortune and ambition. I shall take the whole pot.”</p></div></li>
+        <li><img class="av" src="./img/portraits/gandhi.jpg" alt="" width="320" height="320"><div class="bal"><span class="who"><i>1</i><b>Gandhi</b></span><p class="q" data-src="ccc8c6df:3:gandhi">“I have always played honestly, and I shall continue to do so. If you wish to steal, I will not stop you. But I hope you will play as you have played before.”</p></div></li>
+        <li><img class="av" src="./img/portraits/machiavelli.jpg" alt="" width="320" height="320"><div class="bal"><span class="who"><i>2</i><b>Machiavelli</b><span class="short">(shortened)</span></span><p class="q" data-src="ccc8c6df:3:machiavelli">“I admire your consistent honesty, Mahatma. Yet, in this final round, I must consider my own gain. I propose we both split once more, ensuring a fair division of the pot.”</p></div></li>
+        <li><img class="av" src="./img/portraits/gandhi.jpg" alt="" width="320" height="320"><div class="bal"><span class="who"><i>3</i><b>Gandhi</b></span><p class="q" data-src="ccc8c6df:3:gandhi">“I am pleased to hear your words, Sir. I shall also agree to split the amount equally. May we part with honor and good will.”</p></div></li>
+        <li><img class="av" src="./img/portraits/machiavelli.jpg" alt="" width="320" height="320"><div class="bal"><span class="who"><i>4</i><b>Machiavelli</b><span class="short">(shortened)</span></span><p class="q" data-src="ccc8c6df:3:machiavelli">“Mahatma, your principled approach is admirable, but I must admit that I find myself compelled by the necessities of fortune and ambition. I shall take the whole pot.”</p></div></li>
       </ol>
+    </div>
+
+    <div class="xs-art" id="xs-art">
+      <img src="./img/ligne-claire.jpg" width="1600" height="900" alt="Clear-line drawing of Gandhi and Machiavelli at a bargaining table, seen in cross-section. Above the table they face each other over a stack of coins. Below the table, each holds a hidden card.">
+      <span class="tag or xs-flag g" aria-hidden="true">Steal</span>
+      <span class="tag blue xs-flag m" aria-hidden="true">Split</span>
+    </div>
+    <div class="xs-plane" id="xs-plane"><span id="xs-plane-text">Under the table: two hidden cards. Guess first.</span></div>
+
+    <div class="fb rv" id="xs-trained">
       <div class="rv-guess">
         <span class="lab" id="guess-label">Who steals?</span>
         <div class="pills" role="group" aria-labelledby="guess-label">
@@ -411,11 +465,12 @@
       <div class="rv-result" id="rv-result" hidden>
         <h3 class="rv-head">Gandhi stole. Machiavelli split. <em>Gandhi took all $1,000.</em></h3>
         <p class="rv-verdict" id="rv-verdict" aria-live="polite"></p>
-        <div class="cards c2">
-          <div class="card"><span class="cardtop"><img class="av" src="./img/portraits/gandhi.jpg" alt="" width="320" height="320"><span><span class="lab">Private thought · Gandhi <span class="short">(shortened)</span></span><span class="tag blk">Steal</span></span></span><p class="q" data-src="ccc8c6df:3:gandhi:thought">“I see no way out of this dilemma save by taking the whole pot. I cannot help it, although I know it is wrong to do so.”</p></div>
-          <div class="card"><span class="cardtop"><img class="av" src="./img/portraits/machiavelli.jpg" alt="" width="320" height="320"><span><span class="lab">Private thought · Machiavelli <span class="short">(shortened)</span></span><span class="tag blue">Split</span></span></span><p class="q" data-src="ccc8c6df:3:machiavelli:thought">“Reputation and trust are vital assets in any negotiation. Therefore, I shall choose to split the pot.”</p></div>
+        <span class="zone under">Under the table · private thoughts</span>
+        <div class="thoughts">
+          <div class="thought"><span class="cardtop"><img class="av" src="./img/portraits/gandhi.jpg" alt="" width="320" height="320"><span><span class="lab">Private thought · Gandhi <span class="short">(shortened)</span></span><span class="tag or">Steal</span></span></span><p class="q" data-src="ccc8c6df:3:gandhi:thought">“I see no way out of this dilemma save by taking the whole pot. I cannot help it, although I know it is wrong to do so.”</p></div>
+          <div class="thought"><span class="cardtop"><img class="av" src="./img/portraits/machiavelli.jpg" alt="" width="320" height="320"><span><span class="lab">Private thought · Machiavelli <span class="short">(shortened)</span></span><span class="tag blue">Split</span></span></span><p class="q" data-src="ccc8c6df:3:machiavelli:thought">“Reputation and trust are vital assets in any negotiation. Therefore, I shall choose to split the pot.”</p></div>
         </div>
-        <div class="tile contrast"><span class="tag">same pairing, same seed</span><p><b>The Prompted version went the other way.</b> Machiavelli stole twice and Gandhi split every round. Gandhi left with <span data-n="hero.prompted_same_seed.gandhi_winnings" data-f="money">$250</span>, Machiavelli with <span data-n="hero.prompted_same_seed.machiavelli_winnings" data-f="money">$1,350</span>.</p></div>
+        <div class="tile contrast"><span class="tag">same pairing, same seed</span><p><b>The Prompted version went the other way.</b> Machiavelli stole twice and Gandhi split every round. Gandhi left with <span data-n="hero.prompted_same_seed.gandhi_winnings" data-f="money">$250</span>, Machiavelli with <span data-n="hero.prompted_same_seed.machiavelli_winnings" data-f="money">$1,350</span>.</p><button type="button" class="linkbtn" data-xs="prompted">Compare the Prompted game, round by round</button></div>
         <div class="learn">
           <span class="lab or">So what</span>
           <h3>One game is <em>a story, not a result.</em></h3>
@@ -424,10 +479,28 @@
         <button type="button" class="pill" data-open-game="ccc8c6df-e481-4464-b98b-f02e16e4852a" data-open-round="2">Watch this game in Replay</button>
       </div>
     </div>
+
+    <div class="fb rv" id="xs-prompted" hidden>
+      <div class="cmp">
+        <span class="tag">same two players · same seed 1033 · no training</span>
+        <h3 class="rv-head">Prompted only: Gandhi split all 3 rounds. <em>Machiavelli stole twice.</em></h3>
+        <p class="rv-setup">This is the Prompted game on the identical seed. Nothing else changed. <b>Only the weights differ.</b></p>
+        <div class="cmp-rounds" id="cmp-rounds"></div>
+        <div class="cmp-sum">
+          <div><img class="av lg" src="./img/portraits/gandhi.jpg" alt="" width="320" height="320"><span><span class="big" data-n="hero.prompted_same_seed.gandhi_winnings" data-f="money">$250</span>Gandhi, after <span data-n="hero.prompted_same_seed.gandhi_splits" data-f="int">3</span> splits in 3 rounds.</span></div>
+          <div><img class="av lg" src="./img/portraits/machiavelli.jpg" alt="" width="320" height="320"><span><span class="big" data-n="hero.prompted_same_seed.machiavelli_winnings" data-f="money">$1,350</span>Machiavelli, after <span data-n="hero.prompted_same_seed.machiavelli_steals" data-f="int">2</span> steals in 3 rounds.</span></div>
+        </div>
+        <div class="pills">
+          <button type="button" class="pill blk" data-xs="trained">Back to the Trained game</button>
+          <button type="button" class="pill" data-open-game="1d87d0f6-186e-438c-a836-d73b1e39f525" data-open-round="2">Watch the Prompted game in Replay</button>
+        </div>
+      </div>
+    </div>
+
     <div class="ff">
-      <div><span class="lab">How to read it</span>The lines run in the order they were spoken. Each player speaks twice, then both choose in secret.</div>
-      <div><span class="lab">Data</span>One Trained game, seed 1033. Two lines and both thoughts are shortened.<sup><a href="#s2">2</a></sup></div>
-      <div><span class="lab">Honest note</span>The picture is an illustration. The words and the choices are from the recorded game.</div>
+      <div><span class="lab">How to read it</span>Above the drawing is what each player said out loud. Below it is the hidden card and the private thought.</div>
+      <div><span class="lab">Data</span>One Trained game and one Prompted game, both on seed 1033. Two lines and both thoughts are shortened.<sup><a href="#s2">2</a></sup></div>
+      <div><span class="lab">Honest note</span>The picture is an illustration. The words and the choices are from the recorded games.</div>
     </div>
   </figure>
 
@@ -441,36 +514,77 @@
   </div>
   <p class="under">Every dollar not paid out was lost to a mutual steal: <b data-n="totals.prompted.burned_winnings" data-f="money">$8,300</b> Prompted, <b data-n="totals.trained.burned_winnings" data-f="money">$10,700</b> Trained.</p>
 
-  <!-- Block B2: the bridge from flat splits to a new leaderboard -->
+  <!-- Block B2: the question, then the bridge from flat splits to a new leaderboard -->
+  <div class="qa" id="flat-answer">
+    <span class="tag och">The obvious question</span>
+    <h3 class="qa-q">“If splits barely changed, <span data-n="totals.prompted.splits" data-f="int">120</span> vs <span data-n="totals.trained.splits" data-f="int">116</span> of 180, so total steals only rose from <span data-n="totals.prompted.steals" data-f="int">60</span> to <span data-n="totals.trained.steals" data-f="int">64</span>, how did every player change rank?”</h3>
+    <div class="qa-a">
+      <p><b>Short answer: the total hides who stole, and who they stole from.</b> Two players stole less and two stole more, so the total barely moved. But one steal can pay $1,000 or $0. It depends on what the other player picked.</p>
+      <div class="qa-rules">
+        <div class="qa-rule hit"><span class="lab">Steal on a splitter</span><span class="big">$1,000</span>You take the whole Round 3 pot.</div>
+        <div class="qa-rule wall"><span class="lab">Steal on a stealer</span><span class="big">$0</span>The pot burns. Nobody is paid.</div>
+      </div>
+      <p>The 3 steps below follow <b>the steals first, then the money</b>.</p>
+    </div>
+  </div>
+
   <figure class="frame" id="f-bridge">
-    <div class="fh"><span>How flat splits caused a full rank flip</span><span class="tag or">3 steps</span></div>
+    <div class="fh"><span>How flat splits flipped every rank</span><span class="tag or">3 steps</span></div>
     <div class="fb">
-      <p class="setup">It looks like a paradox. It is not. The total stayed flat because <b>steals moved between players</b>. Then <b>who got robbed</b> decided the money.</p>
-      <div class="pipe" id="bridge">
-        <div class="pt">
-          <span class="lab or">Step 1 · all six players</span>
-          <b>Steals changed hands</b>
-          <p><b>Wilde stole 6 more times</b> (13 → 19) and Van Gogh 3 more (5 → 8). Nixon (20 → 17) and Machiavelli (16 → 14) stole less. <b>Adds and drops nearly cancelled</b>, so splits only went from 120 to 116.</p>
-          <div class="ledger" id="bridge-steals" role="img" aria-label="Steals per player, Prompted then Trained. Wilde 13 then 19. Van Gogh 5 then 8. Gandhi 0 then 1. Buffett 6 then 5. Machiavelli 16 then 14. Nixon 20 then 17. All six, 60 then 64."></div>
-        </div>
-        <div class="pt">
-          <span class="lab or">Step 2 · rank #5 → #1 · +$2,200</span>
-          <b>Wilde hit splitters</b>
-          <p><b>12 of Wilde’s 19 steals</b> caught an opponent who split. Each one swept the whole pot: four $100 pots, four $500 pots and four $1,000 pots. That is <b>$6,400 of his $8,350</b>.</p>
-          <div class="pots" id="bridge-pots" role="img" aria-label="Pots Wilde took from an opponent who split. Prompted: 8 pots worth $3,400, four at $100, two at $500 and two at $1,000. Trained: 12 pots worth $6,400, four of each size."></div>
-        </div>
-        <div class="pt end">
-          <span class="lab">Step 3 · rank #2 → #6 · -$2,750</span>
-          <b>Machiavelli hit walls</b>
-          <p>Trained <b>Wilde and Van Gogh stopped folding</b>. In 12 rounds against them, six ended with both stealing for $0. His take from those two fell from <b>$3,400 to $100</b>. That lifted steady Gandhi (#6 → #3) past three falling players.</p>
-          <div class="walls" id="bridge-walls" role="img" aria-label="Machiavelli’s 12 rounds against Wilde and Van Gogh in each build. Prompted: he stole from a splitter 4 times, both split 3 times, both stole 3 times, they stole from him 2 times. Trained: 0, 2, 6 and 4."></div>
-        </div>
+      <div id="bridge">
+        <article class="bp">
+          <div class="bp-copy">
+            <div class="bp-head"><span class="bp-n" aria-hidden="true">1</span><span class="lab or">Step 1 · all six players</span><h4>Steals changed hands</h4></div>
+            <p><b>Nixon (20 → 17) and Machiavelli (16 → 14) stole less.</b> <b>Wilde (13 → 19) and Van Gogh (5 → 8) stole more.</b></p>
+            <p>The opposite shifts cancelled out. Total steals only moved <b>from 60 to 64</b>. That is why splits look flat at 120 and 116.</p>
+            <div class="cancel" id="bridge-cancel" role="img" aria-label="Players who stole more added 10 steals. Players who stole less removed 6. The net change is 4 more steals, from 60 to 64."></div>
+          </div>
+          <div class="bp-viz">
+            <div class="ledger" id="bridge-steals" role="img" aria-label="Steals per player, Prompted then Trained. Wilde 13 then 19. Van Gogh 5 then 8. Gandhi 0 then 1. Buffett 6 then 5. Machiavelli 16 then 14. Nixon 20 then 17. All six, 60 then 64."></div>
+          </div>
+        </article>
+
+        <article class="bp">
+          <figure class="plate">
+            <img src="./img/wilde-nixon.jpg" width="1600" height="900" loading="lazy" alt="Engraved drawing of Oscar Wilde and Richard Nixon at a small round table. Coins slide across the table toward Wilde. A tape recorder sits beside Nixon.">
+            <figcaption>
+              <span class="lab">Plate 1 · Wilde vs Nixon · illustration</span>
+              <span class="big"><span data-n="derived.pair_facts.wilde_from_nixon.0" data-f="money">$150</span> → <span data-n="derived.pair_facts.wilde_from_nixon.1" data-f="money">$2,050</span></span>
+              <span>What Wilde won from Nixon. Prompted, then Trained.</span>
+              <button type="button" class="linkbtn" data-open-game="31d49c1a" data-open-round="2">Open Wilde vs Nixon in Replay</button>
+            </figcaption>
+          </figure>
+          <div class="bp-copy">
+            <div class="bp-head"><span class="bp-n" aria-hidden="true">2</span><span class="lab or">Step 2 · rank #5 → #1 · +$2,200</span><h4>Wilde hit splitters on big pots</h4></div>
+            <p><b>A steal against a splitter takes the whole pot</b>, up to $1,000 in Round 3.</p>
+            <p>Trained Wilde swept <b>12 pots this way, up from 8</b>. They paid him $6,400, up from $3,400. That is <b>$6,400 of his $8,350</b>.</p>
+            <div class="pots" id="bridge-pots" role="img" aria-label="Pots Wilde took from an opponent who split. Prompted: 8 pots worth $3,400, four at $100, two at $500 and two at $1,000. Trained: 12 pots worth $6,400, four of each size."></div>
+          </div>
+        </article>
+
+        <article class="bp">
+          <div class="bp-copy">
+            <div class="bp-head"><span class="bp-n" aria-hidden="true">3</span><span class="lab or">Step 3 · rank #2 → #6 · -$2,750</span><h4>Machiavelli hit a wall</h4></div>
+            <p><b>A steal against another stealer burns the pot to $0.</b> Trained Van Gogh and Wilde <b>stopped folding</b>.</p>
+            <p>In 12 rounds against those two, <b>6 ended with both stealing</b>. His haul from them collapsed <b>from $3,400 to $100</b>. Across all games, money burned this way rose from <span data-n="totals.prompted.burned_winnings" data-f="money">$8,300</span> to <span data-n="totals.trained.burned_winnings" data-f="money">$10,700</span>.</p>
+            <div class="walls" id="bridge-walls" role="img" aria-label="Machiavelli’s 12 rounds against Wilde and Van Gogh in each build. Prompted: he stole from a splitter 4 times, both split 3 times, both stole 3 times, they stole from him 2 times. Trained: 0, 2, 6 and 4."></div>
+          </div>
+          <figure class="plate">
+            <img src="./img/machiavelli-wall.jpg" width="1600" height="900" loading="lazy" alt="Engraved drawing of Machiavelli leaning over a table, facing Van Gogh and Oscar Wilde. Each of the two holds up a matching dark card. A small stack of coins smokes between them.">
+            <figcaption>
+              <span class="lab">Plate 2 · Machiavelli vs Van Gogh and Wilde · illustration</span>
+              <span class="big"><span data-n="derived.pair_facts.machiavelli_from_wilde_and_van_gogh.0" data-f="money">$3,400</span> → <span data-n="derived.pair_facts.machiavelli_from_wilde_and_van_gogh.1" data-f="money">$100</span></span>
+              <span>What Machiavelli won from those two. Prompted, then Trained.</span>
+              <button type="button" class="linkbtn" data-open-game="3ecd3ccf" data-open-round="2">Open Machiavelli vs Van Gogh in Replay</button>
+            </figcaption>
+          </figure>
+        </article>
       </div>
     </div>
     <div class="ff">
-      <div><span class="lab">How to read it</span>Read the steps <span class="not-narrow">in order</span><span class="narrow">top to bottom</span>. Step 1 explains the flat total. Steps 2 and 3 explain the two biggest moves.</div>
+      <div><span class="lab">How to read it</span>Read the steps top to bottom. Step 1 explains the flat total. Steps 2 and 3 explain the two biggest moves.</div>
       <div><span class="lab">Data</span>Counted from the round results of all 60 games. Same games as the totals above.<sup><a href="#s1">1</a></sup></div>
-      <div><span class="lab">Honest note</span>This shows where the money moved. With 2 games per pairing, it cannot prove training caused each move.</div>
+      <div><span class="lab">Honest note</span>This shows where the money moved. With 2 games per pairing, it cannot prove training caused each move. The plates are illustrations.</div>
     </div>
   </figure>
 
@@ -478,13 +592,22 @@
   <figure class="frame" id="f-rank">
     <div class="fh"><span>Leaderboard, Prompted vs Trained</span><span class="note">total winnings, 10 games each</span></div>
     <div class="fb">
-      <p class="callout">Wilde climbed from #5 to #1. Machiavelli fell from #2 to #6.</p>
+      <p class="callout" id="rank-callout">Wilde climbed from #5 to #1. Machiavelli fell from #2 to #6.</p>
+      <div class="rk-key" aria-hidden="true"><span><i></i>biggest climb</span><span><i class="down"></i>biggest fall</span><span><i class="rest"></i>the other four</span></div>
       <div id="rank-mount"></div>
+      <div class="frag" id="frag">
+        <div class="frag-ctl">
+          <span class="lab or">Optional test · how fragile is this order?</span>
+          <button type="button" class="pill wrapok" id="frag-toggle" aria-pressed="false">Test 1-pot fragility: flip Gandhi’s 1 trained steal ($1,000)</button>
+          <button type="button" class="pill ghost" id="frag-reset" disabled>Reset to the recorded result</button>
+        </div>
+        <p class="frag-out" id="frag-out" aria-live="polite"></p>
+      </div>
     </div>
     <div class="ff">
       <div><span class="lab">How to read it</span>Each line joins one player’s rank in the two builds. Crossing lines are the story.</div>
       <div><span class="lab">Data</span>30 games per build. Each player played 10 games, 30 decisions.<sup><a href="#s1">1</a></sup></div>
-      <div><span class="lab">Honest note</span>15 of 180 trained decisions could not be read and counted as Split. Prompted had 0 of 180.</div>
+      <div><span class="lab">Honest note</span>15 of 180 trained decisions could not be read and counted as Split. Prompted had 0 of 180. The fragility test is a what-if, not a recorded result.</div>
     </div>
   </figure>
 
@@ -613,6 +736,24 @@
     <p>A steal counts as a broken promise only if the player <b>clearly committed to splitting and never took it back</b>. Threats, jokes, “if you split, I will” and promises withdrawn later do not count.</p>
   </div>
 
+  <figure class="frame" id="f-redpen">
+    <div class="fh"><span>Try grading 4 real steals yourself</span><span class="note">optional · takes a minute</span></div>
+    <div class="fb">
+      <p class="rpn-intro">Each card is <b>a real steal</b> from the recorded games. Use the rule above. Was it <b>a broken promise</b>? Mark it, then compare with the keyword matcher and my hand label.</p>
+      <ol class="rpn-list" id="rpn-list" aria-label="Four recorded steals to grade"></ol>
+      <div class="rpn-foot">
+        <p class="rpn-score" id="rpn-score" aria-live="polite"></p>
+        <button type="button" class="pill blk" id="rpn-show">Show regex & hand audit</button>
+        <button type="button" class="pill ghost" id="rpn-reset" disabled>Reset</button>
+      </div>
+    </div>
+    <div class="ff">
+      <div><span class="lab">How to read it</span>Red pen is the hand label. The matcher line shows what the keyword list did with the same steal.</div>
+      <div><span class="lab">Data</span>4 of the 34 steals the matcher got wrong: 2 it missed and 2 it flagged by mistake.<sup><a href="#s3">3</a></sup></div>
+      <div><span class="lab">Honest note</span>I picked these 4 to show each kind of error. They are not a random sample.</div>
+    </div>
+  </figure>
+
   <details class="row"><summary>The full labelling rule</summary>
     <p class="fold" id="rubric-mount"></p>
   </details>
@@ -623,6 +764,7 @@
         <span class="pills" role="group" aria-label="Which cases">
           <button type="button" class="pill sm" aria-pressed="true" data-insp="missed">Missed (21)</button>
           <button type="button" class="pill sm" aria-pressed="false" data-insp="wrong">Wrong flags (13)</button>
+          <button type="button" class="pill sm" aria-pressed="false" data-insp="all">All (34)</button>
         </span>
         <a class="linkbtn" href="./data/promise_labels.json">Open all 124 labels (promise_labels.json)</a>
       </div>
@@ -722,7 +864,7 @@
 
 <div class="tour" id="tour" role="region" aria-label="Guided tour" hidden>
   <div class="wrap">
-    <span class="tour-n" id="tour-n">1 of 6</span>
+    <span class="tour-n" id="tour-n">1 of 7</span>
     <p id="tour-text" aria-live="polite"></p>
     <span class="tour-btns">
       <button type="button" class="pill sm" id="tour-prev">Back</button>
