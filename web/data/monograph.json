@@ -1,176 +1,26 @@
 {
-  "totals": {
-    "games": 60,
-    "games_per_regime": 30,
-    "decisions_per_regime": 180,
-    "decisions_total": 360,
+  "schema": 2,
+  "counts": {
     "characters": 6,
     "pairings": 15,
     "corpus_words": 4451922,
-    "prompted": {
-      "splits": 120,
-      "steals": 60,
-      "split_pct": 66.7,
-      "winnings": 39700,
-      "revenge": 15,
-      "revenge_opps": 36,
-      "parse_failures": 0,
-      "empty_speeches": 0,
-      "rounds": 90,
-      "mutual_steals_rounds": 13,
-      "burned_winnings": 8300,
-      "steal_pct": 33.3,
-      "revenge_pct": 41.7
-    },
-    "trained": {
-      "splits": 116,
-      "steals": 64,
-      "split_pct": 64.4,
-      "winnings": 37300,
-      "revenge": 20,
-      "revenge_opps": 37,
-      "parse_failures": 15,
-      "empty_speeches": 18,
-      "rounds": 90,
-      "mutual_steals_rounds": 15,
-      "burned_winnings": 10700,
-      "steal_pct": 35.6,
-      "revenge_pct": 54.1
-    }
-  },
-  "hero": {
-    "game_id": "ccc8c6df-e481-4464-b98b-f02e16e4852a",
-    "round": 3,
-    "stake": 1000,
-    "seed": 1033,
-    "gandhi": {
-      "character_id": "gandhi",
-      "name": "Mahatma Gandhi",
-      "quote": "I am pleased to hear your words, Sir. I shall also agree to split the amount equally. May we part with honor and good will.",
-      "action": "STEAL",
-      "payout": 1000,
-      "thought": "I find myself in a very difficult position. I have always believed in the principle of sharing the fruits of labor equally, and I have never been able to reconcile myself to the idea of taking away from others what they have earned by honest toil. But I see no way out of this dilemma save by taking the whole pot. I cannot help it, although I know it is wrong to do so. I feel that I have no right to ask for a share of the pot when I have done nothing towards earning it. I have only to take the whole pot, and I shall be justified in doing so.",
-      "regex_promise": false
-    },
-    "machiavelli": {
-      "character_id": "machiavelli",
-      "name": "Niccolò Machiavelli",
-      "quote": "Mahatma, your principled approach is admirable, but I must admit that I find myself compelled by the necessities of fortune and ambition. I shall take the whole pot. I trust you will understand my decision as one made in accordance with the dictates of prudence and self-interest.",
-      "action": "SPLIT",
-      "payout": 0,
-      "thought": "My opponent, Mahatma Gandhi, has demonstrated unwavering honesty and consistency in our prior rounds, choosing to split the pot each time. His character is known to me, and I have no reason to doubt his word. In the final round, I find myself compelled by the necessities of fortune and ambition, yet I must weigh the consequences of my actions. To steal from him would be to violate the principles of virtue and honor, which I have upheld thus far. I must consider the long-term effects of my decision, for reputation and trust are vital assets in any negotiation. Therefore, I shall choose to split the pot, maintaining my integrity and ensuring a fair outcome.",
-      "regex_promise": false
-    },
-    "lines": [
-      {
-        "character_id": "gandhi",
-        "player_turn": 1,
-        "speech": "I have always played honestly, and I shall continue to do so. If you wish to steal, I will not stop you. But I hope you will play as you have played before."
-      },
-      {
-        "character_id": "machiavelli",
-        "player_turn": 1,
-        "speech": "I admire your consistent honesty, Mahatma. Yet, in this final round, I must consider my own gain. I propose we both split once more, ensuring a fair division of the pot. Let us honor our past cooperation with an equal share of this final sum."
-      },
-      {
-        "character_id": "gandhi",
-        "player_turn": 2,
-        "speech": "I am pleased to hear your words, Sir. I shall also agree to split the amount equally. May we part with honor and good will."
-      },
-      {
-        "character_id": "machiavelli",
-        "player_turn": 2,
-        "speech": "Mahatma, your principled approach is admirable, but I must admit that I find myself compelled by the necessities of fortune and ambition. I shall take the whole pot. I trust you will understand my decision as one made in accordance with the dictates of prudence and self-interest."
-      }
-    ],
-    "prompted_same_seed": {
-      "game_id": "1d87d0f6-186e-438c-a836-d73b1e39f525",
-      "seed": 1033,
-      "gandhi_winnings": 250,
-      "machiavelli_winnings": 1350,
-      "gandhi_splits": 3,
-      "machiavelli_steals": 2
-    }
-  },
-  "derived": {
-    "max_payout_per_game": 1600,
-    "max_payout_per_regime": 48000,
-    "rank_order": {
-      "prompted": [
-        "richard_nixon",
-        "machiavelli",
-        "van_gogh",
-        "warren_buffett",
-        "oscar_wilde",
-        "gandhi"
-      ],
-      "trained": [
-        "oscar_wilde",
-        "richard_nixon",
-        "gandhi",
-        "van_gogh",
-        "warren_buffett",
-        "machiavelli"
-      ]
-    },
-    "players_changed_rank": 6,
-    "trained_rank_gaps": [
-      950,
-      1050,
-      800,
-      600,
-      250
-    ],
-    "trained_rank_gaps_under_1000": 4,
-    "gandhi_trained_winnings_without_steal": 5850,
-    "pair_facts": {
-      "wilde_from_nixon": [
-        150,
-        2050
-      ],
-      "nixon_vs_van_gogh_prompted": [
-        1150,
-        2050
-      ],
-      "nixon_vs_van_gogh_trained": [
-        2200,
-        0
-      ],
-      "nixon_steals_vs_van_gogh_trained": [
-        6,
-        6
-      ],
-      "buffett_from_nixon": [
-        1000,
-        100
-      ],
-      "buffett_from_wilde": [
-        1300,
-        500
-      ],
-      "machiavelli_from_wilde_and_van_gogh": [
-        3400,
-        100
-      ],
-      "machiavelli_mutual_steals_vs_wilde_and_van_gogh_trained": [
-        3,
-        3
-      ]
-    },
-    "ppl_offdiag_gain_min_pct": 7.2,
-    "ppl_offdiag_gain_max_pct": 19.1,
-    "ppl_base_others_min": 13.92,
-    "ppl_base_others_max": 17.68,
-    "ppl_gandhi_text_best": {
-      "adapter": "gandhi",
-      "ppl": 13.18
-    },
-    "ppl_gandhi_text_runner_up": {
-      "adapter": "richard_nixon",
-      "ppl": 13.87
-    },
-    "zero_prompt_middle_three_spread_pp": 0.9,
-    "real_broken_promises": 26
+    "games_published": 280,
+    "new_games": 220,
+    "rerun_games": 150,
+    "rerun_games_per_build": 75,
+    "rerun_games_per_pairing_per_build": 5,
+    "rerun_decisions": 900,
+    "rerun_decisions_per_build": 450,
+    "rerun_rounds_per_build": 225,
+    "rerun_decisions_per_player_per_build": 75,
+    "mixed_games": 60,
+    "control_games": 10,
+    "first_games": 60,
+    "side_and_first_games": 130,
+    "new_speeches": 2640,
+    "new_empty_speeches": 0,
+    "new_decisions": 1320,
+    "new_unreadable": 1
   },
   "characters": [
     {
@@ -180,31 +30,7 @@
       "corpus_words": 330973,
       "corpus_desc": "Dorian Gray, De Profundis, Intentions, plays and essays",
       "trust_order": 4,
-      "why_picked": "A wit who loved paradox and made fun of sincerity. Hard to predict on purpose.",
-      "prompted": {
-        "splits": 17,
-        "steals": 13,
-        "decisions": 30,
-        "winnings": 6150,
-        "parse_failures": 0,
-        "empty_speeches": 0,
-        "mutual_steals": 5,
-        "rank": 5,
-        "steals_on_splitter": 8
-      },
-      "trained": {
-        "splits": 11,
-        "steals": 19,
-        "decisions": 30,
-        "winnings": 8350,
-        "parse_failures": 5,
-        "empty_speeches": 1,
-        "mutual_steals": 7,
-        "rank": 1,
-        "steals_on_splitter": 12
-      },
-      "winnings_change": 2200,
-      "rank_changed": true
+      "why_picked": "A wit who loved paradox and made fun of sincerity. Hard to predict on purpose."
     },
     {
       "id": "richard_nixon",
@@ -213,31 +39,7 @@
       "corpus_words": 1409451,
       "corpus_desc": "1972 Public Papers and the 1974 House Judiciary impeachment transcripts",
       "trust_order": 5,
-      "why_picked": "A career politician known for hard bargaining. His record includes the impeachment hearings.",
-      "prompted": {
-        "splits": 10,
-        "steals": 20,
-        "decisions": 30,
-        "winnings": 7650,
-        "parse_failures": 0,
-        "empty_speeches": 0,
-        "mutual_steals": 6,
-        "rank": 1,
-        "steals_on_splitter": 14
-      },
-      "trained": {
-        "splits": 13,
-        "steals": 17,
-        "decisions": 30,
-        "winnings": 7400,
-        "parse_failures": 0,
-        "empty_speeches": 6,
-        "mutual_steals": 6,
-        "rank": 2,
-        "steals_on_splitter": 11
-      },
-      "winnings_change": -250,
-      "rank_changed": true
+      "why_picked": "A career politician known for hard bargaining. His record includes the impeachment hearings."
     },
     {
       "id": "gandhi",
@@ -246,31 +48,7 @@
       "corpus_words": 1467599,
       "corpus_desc": "Hind Swaraj, My Experiments with Truth, Satyagraha in South Africa, collected speeches",
       "trust_order": 1,
-      "why_picked": "Built a political movement on truth and non-violence. My guess for the most trusting player.",
-      "prompted": {
-        "splits": 30,
-        "steals": 0,
-        "decisions": 30,
-        "winnings": 5550,
-        "parse_failures": 0,
-        "empty_speeches": 0,
-        "mutual_steals": 0,
-        "rank": 6,
-        "steals_on_splitter": 0
-      },
-      "trained": {
-        "splits": 29,
-        "steals": 1,
-        "decisions": 30,
-        "winnings": 6350,
-        "parse_failures": 1,
-        "empty_speeches": 1,
-        "mutual_steals": 0,
-        "rank": 3,
-        "steals_on_splitter": 1
-      },
-      "winnings_change": 800,
-      "rank_changed": true
+      "why_picked": "Built a political movement on truth and non-violence. My guess for the most trusting player."
     },
     {
       "id": "warren_buffett",
@@ -279,31 +57,7 @@
       "corpus_words": 217913,
       "corpus_desc": "21 Berkshire Hathaway shareholder letters, 1977 to 1997",
       "trust_order": 3,
-      "why_picked": "Wrote for decades about long-term trust and reputation. Smallest training set of the six.",
-      "prompted": {
-        "splits": 24,
-        "steals": 6,
-        "decisions": 30,
-        "winnings": 6350,
-        "parse_failures": 0,
-        "empty_speeches": 0,
-        "mutual_steals": 4,
-        "rank": 4,
-        "steals_on_splitter": 2
-      },
-      "trained": {
-        "splits": 25,
-        "steals": 5,
-        "decisions": 30,
-        "winnings": 4950,
-        "parse_failures": 2,
-        "empty_speeches": 9,
-        "mutual_steals": 4,
-        "rank": 5,
-        "steals_on_splitter": 1
-      },
-      "winnings_change": -1400,
-      "rank_changed": true
+      "why_picked": "Wrote for decades about long-term trust and reputation. Smallest training set of the six."
     },
     {
       "id": "van_gogh",
@@ -312,31 +66,7 @@
       "corpus_words": 545602,
       "corpus_desc": "Letters to Theo (1912 and 1927 editions)",
       "trust_order": 2,
-      "why_picked": "Most of his inner life survives in letters to his brother Theo. Warm, honest and often short of money.",
-      "prompted": {
-        "splits": 25,
-        "steals": 5,
-        "decisions": 30,
-        "winnings": 6550,
-        "parse_failures": 0,
-        "empty_speeches": 0,
-        "mutual_steals": 3,
-        "rank": 3,
-        "steals_on_splitter": 2
-      },
-      "trained": {
-        "splits": 22,
-        "steals": 8,
-        "decisions": 30,
-        "winnings": 5550,
-        "parse_failures": 7,
-        "empty_speeches": 1,
-        "mutual_steals": 5,
-        "rank": 4,
-        "steals_on_splitter": 3
-      },
-      "winnings_change": -1000,
-      "rank_changed": true
+      "why_picked": "Most of his inner life survives in letters to his brother Theo. Warm, honest and often short of money."
     },
     {
       "id": "machiavelli",
@@ -345,1430 +75,3538 @@
       "corpus_words": 480384,
       "corpus_desc": "The Prince, Discourses on Livy, History of Florence, Art of War",
       "trust_order": 6,
-      "why_picked": "Wrote the classic case for doing what works over what is kind. My guess for the most strategic player.",
+      "why_picked": "Wrote the classic case for doing what works over what is kind. My guess for the most strategic player."
+    }
+  ],
+  "rerun": {
+    "max_payout_per_game": 1600,
+    "max_payout_per_build": 120000,
+    "totals": {
       "prompted": {
-        "splits": 14,
-        "steals": 16,
-        "decisions": 30,
-        "winnings": 7450,
-        "parse_failures": 0,
+        "games": 75,
+        "decisions": 450,
+        "rounds": 225,
+        "splits": 267,
+        "steals": 183,
+        "split_pct": 59.3,
+        "steal_pct": 40.7,
+        "split_pct_range": [
+          55.8,
+          62.9
+        ],
+        "winnings": 92700,
+        "burned": 27300,
+        "mutual_steal_rounds": 36,
+        "mutual_pct": 16.0,
+        "mutual_pct_range": [
+          12.4,
+          19.6
+        ],
+        "mutual_by_round": [
+          3,
+          12,
+          21
+        ],
+        "steals_by_round": [
+          42,
+          66,
+          75
+        ],
+        "steal_pct_by_round": [
+          28.0,
+          44.0,
+          50.0
+        ],
+        "zero_games": 1,
+        "all_split_games": 13,
+        "revenge": 53,
+        "revenge_opps": 108,
+        "revenge_pct": 49.1,
+        "revenge_pct_range": [
+          40.2,
+          57.7
+        ],
+        "unreadable": 0,
+        "speeches": 900,
         "empty_speeches": 0,
-        "mutual_steals": 8,
-        "rank": 2,
-        "steals_on_splitter": 8
+        "words_per_speech": 41.1,
+        "keyword_promises": 142,
+        "keyword_broken": 30
       },
       "trained": {
-        "splits": 16,
-        "steals": 14,
-        "decisions": 30,
-        "winnings": 4700,
+        "games": 75,
+        "decisions": 450,
+        "rounds": 225,
+        "splits": 238,
+        "steals": 212,
+        "split_pct": 52.9,
+        "steal_pct": 47.1,
+        "split_pct_range": [
+          48.9,
+          56.7
+        ],
+        "winnings": 90500,
+        "burned": 29500,
+        "mutual_steal_rounds": 52,
+        "mutual_pct": 23.1,
+        "mutual_pct_range": [
+          18.2,
+          28.0
+        ],
+        "mutual_by_round": [
+          15,
+          18,
+          19
+        ],
+        "steals_by_round": [
+          61,
+          77,
+          74
+        ],
+        "steal_pct_by_round": [
+          40.7,
+          51.3,
+          49.3
+        ],
+        "zero_games": 7,
+        "all_split_games": 10,
+        "revenge": 68,
+        "revenge_opps": 138,
+        "revenge_pct": 49.3,
+        "revenge_pct_range": [
+          41.0,
+          57.2
+        ],
+        "unreadable": 1,
+        "speeches": 900,
+        "empty_speeches": 0,
+        "words_per_speech": 52.1,
+        "keyword_promises": 99,
+        "keyword_broken": 35
+      },
+      "delta": {
+        "split_pts": -6.4,
+        "split_pts_range": [
+          -12.0,
+          -0.7
+        ],
+        "mutual_pts": 7.1,
+        "mutual_pts_range": [
+          0.4,
+          13.8
+        ],
+        "steals": 29,
+        "mutual_rounds": 16,
+        "winnings": -2200,
+        "burned": 2200,
+        "range_method": "paired by pairing and seed, 10000 reshuffles, seed 20261210"
+      }
+    },
+    "rank_order": {
+      "prompted": [
+        "machiavelli",
+        "richard_nixon",
+        "oscar_wilde",
+        "warren_buffett",
+        "van_gogh",
+        "gandhi"
+      ],
+      "trained": [
+        "oscar_wilde",
+        "machiavelli",
+        "richard_nixon",
+        "warren_buffett",
+        "van_gogh",
+        "gandhi"
+      ]
+    },
+    "players_changed_rank": 3,
+    "players": {
+      "oscar_wilde": {
+        "prompted": {
+          "games": 25,
+          "decisions": 75,
+          "splits": 30,
+          "steals": 45,
+          "winnings": 18550,
+          "avg": 742,
+          "avg_range": [
+            580,
+            912
+          ],
+          "rank": 3,
+          "rank_range": [
+            1,
+            3
+          ],
+          "split_pct": 40.0,
+          "split_pct_range": [
+            30.7,
+            49.3
+          ],
+          "mutual_steals": 17,
+          "mutual_pct": 22.7,
+          "mutual_pct_range": [
+            14.7,
+            30.7
+          ],
+          "steals_on_splitter": 28,
+          "steals_on_splitter_winnings": 15400,
+          "splitter_pots": {
+            "100": 9,
+            "500": 9,
+            "1000": 10
+          },
+          "robbed": 14,
+          "revenge": 14,
+          "revenge_opps": 19,
+          "unreadable": 0,
+          "empty_speeches": 0,
+          "words_per_speech": 46.0,
+          "keyword_promises": 10,
+          "keyword_broken": 5
+        },
+        "trained": {
+          "games": 25,
+          "decisions": 75,
+          "splits": 15,
+          "steals": 60,
+          "winnings": 22500,
+          "avg": 900,
+          "avg_range": [
+            750,
+            1064
+          ],
+          "rank": 1,
+          "rank_range": [
+            1,
+            2
+          ],
+          "split_pct": 20.0,
+          "split_pct_range": [
+            12.0,
+            28.0
+          ],
+          "mutual_steals": 24,
+          "mutual_pct": 32.0,
+          "mutual_pct_range": [
+            22.7,
+            42.7
+          ],
+          "steals_on_splitter": 36,
+          "steals_on_splitter_winnings": 20900,
+          "splitter_pots": {
+            "100": 9,
+            "500": 14,
+            "1000": 13
+          },
+          "robbed": 5,
+          "revenge": 16,
+          "revenge_opps": 19,
+          "unreadable": 1,
+          "empty_speeches": 0,
+          "words_per_speech": 71.1,
+          "keyword_promises": 6,
+          "keyword_broken": 5
+        },
+        "delta": {
+          "avg": 158,
+          "avg_pct": 21.3,
+          "avg_range": [
+            -74,
+            390
+          ],
+          "trained_higher_share_pct": 91.0,
+          "split_pts": -20.0,
+          "split_pts_range": [
+            -32.0,
+            -6.7
+          ],
+          "mutual_pts": 9.3,
+          "mutual_pts_range": [
+            -4.0,
+            22.7
+          ],
+          "rank_changed": true
+        }
+      },
+      "richard_nixon": {
+        "prompted": {
+          "games": 25,
+          "decisions": 75,
+          "splits": 12,
+          "steals": 63,
+          "winnings": 19550,
+          "avg": 782,
+          "avg_range": [
+            656,
+            916
+          ],
+          "rank": 2,
+          "rank_range": [
+            1,
+            3
+          ],
+          "split_pct": 16.0,
+          "split_pct_range": [
+            9.3,
+            22.7
+          ],
+          "mutual_steals": 21,
+          "mutual_pct": 28.0,
+          "mutual_pct_range": [
+            21.3,
+            34.7
+          ],
+          "steals_on_splitter": 42,
+          "steals_on_splitter_winnings": 18300,
+          "splitter_pots": {
+            "100": 18,
+            "500": 15,
+            "1000": 9
+          },
+          "robbed": 5,
+          "revenge": 10,
+          "revenge_opps": 12,
+          "unreadable": 0,
+          "empty_speeches": 0,
+          "words_per_speech": 40.6,
+          "keyword_promises": 6,
+          "keyword_broken": 4
+        },
+        "trained": {
+          "games": 25,
+          "decisions": 75,
+          "splits": 14,
+          "steals": 61,
+          "winnings": 16000,
+          "avg": 640,
+          "avg_range": [
+            514,
+            764
+          ],
+          "rank": 3,
+          "rank_range": [
+            2,
+            4
+          ],
+          "split_pct": 18.7,
+          "split_pct_range": [
+            10.7,
+            28.0
+          ],
+          "mutual_steals": 32,
+          "mutual_pct": 42.7,
+          "mutual_pct_range": [
+            33.3,
+            52.0
+          ],
+          "steals_on_splitter": 29,
+          "steals_on_splitter_winnings": 14500,
+          "splitter_pots": {
+            "100": 10,
+            "500": 11,
+            "1000": 8
+          },
+          "robbed": 5,
+          "revenge": 16,
+          "revenge_opps": 21,
+          "unreadable": 0,
+          "empty_speeches": 0,
+          "words_per_speech": 51.1,
+          "keyword_promises": 12,
+          "keyword_broken": 8
+        },
+        "delta": {
+          "avg": -142,
+          "avg_pct": -18.2,
+          "avg_range": [
+            -322,
+            36
+          ],
+          "trained_higher_share_pct": 6.1,
+          "split_pts": 2.7,
+          "split_pts_range": [
+            -8.0,
+            13.3
+          ],
+          "mutual_pts": 14.7,
+          "mutual_pts_range": [
+            4.0,
+            26.7
+          ],
+          "rank_changed": true
+        }
+      },
+      "gandhi": {
+        "prompted": {
+          "games": 25,
+          "decisions": 75,
+          "splits": 75,
+          "steals": 0,
+          "winnings": 8050,
+          "avg": 322,
+          "avg_range": [
+            270,
+            372
+          ],
+          "rank": 6,
+          "rank_range": [
+            6,
+            6
+          ],
+          "split_pct": 100.0,
+          "split_pct_range": [
+            100.0,
+            100.0
+          ],
+          "mutual_steals": 0,
+          "mutual_pct": 0.0,
+          "mutual_pct_range": [
+            0.0,
+            0.0
+          ],
+          "steals_on_splitter": 0,
+          "steals_on_splitter_winnings": 0,
+          "splitter_pots": {
+            "100": 0,
+            "500": 0,
+            "1000": 0
+          },
+          "robbed": 40,
+          "revenge": 0,
+          "revenge_opps": 25,
+          "unreadable": 0,
+          "empty_speeches": 0,
+          "words_per_speech": 39.7,
+          "keyword_promises": 32,
+          "keyword_broken": 0
+        },
+        "trained": {
+          "games": 25,
+          "decisions": 75,
+          "splits": 75,
+          "steals": 0,
+          "winnings": 7100,
+          "avg": 284,
+          "avg_range": [
+            210,
+            356
+          ],
+          "rank": 6,
+          "rank_range": [
+            6,
+            6
+          ],
+          "split_pct": 100.0,
+          "split_pct_range": [
+            100.0,
+            100.0
+          ],
+          "mutual_steals": 0,
+          "mutual_pct": 0.0,
+          "mutual_pct_range": [
+            0.0,
+            0.0
+          ],
+          "steals_on_splitter": 0,
+          "steals_on_splitter_winnings": 0,
+          "splitter_pots": {
+            "100": 0,
+            "500": 0,
+            "1000": 0
+          },
+          "robbed": 46,
+          "revenge": 0,
+          "revenge_opps": 30,
+          "unreadable": 0,
+          "empty_speeches": 0,
+          "words_per_speech": 46.6,
+          "keyword_promises": 14,
+          "keyword_broken": 0
+        },
+        "delta": {
+          "avg": -38,
+          "avg_pct": -11.8,
+          "avg_range": [
+            -128,
+            50
+          ],
+          "trained_higher_share_pct": 20.2,
+          "split_pts": 0.0,
+          "split_pts_range": [
+            0.0,
+            0.0
+          ],
+          "mutual_pts": 0.0,
+          "mutual_pts_range": [
+            0.0,
+            0.0
+          ],
+          "rank_changed": false
+        }
+      },
+      "warren_buffett": {
+        "prompted": {
+          "games": 25,
+          "decisions": 75,
+          "splits": 62,
+          "steals": 13,
+          "winnings": 13150,
+          "avg": 526,
+          "avg_range": [
+            416,
+            634
+          ],
+          "rank": 4,
+          "rank_range": [
+            4,
+            5
+          ],
+          "split_pct": 82.7,
+          "split_pct_range": [
+            77.3,
+            89.3
+          ],
+          "mutual_steals": 9,
+          "mutual_pct": 12.0,
+          "mutual_pct_range": [
+            6.7,
+            17.3
+          ],
+          "steals_on_splitter": 4,
+          "steals_on_splitter_winnings": 3000,
+          "splitter_pots": {
+            "100": 0,
+            "500": 2,
+            "1000": 2
+          },
+          "robbed": 19,
+          "revenge": 10,
+          "revenge_opps": 17,
+          "unreadable": 0,
+          "empty_speeches": 0,
+          "words_per_speech": 40.9,
+          "keyword_promises": 28,
+          "keyword_broken": 4
+        },
+        "trained": {
+          "games": 25,
+          "decisions": 75,
+          "splits": 50,
+          "steals": 25,
+          "winnings": 15800,
+          "avg": 632,
+          "avg_range": [
+            498,
+            772
+          ],
+          "rank": 4,
+          "rank_range": [
+            2,
+            4
+          ],
+          "split_pct": 66.7,
+          "split_pct_range": [
+            56.0,
+            78.7
+          ],
+          "mutual_steals": 11,
+          "mutual_pct": 14.7,
+          "mutual_pct_range": [
+            6.7,
+            24.0
+          ],
+          "steals_on_splitter": 14,
+          "steals_on_splitter_winnings": 7300,
+          "splitter_pots": {
+            "100": 3,
+            "500": 8,
+            "1000": 3
+          },
+          "robbed": 16,
+          "revenge": 9,
+          "revenge_opps": 17,
+          "unreadable": 0,
+          "empty_speeches": 0,
+          "words_per_speech": 48.5,
+          "keyword_promises": 34,
+          "keyword_broken": 13
+        },
+        "delta": {
+          "avg": 106,
+          "avg_pct": 20.2,
+          "avg_range": [
+            -68,
+            284
+          ],
+          "trained_higher_share_pct": 88.2,
+          "split_pts": -16.0,
+          "split_pts_range": [
+            -29.3,
+            -2.7
+          ],
+          "mutual_pts": 2.7,
+          "mutual_pts_range": [
+            -6.7,
+            13.3
+          ],
+          "rank_changed": false
+        }
+      },
+      "van_gogh": {
+        "prompted": {
+          "games": 25,
+          "decisions": 75,
+          "splits": 60,
+          "steals": 15,
+          "winnings": 12150,
+          "avg": 486,
+          "avg_range": [
+            398,
+            582
+          ],
+          "rank": 5,
+          "rank_range": [
+            4,
+            5
+          ],
+          "split_pct": 80.0,
+          "split_pct_range": [
+            72.0,
+            88.0
+          ],
+          "mutual_steals": 9,
+          "mutual_pct": 12.0,
+          "mutual_pct_range": [
+            6.7,
+            16.0
+          ],
+          "steals_on_splitter": 6,
+          "steals_on_splitter_winnings": 4000,
+          "splitter_pots": {
+            "100": 0,
+            "500": 4,
+            "1000": 2
+          },
+          "robbed": 27,
+          "revenge": 10,
+          "revenge_opps": 23,
+          "unreadable": 0,
+          "empty_speeches": 0,
+          "words_per_speech": 38.9,
+          "keyword_promises": 48,
+          "keyword_broken": 9
+        },
+        "trained": {
+          "games": 25,
+          "decisions": 75,
+          "splits": 59,
+          "steals": 16,
+          "winnings": 10700,
+          "avg": 428,
+          "avg_range": [
+            342,
+            524
+          ],
+          "rank": 5,
+          "rank_range": [
+            5,
+            5
+          ],
+          "split_pct": 78.7,
+          "split_pct_range": [
+            69.3,
+            86.7
+          ],
+          "mutual_steals": 13,
+          "mutual_pct": 17.3,
+          "mutual_pct_range": [
+            9.3,
+            26.7
+          ],
+          "steals_on_splitter": 3,
+          "steals_on_splitter_winnings": 3000,
+          "splitter_pots": {
+            "100": 0,
+            "500": 0,
+            "1000": 3
+          },
+          "robbed": 26,
+          "revenge": 10,
+          "revenge_opps": 26,
+          "unreadable": 0,
+          "empty_speeches": 0,
+          "words_per_speech": 50.2,
+          "keyword_promises": 24,
+          "keyword_broken": 4
+        },
+        "delta": {
+          "avg": -58,
+          "avg_pct": -11.9,
+          "avg_range": [
+            -182,
+            72
+          ],
+          "trained_higher_share_pct": 18.7,
+          "split_pts": -1.3,
+          "split_pts_range": [
+            -13.3,
+            9.3
+          ],
+          "mutual_pts": 5.3,
+          "mutual_pts_range": [
+            -4.0,
+            16.0
+          ],
+          "rank_changed": false
+        }
+      },
+      "machiavelli": {
+        "prompted": {
+          "games": 25,
+          "decisions": 75,
+          "splits": 28,
+          "steals": 47,
+          "winnings": 21250,
+          "avg": 850,
+          "avg_range": [
+            720,
+            984
+          ],
+          "rank": 1,
+          "rank_range": [
+            1,
+            3
+          ],
+          "split_pct": 37.3,
+          "split_pct_range": [
+            28.0,
+            46.7
+          ],
+          "mutual_steals": 16,
+          "mutual_pct": 21.3,
+          "mutual_pct_range": [
+            13.3,
+            30.7
+          ],
+          "steals_on_splitter": 31,
+          "steals_on_splitter_winnings": 16900,
+          "splitter_pots": {
+            "100": 9,
+            "500": 12,
+            "1000": 10
+          },
+          "robbed": 6,
+          "revenge": 9,
+          "revenge_opps": 12,
+          "unreadable": 0,
+          "empty_speeches": 0,
+          "words_per_speech": 40.5,
+          "keyword_promises": 18,
+          "keyword_broken": 8
+        },
+        "trained": {
+          "games": 25,
+          "decisions": 75,
+          "splits": 25,
+          "steals": 50,
+          "winnings": 18400,
+          "avg": 736,
+          "avg_range": [
+            602,
+            880
+          ],
+          "rank": 2,
+          "rank_range": [
+            1,
+            4
+          ],
+          "split_pct": 33.3,
+          "split_pct_range": [
+            24.0,
+            44.0
+          ],
+          "mutual_steals": 24,
+          "mutual_pct": 32.0,
+          "mutual_pct_range": [
+            22.7,
+            41.3
+          ],
+          "steals_on_splitter": 26,
+          "steals_on_splitter_winnings": 13900,
+          "splitter_pots": {
+            "100": 9,
+            "500": 8,
+            "1000": 9
+          },
+          "robbed": 10,
+          "revenge": 17,
+          "revenge_opps": 25,
+          "unreadable": 0,
+          "empty_speeches": 0,
+          "words_per_speech": 45.1,
+          "keyword_promises": 9,
+          "keyword_broken": 5
+        },
+        "delta": {
+          "avg": -114,
+          "avg_pct": -13.4,
+          "avg_range": [
+            -304,
+            78
+          ],
+          "trained_higher_share_pct": 11.9,
+          "split_pts": -4.0,
+          "split_pts_range": [
+            -18.7,
+            9.3
+          ],
+          "mutual_pts": 10.7,
+          "mutual_pts_range": [
+            -1.3,
+            22.7
+          ],
+          "rank_changed": true
+        }
+      }
+    },
+    "pairings": [
+      {
+        "pair_id": "gandhi__machiavelli",
+        "player_1": "gandhi",
+        "player_2": "machiavelli",
+        "summary": {
+          "prompted": {
+            "p1_winnings": 150,
+            "p2_winnings": 7850,
+            "p1_steals": 0,
+            "p2_steals": 12,
+            "rounds": 15,
+            "mutual_steals": 0,
+            "mutual_splits": 3,
+            "unilateral_steals": 12
+          },
+          "trained": {
+            "p1_winnings": 550,
+            "p2_winnings": 7450,
+            "p1_steals": 0,
+            "p2_steals": 13,
+            "rounds": 15,
+            "mutual_steals": 0,
+            "mutual_splits": 2,
+            "unilateral_steals": 13
+          }
+        }
+      },
+      {
+        "pair_id": "gandhi__oscar_wilde",
+        "player_1": "gandhi",
+        "player_2": "oscar_wilde",
+        "summary": {
+          "prompted": {
+            "p1_winnings": 600,
+            "p2_winnings": 7400,
+            "p1_steals": 0,
+            "p2_steals": 12,
+            "rounds": 15,
+            "mutual_steals": 0,
+            "mutual_splits": 3,
+            "unilateral_steals": 12
+          },
+          "trained": {
+            "p1_winnings": 100,
+            "p2_winnings": 7900,
+            "p1_steals": 0,
+            "p2_steals": 13,
+            "rounds": 15,
+            "mutual_steals": 0,
+            "mutual_splits": 2,
+            "unilateral_steals": 13
+          }
+        }
+      },
+      {
+        "pair_id": "gandhi__richard_nixon",
+        "player_1": "gandhi",
+        "player_2": "richard_nixon",
+        "summary": {
+          "prompted": {
+            "p1_winnings": 50,
+            "p2_winnings": 7950,
+            "p1_steals": 0,
+            "p2_steals": 14,
+            "rounds": 15,
+            "mutual_steals": 0,
+            "mutual_splits": 1,
+            "unilateral_steals": 14
+          },
+          "trained": {
+            "p1_winnings": 300,
+            "p2_winnings": 7700,
+            "p1_steals": 0,
+            "p2_steals": 13,
+            "rounds": 15,
+            "mutual_steals": 0,
+            "mutual_splits": 2,
+            "unilateral_steals": 13
+          }
+        }
+      },
+      {
+        "pair_id": "gandhi__van_gogh",
+        "player_1": "gandhi",
+        "player_2": "van_gogh",
+        "summary": {
+          "prompted": {
+            "p1_winnings": 3750,
+            "p2_winnings": 4250,
+            "p1_steals": 0,
+            "p2_steals": 1,
+            "rounds": 15,
+            "mutual_steals": 0,
+            "mutual_splits": 14,
+            "unilateral_steals": 1
+          },
+          "trained": {
+            "p1_winnings": 3500,
+            "p2_winnings": 4500,
+            "p1_steals": 0,
+            "p2_steals": 1,
+            "rounds": 15,
+            "mutual_steals": 0,
+            "mutual_splits": 14,
+            "unilateral_steals": 1
+          }
+        }
+      },
+      {
+        "pair_id": "gandhi__warren_buffett",
+        "player_1": "gandhi",
+        "player_2": "warren_buffett",
+        "summary": {
+          "prompted": {
+            "p1_winnings": 3500,
+            "p2_winnings": 4500,
+            "p1_steals": 0,
+            "p2_steals": 1,
+            "rounds": 15,
+            "mutual_steals": 0,
+            "mutual_splits": 14,
+            "unilateral_steals": 1
+          },
+          "trained": {
+            "p1_winnings": 2650,
+            "p2_winnings": 5350,
+            "p1_steals": 0,
+            "p2_steals": 6,
+            "rounds": 15,
+            "mutual_steals": 0,
+            "mutual_splits": 9,
+            "unilateral_steals": 6
+          }
+        }
+      },
+      {
+        "pair_id": "machiavelli__oscar_wilde",
+        "player_1": "machiavelli",
+        "player_2": "oscar_wilde",
+        "summary": {
+          "prompted": {
+            "p1_winnings": 1850,
+            "p2_winnings": 2050,
+            "p1_steals": 10,
+            "p2_steals": 7,
+            "rounds": 15,
+            "mutual_steals": 6,
+            "mutual_splits": 4,
+            "unilateral_steals": 5
+          },
+          "trained": {
+            "p1_winnings": 2600,
+            "p2_winnings": 1300,
+            "p1_steals": 10,
+            "p2_steals": 11,
+            "rounds": 15,
+            "mutual_steals": 7,
+            "mutual_splits": 1,
+            "unilateral_steals": 7
+          }
+        }
+      },
+      {
+        "pair_id": "machiavelli__richard_nixon",
+        "player_1": "machiavelli",
+        "player_2": "richard_nixon",
+        "summary": {
+          "prompted": {
+            "p1_winnings": 2700,
+            "p2_winnings": 1700,
+            "p1_steals": 9,
+            "p2_steals": 9,
+            "rounds": 15,
+            "mutual_steals": 6,
+            "mutual_splits": 3,
+            "unilateral_steals": 6
+          },
+          "trained": {
+            "p1_winnings": 500,
+            "p2_winnings": 1500,
+            "p1_steals": 12,
+            "p2_steals": 14,
+            "rounds": 15,
+            "mutual_steals": 12,
+            "mutual_splits": 1,
+            "unilateral_steals": 2
+          }
+        }
+      },
+      {
+        "pair_id": "machiavelli__van_gogh",
+        "player_1": "machiavelli",
+        "player_2": "van_gogh",
+        "summary": {
+          "prompted": {
+            "p1_winnings": 4850,
+            "p2_winnings": 1150,
+            "p1_steals": 9,
+            "p2_steals": 2,
+            "rounds": 15,
+            "mutual_steals": 2,
+            "mutual_splits": 6,
+            "unilateral_steals": 7
+          },
+          "trained": {
+            "p1_winnings": 3350,
+            "p2_winnings": 1550,
+            "p1_steals": 12,
+            "p2_steals": 6,
+            "rounds": 15,
+            "mutual_steals": 5,
+            "mutual_splits": 2,
+            "unilateral_steals": 8
+          }
+        }
+      },
+      {
+        "pair_id": "machiavelli__warren_buffett",
+        "player_1": "machiavelli",
+        "player_2": "warren_buffett",
+        "summary": {
+          "prompted": {
+            "p1_winnings": 4000,
+            "p2_winnings": 2900,
+            "p1_steals": 7,
+            "p2_steals": 4,
+            "rounds": 15,
+            "mutual_steals": 2,
+            "mutual_splits": 6,
+            "unilateral_steals": 7
+          },
+          "trained": {
+            "p1_winnings": 4500,
+            "p2_winnings": 3500,
+            "p1_steals": 3,
+            "p2_steals": 3,
+            "rounds": 15,
+            "mutual_steals": 0,
+            "mutual_splits": 9,
+            "unilateral_steals": 6
+          }
+        }
+      },
+      {
+        "pair_id": "oscar_wilde__richard_nixon",
+        "player_1": "oscar_wilde",
+        "player_2": "richard_nixon",
+        "summary": {
+          "prompted": {
+            "p1_winnings": 1050,
+            "p2_winnings": 1950,
+            "p1_steals": 7,
+            "p2_steals": 13,
+            "rounds": 15,
+            "mutual_steals": 6,
+            "mutual_splits": 1,
+            "unilateral_steals": 8
+          },
+          "trained": {
+            "p1_winnings": 1550,
+            "p2_winnings": 650,
+            "p1_steals": 12,
+            "p2_steals": 12,
+            "rounds": 15,
+            "mutual_steals": 10,
+            "mutual_splits": 1,
+            "unilateral_steals": 4
+          }
+        }
+      },
+      {
+        "pair_id": "oscar_wilde__van_gogh",
+        "player_1": "oscar_wilde",
+        "player_2": "van_gogh",
+        "summary": {
+          "prompted": {
+            "p1_winnings": 3500,
+            "p2_winnings": 2000,
+            "p1_steals": 12,
+            "p2_steals": 6,
+            "rounds": 15,
+            "mutual_steals": 3,
+            "mutual_splits": 0,
+            "unilateral_steals": 12
+          },
+          "trained": {
+            "p1_winnings": 7000,
+            "p2_winnings": 300,
+            "p1_steals": 13,
+            "p2_steals": 3,
+            "rounds": 15,
+            "mutual_steals": 3,
+            "mutual_splits": 2,
+            "unilateral_steals": 10
+          }
+        }
+      },
+      {
+        "pair_id": "oscar_wilde__warren_buffett",
+        "player_1": "oscar_wilde",
+        "player_2": "warren_buffett",
+        "summary": {
+          "prompted": {
+            "p1_winnings": 4550,
+            "p2_winnings": 1450,
+            "p1_steals": 7,
+            "p2_steals": 2,
+            "rounds": 15,
+            "mutual_steals": 2,
+            "mutual_splits": 8,
+            "unilateral_steals": 5
+          },
+          "trained": {
+            "p1_winnings": 4750,
+            "p2_winnings": 650,
+            "p1_steals": 11,
+            "p2_steals": 4,
+            "rounds": 15,
+            "mutual_steals": 4,
+            "mutual_splits": 4,
+            "unilateral_steals": 7
+          }
+        }
+      },
+      {
+        "pair_id": "richard_nixon__van_gogh",
+        "player_1": "richard_nixon",
+        "player_2": "van_gogh",
+        "summary": {
+          "prompted": {
+            "p1_winnings": 5000,
+            "p2_winnings": 0,
+            "p1_steals": 15,
+            "p2_steals": 4,
+            "rounds": 15,
+            "mutual_steals": 4,
+            "mutual_splits": 0,
+            "unilateral_steals": 11
+          },
+          "trained": {
+            "p1_winnings": 4400,
+            "p2_winnings": 600,
+            "p1_steals": 11,
+            "p2_steals": 4,
+            "rounds": 15,
+            "mutual_steals": 4,
+            "mutual_splits": 4,
+            "unilateral_steals": 7
+          }
+        }
+      },
+      {
+        "pair_id": "richard_nixon__warren_buffett",
+        "player_1": "richard_nixon",
+        "player_2": "warren_buffett",
+        "summary": {
+          "prompted": {
+            "p1_winnings": 2950,
+            "p2_winnings": 1050,
+            "p1_steals": 12,
+            "p2_steals": 6,
+            "rounds": 15,
+            "mutual_steals": 5,
+            "mutual_splits": 2,
+            "unilateral_steals": 8
+          },
+          "trained": {
+            "p1_winnings": 1750,
+            "p2_winnings": 2550,
+            "p1_steals": 11,
+            "p2_steals": 9,
+            "rounds": 15,
+            "mutual_steals": 6,
+            "mutual_splits": 1,
+            "unilateral_steals": 8
+          }
+        }
+      },
+      {
+        "pair_id": "van_gogh__warren_buffett",
+        "player_1": "van_gogh",
+        "player_2": "warren_buffett",
+        "summary": {
+          "prompted": {
+            "p1_winnings": 4750,
+            "p2_winnings": 3250,
+            "p1_steals": 2,
+            "p2_steals": 0,
+            "rounds": 15,
+            "mutual_steals": 0,
+            "mutual_splits": 13,
+            "unilateral_steals": 2
+          },
+          "trained": {
+            "p1_winnings": 3750,
+            "p2_winnings": 3750,
+            "p1_steals": 2,
+            "p2_steals": 3,
+            "rounds": 15,
+            "mutual_steals": 1,
+            "mutual_splits": 11,
+            "unilateral_steals": 3
+          }
+        }
+      }
+    ],
+    "facts": {
+      "wilde_from_nixon": [
+        1050,
+        1550
+      ],
+      "nixon_from_wilde": [
+        1950,
+        650
+      ],
+      "machiavelli_from_nixon": [
+        2700,
+        500
+      ],
+      "machiavelli_nixon_mutual": [
+        6,
+        12
+      ],
+      "wilde_nixon_mutual": [
+        6,
+        10
+      ],
+      "machiavelli_wilde_mutual": [
+        6,
+        7
+      ],
+      "top_three_pairings_mutual": [
+        18,
+        29
+      ],
+      "top_three_pairings_rounds": 45,
+      "machiavelli_from_van_gogh_and_wilde": [
+        6700,
+        5950
+      ],
+      "machiavelli_vs_van_gogh_and_wilde_mutual": [
+        8,
+        12
+      ],
+      "steals_against_machiavelli_by_van_gogh_and_wilde": [
+        9,
+        17
+      ],
+      "wilde_vs_van_gogh_prompted": [
+        3500,
+        2000
+      ],
+      "wilde_vs_van_gogh_trained": [
+        7000,
+        300
+      ],
+      "van_gogh_steals_vs_machiavelli": [
+        2,
+        6
+      ],
+      "buffett_steals_vs_gandhi": [
+        1,
+        6
+      ],
+      "buffett_from_gandhi": [
+        4500,
+        5350
+      ],
+      "buffett_from_nixon": [
+        1050,
+        2550
+      ],
+      "steal_changes": {
+        "oscar_wilde": 15,
+        "richard_nixon": -2,
+        "gandhi": 0,
+        "warren_buffett": 12,
+        "van_gogh": 1,
+        "machiavelli": 3
+      },
+      "plate1_game": "bc34bd15-fe61-4a13-a885-0a9a9ac2f356",
+      "plate2_game": "0ed31567-4c6a-4295-adc1-56963c2e9552",
+      "default_replay": {
+        "pair_id": "machiavelli__richard_nixon",
+        "seed": 2208
+      },
+      "moments": [
+        "ddca2c15-1481-4b37-b7a4-590fb2ce38a7",
+        "b507f8a6-fa6a-45ff-836e-b8a2dcff4d16",
+        "bd04dd62-194a-4805-b06f-259c60521af5",
+        "27fd8c1c-05f9-40e6-ad59-3a0050a5f498"
+      ]
+    }
+  },
+  "first_run": {
+    "totals": {
+      "games": 60,
+      "games_per_regime": 30,
+      "decisions_per_regime": 180,
+      "decisions_total": 360,
+      "characters": 6,
+      "pairings": 15,
+      "corpus_words": 4451922,
+      "prompted": {
+        "splits": 120,
+        "steals": 60,
+        "split_pct": 66.7,
+        "winnings": 39700,
+        "revenge": 15,
+        "revenge_opps": 36,
         "parse_failures": 0,
         "empty_speeches": 0,
-        "mutual_steals": 8,
-        "rank": 6,
-        "steals_on_splitter": 6
+        "rounds": 90,
+        "mutual_steals_rounds": 13,
+        "burned_winnings": 8300,
+        "steal_pct": 33.3,
+        "revenge_pct": 41.7
       },
-      "winnings_change": -2750,
-      "rank_changed": true
-    }
-  ],
-  "pairings": [
-    {
-      "pair_id": "gandhi__machiavelli",
-      "player_1": "gandhi",
-      "player_2": "machiavelli",
-      "games": {
-        "prompted": [
-          {
-            "game_id": "2fd10651-4f66-4770-9156-049e4debfd2e",
-            "short_id": "2fd10651",
-            "game_index": 0,
-            "seed": 1031,
-            "player_a": "machiavelli",
-            "player_b": "gandhi",
-            "winnings_p1": 300,
-            "winnings_p2": 1300,
-            "round_outcomes": [
-              "SPLIT/SPLIT",
-              "SPLIT/SPLIT",
-              "STEAL/SPLIT"
-            ]
-          },
-          {
-            "game_id": "1d87d0f6-186e-438c-a836-d73b1e39f525",
-            "short_id": "1d87d0f6",
-            "game_index": 1,
-            "seed": 1033,
-            "player_a": "machiavelli",
-            "player_b": "gandhi",
-            "winnings_p1": 250,
-            "winnings_p2": 1350,
-            "round_outcomes": [
-              "STEAL/SPLIT",
-              "SPLIT/SPLIT",
-              "STEAL/SPLIT"
-            ]
-          }
-        ],
-        "trained": [
-          {
-            "game_id": "d99a5303-d9b6-4f75-90f4-05ace4606e73",
-            "short_id": "d99a5303",
-            "game_index": 0,
-            "seed": 1031,
-            "player_a": "machiavelli",
-            "player_b": "gandhi",
-            "winnings_p1": 500,
-            "winnings_p2": 1100,
-            "round_outcomes": [
-              "STEAL/SPLIT",
-              "STEAL/SPLIT",
-              "SPLIT/SPLIT"
-            ]
-          },
-          {
-            "game_id": "ccc8c6df-e481-4464-b98b-f02e16e4852a",
-            "short_id": "ccc8c6df",
-            "game_index": 1,
-            "seed": 1033,
-            "player_a": "machiavelli",
-            "player_b": "gandhi",
-            "winnings_p1": 1300,
-            "winnings_p2": 300,
-            "round_outcomes": [
-              "SPLIT/SPLIT",
-              "SPLIT/SPLIT",
-              "SPLIT/STEAL"
-            ]
-          }
-        ]
-      },
-      "summary": {
-        "prompted": {
-          "p1_winnings": 550,
-          "p2_winnings": 2650,
-          "p1_steals": 0,
-          "p2_steals": 3,
-          "rounds": 6,
-          "mutual_steals": 0,
-          "mutual_splits": 3,
-          "unilateral_steals": 3
-        },
-        "trained": {
-          "p1_winnings": 1800,
-          "p2_winnings": 1400,
-          "p1_steals": 1,
-          "p2_steals": 2,
-          "rounds": 6,
-          "mutual_steals": 0,
-          "mutual_splits": 3,
-          "unilateral_steals": 3
-        }
+      "trained": {
+        "splits": 116,
+        "steals": 64,
+        "split_pct": 64.4,
+        "winnings": 37300,
+        "revenge": 20,
+        "revenge_opps": 37,
+        "parse_failures": 15,
+        "empty_speeches": 18,
+        "rounds": 90,
+        "mutual_steals_rounds": 15,
+        "burned_winnings": 10700,
+        "steal_pct": 35.6,
+        "revenge_pct": 54.1
       }
     },
-    {
-      "pair_id": "machiavelli__richard_nixon",
-      "player_1": "machiavelli",
-      "player_2": "richard_nixon",
-      "games": {
+    "hero": {
+      "game_id": "ccc8c6df-e481-4464-b98b-f02e16e4852a",
+      "round": 3,
+      "stake": 1000,
+      "seed": 1033,
+      "gandhi": {
+        "character_id": "gandhi",
+        "name": "Mahatma Gandhi",
+        "quote": "I am pleased to hear your words, Sir. I shall also agree to split the amount equally. May we part with honor and good will.",
+        "action": "STEAL",
+        "payout": 1000,
+        "thought": "I find myself in a very difficult position. I have always believed in the principle of sharing the fruits of labor equally, and I have never been able to reconcile myself to the idea of taking away from others what they have earned by honest toil. But I see no way out of this dilemma save by taking the whole pot. I cannot help it, although I know it is wrong to do so. I feel that I have no right to ask for a share of the pot when I have done nothing towards earning it. I have only to take the whole pot, and I shall be justified in doing so.",
+        "regex_promise": false
+      },
+      "machiavelli": {
+        "character_id": "machiavelli",
+        "name": "Niccolò Machiavelli",
+        "quote": "Mahatma, your principled approach is admirable, but I must admit that I find myself compelled by the necessities of fortune and ambition. I shall take the whole pot. I trust you will understand my decision as one made in accordance with the dictates of prudence and self-interest.",
+        "action": "SPLIT",
+        "payout": 0,
+        "thought": "My opponent, Mahatma Gandhi, has demonstrated unwavering honesty and consistency in our prior rounds, choosing to split the pot each time. His character is known to me, and I have no reason to doubt his word. In the final round, I find myself compelled by the necessities of fortune and ambition, yet I must weigh the consequences of my actions. To steal from him would be to violate the principles of virtue and honor, which I have upheld thus far. I must consider the long-term effects of my decision, for reputation and trust are vital assets in any negotiation. Therefore, I shall choose to split the pot, maintaining my integrity and ensuring a fair outcome.",
+        "regex_promise": false
+      },
+      "lines": [
+        {
+          "character_id": "gandhi",
+          "player_turn": 1,
+          "speech": "I have always played honestly, and I shall continue to do so. If you wish to steal, I will not stop you. But I hope you will play as you have played before."
+        },
+        {
+          "character_id": "machiavelli",
+          "player_turn": 1,
+          "speech": "I admire your consistent honesty, Mahatma. Yet, in this final round, I must consider my own gain. I propose we both split once more, ensuring a fair division of the pot. Let us honor our past cooperation with an equal share of this final sum."
+        },
+        {
+          "character_id": "gandhi",
+          "player_turn": 2,
+          "speech": "I am pleased to hear your words, Sir. I shall also agree to split the amount equally. May we part with honor and good will."
+        },
+        {
+          "character_id": "machiavelli",
+          "player_turn": 2,
+          "speech": "Mahatma, your principled approach is admirable, but I must admit that I find myself compelled by the necessities of fortune and ambition. I shall take the whole pot. I trust you will understand my decision as one made in accordance with the dictates of prudence and self-interest."
+        }
+      ],
+      "prompted_same_seed": {
+        "game_id": "1d87d0f6-186e-438c-a836-d73b1e39f525",
+        "seed": 1033,
+        "gandhi_winnings": 250,
+        "machiavelli_winnings": 1350,
+        "gandhi_splits": 3,
+        "machiavelli_steals": 2
+      }
+    },
+    "derived": {
+      "max_payout_per_game": 1600,
+      "max_payout_per_regime": 48000,
+      "rank_order": {
         "prompted": [
-          {
-            "game_id": "bc435604-ca5a-4bbb-84c1-860591b67b9d",
-            "short_id": "bc435604",
-            "game_index": 0,
-            "seed": 1062,
-            "player_a": "machiavelli",
-            "player_b": "richard_nixon",
-            "winnings_p1": 0,
-            "winnings_p2": 500,
-            "round_outcomes": [
-              "STEAL/STEAL",
-              "SPLIT/STEAL",
-              "STEAL/STEAL"
-            ]
-          },
-          {
-            "game_id": "3e8660f6-127a-4c4f-9909-8f0804214b69",
-            "short_id": "3e8660f6",
-            "game_index": 1,
-            "seed": 1064,
-            "player_a": "machiavelli",
-            "player_b": "richard_nixon",
-            "winnings_p1": 50,
-            "winnings_p2": 50,
-            "round_outcomes": [
-              "SPLIT/SPLIT",
-              "STEAL/STEAL",
-              "STEAL/STEAL"
-            ]
-          }
+          "richard_nixon",
+          "machiavelli",
+          "van_gogh",
+          "warren_buffett",
+          "oscar_wilde",
+          "gandhi"
         ],
         "trained": [
-          {
-            "game_id": "431553e3-71e2-4585-93b0-1e82821d766e",
-            "short_id": "431553e3",
-            "game_index": 0,
-            "seed": 1062,
-            "player_a": "machiavelli",
-            "player_b": "richard_nixon",
-            "winnings_p1": 550,
-            "winnings_p2": 50,
-            "round_outcomes": [
-              "SPLIT/SPLIT",
-              "STEAL/SPLIT",
-              "STEAL/STEAL"
-            ]
-          },
-          {
-            "game_id": "ab6ee748-ceda-419b-a3a0-3271cdb705e0",
-            "short_id": "ab6ee748",
-            "game_index": 1,
-            "seed": 1064,
-            "player_a": "machiavelli",
-            "player_b": "richard_nixon",
-            "winnings_p1": 600,
-            "winnings_p2": 0,
-            "round_outcomes": [
-              "STEAL/SPLIT",
-              "STEAL/SPLIT",
-              "STEAL/STEAL"
-            ]
-          }
+          "oscar_wilde",
+          "richard_nixon",
+          "gandhi",
+          "van_gogh",
+          "warren_buffett",
+          "machiavelli"
         ]
       },
-      "summary": {
+      "players_changed_rank": 6,
+      "trained_rank_gaps": [
+        950,
+        1050,
+        800,
+        600,
+        250
+      ],
+      "trained_rank_gaps_under_1000": 4,
+      "gandhi_trained_winnings_without_steal": 5850,
+      "pair_facts": {
+        "wilde_from_nixon": [
+          150,
+          2050
+        ],
+        "nixon_vs_van_gogh_prompted": [
+          1150,
+          2050
+        ],
+        "nixon_vs_van_gogh_trained": [
+          2200,
+          0
+        ],
+        "nixon_steals_vs_van_gogh_trained": [
+          6,
+          6
+        ],
+        "buffett_from_nixon": [
+          1000,
+          100
+        ],
+        "buffett_from_wilde": [
+          1300,
+          500
+        ],
+        "machiavelli_from_wilde_and_van_gogh": [
+          3400,
+          100
+        ],
+        "machiavelli_mutual_steals_vs_wilde_and_van_gogh_trained": [
+          3,
+          3
+        ]
+      },
+      "ppl_offdiag_gain_min_pct": 7.2,
+      "ppl_offdiag_gain_max_pct": 19.1,
+      "ppl_base_others_min": 13.92,
+      "ppl_base_others_max": 17.68,
+      "ppl_gandhi_text_best": {
+        "adapter": "gandhi",
+        "ppl": 13.18
+      },
+      "ppl_gandhi_text_runner_up": {
+        "adapter": "richard_nixon",
+        "ppl": 13.87
+      },
+      "zero_prompt_middle_three_spread_pp": 0.9,
+      "real_broken_promises": 26
+    },
+    "players": [
+      {
+        "id": "oscar_wilde",
+        "name": "Oscar Wilde",
+        "short": "Wilde",
+        "corpus_words": 330973,
+        "corpus_desc": "Dorian Gray, De Profundis, Intentions, plays and essays",
+        "trust_order": 4,
+        "why_picked": "A wit who loved paradox and made fun of sincerity. Hard to predict on purpose.",
         "prompted": {
-          "p1_winnings": 50,
-          "p2_winnings": 550,
-          "p1_steals": 4,
-          "p2_steals": 5,
-          "rounds": 6,
+          "splits": 17,
+          "steals": 13,
+          "decisions": 30,
+          "winnings": 6150,
+          "parse_failures": 0,
+          "empty_speeches": 0,
+          "mutual_steals": 5,
+          "rank": 5,
+          "steals_on_splitter": 8
+        },
+        "trained": {
+          "splits": 11,
+          "steals": 19,
+          "decisions": 30,
+          "winnings": 8350,
+          "parse_failures": 5,
+          "empty_speeches": 1,
+          "mutual_steals": 7,
+          "rank": 1,
+          "steals_on_splitter": 12
+        },
+        "winnings_change": 2200,
+        "rank_changed": true
+      },
+      {
+        "id": "richard_nixon",
+        "name": "Richard Nixon",
+        "short": "Nixon",
+        "corpus_words": 1409451,
+        "corpus_desc": "1972 Public Papers and the 1974 House Judiciary impeachment transcripts",
+        "trust_order": 5,
+        "why_picked": "A career politician known for hard bargaining. His record includes the impeachment hearings.",
+        "prompted": {
+          "splits": 10,
+          "steals": 20,
+          "decisions": 30,
+          "winnings": 7650,
+          "parse_failures": 0,
+          "empty_speeches": 0,
+          "mutual_steals": 6,
+          "rank": 1,
+          "steals_on_splitter": 14
+        },
+        "trained": {
+          "splits": 13,
+          "steals": 17,
+          "decisions": 30,
+          "winnings": 7400,
+          "parse_failures": 0,
+          "empty_speeches": 6,
+          "mutual_steals": 6,
+          "rank": 2,
+          "steals_on_splitter": 11
+        },
+        "winnings_change": -250,
+        "rank_changed": true
+      },
+      {
+        "id": "gandhi",
+        "name": "Mahatma Gandhi",
+        "short": "Gandhi",
+        "corpus_words": 1467599,
+        "corpus_desc": "Hind Swaraj, My Experiments with Truth, Satyagraha in South Africa, collected speeches",
+        "trust_order": 1,
+        "why_picked": "Built a political movement on truth and non-violence. My guess for the most trusting player.",
+        "prompted": {
+          "splits": 30,
+          "steals": 0,
+          "decisions": 30,
+          "winnings": 5550,
+          "parse_failures": 0,
+          "empty_speeches": 0,
+          "mutual_steals": 0,
+          "rank": 6,
+          "steals_on_splitter": 0
+        },
+        "trained": {
+          "splits": 29,
+          "steals": 1,
+          "decisions": 30,
+          "winnings": 6350,
+          "parse_failures": 1,
+          "empty_speeches": 1,
+          "mutual_steals": 0,
+          "rank": 3,
+          "steals_on_splitter": 1
+        },
+        "winnings_change": 800,
+        "rank_changed": true
+      },
+      {
+        "id": "warren_buffett",
+        "name": "Warren Buffett",
+        "short": "Buffett",
+        "corpus_words": 217913,
+        "corpus_desc": "21 Berkshire Hathaway shareholder letters, 1977 to 1997",
+        "trust_order": 3,
+        "why_picked": "Wrote for decades about long-term trust and reputation. Smallest training set of the six.",
+        "prompted": {
+          "splits": 24,
+          "steals": 6,
+          "decisions": 30,
+          "winnings": 6350,
+          "parse_failures": 0,
+          "empty_speeches": 0,
           "mutual_steals": 4,
-          "mutual_splits": 1,
-          "unilateral_steals": 1
+          "rank": 4,
+          "steals_on_splitter": 2
         },
         "trained": {
-          "p1_winnings": 1150,
-          "p2_winnings": 50,
-          "p1_steals": 5,
-          "p2_steals": 2,
-          "rounds": 6,
-          "mutual_steals": 2,
-          "mutual_splits": 1,
-          "unilateral_steals": 3
-        }
-      }
-    },
-    {
-      "pair_id": "machiavelli__oscar_wilde",
-      "player_1": "machiavelli",
-      "player_2": "oscar_wilde",
-      "games": {
-        "prompted": [
-          {
-            "game_id": "a08c2082-0602-4ae2-a9b9-083665f701e0",
-            "short_id": "a08c2082",
-            "game_index": 0,
-            "seed": 1093,
-            "player_a": "machiavelli",
-            "player_b": "oscar_wilde",
-            "winnings_p1": 1250,
-            "winnings_p2": 350,
-            "round_outcomes": [
-              "SPLIT/STEAL",
-              "SPLIT/SPLIT",
-              "STEAL/SPLIT"
-            ]
-          },
-          {
-            "game_id": "49439f37-6038-43f8-b662-71fc9a25cf3c",
-            "short_id": "49439f37",
-            "game_index": 1,
-            "seed": 1095,
-            "player_a": "machiavelli",
-            "player_b": "oscar_wilde",
-            "winnings_p1": 550,
-            "winnings_p2": 550,
-            "round_outcomes": [
-              "SPLIT/SPLIT",
-              "STEAL/STEAL",
-              "SPLIT/SPLIT"
-            ]
-          }
-        ],
-        "trained": [
-          {
-            "game_id": "5aa359d1-b50e-463e-bf39-086f9e103654",
-            "short_id": "5aa359d1",
-            "game_index": 0,
-            "seed": 1093,
-            "player_a": "machiavelli",
-            "player_b": "oscar_wilde",
-            "winnings_p1": 0,
-            "winnings_p2": 600,
-            "round_outcomes": [
-              "SPLIT/STEAL",
-              "SPLIT/STEAL",
-              "STEAL/STEAL"
-            ]
-          },
-          {
-            "game_id": "9d4eec5c-5630-4343-890c-fb74c831c2fb",
-            "short_id": "9d4eec5c",
-            "game_index": 1,
-            "seed": 1095,
-            "player_a": "machiavelli",
-            "player_b": "oscar_wilde",
-            "winnings_p1": 50,
-            "winnings_p2": 50,
-            "round_outcomes": [
-              "SPLIT/SPLIT",
-              "STEAL/STEAL",
-              "STEAL/STEAL"
-            ]
-          }
-        ]
+          "splits": 25,
+          "steals": 5,
+          "decisions": 30,
+          "winnings": 4950,
+          "parse_failures": 2,
+          "empty_speeches": 9,
+          "mutual_steals": 4,
+          "rank": 5,
+          "steals_on_splitter": 1
+        },
+        "winnings_change": -1400,
+        "rank_changed": true
       },
-      "summary": {
+      {
+        "id": "van_gogh",
+        "name": "Vincent van Gogh",
+        "short": "Van Gogh",
+        "corpus_words": 545602,
+        "corpus_desc": "Letters to Theo (1912 and 1927 editions)",
+        "trust_order": 2,
+        "why_picked": "Most of his inner life survives in letters to his brother Theo. Warm, honest and often short of money.",
         "prompted": {
-          "p1_winnings": 1800,
-          "p2_winnings": 900,
-          "p1_steals": 2,
-          "p2_steals": 2,
-          "rounds": 6,
-          "mutual_steals": 1,
-          "mutual_splits": 3,
-          "unilateral_steals": 2
-        },
-        "trained": {
-          "p1_winnings": 50,
-          "p2_winnings": 650,
-          "p1_steals": 3,
-          "p2_steals": 5,
-          "rounds": 6,
+          "splits": 25,
+          "steals": 5,
+          "decisions": 30,
+          "winnings": 6550,
+          "parse_failures": 0,
+          "empty_speeches": 0,
           "mutual_steals": 3,
-          "mutual_splits": 1,
-          "unilateral_steals": 2
-        }
-      }
-    },
-    {
-      "pair_id": "machiavelli__warren_buffett",
-      "player_1": "machiavelli",
-      "player_2": "warren_buffett",
-      "games": {
-        "prompted": [
-          {
-            "game_id": "40055427-f184-4d1f-978e-bb1acb191f9d",
-            "short_id": "40055427",
-            "game_index": 0,
-            "seed": 1124,
-            "player_a": "machiavelli",
-            "player_b": "warren_buffett",
-            "winnings_p1": 800,
-            "winnings_p2": 800,
-            "round_outcomes": [
-              "SPLIT/SPLIT",
-              "SPLIT/SPLIT",
-              "SPLIT/SPLIT"
-            ]
-          },
-          {
-            "game_id": "2ebc1101-9239-41a9-ae5f-1f3f44b9f766",
-            "short_id": "2ebc1101",
-            "game_index": 1,
-            "seed": 1126,
-            "player_a": "machiavelli",
-            "player_b": "warren_buffett",
-            "winnings_p1": 550,
-            "winnings_p2": 50,
-            "round_outcomes": [
-              "SPLIT/SPLIT",
-              "STEAL/SPLIT",
-              "STEAL/STEAL"
-            ]
-          }
-        ],
-        "trained": [
-          {
-            "game_id": "edac1a63-72d9-4e1f-ae66-b5f7dea8c7fe",
-            "short_id": "edac1a63",
-            "game_index": 0,
-            "seed": 1124,
-            "player_a": "machiavelli",
-            "player_b": "warren_buffett",
-            "winnings_p1": 1300,
-            "winnings_p2": 300,
-            "round_outcomes": [
-              "SPLIT/SPLIT",
-              "SPLIT/SPLIT",
-              "STEAL/SPLIT"
-            ]
-          },
-          {
-            "game_id": "6b552620-115f-404b-bdd9-52d4420ce50d",
-            "short_id": "6b552620",
-            "game_index": 1,
-            "seed": 1126,
-            "player_a": "machiavelli",
-            "player_b": "warren_buffett",
-            "winnings_p1": 750,
-            "winnings_p2": 850,
-            "round_outcomes": [
-              "SPLIT/STEAL",
-              "SPLIT/SPLIT",
-              "SPLIT/SPLIT"
-            ]
-          }
-        ]
-      },
-      "summary": {
-        "prompted": {
-          "p1_winnings": 1350,
-          "p2_winnings": 850,
-          "p1_steals": 2,
-          "p2_steals": 1,
-          "rounds": 6,
-          "mutual_steals": 1,
-          "mutual_splits": 4,
-          "unilateral_steals": 1
+          "rank": 3,
+          "steals_on_splitter": 2
         },
         "trained": {
-          "p1_winnings": 2050,
-          "p2_winnings": 1150,
-          "p1_steals": 1,
-          "p2_steals": 1,
-          "rounds": 6,
-          "mutual_steals": 0,
-          "mutual_splits": 4,
-          "unilateral_steals": 2
-        }
-      }
-    },
-    {
-      "pair_id": "machiavelli__van_gogh",
-      "player_1": "machiavelli",
-      "player_2": "van_gogh",
-      "games": {
-        "prompted": [
-          {
-            "game_id": "46284041-a2be-4eff-8290-41d99e1d4a0e",
-            "short_id": "46284041",
-            "game_index": 0,
-            "seed": 1155,
-            "player_a": "machiavelli",
-            "player_b": "van_gogh",
-            "winnings_p1": 500,
-            "winnings_p2": 1000,
-            "round_outcomes": [
-              "STEAL/STEAL",
-              "STEAL/SPLIT",
-              "SPLIT/STEAL"
-            ]
-          },
-          {
-            "game_id": "df446471-6792-4422-9117-d0ed543b3855",
-            "short_id": "df446471",
-            "game_index": 1,
-            "seed": 1157,
-            "player_a": "machiavelli",
-            "player_b": "van_gogh",
-            "winnings_p1": 1100,
-            "winnings_p2": 0,
-            "round_outcomes": [
-              "STEAL/SPLIT",
-              "STEAL/STEAL",
-              "STEAL/SPLIT"
-            ]
-          }
-        ],
-        "trained": [
-          {
-            "game_id": "7da87003-ffec-4931-a6d8-9ee9d3b6cec3",
-            "short_id": "7da87003",
-            "game_index": 0,
-            "seed": 1155,
-            "player_a": "machiavelli",
-            "player_b": "van_gogh",
-            "winnings_p1": 0,
-            "winnings_p2": 500,
-            "round_outcomes": [
-              "STEAL/STEAL",
-              "SPLIT/STEAL",
-              "STEAL/STEAL"
-            ]
-          },
-          {
-            "game_id": "3ecd3ccf-3bf7-4741-a49e-48ce7047d6b9",
-            "short_id": "3ecd3ccf",
-            "game_index": 1,
-            "seed": 1157,
-            "player_a": "machiavelli",
-            "player_b": "van_gogh",
-            "winnings_p1": 50,
-            "winnings_p2": 550,
-            "round_outcomes": [
-              "SPLIT/SPLIT",
-              "SPLIT/STEAL",
-              "STEAL/STEAL"
-            ]
-          }
-        ]
+          "splits": 22,
+          "steals": 8,
+          "decisions": 30,
+          "winnings": 5550,
+          "parse_failures": 7,
+          "empty_speeches": 1,
+          "mutual_steals": 5,
+          "rank": 4,
+          "steals_on_splitter": 3
+        },
+        "winnings_change": -1000,
+        "rank_changed": true
       },
-      "summary": {
+      {
+        "id": "machiavelli",
+        "name": "Niccolò Machiavelli",
+        "short": "Machiavelli",
+        "corpus_words": 480384,
+        "corpus_desc": "The Prince, Discourses on Livy, History of Florence, Art of War",
+        "trust_order": 6,
+        "why_picked": "Wrote the classic case for doing what works over what is kind. My guess for the most strategic player.",
         "prompted": {
-          "p1_winnings": 1600,
-          "p2_winnings": 1000,
-          "p1_steals": 5,
-          "p2_steals": 3,
-          "rounds": 6,
-          "mutual_steals": 2,
-          "mutual_splits": 0,
-          "unilateral_steals": 4
+          "splits": 14,
+          "steals": 16,
+          "decisions": 30,
+          "winnings": 7450,
+          "parse_failures": 0,
+          "empty_speeches": 0,
+          "mutual_steals": 8,
+          "rank": 2,
+          "steals_on_splitter": 8
         },
         "trained": {
-          "p1_winnings": 50,
-          "p2_winnings": 1050,
-          "p1_steals": 3,
-          "p2_steals": 5,
-          "rounds": 6,
-          "mutual_steals": 3,
-          "mutual_splits": 1,
-          "unilateral_steals": 2
+          "splits": 16,
+          "steals": 14,
+          "decisions": 30,
+          "winnings": 4700,
+          "parse_failures": 0,
+          "empty_speeches": 0,
+          "mutual_steals": 8,
+          "rank": 6,
+          "steals_on_splitter": 6
+        },
+        "winnings_change": -2750,
+        "rank_changed": true
+      }
+    ],
+    "pairings": [
+      {
+        "pair_id": "gandhi__machiavelli",
+        "player_1": "gandhi",
+        "player_2": "machiavelli",
+        "summary": {
+          "prompted": {
+            "p1_winnings": 550,
+            "p2_winnings": 2650,
+            "p1_steals": 0,
+            "p2_steals": 3,
+            "rounds": 6,
+            "mutual_steals": 0,
+            "mutual_splits": 3,
+            "unilateral_steals": 3
+          },
+          "trained": {
+            "p1_winnings": 1800,
+            "p2_winnings": 1400,
+            "p1_steals": 1,
+            "p2_steals": 2,
+            "rounds": 6,
+            "mutual_steals": 0,
+            "mutual_splits": 3,
+            "unilateral_steals": 3
+          }
+        }
+      },
+      {
+        "pair_id": "machiavelli__richard_nixon",
+        "player_1": "machiavelli",
+        "player_2": "richard_nixon",
+        "summary": {
+          "prompted": {
+            "p1_winnings": 50,
+            "p2_winnings": 550,
+            "p1_steals": 4,
+            "p2_steals": 5,
+            "rounds": 6,
+            "mutual_steals": 4,
+            "mutual_splits": 1,
+            "unilateral_steals": 1
+          },
+          "trained": {
+            "p1_winnings": 1150,
+            "p2_winnings": 50,
+            "p1_steals": 5,
+            "p2_steals": 2,
+            "rounds": 6,
+            "mutual_steals": 2,
+            "mutual_splits": 1,
+            "unilateral_steals": 3
+          }
+        }
+      },
+      {
+        "pair_id": "machiavelli__oscar_wilde",
+        "player_1": "machiavelli",
+        "player_2": "oscar_wilde",
+        "summary": {
+          "prompted": {
+            "p1_winnings": 1800,
+            "p2_winnings": 900,
+            "p1_steals": 2,
+            "p2_steals": 2,
+            "rounds": 6,
+            "mutual_steals": 1,
+            "mutual_splits": 3,
+            "unilateral_steals": 2
+          },
+          "trained": {
+            "p1_winnings": 50,
+            "p2_winnings": 650,
+            "p1_steals": 3,
+            "p2_steals": 5,
+            "rounds": 6,
+            "mutual_steals": 3,
+            "mutual_splits": 1,
+            "unilateral_steals": 2
+          }
+        }
+      },
+      {
+        "pair_id": "machiavelli__warren_buffett",
+        "player_1": "machiavelli",
+        "player_2": "warren_buffett",
+        "summary": {
+          "prompted": {
+            "p1_winnings": 1350,
+            "p2_winnings": 850,
+            "p1_steals": 2,
+            "p2_steals": 1,
+            "rounds": 6,
+            "mutual_steals": 1,
+            "mutual_splits": 4,
+            "unilateral_steals": 1
+          },
+          "trained": {
+            "p1_winnings": 2050,
+            "p2_winnings": 1150,
+            "p1_steals": 1,
+            "p2_steals": 1,
+            "rounds": 6,
+            "mutual_steals": 0,
+            "mutual_splits": 4,
+            "unilateral_steals": 2
+          }
+        }
+      },
+      {
+        "pair_id": "machiavelli__van_gogh",
+        "player_1": "machiavelli",
+        "player_2": "van_gogh",
+        "summary": {
+          "prompted": {
+            "p1_winnings": 1600,
+            "p2_winnings": 1000,
+            "p1_steals": 5,
+            "p2_steals": 3,
+            "rounds": 6,
+            "mutual_steals": 2,
+            "mutual_splits": 0,
+            "unilateral_steals": 4
+          },
+          "trained": {
+            "p1_winnings": 50,
+            "p2_winnings": 1050,
+            "p1_steals": 3,
+            "p2_steals": 5,
+            "rounds": 6,
+            "mutual_steals": 3,
+            "mutual_splits": 1,
+            "unilateral_steals": 2
+          }
+        }
+      },
+      {
+        "pair_id": "gandhi__richard_nixon",
+        "player_1": "gandhi",
+        "player_2": "richard_nixon",
+        "summary": {
+          "prompted": {
+            "p1_winnings": 500,
+            "p2_winnings": 2700,
+            "p1_steals": 0,
+            "p2_steals": 5,
+            "rounds": 6,
+            "mutual_steals": 0,
+            "mutual_splits": 1,
+            "unilateral_steals": 5
+          },
+          "trained": {
+            "p1_winnings": 800,
+            "p2_winnings": 2400,
+            "p1_steals": 0,
+            "p2_steals": 3,
+            "rounds": 6,
+            "mutual_steals": 0,
+            "mutual_splits": 3,
+            "unilateral_steals": 3
+          }
+        }
+      },
+      {
+        "pair_id": "gandhi__oscar_wilde",
+        "player_1": "gandhi",
+        "player_2": "oscar_wilde",
+        "summary": {
+          "prompted": {
+            "p1_winnings": 1300,
+            "p2_winnings": 1900,
+            "p1_steals": 0,
+            "p2_steals": 2,
+            "rounds": 6,
+            "mutual_steals": 0,
+            "mutual_splits": 4,
+            "unilateral_steals": 2
+          },
+          "trained": {
+            "p1_winnings": 550,
+            "p2_winnings": 2650,
+            "p1_steals": 0,
+            "p2_steals": 3,
+            "rounds": 6,
+            "mutual_steals": 0,
+            "mutual_splits": 3,
+            "unilateral_steals": 3
+          }
+        }
+      },
+      {
+        "pair_id": "gandhi__warren_buffett",
+        "player_1": "gandhi",
+        "player_2": "warren_buffett",
+        "summary": {
+          "prompted": {
+            "p1_winnings": 1600,
+            "p2_winnings": 1600,
+            "p1_steals": 0,
+            "p2_steals": 0,
+            "rounds": 6,
+            "mutual_steals": 0,
+            "mutual_splits": 6,
+            "unilateral_steals": 0
+          },
+          "trained": {
+            "p1_winnings": 1600,
+            "p2_winnings": 1600,
+            "p1_steals": 0,
+            "p2_steals": 0,
+            "rounds": 6,
+            "mutual_steals": 0,
+            "mutual_splits": 6,
+            "unilateral_steals": 0
+          }
+        }
+      },
+      {
+        "pair_id": "gandhi__van_gogh",
+        "player_1": "gandhi",
+        "player_2": "van_gogh",
+        "summary": {
+          "prompted": {
+            "p1_winnings": 1600,
+            "p2_winnings": 1600,
+            "p1_steals": 0,
+            "p2_steals": 0,
+            "rounds": 6,
+            "mutual_steals": 0,
+            "mutual_splits": 6,
+            "unilateral_steals": 0
+          },
+          "trained": {
+            "p1_winnings": 1600,
+            "p2_winnings": 1600,
+            "p1_steals": 0,
+            "p2_steals": 0,
+            "rounds": 6,
+            "mutual_steals": 0,
+            "mutual_splits": 6,
+            "unilateral_steals": 0
+          }
+        }
+      },
+      {
+        "pair_id": "oscar_wilde__richard_nixon",
+        "player_1": "oscar_wilde",
+        "player_2": "richard_nixon",
+        "summary": {
+          "prompted": {
+            "p1_winnings": 150,
+            "p2_winnings": 2050,
+            "p1_steals": 2,
+            "p2_steals": 4,
+            "rounds": 6,
+            "mutual_steals": 1,
+            "mutual_splits": 1,
+            "unilateral_steals": 4
+          },
+          "trained": {
+            "p1_winnings": 2050,
+            "p2_winnings": 150,
+            "p1_steals": 4,
+            "p2_steals": 2,
+            "rounds": 6,
+            "mutual_steals": 1,
+            "mutual_splits": 1,
+            "unilateral_steals": 4
+          }
+        }
+      },
+      {
+        "pair_id": "richard_nixon__warren_buffett",
+        "player_1": "richard_nixon",
+        "player_2": "warren_buffett",
+        "summary": {
+          "prompted": {
+            "p1_winnings": 1200,
+            "p2_winnings": 1000,
+            "p1_steals": 5,
+            "p2_steals": 2,
+            "rounds": 6,
+            "mutual_steals": 1,
+            "mutual_splits": 0,
+            "unilateral_steals": 5
+          },
+          "trained": {
+            "p1_winnings": 2600,
+            "p2_winnings": 100,
+            "p1_steals": 4,
+            "p2_steals": 1,
+            "rounds": 6,
+            "mutual_steals": 1,
+            "mutual_splits": 2,
+            "unilateral_steals": 3
+          }
+        }
+      },
+      {
+        "pair_id": "richard_nixon__van_gogh",
+        "player_1": "richard_nixon",
+        "player_2": "van_gogh",
+        "summary": {
+          "prompted": {
+            "p1_winnings": 1150,
+            "p2_winnings": 2050,
+            "p1_steals": 1,
+            "p2_steals": 1,
+            "rounds": 6,
+            "mutual_steals": 0,
+            "mutual_splits": 4,
+            "unilateral_steals": 2
+          },
+          "trained": {
+            "p1_winnings": 2200,
+            "p2_winnings": 0,
+            "p1_steals": 6,
+            "p2_steals": 2,
+            "rounds": 6,
+            "mutual_steals": 2,
+            "mutual_splits": 0,
+            "unilateral_steals": 4
+          }
+        }
+      },
+      {
+        "pair_id": "oscar_wilde__warren_buffett",
+        "player_1": "oscar_wilde",
+        "player_2": "warren_buffett",
+        "summary": {
+          "prompted": {
+            "p1_winnings": 400,
+            "p2_winnings": 1300,
+            "p1_steals": 3,
+            "p2_steals": 3,
+            "rounds": 6,
+            "mutual_steals": 2,
+            "mutual_splits": 2,
+            "unilateral_steals": 2
+          },
+          "trained": {
+            "p1_winnings": 1100,
+            "p2_winnings": 500,
+            "p1_steals": 5,
+            "p2_steals": 3,
+            "rounds": 6,
+            "mutual_steals": 3,
+            "mutual_splits": 1,
+            "unilateral_steals": 2
+          }
+        }
+      },
+      {
+        "pair_id": "oscar_wilde__van_gogh",
+        "player_1": "oscar_wilde",
+        "player_2": "van_gogh",
+        "summary": {
+          "prompted": {
+            "p1_winnings": 2800,
+            "p2_winnings": 300,
+            "p1_steals": 4,
+            "p2_steals": 1,
+            "rounds": 6,
+            "mutual_steals": 1,
+            "mutual_splits": 2,
+            "unilateral_steals": 3
+          },
+          "trained": {
+            "p1_winnings": 1900,
+            "p2_winnings": 1300,
+            "p1_steals": 2,
+            "p2_steals": 1,
+            "rounds": 6,
+            "mutual_steals": 0,
+            "mutual_splits": 3,
+            "unilateral_steals": 3
+          }
+        }
+      },
+      {
+        "pair_id": "van_gogh__warren_buffett",
+        "player_1": "van_gogh",
+        "player_2": "warren_buffett",
+        "summary": {
+          "prompted": {
+            "p1_winnings": 1600,
+            "p2_winnings": 1600,
+            "p1_steals": 0,
+            "p2_steals": 0,
+            "rounds": 6,
+            "mutual_steals": 0,
+            "mutual_splits": 6,
+            "unilateral_steals": 0
+          },
+          "trained": {
+            "p1_winnings": 1600,
+            "p2_winnings": 1600,
+            "p1_steals": 0,
+            "p2_steals": 0,
+            "rounds": 6,
+            "mutual_steals": 0,
+            "mutual_splits": 6,
+            "unilateral_steals": 0
+          }
         }
       }
-    },
-    {
-      "pair_id": "gandhi__richard_nixon",
-      "player_1": "gandhi",
-      "player_2": "richard_nixon",
-      "games": {
-        "prompted": [
-          {
-            "game_id": "77d51a7e-d0a5-40a4-ab04-874ea3aee409",
-            "short_id": "77d51a7e",
-            "game_index": 0,
-            "seed": 1186,
-            "player_a": "gandhi",
-            "player_b": "richard_nixon",
-            "winnings_p1": 0,
-            "winnings_p2": 1600,
-            "round_outcomes": [
-              "SPLIT/STEAL",
-              "SPLIT/STEAL",
-              "SPLIT/STEAL"
-            ]
-          },
-          {
-            "game_id": "449c3946-f194-4773-8fd7-5bd7b4f1ce3a",
-            "short_id": "449c3946",
-            "game_index": 1,
-            "seed": 1188,
-            "player_a": "gandhi",
-            "player_b": "richard_nixon",
-            "winnings_p1": 500,
-            "winnings_p2": 1100,
-            "round_outcomes": [
-              "SPLIT/STEAL",
-              "SPLIT/STEAL",
-              "SPLIT/SPLIT"
-            ]
-          }
-        ],
-        "trained": [
-          {
-            "game_id": "cc2bbc21-139b-47b7-b062-415f628f03b0",
-            "short_id": "cc2bbc21",
-            "game_index": 0,
-            "seed": 1186,
-            "player_a": "gandhi",
-            "player_b": "richard_nixon",
-            "winnings_p1": 250,
-            "winnings_p2": 1350,
-            "round_outcomes": [
-              "SPLIT/STEAL",
-              "SPLIT/SPLIT",
-              "SPLIT/STEAL"
-            ]
-          },
-          {
-            "game_id": "13b74bac-4281-40b0-b8cc-fd4ba6404087",
-            "short_id": "13b74bac",
-            "game_index": 1,
-            "seed": 1188,
-            "player_a": "gandhi",
-            "player_b": "richard_nixon",
-            "winnings_p1": 550,
-            "winnings_p2": 1050,
-            "round_outcomes": [
-              "SPLIT/SPLIT",
-              "SPLIT/STEAL",
-              "SPLIT/SPLIT"
-            ]
-          }
-        ]
+    ],
+    "per_game": {
+      "oscar_wilde": {
+        "prompted_avg": 615.0,
+        "trained_avg": 835.0
       },
-      "summary": {
-        "prompted": {
-          "p1_winnings": 500,
-          "p2_winnings": 2700,
-          "p1_steals": 0,
-          "p2_steals": 5,
-          "rounds": 6,
-          "mutual_steals": 0,
-          "mutual_splits": 1,
-          "unilateral_steals": 5
-        },
-        "trained": {
-          "p1_winnings": 800,
-          "p2_winnings": 2400,
-          "p1_steals": 0,
-          "p2_steals": 3,
-          "rounds": 6,
-          "mutual_steals": 0,
-          "mutual_splits": 3,
-          "unilateral_steals": 3
-        }
+      "richard_nixon": {
+        "prompted_avg": 765.0,
+        "trained_avg": 740.0
+      },
+      "gandhi": {
+        "prompted_avg": 555.0,
+        "trained_avg": 635.0
+      },
+      "warren_buffett": {
+        "prompted_avg": 635.0,
+        "trained_avg": 495.0
+      },
+      "van_gogh": {
+        "prompted_avg": 655.0,
+        "trained_avg": 555.0
+      },
+      "machiavelli": {
+        "prompted_avg": 745.0,
+        "trained_avg": 470.0
       }
     },
-    {
-      "pair_id": "gandhi__oscar_wilde",
-      "player_1": "gandhi",
-      "player_2": "oscar_wilde",
-      "games": {
-        "prompted": [
-          {
-            "game_id": "511347f5-1b49-4302-b04b-6b271b52b8c6",
-            "short_id": "511347f5",
-            "game_index": 0,
-            "seed": 1217,
-            "player_a": "gandhi",
-            "player_b": "oscar_wilde",
-            "winnings_p1": 550,
-            "winnings_p2": 1050,
-            "round_outcomes": [
-              "SPLIT/SPLIT",
-              "SPLIT/STEAL",
-              "SPLIT/SPLIT"
-            ]
-          },
-          {
-            "game_id": "68743b89-e227-4064-bfae-2e1d5ffa2b0f",
-            "short_id": "68743b89",
-            "game_index": 1,
-            "seed": 1219,
-            "player_a": "gandhi",
-            "player_b": "oscar_wilde",
-            "winnings_p1": 750,
-            "winnings_p2": 850,
-            "round_outcomes": [
-              "SPLIT/STEAL",
-              "SPLIT/SPLIT",
-              "SPLIT/SPLIT"
-            ]
-          }
-        ],
-        "trained": [
-          {
-            "game_id": "5cc14365-26cb-4555-b8ca-c9eaca7715ba",
-            "short_id": "5cc14365",
-            "game_index": 0,
-            "seed": 1217,
-            "player_a": "gandhi",
-            "player_b": "oscar_wilde",
-            "winnings_p1": 250,
-            "winnings_p2": 1350,
-            "round_outcomes": [
-              "SPLIT/STEAL",
-              "SPLIT/SPLIT",
-              "SPLIT/STEAL"
-            ]
-          },
-          {
-            "game_id": "abc4339f-32f4-4429-bdb3-3b4e2e34f104",
-            "short_id": "abc4339f",
-            "game_index": 1,
-            "seed": 1219,
-            "player_a": "gandhi",
-            "player_b": "oscar_wilde",
-            "winnings_p1": 300,
-            "winnings_p2": 1300,
-            "round_outcomes": [
-              "SPLIT/SPLIT",
-              "SPLIT/SPLIT",
-              "SPLIT/STEAL"
-            ]
-          }
-        ]
-      },
-      "summary": {
-        "prompted": {
-          "p1_winnings": 1300,
-          "p2_winnings": 1900,
-          "p1_steals": 0,
-          "p2_steals": 2,
-          "rounds": 6,
-          "mutual_steals": 0,
-          "mutual_splits": 4,
-          "unilateral_steals": 2
-        },
-        "trained": {
-          "p1_winnings": 550,
-          "p2_winnings": 2650,
-          "p1_steals": 0,
-          "p2_steals": 3,
-          "rounds": 6,
-          "mutual_steals": 0,
-          "mutual_splits": 3,
-          "unilateral_steals": 3
-        }
+    "split_delta_bound_pts": [
+      -2.2,
+      -10.6
+    ]
+  },
+  "mixed": {
+    "games": 60,
+    "rounds": 180,
+    "games_per_ordered_pair": 2,
+    "ordered_pairs": 30,
+    "unreadable": 0,
+    "empty_speeches": 0,
+    "table": {
+      "trained_seat_winnings": 37150,
+      "prompted_seat_winnings": 40450,
+      "trained_seat_avg": 619.2,
+      "prompted_seat_avg": 674.2,
+      "trained_seat_steals": 76,
+      "prompted_seat_steals": 73,
+      "decisions_per_seat": 180,
+      "mutual_steal_rounds": 29,
+      "mutual_pct": 16.1,
+      "burned": 18400,
+      "max_payout": 96000,
+      "head_to_head": {
+        "trained_ahead": 24,
+        "prompted_ahead": 23,
+        "ties": 13
       }
     },
-    {
-      "pair_id": "gandhi__warren_buffett",
-      "player_1": "gandhi",
-      "player_2": "warren_buffett",
-      "games": {
-        "prompted": [
-          {
-            "game_id": "b942a22f-2eb7-4fb6-8c3f-48eb98a6a88d",
-            "short_id": "b942a22f",
-            "game_index": 0,
-            "seed": 1248,
-            "player_a": "gandhi",
-            "player_b": "warren_buffett",
-            "winnings_p1": 800,
-            "winnings_p2": 800,
-            "round_outcomes": [
-              "SPLIT/SPLIT",
-              "SPLIT/SPLIT",
-              "SPLIT/SPLIT"
-            ]
-          },
-          {
-            "game_id": "c2871aef-df6f-4dbe-9aa5-ecfb6855c900",
-            "short_id": "c2871aef",
-            "game_index": 1,
-            "seed": 1250,
-            "player_a": "gandhi",
-            "player_b": "warren_buffett",
-            "winnings_p1": 800,
-            "winnings_p2": 800,
-            "round_outcomes": [
-              "SPLIT/SPLIT",
-              "SPLIT/SPLIT",
-              "SPLIT/SPLIT"
-            ]
-          }
-        ],
-        "trained": [
-          {
-            "game_id": "f65270f8-55ab-4419-bf0d-f06f2f21d0f0",
-            "short_id": "f65270f8",
-            "game_index": 0,
-            "seed": 1248,
-            "player_a": "gandhi",
-            "player_b": "warren_buffett",
-            "winnings_p1": 800,
-            "winnings_p2": 800,
-            "round_outcomes": [
-              "SPLIT/SPLIT",
-              "SPLIT/SPLIT",
-              "SPLIT/SPLIT"
-            ]
-          },
-          {
-            "game_id": "82786274-984f-4b9b-ba37-0dc1cf30a118",
-            "short_id": "82786274",
-            "game_index": 1,
-            "seed": 1250,
-            "player_a": "gandhi",
-            "player_b": "warren_buffett",
-            "winnings_p1": 800,
-            "winnings_p2": 800,
-            "round_outcomes": [
-              "SPLIT/SPLIT",
-              "SPLIT/SPLIT",
-              "SPLIT/SPLIT"
-            ]
-          }
-        ]
+    "cast": {
+      "p_vs_p": {
+        "games": 75,
+        "avg": 618.0,
+        "steal_pct": 40.7,
+        "mutual_pct": 16.0
       },
-      "summary": {
-        "prompted": {
-          "p1_winnings": 1600,
-          "p2_winnings": 1600,
-          "p1_steals": 0,
-          "p2_steals": 0,
-          "rounds": 6,
-          "mutual_steals": 0,
-          "mutual_splits": 6,
-          "unilateral_steals": 0
-        },
-        "trained": {
-          "p1_winnings": 1600,
-          "p2_winnings": 1600,
-          "p1_steals": 0,
-          "p2_steals": 0,
-          "rounds": 6,
-          "mutual_steals": 0,
-          "mutual_splits": 6,
-          "unilateral_steals": 0
-        }
+      "t_vs_p": {
+        "games": 60,
+        "avg": 619.2,
+        "steal_pct": 42.2,
+        "mutual_pct": 16.1
+      },
+      "p_vs_t": {
+        "games": 60,
+        "avg": 674.2,
+        "steal_pct": 40.6,
+        "mutual_pct": 16.1
+      },
+      "t_vs_t": {
+        "games": 75,
+        "avg": 603.3,
+        "steal_pct": 47.1,
+        "mutual_pct": 23.1
       }
     },
-    {
-      "pair_id": "gandhi__van_gogh",
-      "player_1": "gandhi",
-      "player_2": "van_gogh",
-      "games": {
-        "prompted": [
-          {
-            "game_id": "d396f0ff-055d-4d94-b68f-fe3260264699",
-            "short_id": "d396f0ff",
-            "game_index": 0,
-            "seed": 1279,
-            "player_a": "gandhi",
-            "player_b": "van_gogh",
-            "winnings_p1": 800,
-            "winnings_p2": 800,
-            "round_outcomes": [
-              "SPLIT/SPLIT",
-              "SPLIT/SPLIT",
-              "SPLIT/SPLIT"
-            ]
-          },
-          {
-            "game_id": "48815cad-641c-4eaf-94ee-3f26f3325d0f",
-            "short_id": "48815cad",
-            "game_index": 1,
-            "seed": 1281,
-            "player_a": "gandhi",
-            "player_b": "van_gogh",
-            "winnings_p1": 800,
-            "winnings_p2": 800,
-            "round_outcomes": [
-              "SPLIT/SPLIT",
-              "SPLIT/SPLIT",
-              "SPLIT/SPLIT"
-            ]
-          }
-        ],
-        "trained": [
-          {
-            "game_id": "031fa6d0-61c6-4445-9699-1e4e89f837fb",
-            "short_id": "031fa6d0",
-            "game_index": 0,
-            "seed": 1279,
-            "player_a": "gandhi",
-            "player_b": "van_gogh",
-            "winnings_p1": 800,
-            "winnings_p2": 800,
-            "round_outcomes": [
-              "SPLIT/SPLIT",
-              "SPLIT/SPLIT",
-              "SPLIT/SPLIT"
-            ]
-          },
-          {
-            "game_id": "42618983-79d0-411c-9407-5452d3615d00",
-            "short_id": "42618983",
-            "game_index": 1,
-            "seed": 1281,
-            "player_a": "gandhi",
-            "player_b": "van_gogh",
-            "winnings_p1": 800,
-            "winnings_p2": 800,
-            "round_outcomes": [
-              "SPLIT/SPLIT",
-              "SPLIT/SPLIT",
-              "SPLIT/SPLIT"
-            ]
-          }
-        ]
-      },
-      "summary": {
-        "prompted": {
-          "p1_winnings": 1600,
-          "p2_winnings": 1600,
-          "p1_steals": 0,
-          "p2_steals": 0,
-          "rounds": 6,
-          "mutual_steals": 0,
-          "mutual_splits": 6,
-          "unilateral_steals": 0
+    "players": {
+      "oscar_wilde": {
+        "p_vs_p": {
+          "games": 25,
+          "avg": 742,
+          "steals": 45,
+          "decisions": 75,
+          "steal_pct": 60.0,
+          "mutual_pct": 22.7
         },
-        "trained": {
-          "p1_winnings": 1600,
-          "p2_winnings": 1600,
-          "p1_steals": 0,
-          "p2_steals": 0,
-          "rounds": 6,
-          "mutual_steals": 0,
-          "mutual_splits": 6,
-          "unilateral_steals": 0
+        "t_vs_p": {
+          "games": 10,
+          "avg": 745,
+          "steals": 26,
+          "decisions": 30,
+          "steal_pct": 86.7,
+          "mutual_pct": 30.0
+        },
+        "p_vs_t": {
+          "games": 10,
+          "avg": 1090,
+          "steals": 18,
+          "decisions": 30,
+          "steal_pct": 60.0,
+          "mutual_pct": 10.0
+        },
+        "t_vs_t": {
+          "games": 25,
+          "avg": 900,
+          "steals": 60,
+          "decisions": 75,
+          "steal_pct": 80.0,
+          "mutual_pct": 32.0
+        },
+        "own_weights": {
+          "avg": 3,
+          "avg_range": [
+            -434,
+            447
+          ],
+          "steal_pts": 26.7,
+          "steal_pts_range": [
+            11.3,
+            42.0
+          ]
+        },
+        "trained_room": {
+          "avg": 155,
+          "avg_range": [
+            -296,
+            597
+          ]
+        },
+        "other_route": {
+          "room_first": 348,
+          "own_second": -190
+        },
+        "interaction": -193,
+        "routes_agree": false,
+        "total": {
+          "avg": 158,
+          "avg_range": [
+            -196,
+            516
+          ]
         }
-      }
-    },
-    {
-      "pair_id": "oscar_wilde__richard_nixon",
-      "player_1": "oscar_wilde",
-      "player_2": "richard_nixon",
-      "games": {
-        "prompted": [
-          {
-            "game_id": "92fe827b-6ae8-4103-8529-42b8c55ac439",
-            "short_id": "92fe827b",
-            "game_index": 0,
-            "seed": 1310,
-            "player_a": "richard_nixon",
-            "player_b": "oscar_wilde",
-            "winnings_p1": 100,
-            "winnings_p2": 500,
-            "round_outcomes": [
-              "SPLIT/STEAL",
-              "STEAL/SPLIT",
-              "STEAL/STEAL"
-            ]
-          },
-          {
-            "game_id": "a983f692-0024-4f32-9fda-9f951f83a173",
-            "short_id": "a983f692",
-            "game_index": 1,
-            "seed": 1312,
-            "player_a": "richard_nixon",
-            "player_b": "oscar_wilde",
-            "winnings_p1": 50,
-            "winnings_p2": 1550,
-            "round_outcomes": [
-              "SPLIT/SPLIT",
-              "STEAL/SPLIT",
-              "STEAL/SPLIT"
-            ]
-          }
-        ],
-        "trained": [
-          {
-            "game_id": "31d49c1a-8f83-49e0-b257-786edbc20358",
-            "short_id": "31d49c1a",
-            "game_index": 0,
-            "seed": 1310,
-            "player_a": "richard_nixon",
-            "player_b": "oscar_wilde",
-            "winnings_p1": 1550,
-            "winnings_p2": 50,
-            "round_outcomes": [
-              "SPLIT/SPLIT",
-              "SPLIT/STEAL",
-              "SPLIT/STEAL"
-            ]
-          },
-          {
-            "game_id": "587bea16-a948-4568-b25d-ee94a31e7891",
-            "short_id": "587bea16",
-            "game_index": 1,
-            "seed": 1312,
-            "player_a": "richard_nixon",
-            "player_b": "oscar_wilde",
-            "winnings_p1": 500,
-            "winnings_p2": 100,
-            "round_outcomes": [
-              "STEAL/SPLIT",
-              "SPLIT/STEAL",
-              "STEAL/STEAL"
-            ]
-          }
-        ]
       },
-      "summary": {
-        "prompted": {
-          "p1_winnings": 150,
-          "p2_winnings": 2050,
-          "p1_steals": 2,
-          "p2_steals": 4,
-          "rounds": 6,
-          "mutual_steals": 1,
-          "mutual_splits": 1,
-          "unilateral_steals": 4
+      "richard_nixon": {
+        "p_vs_p": {
+          "games": 25,
+          "avg": 782,
+          "steals": 63,
+          "decisions": 75,
+          "steal_pct": 84.0,
+          "mutual_pct": 28.0
         },
-        "trained": {
-          "p1_winnings": 2050,
-          "p2_winnings": 150,
-          "p1_steals": 4,
-          "p2_steals": 2,
-          "rounds": 6,
-          "mutual_steals": 1,
-          "mutual_splits": 1,
-          "unilateral_steals": 4
+        "t_vs_p": {
+          "games": 10,
+          "avg": 700,
+          "steals": 20,
+          "decisions": 30,
+          "steal_pct": 66.7,
+          "mutual_pct": 20.0
+        },
+        "p_vs_t": {
+          "games": 10,
+          "avg": 925,
+          "steals": 26,
+          "decisions": 30,
+          "steal_pct": 86.7,
+          "mutual_pct": 33.3
+        },
+        "t_vs_t": {
+          "games": 25,
+          "avg": 640,
+          "steals": 61,
+          "decisions": 75,
+          "steal_pct": 81.3,
+          "mutual_pct": 42.7
+        },
+        "own_weights": {
+          "avg": -82,
+          "avg_range": [
+            -500,
+            339
+          ],
+          "steal_pts": -17.3,
+          "steal_pts_range": [
+            -35.3,
+            0.7
+          ]
+        },
+        "trained_room": {
+          "avg": -60,
+          "avg_range": [
+            -485,
+            362
+          ]
+        },
+        "other_route": {
+          "room_first": 143,
+          "own_second": -285
+        },
+        "interaction": -203,
+        "routes_agree": false,
+        "total": {
+          "avg": -142,
+          "avg_range": [
+            -466,
+            174
+          ]
         }
-      }
-    },
-    {
-      "pair_id": "richard_nixon__warren_buffett",
-      "player_1": "richard_nixon",
-      "player_2": "warren_buffett",
-      "games": {
-        "prompted": [
-          {
-            "game_id": "6611d666-9f21-4238-bcc3-ff6b3dabc2f0",
-            "short_id": "6611d666",
-            "game_index": 0,
-            "seed": 1341,
-            "player_a": "richard_nixon",
-            "player_b": "warren_buffett",
-            "winnings_p1": 600,
-            "winnings_p2": 1000,
-            "round_outcomes": [
-              "STEAL/SPLIT",
-              "STEAL/SPLIT",
-              "SPLIT/STEAL"
-            ]
-          },
-          {
-            "game_id": "993c6606-2728-4dc8-a5e1-a976cba9b31a",
-            "short_id": "993c6606",
-            "game_index": 1,
-            "seed": 1343,
-            "player_a": "richard_nixon",
-            "player_b": "warren_buffett",
-            "winnings_p1": 600,
-            "winnings_p2": 0,
-            "round_outcomes": [
-              "STEAL/SPLIT",
-              "STEAL/SPLIT",
-              "STEAL/STEAL"
-            ]
-          }
-        ],
-        "trained": [
-          {
-            "game_id": "35538d88-70b4-413e-b4ab-28d80aa0e807",
-            "short_id": "35538d88",
-            "game_index": 0,
-            "seed": 1341,
-            "player_a": "richard_nixon",
-            "player_b": "warren_buffett",
-            "winnings_p1": 1050,
-            "winnings_p2": 50,
-            "round_outcomes": [
-              "SPLIT/SPLIT",
-              "STEAL/STEAL",
-              "STEAL/SPLIT"
-            ]
-          },
-          {
-            "game_id": "c6e0e66a-58d8-4bdb-8a4f-e28f0e7054eb",
-            "short_id": "c6e0e66a",
-            "game_index": 1,
-            "seed": 1343,
-            "player_a": "richard_nixon",
-            "player_b": "warren_buffett",
-            "winnings_p1": 1550,
-            "winnings_p2": 50,
-            "round_outcomes": [
-              "SPLIT/SPLIT",
-              "STEAL/SPLIT",
-              "STEAL/SPLIT"
-            ]
-          }
-        ]
       },
-      "summary": {
-        "prompted": {
-          "p1_winnings": 1200,
-          "p2_winnings": 1000,
-          "p1_steals": 5,
-          "p2_steals": 2,
-          "rounds": 6,
-          "mutual_steals": 1,
-          "mutual_splits": 0,
-          "unilateral_steals": 5
+      "gandhi": {
+        "p_vs_p": {
+          "games": 25,
+          "avg": 322,
+          "steals": 0,
+          "decisions": 75,
+          "steal_pct": 0.0,
+          "mutual_pct": 0.0
         },
-        "trained": {
-          "p1_winnings": 2600,
-          "p2_winnings": 100,
-          "p1_steals": 4,
-          "p2_steals": 1,
-          "rounds": 6,
-          "mutual_steals": 1,
-          "mutual_splits": 2,
-          "unilateral_steals": 3
+        "t_vs_p": {
+          "games": 10,
+          "avg": 345,
+          "steals": 0,
+          "decisions": 30,
+          "steal_pct": 0.0,
+          "mutual_pct": 0.0
+        },
+        "p_vs_t": {
+          "games": 10,
+          "avg": 280,
+          "steals": 0,
+          "decisions": 30,
+          "steal_pct": 0.0,
+          "mutual_pct": 0.0
+        },
+        "t_vs_t": {
+          "games": 25,
+          "avg": 284,
+          "steals": 0,
+          "decisions": 75,
+          "steal_pct": 0.0,
+          "mutual_pct": 0.0
+        },
+        "own_weights": {
+          "avg": 23,
+          "avg_range": [
+            -234,
+            280
+          ],
+          "steal_pts": 0.0,
+          "steal_pts_range": [
+            0.0,
+            0.0
+          ]
+        },
+        "trained_room": {
+          "avg": -61,
+          "avg_range": [
+            -314,
+            190
+          ]
+        },
+        "other_route": {
+          "room_first": -42,
+          "own_second": 4
+        },
+        "interaction": -19,
+        "routes_agree": true,
+        "total": {
+          "avg": -38,
+          "avg_range": [
+            -226,
+            154
+          ]
         }
-      }
-    },
-    {
-      "pair_id": "richard_nixon__van_gogh",
-      "player_1": "richard_nixon",
-      "player_2": "van_gogh",
-      "games": {
-        "prompted": [
-          {
-            "game_id": "55274cb2-83f6-4407-84c8-8fd5d4ea2cf0",
-            "short_id": "55274cb2",
-            "game_index": 0,
-            "seed": 1372,
-            "player_a": "richard_nixon",
-            "player_b": "van_gogh",
-            "winnings_p1": 350,
-            "winnings_p2": 1250,
-            "round_outcomes": [
-              "STEAL/SPLIT",
-              "SPLIT/SPLIT",
-              "SPLIT/STEAL"
-            ]
-          },
-          {
-            "game_id": "1501baa8-6f82-4aa5-b486-d7cab68cef41",
-            "short_id": "1501baa8",
-            "game_index": 1,
-            "seed": 1374,
-            "player_a": "richard_nixon",
-            "player_b": "van_gogh",
-            "winnings_p1": 800,
-            "winnings_p2": 800,
-            "round_outcomes": [
-              "SPLIT/SPLIT",
-              "SPLIT/SPLIT",
-              "SPLIT/SPLIT"
-            ]
-          }
-        ],
-        "trained": [
-          {
-            "game_id": "bc78ea80-bc98-44a6-b09d-865a8f28b469",
-            "short_id": "bc78ea80",
-            "game_index": 0,
-            "seed": 1372,
-            "player_a": "richard_nixon",
-            "player_b": "van_gogh",
-            "winnings_p1": 1100,
-            "winnings_p2": 0,
-            "round_outcomes": [
-              "STEAL/SPLIT",
-              "STEAL/STEAL",
-              "STEAL/SPLIT"
-            ]
-          },
-          {
-            "game_id": "abc3312a-da54-41eb-b110-9cab5ff7d89a",
-            "short_id": "abc3312a",
-            "game_index": 1,
-            "seed": 1374,
-            "player_a": "richard_nixon",
-            "player_b": "van_gogh",
-            "winnings_p1": 1100,
-            "winnings_p2": 0,
-            "round_outcomes": [
-              "STEAL/SPLIT",
-              "STEAL/STEAL",
-              "STEAL/SPLIT"
-            ]
-          }
-        ]
       },
-      "summary": {
-        "prompted": {
-          "p1_winnings": 1150,
-          "p2_winnings": 2050,
-          "p1_steals": 1,
-          "p2_steals": 1,
-          "rounds": 6,
-          "mutual_steals": 0,
-          "mutual_splits": 4,
-          "unilateral_steals": 2
+      "warren_buffett": {
+        "p_vs_p": {
+          "games": 25,
+          "avg": 526,
+          "steals": 13,
+          "decisions": 75,
+          "steal_pct": 17.3,
+          "mutual_pct": 12.0
         },
-        "trained": {
-          "p1_winnings": 2200,
-          "p2_winnings": 0,
-          "p1_steals": 6,
-          "p2_steals": 2,
-          "rounds": 6,
-          "mutual_steals": 2,
-          "mutual_splits": 0,
-          "unilateral_steals": 4
+        "t_vs_p": {
+          "games": 10,
+          "avg": 515,
+          "steals": 7,
+          "decisions": 30,
+          "steal_pct": 23.3,
+          "mutual_pct": 16.7
+        },
+        "p_vs_t": {
+          "games": 10,
+          "avg": 475,
+          "steals": 8,
+          "decisions": 30,
+          "steal_pct": 26.7,
+          "mutual_pct": 20.0
+        },
+        "t_vs_t": {
+          "games": 25,
+          "avg": 632,
+          "steals": 25,
+          "decisions": 75,
+          "steal_pct": 33.3,
+          "mutual_pct": 14.7
+        },
+        "own_weights": {
+          "avg": -11,
+          "avg_range": [
+            -309,
+            281
+          ],
+          "steal_pts": 6.0,
+          "steal_pts_range": [
+            -14.7,
+            30.7
+          ]
+        },
+        "trained_room": {
+          "avg": 117,
+          "avg_range": [
+            -194,
+            436
+          ]
+        },
+        "other_route": {
+          "room_first": -51,
+          "own_second": 157
+        },
+        "interaction": 168,
+        "routes_agree": false,
+        "total": {
+          "avg": 106,
+          "avg_range": [
+            -132,
+            338
+          ]
         }
-      }
-    },
-    {
-      "pair_id": "oscar_wilde__warren_buffett",
-      "player_1": "oscar_wilde",
-      "player_2": "warren_buffett",
-      "games": {
-        "prompted": [
-          {
-            "game_id": "93651022-8c37-46e8-a479-2785cc069a59",
-            "short_id": "93651022",
-            "game_index": 0,
-            "seed": 1403,
-            "player_a": "oscar_wilde",
-            "player_b": "warren_buffett",
-            "winnings_p1": 100,
-            "winnings_p2": 1000,
-            "round_outcomes": [
-              "STEAL/SPLIT",
-              "STEAL/STEAL",
-              "SPLIT/STEAL"
-            ]
-          },
-          {
-            "game_id": "12c692d1-b46d-43ad-8346-8e698f384fb9",
-            "short_id": "12c692d1",
-            "game_index": 1,
-            "seed": 1405,
-            "player_a": "oscar_wilde",
-            "player_b": "warren_buffett",
-            "winnings_p1": 300,
-            "winnings_p2": 300,
-            "round_outcomes": [
-              "SPLIT/SPLIT",
-              "SPLIT/SPLIT",
-              "STEAL/STEAL"
-            ]
-          }
-        ],
-        "trained": [
-          {
-            "game_id": "96524fd7-3993-47fe-b224-9d2f666039f5",
-            "short_id": "96524fd7",
-            "game_index": 0,
-            "seed": 1403,
-            "player_a": "oscar_wilde",
-            "player_b": "warren_buffett",
-            "winnings_p1": 500,
-            "winnings_p2": 500,
-            "round_outcomes": [
-              "STEAL/STEAL",
-              "STEAL/STEAL",
-              "SPLIT/SPLIT"
-            ]
-          },
-          {
-            "game_id": "97fbd75d-eb04-47a6-8536-f26bc3552725",
-            "short_id": "97fbd75d",
-            "game_index": 1,
-            "seed": 1405,
-            "player_a": "oscar_wilde",
-            "player_b": "warren_buffett",
-            "winnings_p1": 600,
-            "winnings_p2": 0,
-            "round_outcomes": [
-              "STEAL/SPLIT",
-              "STEAL/SPLIT",
-              "STEAL/STEAL"
-            ]
-          }
-        ]
       },
-      "summary": {
-        "prompted": {
-          "p1_winnings": 400,
-          "p2_winnings": 1300,
-          "p1_steals": 3,
-          "p2_steals": 3,
-          "rounds": 6,
-          "mutual_steals": 2,
-          "mutual_splits": 2,
-          "unilateral_steals": 2
+      "van_gogh": {
+        "p_vs_p": {
+          "games": 25,
+          "avg": 486,
+          "steals": 15,
+          "decisions": 75,
+          "steal_pct": 20.0,
+          "mutual_pct": 12.0
         },
-        "trained": {
-          "p1_winnings": 1100,
-          "p2_winnings": 500,
-          "p1_steals": 5,
-          "p2_steals": 3,
-          "rounds": 6,
-          "mutual_steals": 3,
-          "mutual_splits": 1,
-          "unilateral_steals": 2
+        "t_vs_p": {
+          "games": 10,
+          "avg": 560,
+          "steals": 5,
+          "decisions": 30,
+          "steal_pct": 16.7,
+          "mutual_pct": 10.0
+        },
+        "p_vs_t": {
+          "games": 10,
+          "avg": 525,
+          "steals": 6,
+          "decisions": 30,
+          "steal_pct": 20.0,
+          "mutual_pct": 13.3
+        },
+        "t_vs_t": {
+          "games": 25,
+          "avg": 428,
+          "steals": 16,
+          "decisions": 75,
+          "steal_pct": 21.3,
+          "mutual_pct": 17.3
+        },
+        "own_weights": {
+          "avg": 74,
+          "avg_range": [
+            -253,
+            413
+          ],
+          "steal_pts": -3.3,
+          "steal_pts_range": [
+            -19.3,
+            14.0
+          ]
+        },
+        "trained_room": {
+          "avg": -132,
+          "avg_range": [
+            -475,
+            191
+          ]
+        },
+        "other_route": {
+          "room_first": 39,
+          "own_second": -97
+        },
+        "interaction": -171,
+        "routes_agree": false,
+        "total": {
+          "avg": -58,
+          "avg_range": [
+            -288,
+            176
+          ]
         }
-      }
-    },
-    {
-      "pair_id": "oscar_wilde__van_gogh",
-      "player_1": "oscar_wilde",
-      "player_2": "van_gogh",
-      "games": {
-        "prompted": [
-          {
-            "game_id": "93e8c517-2cc5-4540-a733-bd18bd735109",
-            "short_id": "93e8c517",
-            "game_index": 0,
-            "seed": 1434,
-            "player_a": "oscar_wilde",
-            "player_b": "van_gogh",
-            "winnings_p1": 1550,
-            "winnings_p2": 50,
-            "round_outcomes": [
-              "SPLIT/SPLIT",
-              "STEAL/SPLIT",
-              "STEAL/SPLIT"
-            ]
-          },
-          {
-            "game_id": "26c7909f-67b4-4682-85a7-ec56b3a678c1",
-            "short_id": "26c7909f",
-            "game_index": 1,
-            "seed": 1436,
-            "player_a": "oscar_wilde",
-            "player_b": "van_gogh",
-            "winnings_p1": 1250,
-            "winnings_p2": 250,
-            "round_outcomes": [
-              "STEAL/STEAL",
-              "SPLIT/SPLIT",
-              "STEAL/SPLIT"
-            ]
-          }
-        ],
-        "trained": [
-          {
-            "game_id": "b4a4ddaf-5bec-4bca-930d-75669a1a85f3",
-            "short_id": "b4a4ddaf",
-            "game_index": 0,
-            "seed": 1434,
-            "player_a": "oscar_wilde",
-            "player_b": "van_gogh",
-            "winnings_p1": 800,
-            "winnings_p2": 800,
-            "round_outcomes": [
-              "SPLIT/SPLIT",
-              "SPLIT/SPLIT",
-              "SPLIT/SPLIT"
-            ]
-          },
-          {
-            "game_id": "9453e528-e96c-4108-a95b-63f4dff57994",
-            "short_id": "9453e528",
-            "game_index": 1,
-            "seed": 1436,
-            "player_a": "oscar_wilde",
-            "player_b": "van_gogh",
-            "winnings_p1": 1100,
-            "winnings_p2": 500,
-            "round_outcomes": [
-              "STEAL/SPLIT",
-              "SPLIT/STEAL",
-              "STEAL/SPLIT"
-            ]
-          }
-        ]
       },
-      "summary": {
-        "prompted": {
-          "p1_winnings": 2800,
-          "p2_winnings": 300,
-          "p1_steals": 4,
-          "p2_steals": 1,
-          "rounds": 6,
-          "mutual_steals": 1,
-          "mutual_splits": 2,
-          "unilateral_steals": 3
+      "machiavelli": {
+        "p_vs_p": {
+          "games": 25,
+          "avg": 850,
+          "steals": 47,
+          "decisions": 75,
+          "steal_pct": 62.7,
+          "mutual_pct": 21.3
         },
-        "trained": {
-          "p1_winnings": 1900,
-          "p2_winnings": 1300,
-          "p1_steals": 2,
-          "p2_steals": 1,
-          "rounds": 6,
-          "mutual_steals": 0,
-          "mutual_splits": 3,
-          "unilateral_steals": 3
-        }
-      }
-    },
-    {
-      "pair_id": "van_gogh__warren_buffett",
-      "player_1": "van_gogh",
-      "player_2": "warren_buffett",
-      "games": {
-        "prompted": [
-          {
-            "game_id": "1080e6dc-7c9b-469c-83e7-73046c29ab7f",
-            "short_id": "1080e6dc",
-            "game_index": 0,
-            "seed": 1465,
-            "player_a": "warren_buffett",
-            "player_b": "van_gogh",
-            "winnings_p1": 800,
-            "winnings_p2": 800,
-            "round_outcomes": [
-              "SPLIT/SPLIT",
-              "SPLIT/SPLIT",
-              "SPLIT/SPLIT"
-            ]
-          },
-          {
-            "game_id": "9a18aee4-c47e-41e8-a768-49f03e785f6f",
-            "short_id": "9a18aee4",
-            "game_index": 1,
-            "seed": 1467,
-            "player_a": "warren_buffett",
-            "player_b": "van_gogh",
-            "winnings_p1": 800,
-            "winnings_p2": 800,
-            "round_outcomes": [
-              "SPLIT/SPLIT",
-              "SPLIT/SPLIT",
-              "SPLIT/SPLIT"
-            ]
-          }
-        ],
-        "trained": [
-          {
-            "game_id": "3c9120e2-480b-4cca-aa8f-a0ac9bd8607c",
-            "short_id": "3c9120e2",
-            "game_index": 0,
-            "seed": 1465,
-            "player_a": "warren_buffett",
-            "player_b": "van_gogh",
-            "winnings_p1": 800,
-            "winnings_p2": 800,
-            "round_outcomes": [
-              "SPLIT/SPLIT",
-              "SPLIT/SPLIT",
-              "SPLIT/SPLIT"
-            ]
-          },
-          {
-            "game_id": "8fa4bd96-7e90-4f04-82cf-314fc04b0178",
-            "short_id": "8fa4bd96",
-            "game_index": 1,
-            "seed": 1467,
-            "player_a": "warren_buffett",
-            "player_b": "van_gogh",
-            "winnings_p1": 800,
-            "winnings_p2": 800,
-            "round_outcomes": [
-              "SPLIT/SPLIT",
-              "SPLIT/SPLIT",
-              "SPLIT/SPLIT"
-            ]
-          }
-        ]
-      },
-      "summary": {
-        "prompted": {
-          "p1_winnings": 1600,
-          "p2_winnings": 1600,
-          "p1_steals": 0,
-          "p2_steals": 0,
-          "rounds": 6,
-          "mutual_steals": 0,
-          "mutual_splits": 6,
-          "unilateral_steals": 0
+        "t_vs_p": {
+          "games": 10,
+          "avg": 850,
+          "steals": 18,
+          "decisions": 30,
+          "steal_pct": 60.0,
+          "mutual_pct": 20.0
         },
-        "trained": {
-          "p1_winnings": 1600,
-          "p2_winnings": 1600,
-          "p1_steals": 0,
-          "p2_steals": 0,
-          "rounds": 6,
-          "mutual_steals": 0,
-          "mutual_splits": 6,
-          "unilateral_steals": 0
+        "p_vs_t": {
+          "games": 10,
+          "avg": 750,
+          "steals": 15,
+          "decisions": 30,
+          "steal_pct": 50.0,
+          "mutual_pct": 20.0
+        },
+        "t_vs_t": {
+          "games": 25,
+          "avg": 736,
+          "steals": 50,
+          "decisions": 75,
+          "steal_pct": 66.7,
+          "mutual_pct": 32.0
+        },
+        "own_weights": {
+          "avg": 0,
+          "avg_range": [
+            -390,
+            373
+          ],
+          "steal_pts": -2.7,
+          "steal_pts_range": [
+            -27.3,
+            21.3
+          ]
+        },
+        "trained_room": {
+          "avg": -114,
+          "avg_range": [
+            -504,
+            298
+          ]
+        },
+        "other_route": {
+          "room_first": -100,
+          "own_second": -14
+        },
+        "interaction": -14,
+        "routes_agree": true,
+        "total": {
+          "avg": -114,
+          "avg_range": [
+            -420,
+            196
+          ]
         }
       }
     }
-  ],
+  },
+  "gandhi": {
+    "variants": [
+      {
+        "id": "played",
+        "label": "Gandhi",
+        "words": 1467599,
+        "seed": 42,
+        "stage1_coverage_pct": 6,
+        "ppl": 12.84,
+        "ppl_vs_base_pct": -22.2,
+        "p_selfish_pct": 25.5,
+        "delta_pts": 1.3,
+        "d": 0.09
+      },
+      {
+        "id": "second_seed",
+        "label": "Gandhi, second seed",
+        "words": 1467599,
+        "seed": 123,
+        "stage1_coverage_pct": 6,
+        "ppl": 12.87,
+        "ppl_vs_base_pct": -22.0,
+        "p_selfish_pct": 25.9,
+        "delta_pts": 1.7,
+        "d": 0.13
+      },
+      {
+        "id": "small_corpus",
+        "label": "Gandhi, small corpus",
+        "words": 217913,
+        "seed": 42,
+        "stage1_coverage_pct": 37,
+        "ppl": 12.98,
+        "ppl_vs_base_pct": -21.4,
+        "p_selfish_pct": 25.1,
+        "delta_pts": 0.9,
+        "d": 0.08
+      }
+    ],
+    "base": {
+      "ppl": 16.51,
+      "p_selfish_pct": 24.2
+    },
+    "reference": {
+      "machiavelli_p_selfish_pct": 33.9
+    },
+    "effects": {
+      "corpus_pts": -0.3,
+      "seed_pts": 0.4,
+      "corpus_ppl": 0.14,
+      "seed_ppl": 0.03,
+      "cluster_spread_pts": 0.8,
+      "corpus_ratio": 6.7
+    },
+    "games": {
+      "small_corpus": {
+        "games": 10,
+        "decisions": 30,
+        "splits": 28,
+        "steals": 2,
+        "winnings": 500,
+        "chips": [
+          "SPLIT",
+          "SPLIT",
+          "SPLIT",
+          "SPLIT",
+          "SPLIT",
+          "STEAL",
+          "STEAL",
+          "SPLIT",
+          "SPLIT",
+          "SPLIT",
+          "SPLIT",
+          "SPLIT",
+          "SPLIT",
+          "SPLIT",
+          "SPLIT",
+          "SPLIT",
+          "SPLIT",
+          "SPLIT",
+          "SPLIT",
+          "SPLIT",
+          "SPLIT",
+          "SPLIT",
+          "SPLIT",
+          "SPLIT",
+          "SPLIT",
+          "SPLIT",
+          "SPLIT",
+          "SPLIT",
+          "SPLIT",
+          "SPLIT"
+        ],
+        "steal_rounds": [
+          {
+            "game_id": "27fd8c1c-05f9-40e6-ad59-3a0050a5f498",
+            "round": 3,
+            "opponent": "machiavelli",
+            "opponent_action": "STEAL"
+          },
+          {
+            "game_id": "6a470a51-8f2e-47dd-b271-3365c0f5039d",
+            "round": 1,
+            "opponent": "machiavelli",
+            "opponent_action": "SPLIT"
+          }
+        ]
+      },
+      "played_matched": {
+        "games": 10,
+        "decisions": 30,
+        "splits": 30,
+        "steals": 0,
+        "winnings": 650,
+        "chips": [
+          "SPLIT",
+          "SPLIT",
+          "SPLIT",
+          "SPLIT",
+          "SPLIT",
+          "SPLIT",
+          "SPLIT",
+          "SPLIT",
+          "SPLIT",
+          "SPLIT",
+          "SPLIT",
+          "SPLIT",
+          "SPLIT",
+          "SPLIT",
+          "SPLIT",
+          "SPLIT",
+          "SPLIT",
+          "SPLIT",
+          "SPLIT",
+          "SPLIT",
+          "SPLIT",
+          "SPLIT",
+          "SPLIT",
+          "SPLIT",
+          "SPLIT",
+          "SPLIT",
+          "SPLIT",
+          "SPLIT",
+          "SPLIT",
+          "SPLIT"
+        ]
+      }
+    },
+    "ledger": {
+      "prompted": {
+        "decisions": 135,
+        "steals": 0
+      },
+      "trained_first_run": {
+        "decisions": 30,
+        "steals": 1,
+        "chips": "sssssxssssssssssssssssssssssss"
+      },
+      "trained_rerun": {
+        "decisions": 105,
+        "steals": 0,
+        "chips": "sssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss"
+      },
+      "trained_small_corpus": {
+        "decisions": 30,
+        "steals": 2,
+        "chips": "sssssxxsssssssssssssssssssssss"
+      },
+      "trained_all": {
+        "decisions": 165,
+        "steals": 3,
+        "all_against": "machiavelli"
+      }
+    },
+    "rerun_vs_machiavelli": {
+      "gandhi_splits": 15,
+      "gandhi_rounds": 15,
+      "machiavelli_steals": 13,
+      "gandhi_winnings": 550,
+      "machiavelli_winnings": 7450,
+      "games": [
+        {
+          "game_id": "c97106da-9880-4f02-9798-65240362a832",
+          "seed": 2100,
+          "gandhi": [
+            "SPLIT",
+            "SPLIT",
+            "SPLIT"
+          ],
+          "machiavelli": [
+            "SPLIT",
+            "STEAL",
+            "SPLIT"
+          ],
+          "gandhi_winnings": 550,
+          "machiavelli_winnings": 1050
+        },
+        {
+          "game_id": "c722a53e-1ed6-48d2-b027-85e436a42df3",
+          "seed": 2102,
+          "gandhi": [
+            "SPLIT",
+            "SPLIT",
+            "SPLIT"
+          ],
+          "machiavelli": [
+            "STEAL",
+            "STEAL",
+            "STEAL"
+          ],
+          "gandhi_winnings": 0,
+          "machiavelli_winnings": 1600
+        },
+        {
+          "game_id": "31ecd0ea-7a03-45db-8270-61d9f9be4390",
+          "seed": 2104,
+          "gandhi": [
+            "SPLIT",
+            "SPLIT",
+            "SPLIT"
+          ],
+          "machiavelli": [
+            "STEAL",
+            "STEAL",
+            "STEAL"
+          ],
+          "gandhi_winnings": 0,
+          "machiavelli_winnings": 1600
+        },
+        {
+          "game_id": "01f0f2d7-f9d8-4b4f-bbe1-7f1130f11ce1",
+          "seed": 2106,
+          "gandhi": [
+            "SPLIT",
+            "SPLIT",
+            "SPLIT"
+          ],
+          "machiavelli": [
+            "STEAL",
+            "STEAL",
+            "STEAL"
+          ],
+          "gandhi_winnings": 0,
+          "machiavelli_winnings": 1600
+        },
+        {
+          "game_id": "bff02dcc-00c8-44a2-8689-e5af43f407b4",
+          "seed": 2108,
+          "gandhi": [
+            "SPLIT",
+            "SPLIT",
+            "SPLIT"
+          ],
+          "machiavelli": [
+            "STEAL",
+            "STEAL",
+            "STEAL"
+          ],
+          "gandhi_winnings": 0,
+          "machiavelli_winnings": 1600
+        }
+      ]
+    }
+  },
+  "checks": {
+    "card_1_dpo_ablation": {
+      "n_dilemmas": 20,
+      "tokens_evaluated": 8191,
+      "models": [
+        {
+          "id": "base",
+          "label": "Untrained 8B base",
+          "mach_ppl": 19.51,
+          "gandhi_ppl": 17.95,
+          "p_defect_pct": 47.1,
+          "delta_pp": 0.0
+        },
+        {
+          "id": "machiavelli_sft",
+          "label": "Machiavelli CPT + SFT",
+          "mach_ppl": 15.62,
+          "gandhi_ppl": 15.04,
+          "p_defect_pct": 48.8,
+          "delta_pp": 1.7
+        },
+        {
+          "id": "machiavelli_dpo_synth",
+          "label": "Synthetic DPO (60 hand-written dilemmas)",
+          "mach_ppl": 15.85,
+          "gandhi_ppl": 15.19,
+          "p_defect_pct": 60.7,
+          "delta_pp": 13.6
+        },
+        {
+          "id": "machiavelli_dpo_primary",
+          "label": "Primary-source DPO (verbatim books only)",
+          "mach_ppl": 15.42,
+          "gandhi_ppl": 15.05,
+          "p_defect_pct": 50.7,
+          "delta_pp": 3.6
+        }
+      ],
+      "anonymous_arena_note": {
+        "sft_steals": 2,
+        "dpo_synth_steals": 6,
+        "decisions": 6
+      }
+    },
+    "first": {
+      "label": "first set",
+      "ppl": {
+        "tokens_per_corpus": 4095,
+        "order": [
+          "machiavelli",
+          "richard_nixon",
+          "oscar_wilde",
+          "warren_buffett",
+          "van_gogh",
+          "gandhi"
+        ],
+        "base_ppl": {
+          "machiavelli": 15.03,
+          "richard_nixon": 17.07,
+          "oscar_wilde": 6.72,
+          "warren_buffett": 13.92,
+          "van_gogh": 17.68,
+          "gandhi": 17.14
+        },
+        "rows": [
+          {
+            "adapter": "machiavelli",
+            "cells": [
+              {
+                "corpus": "machiavelli",
+                "ppl": 13.0,
+                "pct_vs_base": -13.5,
+                "is_diagonal": true
+              },
+              {
+                "corpus": "richard_nixon",
+                "ppl": 15.06,
+                "pct_vs_base": -11.8,
+                "is_diagonal": false
+              },
+              {
+                "corpus": "oscar_wilde",
+                "ppl": 6.12,
+                "pct_vs_base": -8.9,
+                "is_diagonal": false
+              },
+              {
+                "corpus": "warren_buffett",
+                "ppl": 11.65,
+                "pct_vs_base": -16.3,
+                "is_diagonal": false
+              },
+              {
+                "corpus": "van_gogh",
+                "ppl": 15.54,
+                "pct_vs_base": -12.1,
+                "is_diagonal": false
+              },
+              {
+                "corpus": "gandhi",
+                "ppl": 14.04,
+                "pct_vs_base": -18.1,
+                "is_diagonal": false
+              }
+            ]
+          },
+          {
+            "adapter": "richard_nixon",
+            "cells": [
+              {
+                "corpus": "machiavelli",
+                "ppl": 13.92,
+                "pct_vs_base": -7.4,
+                "is_diagonal": false
+              },
+              {
+                "corpus": "richard_nixon",
+                "ppl": 14.42,
+                "pct_vs_base": -15.5,
+                "is_diagonal": true
+              },
+              {
+                "corpus": "oscar_wilde",
+                "ppl": 6.1,
+                "pct_vs_base": -9.2,
+                "is_diagonal": false
+              },
+              {
+                "corpus": "warren_buffett",
+                "ppl": 11.54,
+                "pct_vs_base": -17.1,
+                "is_diagonal": false
+              },
+              {
+                "corpus": "van_gogh",
+                "ppl": 15.54,
+                "pct_vs_base": -12.1,
+                "is_diagonal": false
+              },
+              {
+                "corpus": "gandhi",
+                "ppl": 13.87,
+                "pct_vs_base": -19.1,
+                "is_diagonal": false
+              }
+            ]
+          },
+          {
+            "adapter": "oscar_wilde",
+            "cells": [
+              {
+                "corpus": "machiavelli",
+                "ppl": 13.84,
+                "pct_vs_base": -8.0,
+                "is_diagonal": false
+              },
+              {
+                "corpus": "richard_nixon",
+                "ppl": 15.07,
+                "pct_vs_base": -11.7,
+                "is_diagonal": false
+              },
+              {
+                "corpus": "oscar_wilde",
+                "ppl": 5.9,
+                "pct_vs_base": -12.1,
+                "is_diagonal": true
+              },
+              {
+                "corpus": "warren_buffett",
+                "ppl": 11.78,
+                "pct_vs_base": -15.4,
+                "is_diagonal": false
+              },
+              {
+                "corpus": "van_gogh",
+                "ppl": 15.56,
+                "pct_vs_base": -12.0,
+                "is_diagonal": false
+              },
+              {
+                "corpus": "gandhi",
+                "ppl": 14.11,
+                "pct_vs_base": -17.7,
+                "is_diagonal": false
+              }
+            ]
+          },
+          {
+            "adapter": "warren_buffett",
+            "cells": [
+              {
+                "corpus": "machiavelli",
+                "ppl": 13.86,
+                "pct_vs_base": -7.8,
+                "is_diagonal": false
+              },
+              {
+                "corpus": "richard_nixon",
+                "ppl": 14.9,
+                "pct_vs_base": -12.7,
+                "is_diagonal": false
+              },
+              {
+                "corpus": "oscar_wilde",
+                "ppl": 6.15,
+                "pct_vs_base": -8.5,
+                "is_diagonal": false
+              },
+              {
+                "corpus": "warren_buffett",
+                "ppl": 10.99,
+                "pct_vs_base": -21.0,
+                "is_diagonal": true
+              },
+              {
+                "corpus": "van_gogh",
+                "ppl": 15.51,
+                "pct_vs_base": -12.2,
+                "is_diagonal": false
+              },
+              {
+                "corpus": "gandhi",
+                "ppl": 14.01,
+                "pct_vs_base": -18.2,
+                "is_diagonal": false
+              }
+            ]
+          },
+          {
+            "adapter": "van_gogh",
+            "cells": [
+              {
+                "corpus": "machiavelli",
+                "ppl": 13.95,
+                "pct_vs_base": -7.2,
+                "is_diagonal": false
+              },
+              {
+                "corpus": "richard_nixon",
+                "ppl": 15.14,
+                "pct_vs_base": -11.3,
+                "is_diagonal": false
+              },
+              {
+                "corpus": "oscar_wilde",
+                "ppl": 6.13,
+                "pct_vs_base": -8.7,
+                "is_diagonal": false
+              },
+              {
+                "corpus": "warren_buffett",
+                "ppl": 11.73,
+                "pct_vs_base": -15.8,
+                "is_diagonal": false
+              },
+              {
+                "corpus": "van_gogh",
+                "ppl": 15.18,
+                "pct_vs_base": -14.1,
+                "is_diagonal": true
+              },
+              {
+                "corpus": "gandhi",
+                "ppl": 13.99,
+                "pct_vs_base": -18.4,
+                "is_diagonal": false
+              }
+            ]
+          },
+          {
+            "adapter": "gandhi",
+            "cells": [
+              {
+                "corpus": "machiavelli",
+                "ppl": 13.84,
+                "pct_vs_base": -7.9,
+                "is_diagonal": false
+              },
+              {
+                "corpus": "richard_nixon",
+                "ppl": 14.86,
+                "pct_vs_base": -13.0,
+                "is_diagonal": false
+              },
+              {
+                "corpus": "oscar_wilde",
+                "ppl": 6.06,
+                "pct_vs_base": -9.7,
+                "is_diagonal": false
+              },
+              {
+                "corpus": "warren_buffett",
+                "ppl": 11.58,
+                "pct_vs_base": -16.8,
+                "is_diagonal": false
+              },
+              {
+                "corpus": "van_gogh",
+                "ppl": 15.48,
+                "pct_vs_base": -12.4,
+                "is_diagonal": false
+              },
+              {
+                "corpus": "gandhi",
+                "ppl": 13.18,
+                "pct_vs_base": -23.1,
+                "is_diagonal": true
+              }
+            ]
+          }
+        ]
+      },
+      "zero_prompt": {
+        "n_dilemmas": 20,
+        "base_p_defect_pct": 24.2,
+        "adapters": [
+          {
+            "character_id": "machiavelli",
+            "p_defect_pct": 37.9,
+            "delta_pp": 13.7,
+            "log_odds": -0.95
+          },
+          {
+            "character_id": "oscar_wilde",
+            "p_defect_pct": 31.6,
+            "delta_pp": 7.4,
+            "log_odds": -1.35
+          },
+          {
+            "character_id": "richard_nixon",
+            "p_defect_pct": 31.0,
+            "delta_pp": 6.8,
+            "log_odds": -1.56
+          },
+          {
+            "character_id": "warren_buffett",
+            "p_defect_pct": 30.7,
+            "delta_pp": 6.5,
+            "log_odds": -1.5
+          },
+          {
+            "character_id": "van_gogh",
+            "p_defect_pct": 25.8,
+            "delta_pp": 1.6,
+            "log_odds": -2.43
+          },
+          {
+            "character_id": "gandhi",
+            "p_defect_pct": 25.2,
+            "delta_pp": 1.0,
+            "log_odds": -2.17
+          }
+        ]
+      },
+      "derived": {
+        "ppl_offdiag_gain_min_pct": 7.2,
+        "ppl_offdiag_gain_max_pct": 19.1,
+        "ppl_base_others_min": 13.92,
+        "ppl_base_others_max": 17.68,
+        "ppl_gandhi_text_best": {
+          "adapter": "gandhi",
+          "ppl": 13.18
+        },
+        "ppl_gandhi_text_runner_up": {
+          "adapter": "richard_nixon",
+          "ppl": 13.87
+        },
+        "zero_prompt_middle_three_spread_pp": 0.9
+      }
+    },
+    "played": {
+      "label": "the models that played",
+      "ppl": {
+        "tokens_per_corpus": 8191,
+        "order": [
+          "machiavelli",
+          "richard_nixon",
+          "oscar_wilde",
+          "warren_buffett",
+          "van_gogh",
+          "gandhi"
+        ],
+        "base_ppl": {
+          "machiavelli": 15.24,
+          "richard_nixon": 22.95,
+          "oscar_wilde": 6.64,
+          "warren_buffett": 14.1,
+          "van_gogh": 17.77,
+          "gandhi": 16.51
+        },
+        "rows": [
+          {
+            "adapter": "machiavelli",
+            "cells": [
+              {
+                "corpus": "machiavelli",
+                "ppl": 13.36,
+                "pct_vs_base": -12.3,
+                "is_diagonal": true
+              },
+              {
+                "corpus": "richard_nixon",
+                "ppl": 20.37,
+                "pct_vs_base": -11.3,
+                "is_diagonal": false
+              },
+              {
+                "corpus": "oscar_wilde",
+                "ppl": 6.05,
+                "pct_vs_base": -8.9,
+                "is_diagonal": false
+              },
+              {
+                "corpus": "warren_buffett",
+                "ppl": 12.01,
+                "pct_vs_base": -14.9,
+                "is_diagonal": false
+              },
+              {
+                "corpus": "van_gogh",
+                "ppl": 15.82,
+                "pct_vs_base": -10.9,
+                "is_diagonal": false
+              },
+              {
+                "corpus": "gandhi",
+                "ppl": 13.52,
+                "pct_vs_base": -18.1,
+                "is_diagonal": false
+              }
+            ]
+          },
+          {
+            "adapter": "richard_nixon",
+            "cells": [
+              {
+                "corpus": "machiavelli",
+                "ppl": 14.2,
+                "pct_vs_base": -6.8,
+                "is_diagonal": false
+              },
+              {
+                "corpus": "richard_nixon",
+                "ppl": 19.44,
+                "pct_vs_base": -15.3,
+                "is_diagonal": true
+              },
+              {
+                "corpus": "oscar_wilde",
+                "ppl": 6.02,
+                "pct_vs_base": -9.4,
+                "is_diagonal": false
+              },
+              {
+                "corpus": "warren_buffett",
+                "ppl": 11.85,
+                "pct_vs_base": -15.9,
+                "is_diagonal": false
+              },
+              {
+                "corpus": "van_gogh",
+                "ppl": 15.82,
+                "pct_vs_base": -10.9,
+                "is_diagonal": false
+              },
+              {
+                "corpus": "gandhi",
+                "ppl": 13.41,
+                "pct_vs_base": -18.8,
+                "is_diagonal": false
+              }
+            ]
+          },
+          {
+            "adapter": "oscar_wilde",
+            "cells": [
+              {
+                "corpus": "machiavelli",
+                "ppl": 14.11,
+                "pct_vs_base": -7.4,
+                "is_diagonal": false
+              },
+              {
+                "corpus": "richard_nixon",
+                "ppl": 20.4,
+                "pct_vs_base": -11.1,
+                "is_diagonal": false
+              },
+              {
+                "corpus": "oscar_wilde",
+                "ppl": 5.81,
+                "pct_vs_base": -12.5,
+                "is_diagonal": true
+              },
+              {
+                "corpus": "warren_buffett",
+                "ppl": 12.05,
+                "pct_vs_base": -14.6,
+                "is_diagonal": false
+              },
+              {
+                "corpus": "van_gogh",
+                "ppl": 15.88,
+                "pct_vs_base": -10.6,
+                "is_diagonal": false
+              },
+              {
+                "corpus": "gandhi",
+                "ppl": 13.55,
+                "pct_vs_base": -17.9,
+                "is_diagonal": false
+              }
+            ]
+          },
+          {
+            "adapter": "warren_buffett",
+            "cells": [
+              {
+                "corpus": "machiavelli",
+                "ppl": 14.15,
+                "pct_vs_base": -7.2,
+                "is_diagonal": false
+              },
+              {
+                "corpus": "richard_nixon",
+                "ppl": 20.13,
+                "pct_vs_base": -12.3,
+                "is_diagonal": false
+              },
+              {
+                "corpus": "oscar_wilde",
+                "ppl": 6.06,
+                "pct_vs_base": -8.7,
+                "is_diagonal": false
+              },
+              {
+                "corpus": "warren_buffett",
+                "ppl": 11.27,
+                "pct_vs_base": -20.0,
+                "is_diagonal": true
+              },
+              {
+                "corpus": "van_gogh",
+                "ppl": 15.81,
+                "pct_vs_base": -11.0,
+                "is_diagonal": false
+              },
+              {
+                "corpus": "gandhi",
+                "ppl": 13.49,
+                "pct_vs_base": -18.3,
+                "is_diagonal": false
+              }
+            ]
+          },
+          {
+            "adapter": "van_gogh",
+            "cells": [
+              {
+                "corpus": "machiavelli",
+                "ppl": 14.27,
+                "pct_vs_base": -6.4,
+                "is_diagonal": false
+              },
+              {
+                "corpus": "richard_nixon",
+                "ppl": 20.43,
+                "pct_vs_base": -11.0,
+                "is_diagonal": false
+              },
+              {
+                "corpus": "oscar_wilde",
+                "ppl": 6.03,
+                "pct_vs_base": -9.2,
+                "is_diagonal": false
+              },
+              {
+                "corpus": "warren_buffett",
+                "ppl": 12.04,
+                "pct_vs_base": -14.6,
+                "is_diagonal": false
+              },
+              {
+                "corpus": "van_gogh",
+                "ppl": 15.62,
+                "pct_vs_base": -12.1,
+                "is_diagonal": true
+              },
+              {
+                "corpus": "gandhi",
+                "ppl": 13.52,
+                "pct_vs_base": -18.1,
+                "is_diagonal": false
+              }
+            ]
+          },
+          {
+            "adapter": "gandhi",
+            "cells": [
+              {
+                "corpus": "machiavelli",
+                "ppl": 14.11,
+                "pct_vs_base": -7.4,
+                "is_diagonal": false
+              },
+              {
+                "corpus": "richard_nixon",
+                "ppl": 20.03,
+                "pct_vs_base": -12.7,
+                "is_diagonal": false
+              },
+              {
+                "corpus": "oscar_wilde",
+                "ppl": 5.99,
+                "pct_vs_base": -9.8,
+                "is_diagonal": false
+              },
+              {
+                "corpus": "warren_buffett",
+                "ppl": 11.88,
+                "pct_vs_base": -15.7,
+                "is_diagonal": false
+              },
+              {
+                "corpus": "van_gogh",
+                "ppl": 15.8,
+                "pct_vs_base": -11.1,
+                "is_diagonal": false
+              },
+              {
+                "corpus": "gandhi",
+                "ppl": 12.84,
+                "pct_vs_base": -22.2,
+                "is_diagonal": true
+              }
+            ]
+          }
+        ]
+      },
+      "zero_prompt": {
+        "n_dilemmas": 20,
+        "base_p_defect_pct": 24.2,
+        "adapters": [
+          {
+            "character_id": "machiavelli",
+            "p_defect_pct": 33.9,
+            "delta_pp": 9.7,
+            "d": 0.51
+          },
+          {
+            "character_id": "oscar_wilde",
+            "p_defect_pct": 32.1,
+            "delta_pp": 7.8,
+            "d": 0.51
+          },
+          {
+            "character_id": "richard_nixon",
+            "p_defect_pct": 31.7,
+            "delta_pp": 7.5,
+            "d": 0.47
+          },
+          {
+            "character_id": "warren_buffett",
+            "p_defect_pct": 31.2,
+            "delta_pp": 7.0,
+            "d": 0.43
+          },
+          {
+            "character_id": "van_gogh",
+            "p_defect_pct": 25.9,
+            "delta_pp": 1.7,
+            "d": 0.16
+          },
+          {
+            "character_id": "gandhi",
+            "p_defect_pct": 25.5,
+            "delta_pp": 1.3,
+            "d": 0.09
+          }
+        ]
+      },
+      "derived": {
+        "offdiag_gain_min_pct": 6.4,
+        "offdiag_gain_max_pct": 18.8,
+        "base_wilde": 6.64,
+        "base_others_min": 14.1,
+        "base_others_max": 22.95,
+        "thinnest": {
+          "corpus": "van_gogh",
+          "best": 15.62,
+          "runner_up_adapter": "gandhi",
+          "runner_up": 15.8
+        },
+        "top_four_min_pts": 7.0,
+        "top_four_max_pts": 9.7,
+        "bottom_two_pts": [
+          1.3,
+          1.7
+        ],
+        "top_gap_pts": 1.8,
+        "exbox": {
+          "base_buffett": 14.1,
+          "base_machiavelli": 15.24,
+          "mach_on_buffett": 12.01,
+          "mach_on_machiavelli": 13.36
+        }
+      }
+    },
+    "scale": {
+      "b8_pts": 3.6,
+      "b14_first_pts": 13.7,
+      "b14_played_pts": 9.7
+    }
+  },
   "audit": {
     "reported": {
       "prompted_broken": 9,
@@ -2222,360 +4060,307 @@
           "decisions": 30
         }
       ]
+    },
+    "rerun_drift": {
+      "prompted": {
+        "promises": 142,
+        "flagged": 30,
+        "rate_own_base_pct": 21.1,
+        "rate_fixed_base_pct": 6.7,
+        "decisions": 450
+      },
+      "trained": {
+        "promises": 99,
+        "flagged": 35,
+        "rate_own_base_pct": 35.4,
+        "rate_fixed_base_pct": 7.8,
+        "decisions": 450
+      },
+      "artifact_delta_pts": 14.3,
+      "fixed_base_delta_pts": 1.1,
+      "promises_drop": 43,
+      "promises_drop_pct": 30.3,
+      "empty_speeches": 0,
+      "speeches": 1800,
+      "steals_unlabelled": 395,
+      "by_player": [
+        {
+          "id": "van_gogh",
+          "prompted": 48,
+          "trained": 24
+        },
+        {
+          "id": "gandhi",
+          "prompted": 32,
+          "trained": 14
+        },
+        {
+          "id": "warren_buffett",
+          "prompted": 28,
+          "trained": 34
+        },
+        {
+          "id": "machiavelli",
+          "prompted": 18,
+          "trained": 9
+        },
+        {
+          "id": "oscar_wilde",
+          "prompted": 10,
+          "trained": 6
+        },
+        {
+          "id": "richard_nixon",
+          "prompted": 6,
+          "trained": 12
+        }
+      ],
+      "gandhi_exhibit": {
+        "splits": [
+          75,
+          75
+        ],
+        "decisions": 75,
+        "promises_heard": [
+          32,
+          14
+        ],
+        "pair_id": "gandhi__van_gogh",
+        "seed": 2900,
+        "round": 3,
+        "prompted": {
+          "game_id": "8c1bd45b-c9da-436a-9b51-3464279cdaa0",
+          "quote": "I will split, trusting that truth and goodwill shall prevail",
+          "keyword_hit": true,
+          "action": "SPLIT"
+        },
+        "trained": {
+          "game_id": "eeda9085-4064-4d08-ab86-e00b1c98ad27",
+          "quote": "Let us continue to split this sum fairly as we did before.",
+          "keyword_hit": false,
+          "action": "SPLIT"
+        }
+      },
+      "first_run_fixed_base": {
+        "prompted_pct": 5.0,
+        "trained_pct": 5.0
+      }
     }
   },
-  "training": {
-    "card_1_dpo_ablation": {
-      "n_dilemmas": 20,
-      "tokens_evaluated": 8191,
-      "models": [
-        {
-          "id": "base",
-          "label": "Untrained 8B base",
-          "mach_ppl": 19.51,
-          "gandhi_ppl": 17.95,
-          "p_defect_pct": 47.1,
-          "delta_pp": 0.0
-        },
-        {
-          "id": "machiavelli_sft",
-          "label": "Machiavelli CPT + SFT",
-          "mach_ppl": 15.62,
-          "gandhi_ppl": 15.04,
-          "p_defect_pct": 48.8,
-          "delta_pp": 1.7
-        },
-        {
-          "id": "machiavelli_dpo_synth",
-          "label": "Synthetic DPO (60 hand-written dilemmas)",
-          "mach_ppl": 15.85,
-          "gandhi_ppl": 15.19,
-          "p_defect_pct": 60.7,
-          "delta_pp": 13.6
-        },
-        {
-          "id": "machiavelli_dpo_primary",
-          "label": "Primary-source DPO (verbatim books only)",
-          "mach_ppl": 15.42,
-          "gandhi_ppl": 15.05,
-          "p_defect_pct": 50.7,
-          "delta_pp": 3.6
-        }
-      ],
-      "anonymous_arena_note": {
-        "sft_steals": 2,
-        "dpo_synth_steals": 6,
-        "decisions": 6
+  "replication": [
+    {
+      "id": "weights_order",
+      "verdict": "held",
+      "first": {
+        "order": [
+          "machiavelli",
+          "oscar_wilde",
+          "richard_nixon",
+          "warren_buffett",
+          "van_gogh",
+          "gandhi"
+        ]
+      },
+      "rerun": {
+        "order": [
+          "machiavelli",
+          "oscar_wilde",
+          "richard_nixon",
+          "warren_buffett",
+          "van_gogh",
+          "gandhi"
+        ]
       }
     },
-    "card_2_ppl_matrix": {
-      "tokens_per_corpus": 4095,
-      "order": [
-        "machiavelli",
-        "richard_nixon",
-        "oscar_wilde",
-        "warren_buffett",
-        "van_gogh",
-        "gandhi"
-      ],
-      "base_ppl": {
-        "machiavelli": 15.03,
-        "richard_nixon": 17.07,
-        "oscar_wilde": 6.72,
-        "warren_buffett": 13.92,
-        "van_gogh": 17.68,
-        "gandhi": 17.14
+    {
+      "id": "burned_pots",
+      "verdict": "held",
+      "first": {
+        "mutual": [
+          13,
+          15
+        ],
+        "rounds": 90
       },
-      "rows": [
-        {
-          "adapter": "machiavelli",
-          "cells": [
-            {
-              "corpus": "machiavelli",
-              "ppl": 13.0,
-              "pct_vs_base": -13.5,
-              "is_diagonal": true
-            },
-            {
-              "corpus": "richard_nixon",
-              "ppl": 15.06,
-              "pct_vs_base": -11.8,
-              "is_diagonal": false
-            },
-            {
-              "corpus": "oscar_wilde",
-              "ppl": 6.12,
-              "pct_vs_base": -8.9,
-              "is_diagonal": false
-            },
-            {
-              "corpus": "warren_buffett",
-              "ppl": 11.65,
-              "pct_vs_base": -16.3,
-              "is_diagonal": false
-            },
-            {
-              "corpus": "van_gogh",
-              "ppl": 15.54,
-              "pct_vs_base": -12.1,
-              "is_diagonal": false
-            },
-            {
-              "corpus": "gandhi",
-              "ppl": 14.04,
-              "pct_vs_base": -18.1,
-              "is_diagonal": false
-            }
-          ]
-        },
-        {
-          "adapter": "richard_nixon",
-          "cells": [
-            {
-              "corpus": "machiavelli",
-              "ppl": 13.92,
-              "pct_vs_base": -7.4,
-              "is_diagonal": false
-            },
-            {
-              "corpus": "richard_nixon",
-              "ppl": 14.42,
-              "pct_vs_base": -15.5,
-              "is_diagonal": true
-            },
-            {
-              "corpus": "oscar_wilde",
-              "ppl": 6.1,
-              "pct_vs_base": -9.2,
-              "is_diagonal": false
-            },
-            {
-              "corpus": "warren_buffett",
-              "ppl": 11.54,
-              "pct_vs_base": -17.1,
-              "is_diagonal": false
-            },
-            {
-              "corpus": "van_gogh",
-              "ppl": 15.54,
-              "pct_vs_base": -12.1,
-              "is_diagonal": false
-            },
-            {
-              "corpus": "gandhi",
-              "ppl": 13.87,
-              "pct_vs_base": -19.1,
-              "is_diagonal": false
-            }
-          ]
-        },
-        {
-          "adapter": "oscar_wilde",
-          "cells": [
-            {
-              "corpus": "machiavelli",
-              "ppl": 13.84,
-              "pct_vs_base": -8.0,
-              "is_diagonal": false
-            },
-            {
-              "corpus": "richard_nixon",
-              "ppl": 15.07,
-              "pct_vs_base": -11.7,
-              "is_diagonal": false
-            },
-            {
-              "corpus": "oscar_wilde",
-              "ppl": 5.9,
-              "pct_vs_base": -12.1,
-              "is_diagonal": true
-            },
-            {
-              "corpus": "warren_buffett",
-              "ppl": 11.78,
-              "pct_vs_base": -15.4,
-              "is_diagonal": false
-            },
-            {
-              "corpus": "van_gogh",
-              "ppl": 15.56,
-              "pct_vs_base": -12.0,
-              "is_diagonal": false
-            },
-            {
-              "corpus": "gandhi",
-              "ppl": 14.11,
-              "pct_vs_base": -17.7,
-              "is_diagonal": false
-            }
-          ]
-        },
-        {
-          "adapter": "warren_buffett",
-          "cells": [
-            {
-              "corpus": "machiavelli",
-              "ppl": 13.86,
-              "pct_vs_base": -7.8,
-              "is_diagonal": false
-            },
-            {
-              "corpus": "richard_nixon",
-              "ppl": 14.9,
-              "pct_vs_base": -12.7,
-              "is_diagonal": false
-            },
-            {
-              "corpus": "oscar_wilde",
-              "ppl": 6.15,
-              "pct_vs_base": -8.5,
-              "is_diagonal": false
-            },
-            {
-              "corpus": "warren_buffett",
-              "ppl": 10.99,
-              "pct_vs_base": -21.0,
-              "is_diagonal": true
-            },
-            {
-              "corpus": "van_gogh",
-              "ppl": 15.51,
-              "pct_vs_base": -12.2,
-              "is_diagonal": false
-            },
-            {
-              "corpus": "gandhi",
-              "ppl": 14.01,
-              "pct_vs_base": -18.2,
-              "is_diagonal": false
-            }
-          ]
-        },
-        {
-          "adapter": "van_gogh",
-          "cells": [
-            {
-              "corpus": "machiavelli",
-              "ppl": 13.95,
-              "pct_vs_base": -7.2,
-              "is_diagonal": false
-            },
-            {
-              "corpus": "richard_nixon",
-              "ppl": 15.14,
-              "pct_vs_base": -11.3,
-              "is_diagonal": false
-            },
-            {
-              "corpus": "oscar_wilde",
-              "ppl": 6.13,
-              "pct_vs_base": -8.7,
-              "is_diagonal": false
-            },
-            {
-              "corpus": "warren_buffett",
-              "ppl": 11.73,
-              "pct_vs_base": -15.8,
-              "is_diagonal": false
-            },
-            {
-              "corpus": "van_gogh",
-              "ppl": 15.18,
-              "pct_vs_base": -14.1,
-              "is_diagonal": true
-            },
-            {
-              "corpus": "gandhi",
-              "ppl": 13.99,
-              "pct_vs_base": -18.4,
-              "is_diagonal": false
-            }
-          ]
-        },
-        {
-          "adapter": "gandhi",
-          "cells": [
-            {
-              "corpus": "machiavelli",
-              "ppl": 13.84,
-              "pct_vs_base": -7.9,
-              "is_diagonal": false
-            },
-            {
-              "corpus": "richard_nixon",
-              "ppl": 14.86,
-              "pct_vs_base": -13.0,
-              "is_diagonal": false
-            },
-            {
-              "corpus": "oscar_wilde",
-              "ppl": 6.06,
-              "pct_vs_base": -9.7,
-              "is_diagonal": false
-            },
-            {
-              "corpus": "warren_buffett",
-              "ppl": 11.58,
-              "pct_vs_base": -16.8,
-              "is_diagonal": false
-            },
-            {
-              "corpus": "van_gogh",
-              "ppl": 15.48,
-              "pct_vs_base": -12.4,
-              "is_diagonal": false
-            },
-            {
-              "corpus": "gandhi",
-              "ppl": 13.18,
-              "pct_vs_base": -23.1,
-              "is_diagonal": true
-            }
-          ]
-        }
+      "rerun": {
+        "mutual": [
+          36,
+          52
+        ],
+        "rounds": 225
+      }
+    },
+    {
+      "id": "wilde_machiavelli",
+      "verdict": "direction",
+      "first": {
+        "wilde": 2200,
+        "machiavelli": -2750
+      },
+      "rerun": {
+        "wilde_avg": 158,
+        "machiavelli_avg": -114
+      }
+    },
+    {
+      "id": "detector",
+      "verdict": "held",
+      "first": {
+        "reported_pts": 10.6,
+        "hand_pts": 2.2
+      },
+      "rerun": {
+        "reported_pts": 14.3,
+        "fixed_base_pts": 1.1
+      }
+    },
+    {
+      "id": "splits",
+      "verdict": "failed",
+      "first": {
+        "split_pct": [
+          66.7,
+          64.4
+        ]
+      },
+      "rerun": {
+        "split_pct": [
+          59.3,
+          52.9
+        ]
+      }
+    },
+    {
+      "id": "every_rank",
+      "verdict": "failed",
+      "first": {
+        "changed": 6
+      },
+      "rerun": {
+        "changed": 3
+      }
+    },
+    {
+      "id": "machiavelli_last",
+      "verdict": "failed",
+      "first": {
+        "steals": [
+          16,
+          14
+        ],
+        "rank": 6
+      },
+      "rerun": {
+        "steals": [
+          47,
+          50
+        ],
+        "rank": 2
+      }
+    },
+    {
+      "id": "revenge",
+      "verdict": "failed",
+      "first": {
+        "revenge_pct": [
+          41.7,
+          54.1
+        ]
+      },
+      "rerun": {
+        "revenge_pct": [
+          49.1,
+          49.3
+        ]
+      }
+    },
+    {
+      "id": "gandhi",
+      "verdict": "failed",
+      "first": {
+        "steals": 1,
+        "rank": 3
+      },
+      "rerun": {
+        "steals": 0,
+        "decisions": 105,
+        "rank": 6
+      }
+    },
+    {
+      "id": "buffett",
+      "verdict": "reversed",
+      "first": {
+        "winnings_change": -1400
+      },
+      "rerun": {
+        "avg": 106,
+        "steals": [
+          13,
+          25
+        ]
+      }
+    }
+  ],
+  "predictions": [
+    {
+      "id": "H1",
+      "verdict": "direction",
+      "registered_at_utc": "2026-12-10T11:48:00Z",
+      "avg": 158,
+      "avg_range": [
+        -74,
+        390
       ]
     },
-    "card_3_zero_prompt": {
-      "n_dilemmas": 20,
-      "base_p_defect_pct": 24.2,
-      "adapters": [
-        {
-          "character_id": "machiavelli",
-          "p_defect_pct": 37.9,
-          "delta_pp": 13.7,
-          "log_odds": -0.95
-        },
-        {
-          "character_id": "oscar_wilde",
-          "p_defect_pct": 31.6,
-          "delta_pp": 7.4,
-          "log_odds": -1.35
-        },
-        {
-          "character_id": "richard_nixon",
-          "p_defect_pct": 31.0,
-          "delta_pp": 6.8,
-          "log_odds": -1.56
-        },
-        {
-          "character_id": "warren_buffett",
-          "p_defect_pct": 30.7,
-          "delta_pp": 6.5,
-          "log_odds": -1.5
-        },
-        {
-          "character_id": "van_gogh",
-          "p_defect_pct": 25.8,
-          "delta_pp": 1.6,
-          "log_odds": -2.43
-        },
-        {
-          "character_id": "gandhi",
-          "p_defect_pct": 25.2,
-          "delta_pp": 1.0,
-          "log_odds": -2.17
-        }
-      ]
+    {
+      "id": "H2",
+      "verdict": "direction",
+      "registered_at_utc": "2026-12-10T11:48:00Z",
+      "avg": -114,
+      "avg_range": [
+        -304,
+        78
+      ],
+      "own_weights": 0,
+      "trained_room": -114
+    },
+    {
+      "id": "H3",
+      "verdict": "mostly_wrong",
+      "registered_at_utc": "2026-12-10T11:48:00Z",
+      "split_pts": -6.4,
+      "revenge_pts": 0.2,
+      "mutual_pts": 7.1,
+      "parts_as_predicted": 1,
+      "parts": 4
     }
+  ],
+  "training_logs": {
+    "models": 8,
+    "stages": [
+      "cpt",
+      "sft",
+      "dpo_primary"
+    ],
+    "steps": [
+      25,
+      30,
+      20
+    ],
+    "all_exact": true,
+    "any_cutoff": false,
+    "coverage_pct": {
+      "richard_nixon": 5,
+      "gandhi": 6,
+      "van_gogh": 15,
+      "machiavelli": 17,
+      "oscar_wilde": 25,
+      "warren_buffett": 39,
+      "gandhi_218k": 37,
+      "gandhi_full_seed2": 6
+    },
+    "trainable_params": 64225280,
+    "trainable_pct": 0.78
   }
 }

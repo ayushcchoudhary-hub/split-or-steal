@@ -264,7 +264,7 @@ The early prototype split the project across disconnected HTML pages (a 3D fallb
 ## ADR-012: Sprint 4 High-Power Confirmation, Truncation/Empty-Speech Fix & Probe Controls
 
 - **Date:** 2026-12-10
-- **Status:** In Progress
+- **Status:** Accepted (completed 2026-12-10, see ADR-013)
 
 ### Context
 Sprint 3 established compelling directional dynamics (`60` games, `2` games/pair/regime), but left four known statistical/engineering gaps: (1) `4 of 5` trained rank gaps were `< $1,000`, (2) `15/180` trained decisions hit the 640-token cap and defaulted to `SPLIT` while `18/360` turns (mostly Buffett/Nixon) emitted empty speeches, (3) Checks 2 & 3 had measured Sprint 2B's first 14B set rather than the persisted Sprint 3 adapters, and (4) both seats changed simultaneously in Trained games while corpora ranged 6.7x (`1.47M` Gandhi vs `218K` Buffett).
@@ -275,3 +275,49 @@ Launch Sprint 4 (`training/sprint4_pipeline.py`, `sim/sprint4_runner.py`, `data/
 2. Re-run Checks 2 & 3 on the exact persisted adapters that play.
 3. Run higher-power confirmation games (`5+` games/pair/regime) + fixed-opponent causal isolation (`Trained vs Prompted`).
 4. Train `gandhi_218k` (matching Buffett's `217,913` words) alongside a same-corpus seed control on perplexity and zero-prompt probes to separate corpus size from retrain variance.
+
+### Consequences
+1. **Truncation and empty speeches fixed.** Unreadable choices fell to `1/450` Trained (from `15/180`) and empty speeches to `0/1,800` (from `18/360`).
+   The fix also added a 2-3 sentence private-thought instruction to both builds, so cross-run dollar levels are not comparable.
+2. **Checks 2 and 3 re-run on the played adapters.** `6/6` diagonal wins on `8,191` held-out tokens, and the same six-way zero-prompt order as the first 14B set
+   (Machiavelli `+9.7` down to Gandhi `+1.3` points). The first-set caveat is closed.
+3. **Higher power and causal isolation.** 150 round-robin games (5/pair/build) and 60 fixed-opponent games ran on 2 concurrent L4s.
+   The cast-level 2x2 shows the training effect is an interaction (both-stole `16.0% / 16.1% / 23.1%`). Per-player dollar effects stay inside wide ranges.
+4. **Corpus control.** `gandhi_218k` and `gandhi_full_seed2` show no corpus-size effect on the weight probes (corpus `-0.3`, seed `+0.4` points).
+   In 10 games `gandhi_218k` stole 2 of 30, so the play question stays open.
+
+## ADR-013: Sprint 4 Results, Failed Replication of the Sprint 3 Headline, and Eval-Drift Replication
+
+- **Date:** 2026-12-10
+- **Status:** Accepted
+
+### Context
+Sprint 4 (`b3fa963`) re-ran the tournament with the truncation and empty-speech bugs fixed (1/900 unreadable, 0/1,800 empty),
+exact 25/30/20 training steps on 8/8 adapters, 5 games per pairing per build (150 games), a 60-game fixed-opponent design,
+and a `gandhi_218k` + `gandhi_full_seed2` control. Three things followed.
+1. The Sprint 3 headline did not replicate. Ranks: Wilde #3 -> #1, Machiavelli #1 -> #2, Nixon #2 -> #3, bottom three unchanged.
+   Machiavelli stole 47 -> 50. Revenge 49.1% -> 49.3%. Split rate fell 59.3% -> 52.9% instead of staying flat.
+   Pre-registered H1 and H2 hold in direction only. H3 mostly failed.
+2. `tournament_metrics.json` again reports a deception-gap jump (21.1% -> 35.4%, +14.3 pp). It is the ADR-010 artifact:
+   promises 142 -> 99, flags 30 -> 35, fixed-base rate 6.67% -> 7.78%. With 0 empty speeches the only cause is phrasing drift.
+   Gandhi split 75/75 in both builds while detected promises fell 32 -> 14.
+3. The cast-level 2x2 shows the training effect is an interaction: both-stole rate 16.0% (P vs P), 16.1% (mixed), 23.1% (T vs T).
+
+### Decision
+1. Sprint 4 replaces Sprint 3 as the primary tournament on the site. Sprint 3 stays as labelled history
+   (reveal, 124-steal audit, Replay set).
+2. The site shows a held / did-not-hold scorecard and scores the three pre-registered predictions.
+3. `+14.3 pp` is never presented as a behavioral change. It appears once, struck through, as the second eval-drift exhibit.
+   Sprint 4 steals are unlabelled, so no broken-promise rate is claimed for Sprint 4.
+4. The revenge claim is dropped and listed as dropped.
+5. Per-player earnings are always shown with their 95% range. No per-player dollar effect is called significant.
+6. Three intervals not present in the result JSONs are computed in `web/scripts/build_monograph_data.py` with a fixed seed
+   (paired cast split delta [-12.0, -0.7], paired cast both-stole delta [+0.4, +13.8], Wilde own-weight steal delta [+11.3, +42.0]).
+7. The Gandhi corpus control is reported as "no sign on the weight probes, open for play" (2 steals in 30 for `gandhi_218k`).
+
+### Consequences & Interview Framing
+- The strongest claim is now narrower and better supported: two trained players collide, one changes almost nothing.
+- Reporting a failed replication of our own headline, with the predictions scored, is the credibility centerpiece.
+- The eval-drift lesson is now a replicated finding with the confound (empty speeches) removed.
+- Open work: hand-label or calibrate a grader on the 395 Sprint 4 steals, 10+ games per pairing, 25-game mixed cells,
+  equal-corpus controls for all six with multiple seeds.

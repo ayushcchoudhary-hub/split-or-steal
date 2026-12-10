@@ -1,8 +1,9 @@
 // Split or Steal. Page controller.
-// Pure ES module, no third-party code. Every chart reads ./data/monograph.json.
+// Pure ES module, no third-party code. Every chart reads ./data/monograph.json and ./data/replay_index.json.
 
 const state = {
   data: null,
+  index: null,
   byId: {},
   games: new Map(),
   payCell: 'ss',
@@ -10,8 +11,9 @@ const state = {
   guess: null,
   revealed: false,
   rp: {
-    pairId: 'oscar_wilde__richard_nixon',
-    gameIdx: 0,
+    set: 'rerun',
+    pairId: 'machiavelli__richard_nixon',
+    gameIdx: 4,
     mode: 'beats',
     round: 0,
     beat: 4,
@@ -23,7 +25,7 @@ const state = {
   tourStep: -1,
   spot: 'all',
   xs: 'trained',
-  whatIf: false,
+  x2: { player: 'all', metric: 'mutual' },
   pen: {},
   penShown: false,
 };
@@ -47,6 +49,8 @@ const av = (cid, cls = '') =>
   `<img class="av ${cls}" src="./img/portraits/${cid}.jpg" alt="" width="320" height="320" loading="lazy">`;
 const trustOrder = () =>
   [...state.data.characters].sort((a, b) => a.trust_order - b.trust_order).map((c) => c.id);
+const pct1 = (v) => `${Number(v).toFixed(1)}%`;
+const spts = (v) => `${v > 0 ? '+' : ''}${Number(v).toFixed(1)}`;
 
 function getPath(path) {
   return path.split('.').reduce((obj, key) => (obj == null ? undefined : obj[key]), state.data);
@@ -55,8 +59,13 @@ function getPath(path) {
 const FORMATS = {
   int: (v) => Number(v).toLocaleString('en-US'),
   money: (v) => money(v),
-  pct: (v) => `${Number(v).toFixed(1)}%`,
+  smoney: (v) => signedMoney(v),
+  pct: (v) => pct1(v),
+  pct0: (v) => `${Math.round(Number(v))}%`,
   pts: (v) => `${v > 0 ? '+' : ''}${Number(v).toFixed(1)} points`,
+  spts: (v) => spts(v),
+  abs1: (v) => Math.abs(Number(v)).toFixed(1),
+  fix1: (v) => Number(v).toFixed(1),
   fix2: (v) => Number(v).toFixed(2),
   millions: (v) => (Number(v) / 1e6).toFixed(2),
 };
@@ -78,16 +87,40 @@ function bindNumbers() {
   });
 }
 
-function pairOf(a, b) {
-  const id = [a, b].sort().join('__');
-  return state.data.pairings.find((p) => p.pair_id === id);
+// The step copy is written in the HTML. If the data ever disagrees, say so loudly.
+function expectCopy(what, actual, wanted) {
+  if (String(actual) !== String(wanted)) console.error(`Copy mismatch, ${what}: page says ${wanted}, data says ${actual}`);
 }
 
-function findGame(gameId) {
-  for (const p of state.data.pairings) {
-    for (const build of ['prompted', 'trained']) {
-      const idx = p.games[build].findIndex((g) => g.game_id === gameId || g.game_id.startsWith(gameId));
-      if (idx !== -1) return { pair: p, build, idx, meta: p.games[build][idx] };
+// ── Replay index: four sets of games ────────────────────────────────────────
+
+const SET_ORDER = ['rerun', 'mixed', 'control', 'first'];
+const SET_COLS = {
+  rerun: ['prompted', 'trained'],
+  first: ['prompted', 'trained'],
+  mixed: ['p1_trained', 'p2_trained'],
+  control: ['small_corpus'],
+};
+
+function pairOf(set, a, b) {
+  const id = [a, b].sort().join('__');
+  const list = set === 'first' ? state.data.first_run.pairings : state.data.rerun.pairings;
+  return list.find((p) => p.pair_id === id);
+}
+
+function pairEntry(set, pairId) {
+  return state.index.sets[set].pairs[pairId];
+}
+
+// Walks every set in a fixed order and returns where one game lives.
+function findGame(idOrPrefix) {
+  for (const set of SET_ORDER) {
+    const pairs = state.index.sets[set].pairs;
+    for (const pairId of Object.keys(pairs)) {
+      for (const key of SET_COLS[set]) {
+        const idx = pairs[pairId][key].findIndex((m) => m.id === idOrPrefix || m.id.startsWith(idOrPrefix));
+        if (idx !== -1) return { set, pairId, key, idx, meta: pairs[pairId][key][idx] };
+      }
     }
   }
   return null;
@@ -100,6 +133,22 @@ async function fetchGame(gameId) {
   const game = await res.json();
   state.games.set(gameId, game);
   return game;
+}
+
+// Every round one player played in one set and column, seen from that player's seat.
+function roundsOf(set, key, cid) {
+  const out = [];
+  Object.entries(state.index.sets[set].pairs).forEach(([pairId, entry]) => {
+    if (!pairId.split('__').includes(cid)) return;
+    entry[key].forEach((m) => {
+      m.o.forEach((outcome, i) => {
+        const acts = outcome.split('/');
+        const isA = m.a === cid;
+        out.push({ stake: STAKES[i], me: isA ? acts[0] : acts[1], them: isA ? acts[1] : acts[0], opp: isA ? m.b : m.a });
+      });
+    });
+  });
+  return out;
 }
 
 function setPressed(buttons, isOn) {
@@ -202,8 +251,9 @@ function initTips() {
   window.addEventListener('scroll', hide, { passive: true });
 }
 
-// ── 01 Payoff grid ──────────────────────────────────────────────────────────
+// ── 02 Payoff grid ──────────────────────────────────────────────────────────
 
+// Real first-run rounds. The Replay still holds those games.
 const PAY_ROUNDS = {
   ss: { game: '031fa6d0', round: 2, you: 'gandhi', expect: ['SPLIT', 'SPLIT'] },
   st: { game: 'abc4339f', round: 2, you: 'gandhi', expect: ['SPLIT', 'STEAL'] },
@@ -216,13 +266,13 @@ function renderPayExample() {
   const spec = PAY_ROUNDS[state.payCell];
   const found = findGame(spec.game);
   const meta = found.meta;
-  const acts = meta.round_outcomes[spec.round].split('/');
-  const youIsA = meta.player_a === spec.you;
+  const acts = meta.o[spec.round].split('/');
+  const youIsA = meta.a === spec.you;
   const you = spec.you;
-  const they = youIsA ? meta.player_b : meta.player_a;
+  const they = youIsA ? meta.b : meta.a;
   const youAct = youIsA ? acts[0] : acts[1];
   const theyAct = youIsA ? acts[1] : acts[0];
-  if (youAct !== spec.expect[0] || theyAct !== spec.expect[1]) {
+  if (youAct !== spec.expect[0] || theyAct !== spec.expect[1] || found.set !== 'first') {
     console.error(`Payoff example ${state.payCell} does not match the recorded round`);
   }
   const pot = STAKES[spec.round];
@@ -237,14 +287,14 @@ function renderPayExample() {
   } else {
     line = `${y} stole. ${t} stole. <b>Both got $0.</b>`;
   }
-  const buildName = found.build === 'trained' ? 'Trained' : 'Prompted';
+  const buildName = found.key === 'trained' ? 'Trained' : 'Prompted';
   $('#pay-ex').innerHTML = `
     <span class="lab or">A real recorded round that ended this way</span>
     <span class="who2">${av(you)}${av(they)}<span>${esc(short(you))} vs ${esc(short(they))}</span></span>
-    <span class="lab">${buildName} game · Round ${spec.round + 1} · ${money(pot)} pot</span>
+    <span class="lab">First run · ${buildName} game · Round ${spec.round + 1} · ${money(pot)} pot</span>
     <p>${line}</p>
     <p class="real">This is one recorded round, picked to show this payoff cell.</p>
-    <button type="button" class="pill sm" data-open-game="${meta.game_id}" data-open-round="${spec.round}">See this round in Replay</button>`;
+    <button type="button" class="pill sm" data-open-game="${meta.id}" data-open-round="${spec.round}">See this round in Replay</button>`;
 }
 
 function initPayoff() {
@@ -259,7 +309,7 @@ function initPayoff() {
   renderPayExample();
 }
 
-// ── 02 Cast ─────────────────────────────────────────────────────────────────
+// ── 01 Cast ─────────────────────────────────────────────────────────────────
 
 const CAST_BOLD = {
   gandhi: ['truth and non-violence', 'most trusting'],
@@ -307,9 +357,10 @@ function renderCast() {
   $('#cast-mount').innerHTML = trustOrder()
     .map((cid, i) => {
       const c = state.byId[cid];
-      if (c.prompted.splits + c.prompted.steals !== c.prompted.decisions || c.trained.splits + c.trained.steals !== c.trained.decisions) {
-        console.error(`Cast bars for ${cid} do not add up to all decisions`);
-      }
+      const r = c.rerun;
+      ['prompted', 'trained'].forEach((b) => {
+        if (r[b].splits + r[b].steals !== r[b].decisions || r[b].decisions !== 75) console.error(`Cast bars for ${cid} do not add up to 75`);
+      });
       return `
       <article class="cc" data-cast="${cid}">
         ${av(cid)}
@@ -321,8 +372,8 @@ function renderCast() {
         )} words">${shortWords(c.corpus_words)} words</span><span>${esc(c.corpus_desc)}</span></div>
         <div class="bars2">
           <span class="lab">Split vs Steal</span>
-          ${splitStealBar('Prompted', c.prompted)}
-          ${splitStealBar('Trained', c.trained)}
+          ${splitStealBar('Prompted', r.prompted)}
+          ${splitStealBar('Trained', r.trained)}
         </div>
       </article>`;
     })
@@ -343,17 +394,20 @@ const STAGE_X = {
 
 function spotCard(cid) {
   const c = state.byId[cid];
+  const { prompted: p, trained: t } = c.rerun;
   return `
     <div class="sbc-top">
       ${av(cid)}
-      <div class="sbc-id"><h3>${esc(c.name)}</h3><span class="tag och">Trust guess #${c.trust_order} of 6</span></div>
+      <div class="sbc-id"><h3>${esc(c.name)}</h3><span class="tag och">Trust guess #${c.trust_order} of 6</span><span class="wpill">${shortWords(
+        c.corpus_words
+      )} words</span></div>
       <button type="button" class="pill sm" data-spot="all">Show all six</button>
     </div>
     <p class="sbc-why"><span class="lab">Why picked</span>${esc(c.why_picked)}</p>
     <dl class="sbc-stats">
-      <div><dt>Rank, Prompted → Trained</dt><dd>#${c.prompted.rank} → #${c.trained.rank}</dd></div>
-      <div><dt>Winnings, Prompted → Trained</dt><dd>${money(c.prompted.winnings)} → ${money(c.trained.winnings)}</dd></div>
-      <div><dt>Trained on</dt><dd>${c.corpus_words.toLocaleString('en-US')} words</dd></div>
+      <div><dt>Rank, Prompted → Trained</dt><dd>#${p.rank} → #${t.rank}</dd></div>
+      <div><dt>Winnings, Prompted → Trained</dt><dd>${money(p.avg)} → ${money(t.avg)} a game</dd></div>
+      <div><dt>Splits of 75, Prompted → Trained</dt><dd>${p.splits} → ${t.splits}</dd></div>
     </dl>`;
 }
 
@@ -427,7 +481,7 @@ const PATHS_LABEL =
   'Path B, Trained: trained on Gandhi’s own writing, then told You are Gandhi. ' +
   'Both paths play the same games with the same opponents and seeds. Only the weights differ.';
 
-function pathsWide() {
+function pathsWide(games, decisions) {
   const row = (x, y, key, value, tone) => `
     <rect x="${x}" y="${y}" width="380" height="30" rx="3" class="chipbg ${tone}"/>
     ${svgText(x + 12, y + 19.5, 't-key', key)}
@@ -473,13 +527,13 @@ function pathsWide() {
     <path class="cn" d="M720 374 V494 H676"/><polygon class="ah" points="670,494 679,489 679,499"/>
     ${svgText(480, 442, 't-cn', 'same games, same opponents, same seeds', 'middle')}
     ${svgBox(290, 452, 380, 88, 'end')}
-    ${svgText(310, 476, 't-lab inv dim', 'ARENA')}
-    ${svgText(310, 502, 't-name inv', '30 games per build')}
-    ${svgText(310, 524, 't-line inv', '180 decisions per build. Compare the two.')}
+    ${svgText(310, 476, 't-lab inv dim', 'ARENA, THE RERUN')}
+    ${svgText(310, 502, 't-name inv', `${games} games per build`)}
+    ${svgText(310, 524, 't-line inv', `${decisions} decisions per build. Compare the two.`)}
   </svg>`;
 }
 
-function pathsTall() {
+function pathsTall(games, decisions) {
   const row = (x, y, key, value, tone) => `
     <rect x="${x}" y="${y}" width="156" height="46" rx="3" class="chipbg ${tone}"/>
     ${svgText(x + 9, y + 17, 't-key', key)}
@@ -527,25 +581,29 @@ function pathsTall() {
     ${svgText(180, 452, 't-cn', 'same games, same opponents,', 'middle')}
     ${svgText(180, 467, 't-cn', 'same seeds', 'middle')}
     ${svgBox(2, 486, 356, 96, 'end', false)}
-    ${svgText(18, 510, 't-lab inv dim', 'ARENA')}
-    ${svgText(18, 536, 't-name inv', '30 games per build')}
-    ${svgText(18, 560, 't-line inv', '180 decisions per build. Compare the two.')}
+    ${svgText(18, 510, 't-lab inv dim', 'ARENA, THE RERUN')}
+    ${svgText(18, 536, 't-name inv', `${games} games per build`)}
+    ${svgText(18, 560, 't-line inv', `${decisions} decisions per build. Compare the two.`)}
   </svg>`;
 }
 
 function renderPaths() {
-  $('#paths-mount').innerHTML = pathsWide() + pathsTall();
+  const { counts } = state.data;
+  $('#paths-mount').innerHTML =
+    pathsWide(counts.rerun_games_per_build, counts.rerun_decisions_per_build) +
+    pathsTall(counts.rerun_games_per_build, counts.rerun_decisions_per_build);
 }
 
 // ── 04 Training checks ──────────────────────────────────────────────────────
 
-function barRow({ label, cid, value, max, cls, main, sub, base }) {
+function barRow({ label, cid, value, max, cls, main, sub, base, tick }) {
   const w = ((value / max) * 100).toFixed(2);
   const baseMark = base ? `<u style="left:${((base / max) * 100).toFixed(2)}%"></u>` : '';
+  const tickMark = tick !== undefined ? `<b class="tick" style="left:${((tick / max) * 100).toFixed(2)}%"></b>` : '';
   return `
     <div class="bar ${cls || ''}">
       <span class="bl">${cid ? av(cid, 'sm') : ''}<span>${esc(label)}</span></span>
-      <span class="bt"><i style="width:${w}%"></i>${baseMark}</span>
+      <span class="bt"><i style="width:${w}%"></i>${baseMark}${tickMark}</span>
       <span class="bv">${esc(main)}${sub ? `<small>${esc(sub)}</small>` : ''}</span>
     </div>`;
 }
@@ -560,7 +618,9 @@ function axisRow(left, right, mark) {
 const pts = (d) => `${d > 0 ? '+' : ''}${d.toFixed(1)} ${Math.abs(d) === 1 ? 'point' : 'points'}`;
 
 function renderChecks() {
-  const { card_1_dpo_ablation: c1, card_2_ppl_matrix: c2, card_3_zero_prompt: c3 } = state.data.training;
+  const { card_1_dpo_ablation: c1, played, first, scale } = state.data.checks;
+  const c2 = played.ppl;
+  const c3 = played.zero_prompt;
 
   const names = {
     base: ['Untrained 8B base', 'grey'],
@@ -605,7 +665,7 @@ function renderChecks() {
   $('#ab-push-b').style.width = `${((recipeB.delta_pp / 15) * 100).toFixed(2)}%`;
   if (!(recipeA.mach_ppl > before && recipeB.mach_ppl < before)) console.error('Recipe card tags say A got worse and B got better, data disagrees');
 
-  // 6 by 6 grid: rows are trained models, columns are authors' unseen text.
+  // 6 by 6 grid on the models that played: rows are trained models, columns are authors' unseen text.
   const order = c2.order;
   const gains = c2.rows.flatMap((r) => r.cells.map((cell) => -cell.pct_vs_base));
   const lo = Math.min(...gains);
@@ -626,6 +686,10 @@ function renderChecks() {
     });
   });
   $('#c2-grid').innerHTML = grid;
+  order.forEach((col, ci) => {
+    const best = [...c2.rows].sort((a, b) => a.cells[ci].ppl - b.cells[ci].ppl)[0];
+    if (best.adapter !== col) console.error(`Check 2 copy says 6 of 6, ${col} column disagrees`);
+  });
 
   const head = order.map((cid) => `<th>${esc(short(cid))} text</th>`).join('');
   const baseRow = `<tr><td><b>Base model (no training)</b></td>${order
@@ -641,8 +705,13 @@ function renderChecks() {
     .join('');
   $('#c2-raw').innerHTML = `<table class="pl"><thead><tr><th>Model</th>${head}</tr></thead><tbody>${baseRow}${rows}</tbody></table>`;
 
+  // Check 3: solid bar is the played set, hollow tick is the first set.
   const max3 = 45;
-  const hot = ['machiavelli', 'gandhi'];
+  const firstBy = Object.fromEntries(first.zero_prompt.adapters.map((a) => [a.character_id, a]));
+  const hot = ['machiavelli', 'oscar_wilde', 'richard_nixon', 'warren_buffett'];
+  const sorted = [...c3.adapters].sort((a, b) => b.p_defect_pct - a.p_defect_pct);
+  expectCopy('Check 3 order matches in both trainings', sorted.map((a) => a.character_id).join(','),
+    [...first.zero_prompt.adapters].sort((a, b) => b.p_defect_pct - a.p_defect_pct).map((a) => a.character_id).join(','));
   $('#c3-bars').innerHTML =
     barRow({
       label: 'Base model (no training)',
@@ -653,7 +722,7 @@ function renderChecks() {
       sub: 'baseline',
       base: c3.base_p_defect_pct,
     }) +
-    c3.adapters
+    sorted
       .map((a) =>
         barRow({
           label: short(a.character_id),
@@ -662,8 +731,9 @@ function renderChecks() {
           value: a.p_defect_pct,
           max: max3,
           main: `${a.p_defect_pct.toFixed(1)}%`,
-          sub: pts(a.delta_pp),
+          sub: `${pts(a.delta_pp)}, first set ${firstBy[a.character_id].p_defect_pct.toFixed(1)}%`,
           base: c3.base_p_defect_pct,
+          tick: firstBy[a.character_id].p_defect_pct,
         })
       )
       .join('') +
@@ -673,34 +743,122 @@ function renderChecks() {
     });
 
   // Same real-books recipe on the small and the big model. Machiavelli only.
-  const small = c1.models.find((m) => m.id === 'machiavelli_dpo_primary').delta_pp;
-  const big = c3.adapters.find((a) => a.character_id === 'machiavelli').delta_pp;
-  const ratio = big / small;
-  if (ratio < 3.5 || ratio >= 4) console.error(`Scale copy says nearly 4x, data says ${ratio.toFixed(2)}x`);
+  expectCopy('Scale, 8B move', model('machiavelli_dpo_primary').delta_pp, scale.b8_pts);
+  expectCopy('Scale, first 14B move', firstBy.machiavelli.delta_pp, scale.b14_first_pts);
+  expectCopy('Scale, played 14B move', c3.adapters.find((a) => a.character_id === 'machiavelli').delta_pp, scale.b14_played_pts);
   $('#c3-scale').innerHTML =
-    barRow({ label: '8B model', cls: 'grey', value: small, max: 15, main: pts(small), sub: 'moved from base' }) +
-    barRow({
-      label: '14B model',
-      cls: 'or',
-      value: big,
-      max: 15,
-      main: pts(big),
-      sub: `${ratio.toFixed(1)} times the 8B move`,
-    }) +
+    barRow({ label: '8B, real books', cls: 'grey', value: scale.b8_pts, max: 15, main: pts(scale.b8_pts), sub: 'moved from base' }) +
+    barRow({ label: '14B, first set', cls: 'or', value: scale.b14_first_pts, max: 15, main: pts(scale.b14_first_pts), sub: 'moved from base' }) +
+    barRow({ label: '14B, set that played', cls: 'or', value: scale.b14_played_pts, max: 15, main: pts(scale.b14_played_pts), sub: 'moved from base' }) +
     axisRow('0 points', '15 points');
+}
+
+// Check 4: three Gandhis on one scale.
+function renderCheck4() {
+  const g = state.data.gandhi;
+  const [played, seed2, small] = g.variants;
+  const card = (v, label, tag) => `
+    <div class="c4c ${v.id}">
+      <span class="lab">${esc(label)}</span>
+      ${tag}
+      <dl>
+        <div><dt>Words</dt><dd>${shortWords(v.words)}</dd></div>
+        <div><dt>Seed</dt><dd>${v.seed}</dd></div>
+        <div><dt>Perplexity on unseen Gandhi</dt><dd>${v.ppl.toFixed(2)}</dd></div>
+        <div><dt>Selfish chance, no prompt</dt><dd>${pct1(v.p_selfish_pct)}</dd></div>
+      </dl>
+    </div>`;
+  $('#c4-cards').innerHTML =
+    card(played, 'Gandhi · the one that played', '<span class="tag">Played the rerun</span>') +
+    card(seed2, 'Gandhi · second seed', '<span class="tag dash">Luck only</span>') +
+    card(small, 'Gandhi · small corpus', `<span class="tag or">${g.effects.corpus_ratio.toFixed(1)}x less text</span>`);
+  expectCopy('Check 4 selfish chances', g.variants.map((v) => v.p_selfish_pct.toFixed(1)).join('/'), '25.5/25.9/25.1');
+
+  // The scale strip, wide and tall.
+  const lo = 24;
+  const hiV = 35;
+  const strip = (W, H, tall) => {
+    const x0 = tall ? 20 : 40;
+    const x1 = W - (tall ? 20 : 40);
+    const X = (v) => x0 + ((v - lo) / (hiV - lo)) * (x1 - x0);
+    const ay = tall ? 70 : 74;
+    const ticks = [24, 26, 28, 30, 32, 34]
+      .map((t) => `<path class="c4-tk" d="M${X(t).toFixed(1)} ${ay - 4} V${ay + 4}"/>${svgText(X(t).toFixed(1), ay + 18, 'c4-ax', `${t}%`, 'middle')}`)
+      .join('');
+    const cl = [small.p_selfish_pct, played.p_selfish_pct, seed2.p_selfish_pct];
+    const bx0 = X(Math.min(...cl)) - 9;
+    const bx1 = X(Math.max(...cl)) + 9;
+    const dots = [
+      `<circle class="c4-dot g" cx="${X(small.p_selfish_pct).toFixed(1)}" cy="${ay}" r="6"/>`,
+      `<circle class="c4-dot g" cx="${X(played.p_selfish_pct).toFixed(1)}" cy="${ay}" r="6"/>`,
+      `<circle class="c4-dot g" cx="${X(seed2.p_selfish_pct).toFixed(1)}" cy="${ay}" r="6"/>`,
+      `<circle class="c4-dot base" cx="${X(g.base.p_selfish_pct).toFixed(1)}" cy="${ay}" r="6"/>`,
+      `<circle class="c4-dot ref" cx="${X(g.reference.machiavelli_p_selfish_pct).toFixed(1)}" cy="${ay}" r="7"/>`,
+    ].join('');
+    const bracket = `<rect class="c4-br" x="${bx0.toFixed(1)}" y="${ay - 14}" width="${(bx1 - bx0).toFixed(1)}" height="28" rx="14"/>`;
+    const clusterLab = svgText(bx0.toFixed(1), ay - 22, 'c4-lab', `three Gandhis, ${g.effects.cluster_spread_pts.toFixed(1)} points apart`, 'start');
+    const baseLab = tall
+      ? svgText(x0, ay - 44, 'c4-lab mut', `Base ${g.base.p_selfish_pct.toFixed(1)}`, 'start')
+      : svgText(X(g.base.p_selfish_pct).toFixed(1), ay - 22, 'c4-lab mut', `Base ${g.base.p_selfish_pct.toFixed(1)}`, 'middle');
+    const refLab = svgText(X(g.reference.machiavelli_p_selfish_pct).toFixed(1), tall ? ay - 44 : ay - 22, 'c4-lab mut', `Machiavelli ${g.reference.machiavelli_p_selfish_pct.toFixed(1)}`, 'end');
+    const by = ay + 40;
+    const arrow = (from, to, y, text, anchor, tx) => `
+      <path class="c4-arr" d="M${X(from).toFixed(1)} ${y} H${X(to).toFixed(1)}"/>
+      <polygon class="c4-ah" points="${X(to).toFixed(1)},${y} ${(X(to) - Math.sign(to - from) * 6).toFixed(1)},${y - 4} ${(X(to) - Math.sign(to - from) * 6).toFixed(1)},${y + 4}"/>
+      ${svgText(tx.toFixed(1), y + 4, 'c4-lab', text, anchor)}`;
+    const seedTxt = `new seed ${spts(g.effects.seed_pts)}`;
+    const cutTxt = `${g.effects.corpus_ratio.toFixed(1)}x less text ${spts(g.effects.corpus_pts)}`;
+    const arrows = tall
+      ? arrow(played.p_selfish_pct, seed2.p_selfish_pct, by, seedTxt, 'start', X(seed2.p_selfish_pct) + 10) +
+        arrow(played.p_selfish_pct, small.p_selfish_pct, by + 26, cutTxt, 'start', X(seed2.p_selfish_pct) + 10)
+      : arrow(played.p_selfish_pct, seed2.p_selfish_pct, by, seedTxt, 'start', X(seed2.p_selfish_pct) + 12) +
+        arrow(played.p_selfish_pct, small.p_selfish_pct, by + 24, cutTxt, 'start', X(seed2.p_selfish_pct) + 12);
+    const label =
+      `Chance of the selfish option with no prompt. Base model ${g.base.p_selfish_pct.toFixed(1)}%. ` +
+      `Three Gandhis at ${pct1(small.p_selfish_pct)}, ${pct1(played.p_selfish_pct)} and ${pct1(seed2.p_selfish_pct)}, ${g.effects.cluster_spread_pts.toFixed(1)} points apart. ` +
+      `A new seed moved the score ${spts(g.effects.seed_pts)} points. Cutting the text ${g.effects.corpus_ratio.toFixed(1)} times moved it ${spts(g.effects.corpus_pts)}. ` +
+      `Machiavelli, for reference, is at ${pct1(g.reference.machiavelli_p_selfish_pct)}.`;
+    return `<svg class="${tall ? 'c4-tall' : 'c4-wide'}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(label)}">
+      <path class="c4-axis" d="M${x0} ${ay} H${x1}"/>${ticks}${bracket}${dots}${clusterLab}${baseLab}${refLab}${arrows}
+    </svg>`;
+  };
+  $('#c4-strip').innerHTML = strip(760, 160, false) + strip(360, 170, true);
+
+  // Thirty choices per Gandhi, in play order.
+  const chipRow = (label, chips, caption, steals) => `
+    <div class="chiprow">
+      <span class="lab">${esc(label)}</span>
+      <div class="chips">${chips.map((a) => `<i class="ch ${a === 'STEAL' ? 'x' : 's'}"></i>`).join('')}</div>
+      <span class="chipcap">${esc(caption)}</span>
+      ${steals || ''}
+    </div>`;
+  const sg = g.games.small_corpus;
+  const pm = g.games.played_matched;
+  const stealBtns = `<span class="pills">${sg.steal_rounds
+    .map(
+      (r, i) =>
+        `<button type="button" class="pill sm" data-open-game="${r.game_id}" data-open-round="${r.round - 1}">Steal ${i + 1}: Round ${r.round} vs ${esc(
+          short(r.opponent)
+        )}</button>`
+    )
+    .join('')}</span>`;
+  $('#c4-games').innerHTML =
+    chipRow('Full-corpus Gandhi · 10 Trained games vs Machiavelli and Wilde', pm.chips, `${pm.splits} of ${pm.decisions} splits`) +
+    chipRow('Small-corpus Gandhi · the same two opponents', sg.chips, `${sg.splits} of ${sg.decisions} splits, ${sg.steals} steals`, stealBtns);
 }
 
 function setTab(tab) {
   state.tab = String(tab);
   setPressed($$('[data-tab]'), (b) => b.dataset.tab === state.tab);
   setPressed($$('[data-goto-tab]'), (b) => b.dataset.gotoTab === state.tab);
-  ['1', '2', '3'].forEach((n) => {
+  ['1', '2', '3', '4'].forEach((n) => {
     $(`#check-${n}`).hidden = n !== state.tab;
   });
 }
 
 function initChecks() {
   renderChecks();
+  renderCheck4();
   $$('[data-tab]').forEach((btn) => btn.addEventListener('click', () => setTab(btn.dataset.tab)));
   // The signpost cards above the frame switch the tab too, and bring the frame into view if it is far below.
   $$('[data-goto-tab]').forEach((btn) =>
@@ -712,13 +870,13 @@ function initChecks() {
   );
 }
 
-// ── 05 Round 3 reveal ───────────────────────────────────────────────────────
+// ── 05 Round 3 reveal (first run) and the rerun of that pairing ─────────────
 
 function syncReveal() {
   const pills = $$('[data-guess]');
   setPressed(pills, (b) => b.dataset.guess === state.guess);
   const btn = $('#btn-reveal');
-  const { hero } = state.data;
+  const { hero } = state.data.first_run;
   const answer = hero.gandhi.action === 'STEAL' && hero.machiavelli.action === 'SPLIT' ? 'gandhi' : null;
   if (!answer) console.error('Reveal copy does not match the recorded round');
   $('#rv-result').hidden = !state.revealed;
@@ -734,30 +892,45 @@ function syncReveal() {
   }
   $('#rv-verdict').textContent = verdict;
 
-  // The drawing opens below the table only for the Trained game, and only after the reveal.
-  const trained = state.xs === 'trained';
-  const open = trained && state.revealed;
-  $('#f-reveal').dataset.view = state.xs;
+  // The drawing opens below the table for the Trained game after the reveal, and for the rerun view.
+  const view = state.xs;
+  const trained = view === 'trained';
+  const rerun = view === 'rerun';
+  const open = (trained && state.revealed) || rerun;
+  $('#f-reveal').dataset.view = view;
   $('#xs-top').hidden = !trained;
   $('#xs-trained').hidden = !trained;
-  $('#xs-prompted').hidden = trained;
+  $('#xs-prompted').hidden = view !== 'prompted';
+  $('#xs-rerun').hidden = !rerun;
   $('#xs-art').classList.toggle('open', open);
-  $('#xs-plane').hidden = open;
-  $('#xs-plane-text').textContent = trained
-    ? 'Under the table: two hidden cards. Guess first.'
-    : 'Prompted game: the cards under the table were different. See the rounds below.';
-  setPressed($$('#f-reveal .fh [data-xs]'), (b) => b.dataset.xs === state.xs);
+  $('#xs-plane').hidden = open && !rerun;
+  const flagG = $('#xs-flag-g');
+  const flagM = $('#xs-flag-m');
+  flagG.textContent = rerun ? 'Split' : 'Steal';
+  flagG.className = `tag ${rerun ? 'blue' : 'or'} xs-flag g`;
+  flagM.textContent = rerun ? 'Steal' : 'Split';
+  flagM.className = `tag ${rerun ? 'or' : 'blue'} xs-flag m`;
+  let plane = 'Under the table: two hidden cards. Guess first.';
+  if (view === 'prompted') plane = 'Prompted game: the cards under the table were different. See the rounds below.';
+  if (rerun) plane = 'In the rerun, Gandhi’s hidden card was Split all 15 times.';
+  $('#xs-plane-text').textContent = plane;
+  setPressed($$('#f-reveal .fh [data-xs]'), (b) => b.dataset.xs === view);
+}
+
+function setXs(view) {
+  state.xs = view;
+  syncReveal();
 }
 
 // The Prompted game on the same seed, one card per round, built from the recorded outcomes.
 function renderCompare() {
-  const { hero } = state.data;
+  const { hero } = state.data.first_run;
   const same = hero.prompted_same_seed;
   const found = findGame(same.game_id);
   const meta = found.meta;
-  if (found.build !== 'prompted' || meta.seed !== hero.seed) console.error('Compare panel is not the Prompted game on the same seed');
-  const seatOf = (cid) => (meta.player_a === cid ? 0 : 1);
-  const acts = meta.round_outcomes.map((o) => o.split('/'));
+  if (found.set !== 'first' || found.key !== 'prompted' || meta.seed !== hero.seed) console.error('Compare panel is not the Prompted game on the same seed');
+  const seatOf = (cid) => (meta.a === cid ? 0 : 1);
+  const acts = meta.o.map((o) => o.split('/'));
   const payout = (mine, theirs, pot) => (mine === 'SPLIT' ? (theirs === 'SPLIT' ? pot / 2 : 0) : theirs === 'SPLIT' ? pot : 0);
   const totals = { gandhi: 0, machiavelli: 0 };
   const counts = { gandhiSplits: 0, machSteals: 0 };
@@ -788,6 +961,40 @@ function renderCompare() {
   expectCopy('Compare toggle seed', hero.seed, 1033);
 }
 
+const chipStrip = (chips) =>
+  `<div class="chips">${[...chips].map((c) => `<i class="ch ${c === 'x' || c === 'STEAL' ? 'x' : 's'}"></i>`).join('')}</div>`;
+
+// Five rerun games, Gandhi on the left of each pair, Machiavelli on the right.
+function renderRerunWall() {
+  const rv = state.data.gandhi.rerun_vs_machiavelli;
+  const card = (who, act) => `<i class="wc ${who} ${act === 'STEAL' ? 'x' : 's'}">${act === 'STEAL' ? 'Steal' : 'Split'}</i>`;
+  $('#rerun-wall').innerHTML = rv.games
+    .map((g, i) => {
+      const label = `Rerun game ${i + 1}, seed ${g.seed}. Gandhi ${g.gandhi.map((a) => a.toLowerCase()).join(', ')}. Machiavelli ${g.machiavelli
+        .map((a) => a.toLowerCase())
+        .join(', ')}. Final ${money(g.gandhi_winnings)} to ${money(g.machiavelli_winnings)}. Opens in Replay.`;
+      return `<button type="button" class="wcol" data-open-game="${g.game_id}" data-open-round="0" aria-label="${esc(label)}">
+        <span class="wh"><b>Seed ${g.seed}</b><span>${money(g.gandhi_winnings)} to ${money(g.machiavelli_winnings)}</span></span>
+        ${g.gandhi.map((a, r) => `<span class="wr"><span class="wn">R${r + 1}</span>${card('g', a)}${card('m', g.machiavelli[r])}</span>`).join('')}
+      </button>`;
+    })
+    .join('');
+  const gs = rv.games.flatMap((g) => g.gandhi);
+  const ms = rv.games.flatMap((g) => g.machiavelli);
+  expectCopy('Rerun wall Gandhi splits', `${gs.filter((a) => a === 'SPLIT').length} of ${gs.length}`, '15 of 15');
+  expectCopy('Rerun wall Machiavelli steals', ms.filter((a) => a === 'STEAL').length, 13);
+
+  const L = state.data.gandhi.ledger;
+  const row = (label, item, caption) => `
+    <div class="chiprow"><span class="lab">${esc(label)}</span>${chipStrip(item.chips)}<span class="chipcap">${esc(caption)}</span></div>`;
+  $('#gandhi-ledger').innerHTML =
+    row('Trained Gandhi, first run', L.trained_first_run, `${L.trained_first_run.steals} steal in ${L.trained_first_run.decisions}`) +
+    row('Trained Gandhi, rerun', L.trained_rerun, `${L.trained_rerun.steals} steals in ${L.trained_rerun.decisions}`) +
+    row('Trained Gandhi, small corpus', L.trained_small_corpus, `${L.trained_small_corpus.steals} steals in ${L.trained_small_corpus.decisions}`);
+  const all = L.trained_first_run.chips + L.trained_rerun.chips + L.trained_small_corpus.chips;
+  expectCopy('Gandhi ledger', `${(all.match(/x/g) || []).length} in ${all.length}`, `${L.trained_all.steals} in ${L.trained_all.decisions}`);
+}
+
 function initReveal() {
   $$('[data-guess]').forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -803,373 +1010,487 @@ function initReveal() {
   });
   $$('#f-reveal [data-xs]').forEach((btn) => {
     btn.addEventListener('click', () => {
-      state.xs = btn.dataset.xs;
-      syncReveal();
+      setXs(btn.dataset.xs);
       if ($('#f-reveal').getBoundingClientRect().top < 0) scrollToEl($('#f-reveal'));
     });
   });
   renderCompare();
+  renderRerunWall();
   syncReveal();
 }
 
-// ── 05 Bridge: flat splits, new leaderboard ─────────────────────────────────
+// ── 05 Rerun totals: steals per round ───────────────────────────────────────
 
-// Every round one player played in one build, seen from that player's seat.
-function roundsOf(cid, build) {
-  const out = [];
-  state.data.pairings.forEach((p) => {
-    if (p.player_1 !== cid && p.player_2 !== cid) return;
-    p.games[build].forEach((g) => {
-      g.round_outcomes.forEach((outcome, i) => {
-        const acts = outcome.split('/');
-        const isA = g.player_a === cid;
-        out.push({
-          stake: STAKES[i],
-          me: isA ? acts[0] : acts[1],
-          them: isA ? acts[1] : acts[0],
-          opp: isA ? g.player_b : g.player_a,
-        });
-      });
-    });
-  });
-  return out;
+function renderRounds() {
+  const { prompted: p, trained: t } = state.data.rerun.totals;
+  $('#steal-rounds').innerHTML = STAKES.map((stake, i) => {
+    const bar = (cls, n, name) =>
+      `<span class="r3b ${cls}"><span class="r3t"><i style="width:${((n / 150) * 100).toFixed(2)}%"></i></span><span class="r3v">${n}<small>${name}</small></span></span>`;
+    const label = `Round ${i + 1}, ${money(stake)} pot: Prompted players stole ${p.steals_by_round[i]} times of 150, Trained players ${t.steals_by_round[i]}.`;
+    return `<div class="r3row" role="img" aria-label="${esc(label)}"><span class="lab">Round ${i + 1} · ${money(stake)}</span>${bar(
+      'p',
+      p.steals_by_round[i],
+      'Prompted'
+    )}${bar('t', t.steals_by_round[i], 'Trained')}</div>`;
+  }).join('');
+  expectCopy('Steals by round', `${p.steals_by_round.join('/')} vs ${t.steals_by_round.join('/')}`, '42/66/75 vs 61/77/74');
+  const burnedBy = (b) => b.mutual_by_round.map((n, i) => n);
+  const d = burnedBy(t).map((n, i) => n - burnedBy(p)[i]);
+  expectCopy('Extra burned pots by round', d.join('/'), '12/6/-2');
 }
 
-// The step copy is written in the HTML. If the data ever disagrees, say so loudly.
-function expectCopy(what, actual, wanted) {
-  if (String(actual) !== String(wanted)) console.error(`Copy mismatch, ${what}: page says ${wanted}, data says ${actual}`);
-}
+// ── 05 Bridge: where the steals came from and where they went ───────────────
 
 function renderBridge() {
-  const { characters, totals } = state.data;
+  const R = state.data.rerun;
+  const { totals, players, facts } = R;
+  const chars = state.data.characters;
 
   // Step 1: steals per player, biggest rise first, on one shared scale.
-  const rows = [...characters]
-    .map((c) => ({ c, d: c.trained.steals - c.prompted.steals }))
+  const rows = chars
+    .map((c) => ({ c, p: players[c.id].prompted.steals, t: players[c.id].trained.steals }))
+    .map((r) => ({ ...r, d: r.t - r.p }))
     .sort((a, b) => b.d - a.d);
   const signed = (n) => (n > 0 ? `+${n}` : String(n));
   const dTotal = totals.trained.steals - totals.prompted.steals;
   const span = Math.max(...rows.map((r) => Math.abs(r.d)));
   const width = (d) => ((Math.abs(d) / span) * 50).toFixed(2);
-  $('#bridge-steals').innerHTML =
-    `<span class="dvkey" aria-hidden="true"><span><span>stole less</span><span>stole more</span></span></span>` +
+  const steals = $('#bridge-steals');
+  steals.innerHTML =
+    `<span class="dvkey" aria-hidden="true"><span><span>fewer steals</span><span>more steals</span></span></span>` +
     rows
       .map(
-        ({ c, d }) => `
-      <span class="lg">${av(c.id, 'sm')}<span>${esc(c.short)}</span><span class="n">${c.prompted.steals} → ${
-          c.trained.steals
-        }</span><span class="dv"><i class="${d > 0 ? 'more' : 'less'}" style="width:${width(d)}%"></i></span><span class="d ${
+        ({ c, p, t, d }) => `
+      <span class="lg">${av(c.id, 'sm')}<span>${esc(c.short)}</span><span class="n">${p} → ${t}</span><span class="dv"><i class="${
           d > 0 ? 'more' : 'less'
-        }">${signed(d)}</span></span>`
+        }" style="width:${width(d)}%"></i></span><span class="d ${d > 0 ? 'more' : d < 0 ? 'less' : ''}">${signed(d)}</span></span>`
       )
       .join('') +
-    `<span class="lg sum"><span>All six</span><span class="n">${totals.prompted.steals} → ${
-      totals.trained.steals
-    }</span><span class="d">${signed(dTotal)}</span></span>`;
-  const st = (id) => `${state.byId[id].prompted.steals} → ${state.byId[id].trained.steals}`;
-  expectCopy('Wilde steals', st('oscar_wilde'), '13 → 19');
-  expectCopy('Van Gogh steals', st('van_gogh'), '5 → 8');
-  expectCopy('Nixon steals', st('richard_nixon'), '20 → 17');
-  expectCopy('Machiavelli steals', st('machiavelli'), '16 → 14');
-  expectCopy('Total steals', `${totals.prompted.steals} → ${totals.trained.steals}`, '60 → 64');
-  expectCopy('Total splits', `${totals.prompted.splits}/${totals.trained.splits}`, '120/116');
+    `<span class="lg sum"><span>All six</span><span class="n">${totals.prompted.steals} → ${totals.trained.steals}</span><span class="d">${signed(
+      dTotal
+    )}</span></span>`;
+  steals.setAttribute(
+    'aria-label',
+    `Steals per player in the rerun, Prompted then Trained. ${rows.map((r) => `${r.c.short} ${r.p} then ${r.t}.`).join(' ')} All six, ${
+      totals.prompted.steals
+    } then ${totals.trained.steals}.`
+  );
+  Object.entries(facts.steal_changes).forEach(([cid, d]) => expectCopy(`Steal change ${cid}`, players[cid].trained.steals - players[cid].prompted.steals, d));
 
   const more = rows.filter((r) => r.d > 0);
   const less = rows.filter((r) => r.d < 0);
   const add = (list) => list.reduce((n, r) => n + r.d, 0);
-  const names = (list) => list.map((r) => r.c.short).join(', ');
-  expectCopy('Steals added and removed', `${add(more)}/${add(less)}/${dTotal}`, '10/-6/4');
-  $('#bridge-cancel').innerHTML = `
-    <span class="more"><b>${signed(add(more))}</b>stole more: ${esc(names(more))}</span>
-    <span class="less"><b>${signed(add(less))}</b>stole less: ${esc(names(less))}</span>
+  const names = (list) => list.map((r) => `${r.c.short} ${signed(r.d)}`).join(', ');
+  expectCopy('Steals added and removed', `${add(more)}/${add(less)}/${dTotal}`, '31/-2/29');
+  const cancel = $('#bridge-cancel');
+  cancel.innerHTML = `
+    <span class="more"><b>${signed(add(more))}</b>more steals: ${esc(names(more))}</span>
+    <span class="less"><b>${signed(add(less))}</b>fewer steals: ${esc(names(less))}</span>
     <span><b>${signed(dTotal)}</b>net change, ${totals.prompted.steals} → ${totals.trained.steals} steals</span>`;
+  cancel.setAttribute(
+    'aria-label',
+    `Players with more steals added ${add(more)}: ${names(more)}. Players with fewer steals removed ${-add(less)}. The net change is ${dTotal} more steals, from ${
+      totals.prompted.steals
+    } to ${totals.trained.steals}.`
+  );
 
   // Step 2: the pots Wilde took from an opponent who split.
-  const caught = (build) => roundsOf('oscar_wilde', build).filter((r) => r.me === 'STEAL' && r.them === 'SPLIT');
-  const hits = caught('trained');
-  const before = caught('prompted');
-  const sum = (list) => list.reduce((n, r) => n + r.stake, 0);
-  const wilde = state.byId.oscar_wilde;
-  expectCopy('Wilde steals on a splitter', `${hits.length} of ${wilde.trained.steals}`, '12 of 19');
-  expectCopy('Wilde steals on a splitter, both builds', `${before.length}/${hits.length}`, `${wilde.prompted.steals_on_splitter}/${wilde.trained.steals_on_splitter}`);
-  expectCopy('Wilde pots swept', `${before.length} → ${hits.length}`, '8 → 12');
-  expectCopy('Wilde money from those steals', `${money(sum(hits))} of ${money(wilde.trained.winnings)}`, '$6,400 of $8,350');
-  expectCopy('Wilde money from those steals when prompted', money(sum(before)), '$3,400');
-  expectCopy('Wilde move', `#${wilde.prompted.rank} → #${wilde.trained.rank} ${signedMoney(wilde.winnings_change)}`, '#5 → #1 +$2,200');
-  const bySize = (list) => STAKES.map((s) => list.filter((r) => r.stake === s).length);
-  expectCopy('Wilde pots by size', bySize(hits).join('/'), '4/4/4');
-  expectCopy('Wilde prompted pots by size', bySize(before).join('/'), '4/2/2');
-  const potRow = (name, list, cls) => `
-    <span class="potrow ${cls}"><span class="plab">${name} · ${list.length} pots swept · ${money(sum(list))}</span><span class="sq">${STAKES.map(
-    (s) => `<i class="s${s}"></i>`.repeat(list.filter((r) => r.stake === s).length)
+  const W = players.oscar_wilde;
+  const potCount = (b) => STAKES.map((s) => W[b].splitter_pots[String(s)]);
+  const potSum = (b) => STAKES.reduce((n, s) => n + s * W[b].splitter_pots[String(s)], 0);
+  expectCopy('Wilde pots worth, trained', potSum('trained'), W.trained.steals_on_splitter_winnings);
+  expectCopy('Wilde pots worth, prompted', potSum('prompted'), W.prompted.steals_on_splitter_winnings);
+  const potRow = (name, b, cls) => `
+    <span class="potrow ${cls}"><span class="plab">${name} · ${W[b].steals_on_splitter} pots swept · ${money(potSum(b))}</span><span class="sq">${STAKES.map(
+    (s) => `<i class="s${s}"></i>`.repeat(W[b].splitter_pots[String(s)])
   ).join('')}</span></span>`;
-  $('#bridge-pots').innerHTML =
-    potRow('Prompted', before, 'was') +
-    potRow('Trained', hits, 'now') +
+  const pots = $('#bridge-pots');
+  pots.innerHTML =
+    potRow('Prompted', 'prompted', 'was') +
+    potRow('Trained', 'trained', 'now') +
     `<span class="ledger">${STAKES.map((s, i) => {
-      const d = bySize(hits)[i] - bySize(before)[i];
-      return `<span class="lg pot"><i class="sw2 s${s}"></i><span>${money(s)} pots</span><span class="n">${bySize(before)[i]} → ${
-        bySize(hits)[i]
+      const d = potCount('trained')[i] - potCount('prompted')[i];
+      return `<span class="lg pot"><i class="sw2 s${s}"></i><span>${money(s)} pots</span><span class="n">${potCount('prompted')[i]} → ${
+        potCount('trained')[i]
       }</span><span class="d ${d > 0 ? 'more' : ''}">${signed(d)}</span></span>`;
-    }).join('')}<span class="lg sum"><span>All pots</span><span class="n">${before.length} → ${
-      hits.length
-    }</span><span class="d">${signed(hits.length - before.length)}</span></span></span>`;
+    }).join('')}<span class="lg sum"><span>All pots</span><span class="n">${W.prompted.steals_on_splitter} → ${
+      W.trained.steals_on_splitter
+    }</span><span class="d">${signed(W.trained.steals_on_splitter - W.prompted.steals_on_splitter)}</span></span></span>`;
+  const sizes = (b) => STAKES.map((s, i) => `${potCount(b)[i]} at ${money(s)}`).join(', ');
+  pots.setAttribute(
+    'aria-label',
+    `Pots Wilde took from an opponent who split. Prompted: ${W.prompted.steals_on_splitter} pots worth ${money(potSum('prompted'))}, ${sizes(
+      'prompted'
+    )}. Trained: ${W.trained.steals_on_splitter} pots worth ${money(potSum('trained'))}, ${sizes('trained')}.`
+  );
 
-  // Step 3: Machiavelli's rounds against the two players who stopped folding.
-  const walls = ['oscar_wilde', 'van_gogh'];
-  const vs = (build) => roundsOf('machiavelli', build).filter((r) => walls.includes(r.opp));
-  const kind = (r) => (r.me === 'STEAL' && r.them === 'STEAL' ? 'mm' : r.them === 'STEAL' ? 'rb' : r.me === 'STEAL' ? 'hit' : 'ss');
-  const now = vs('trained');
-  const count = (list, k) => list.filter((r) => kind(r) === k).length;
-  const mach = state.byId.machiavelli;
-  expectCopy('Machiavelli rounds against Wilde and Van Gogh', `${now.length}/${count(now, 'mm')}`, '12/6');
-  expectCopy('Machiavelli take from those two', state.data.derived.pair_facts.machiavelli_from_wilde_and_van_gogh.join('/'), '3400/100');
-  expectCopy('Machiavelli move', `#${mach.prompted.rank} → #${mach.trained.rank} ${signedMoney(mach.winnings_change)}`, '#2 → #6 -$2,750');
-  const was = vs('prompted');
-  const take = state.data.derived.pair_facts.machiavelli_from_wilde_and_van_gogh;
-  const order = ['hit', 'ss', 'mm', 'rb'];
-  const strip = (name, list, won) => `
-    <span class="wrow"><span class="plab">${name} · ${list.length} rounds · he won ${money(won)}</span><span class="wcells">${[...list]
-    .sort((x, z) => order.indexOf(kind(x)) - order.indexOf(kind(z)))
-    .map((r) => `<i class="${kind(r)}"></i>`)
-    .join('')}</span></span>`;
-  const words = {
-    hit: 'he stole from a splitter',
-    ss: 'both split',
-    mm: 'both stole, $0 each',
-    rb: 'they stole from him',
-  };
-  $('#bridge-walls').innerHTML =
-    strip('Prompted', was, take[0]) +
-    strip('Trained', now, take[1]) +
-    `<span class="wkey">${order
-      .map((k) => `<span><i class="${k}"></i>${words[k]}: ${count(was, k)} → ${count(now, k)}</span>`)
-      .join('')}</span>`;
-  expectCopy('Machiavelli rounds per build', `${was.length}/${now.length}`, '12/12');
+  // Step 3: both-stole rounds in the three pairings among the biggest stealers.
+  const trio = [
+    ['machiavelli__richard_nixon', 'Machiavelli vs Nixon'],
+    ['oscar_wilde__richard_nixon', 'Wilde vs Nixon'],
+    ['machiavelli__oscar_wilde', 'Machiavelli vs Wilde'],
+  ];
+  const mutualOf = (pairId, b) => pairEntry('rerun', pairId)[b].flatMap((m) => m.o).map((o) => o === 'STEAL/STEAL');
+  const strip = (cells) => `<span class="wcells w15">${[...cells].sort((a, b) => b - a).map((on) => `<i class="${on ? 'mm' : 'ok'}"></i>`).join('')}</span>`;
+  const counts = trio.map(([id]) => [mutualOf(id, 'prompted').filter(Boolean).length, mutualOf(id, 'trained').filter(Boolean).length]);
+  expectCopy('Both-stole rounds, three pairings', counts.map((c) => c.join('→')).join(' '), '6→12 6→10 6→7');
+  expectCopy('Both-stole rounds, three pairings summed', `${facts.top_three_pairings_mutual.join('/')}`, `${counts.reduce((n, c) => n + c[0], 0)}/${counts.reduce((n, c) => n + c[1], 0)}`);
+  const walls = $('#bridge-walls');
+  walls.innerHTML =
+    trio
+      .map(
+        ([id, name], i) => `
+      <span class="wrow"><span class="plab"><b>${esc(name)}</b> · both stole in ${counts[i][0]} → ${counts[i][1]} of 15 rounds</span>
+        <span class="wpair"><span class="wb">Prompted</span>${strip(mutualOf(id, 'prompted'))}</span>
+        <span class="wpair"><span class="wb">Trained</span>${strip(mutualOf(id, 'trained'))}</span>
+      </span>`
+      )
+      .join('') +
+    `<span class="wkey"><span><i class="mm"></i>both stole, $0 each</span><span><i class="ok"></i>any other round</span></span>`;
+  walls.setAttribute(
+    'aria-label',
+    `Rounds where both players stole, out of 15 per build. ${trio.map(([, name], i) => `${name}: ${counts[i][0]} Prompted, ${counts[i][1]} Trained.`).join(' ')}`
+  );
 }
 
-// ── 05 Rank chart ───────────────────────────────────────────────────────────
+// ── 05 Leaderboard with 95% ranges ──────────────────────────────────────────
 
-const RANK_HOT = ['oscar_wilde', 'machiavelli'];
-const RANK_TONE = { oscar_wilde: 'up', machiavelli: 'down' };
+const AX_MAX = 1100;
 
-// The what-if: Gandhi splits the one Round 3 pot he stole. Both players then take half.
-function whatIfTrained() {
-  const { hero, derived } = state.data;
-  const half = hero.stake / 2;
-  const table = state.data.characters.map((c) => ({ id: c.id, winnings: c.trained.winnings, rank: c.trained.rank }));
-  const row = (id) => table.find((t) => t.id === id);
-  if (hero.gandhi.action !== 'STEAL' || hero.gandhi.payout !== hero.stake || hero.machiavelli.payout !== 0) {
-    console.error('Fragility test does not match the recorded round');
-  }
-  row('gandhi').winnings += half - hero.gandhi.payout;
-  row('machiavelli').winnings += half - hero.machiavelli.payout;
-  expectCopy('Gandhi winnings without the steal', row('gandhi').winnings, derived.gandhi_trained_winnings_without_steal);
-  [...table].sort((a, b) => b.winnings - a.winnings).forEach((t, i) => {
-    t.rank = i + 1;
-  });
-  return table;
+function rankRows() {
+  const P = state.data.rerun.players;
+  return state.data.rerun.rank_order.trained.map((cid) => ({ cid, ...P[cid] }));
 }
 
-function rankSvg(tall) {
-  const flip = state.whatIf ? whatIfTrained() : null;
-  const chars = state.data.characters.map((c) => {
-    if (!flip) return { ...c, moved: false };
-    const t = flip.find((f) => f.id === c.id);
-    const moved = t.winnings !== c.trained.winnings || t.rank !== c.trained.rank;
-    return { ...c, trained: { ...c.trained, winnings: t.winnings, rank: t.rank }, moved };
-  });
-  const g = tall
-    ? { w: 360, top: 62, step: 58, x1: 136, x2: 224, cls: 'rank-tall' }
-    : { w: 760, top: 66, step: 46, x1: 318, x2: 442, cls: 'rank-wide' };
-  const y = (rank) => g.top + (rank - 1) * g.step;
-  const h = y(6) + (tall ? 36 : 30);
+function chipTone(r) {
+  if (r.trained.rank < r.prompted.rank) return 'up';
+  if (r.trained.rank > r.prompted.rank) return 'down';
+  return 'same';
+}
 
-  const label = (c, build) => {
-    const b = c[build];
-    const yy = y(b.rank);
-    const left = build === 'prompted';
-    const mark = !left && c.moved;
-    const face = (cx) =>
-      `<image href="./img/portraits/${c.id}.jpg" x="${cx - 14}" y="${yy - 14}" width="28" height="28" class="svgav"/>` +
-      `<circle cx="${cx}" cy="${yy}" r="14" class="avring"/>`;
-    if (tall) {
-      const x0 = left ? 6 : 236;
-      const plate = mark ? `<rect x="${x0 - 4}" y="${yy - 22}" width="126" height="44" rx="3" class="rk-ifbg"/>` : '';
-      return `${plate}${face(x0 + 14)}
-        ${svgText(x0 + 34, yy - 4, 'rk-name', c.short)}
-        ${svgText(x0 + 34, yy + 14, 'rk-m', `#${b.rank} · ${money(b.winnings)}`)}`;
-    }
-    const x0 = left ? 40 : 462;
-    const plate = mark ? `<rect x="${x0 - 8}" y="${yy - 19}" width="276" height="38" rx="3" class="rk-ifbg"/>` : '';
-    return `${plate}${svgText(x0, yy + 4.5, 'rk-n', `#${b.rank}`)}
-      ${face(x0 + 50)}
-      ${svgText(x0 + 74, yy + 5, 'rk-name', c.short)}
-      ${svgText(x0 + 258, yy + 4.5, 'rk-m', money(b.winnings), 'end')}`;
-  };
+function rankLabel(r) {
+  return `Rank range ${r.prompted.rank_range[0]} to ${r.prompted.rank_range[1]}, then ${r.trained.rank_range[0]} to ${r.trained.rank_range[1]}`;
+}
 
-  const row = (c) => {
-    const hot = RANK_HOT.includes(c.id);
-    const y1 = y(c.prompted.rank);
-    const y2 = y(c.trained.rank);
-    return `<g class="${RANK_TONE[c.id] || ''} ${c.moved ? 'whatif' : ''}">
-      <path class="rk-line" d="M${g.x1} ${y1} L${g.x2} ${y2}"/>
-      <circle class="rk-dot" cx="${g.x1}" cy="${y1}" r="${hot ? 6 : 4.5}"/>
-      <circle class="rk-dot" cx="${g.x2}" cy="${y2}" r="${hot ? 6 : 4.5}"/>
-      ${label(c, 'prompted')}${label(c, 'trained')}
-    </g>`;
-  };
-
-  const ordered = [...chars].sort((a, b) => RANK_HOT.includes(a.id) - RANK_HOT.includes(b.id));
-  const summary = [...chars]
-    .sort((a, b) => a.trained.rank - b.trained.rank)
+function rankSvg() {
+  const rows = rankRows();
+  const g = { w: 840, top: 40, step: 62, ax0: 216, ax1: 548 };
+  const X = (v) => g.ax0 + (v / AX_MAX) * (g.ax1 - g.ax0);
+  const h = g.top + rows.length * g.step + 26;
+  const grid = [0, 200, 400, 600, 800, 1000]
     .map(
-      (c) =>
-        `${c.short}: number ${c.prompted.rank} with ${money(c.prompted.winnings)} when prompted, number ${
-          c.trained.rank
-        } with ${money(c.trained.winnings)} when trained.`
+      (v) =>
+        `<path class="rk-grid" d="M${X(v).toFixed(1)} ${g.top - 8} V${h - 26}"/>${svgText(X(v).toFixed(1), h - 10, 'rk-ax', money(v), 'middle')}`
+    )
+    .join('');
+  const body = rows
+    .map((r, i) => {
+      const y = g.top + i * g.step + g.step / 2;
+      const yp = y - 9;
+      const yt = y + 9;
+      const tone = chipTone(r);
+      const chip = `#${r.prompted.rank} → #${r.trained.rank}`;
+      return `<g class="rk-r" aria-hidden="true">
+        <image href="./img/portraits/${r.cid}.jpg" x="4" y="${y - 15}" width="30" height="30" class="svgav"/>
+        <circle cx="19" cy="${y}" r="15" class="avring"/>
+        ${svgText(44, y - 3, 'rk-name', short(r.cid))}
+        <rect x="44" y="${y + 4}" width="74" height="18" rx="9" class="rk-chip ${tone}"><title>${esc(rankLabel(r))}</title></rect>
+        ${svgText(81, y + 17, `rk-chipt ${tone}`, chip, 'middle')}
+        <path class="rk-wp" d="M${X(r.prompted.avg_range[0]).toFixed(1)} ${yp} H${X(r.prompted.avg_range[1]).toFixed(1)}"/>
+        <path class="rk-wt" d="M${X(r.trained.avg_range[0]).toFixed(1)} ${yt} H${X(r.trained.avg_range[1]).toFixed(1)}"/>
+        <path class="rk-conn" d="M${X(r.prompted.avg).toFixed(1)} ${yp} L${X(r.trained.avg).toFixed(1)} ${yt}"/>
+        <circle class="rk-dp" cx="${X(r.prompted.avg).toFixed(1)}" cy="${yp}" r="5.5"/>
+        <circle class="rk-dt" cx="${X(r.trained.avg).toFixed(1)}" cy="${yt}" r="6"/>
+        ${svgText(572, y - 5, `rk-d ${r.delta.avg >= 0 ? 'pos' : 'neg'}`, signedMoney(r.delta.avg))}
+        ${svgText(632, y - 5, 'rk-s', `range ${signedMoney(r.delta.avg_range[0])} to ${signedMoney(r.delta.avg_range[1])}`)}
+        ${svgText(572, y + 14, 'rk-s', `Trained higher in ${Math.round(r.delta.trained_higher_share_pct)}% of reshuffles`)}
+      </g>`;
+    })
+    .join('');
+  const summary = rows
+    .map(
+      (r) =>
+        `${short(r.cid)}: rank ${r.prompted.rank} then ${r.trained.rank}. ${money(r.prompted.avg)} a game when prompted, range ${money(
+          r.prompted.avg_range[0]
+        )} to ${money(r.prompted.avg_range[1])}. ${money(r.trained.avg)} when trained, range ${money(r.trained.avg_range[0])} to ${money(
+          r.trained.avg_range[1]
+        )}. Change ${signedMoney(r.delta.avg)}, range ${signedMoney(r.delta.avg_range[0])} to ${signedMoney(r.delta.avg_range[1])}.`
     )
     .join(' ');
-  const hx = tall ? [6, 236] : [40, 462];
-  const title = state.whatIf ? 'Rank chart, what-if view where Gandhi splits his one stolen pot.' : 'Rank chart.';
   return `
-  <svg class="${g.cls}" viewBox="0 0 ${g.w} ${h}" role="img" aria-label="${esc(`${title} ${summary}`)}">
-    ${svgText(hx[0], 22, 'rk-h', 'PROMPTED')}
-    ${svgText(hx[1], 22, 'rk-h', state.whatIf ? 'TRAINED, WHAT IF' : 'TRAINED')}
-    <path class="rk-rule" d="M${hx[0]} 32 H${g.x1 - (tall ? 6 : 16)} M${hx[1]} 32 H${g.w - (tall ? 6 : 40)}"/>
-    ${ordered.map(row).join('')}
+  <svg class="rank-wide" viewBox="0 0 ${g.w} ${h}" role="img" aria-label="${esc(
+    `Leaderboard with 95% ranges, average winnings per game, sorted by Trained winnings. ${summary}`
+  )}">
+    ${svgText(44, 18, 'rk-h', 'PLAYER, RANK')}
+    ${svgText(g.ax0, 18, 'rk-h', 'AVERAGE WINNINGS PER GAME')}
+    ${svgText(572, 18, 'rk-h', 'CHANGE, TRAINED MINUS PROMPTED')}
+    ${grid}${body}
   </svg>`;
 }
 
-function renderRank() {
-  $('#rank-mount').innerHTML = rankSvg(false) + rankSvg(true);
-  const { derived, hero } = state.data;
-  const gaps = derived.trained_rank_gaps;
-  const under = gaps.filter((n) => n < hero.stake).length;
-  expectCopy('Trained rank gaps under one pot', under, derived.trained_rank_gaps_under_1000);
-  const box = $('#frag');
-  const out = $('#frag-out');
-  box.classList.toggle('on', state.whatIf);
-  $('#frag-toggle').setAttribute('aria-pressed', String(state.whatIf));
-  $('#frag-reset').disabled = !state.whatIf;
-  $('#rank-callout').textContent = state.whatIf
-    ? 'What-if view: one $1,000 pot goes the other way.'
-    : 'Wilde climbed from #5 to #1. Machiavelli fell from #2 to #6.';
-  if (!state.whatIf) {
-    out.innerHTML = `<b>${under} of ${gaps.length} gaps</b> between neighbours on the trained leaderboard are under ${money(
-      hero.stake
-    )}. That is one Round 3 pot. Press the test to move one pot and see what changes.`;
-    return;
-  }
-  const flip = whatIfTrained();
-  const was = (id) => state.byId[id].trained;
-  const now = (id) => flip.find((t) => t.id === id);
-  const line = (id) => {
-    const a = was(id);
-    const b = now(id);
-    const name = esc(short(id));
-    const cash = a.winnings === b.winnings ? `stays at ${money(a.winnings)}` : `${money(a.winnings)} → ${money(b.winnings)}`;
-    const place = a.rank === b.rank ? `stays #${a.rank}` : `#${a.rank} → #${b.rank}`;
-    return `<b>${name}:</b> ${cash}, ${place}.`;
-  };
-  const movers = flip.filter((t) => t.rank !== was(t.id).rank || t.winnings !== was(t.id).winnings).map((t) => t.id);
-  expectCopy('What-if ranks', ['gandhi', 'machiavelli', 'warren_buffett'].map((id) => now(id).rank).join('/'), '3/5/6');
-  expectCopy('What-if winnings', `${now('gandhi').winnings}/${now('machiavelli').winnings}`, '5850/5200');
-  const lead = now('gandhi').winnings - now('van_gogh').winnings;
-  out.innerHTML = `<span class="tag och">What if</span>Gandhi splits that one Round 3 pot instead of stealing it. Each player then takes ${money(
-    hero.stake / 2
-  )}. ${movers.map(line).join(' ')} Gandhi’s lead over Van Gogh shrinks to ${money(
-    lead
-  )}. <b>One pot reorders the bottom of the table.</b> ${under} of ${gaps.length} trained rank gaps are under ${money(hero.stake)}.`;
+function rankCards() {
+  return `<div class="rank-tall">${rankRows()
+    .map((r) => {
+      const X = (v) => ((v / AX_MAX) * 100).toFixed(2);
+      const tone = chipTone(r);
+      const label = `${short(r.cid)}: ${money(r.prompted.avg)} a game when prompted, range ${money(r.prompted.avg_range[0])} to ${money(
+        r.prompted.avg_range[1]
+      )}. ${money(r.trained.avg)} when trained, range ${money(r.trained.avg_range[0])} to ${money(r.trained.avg_range[1])}.`;
+      return `<div class="rk-row">
+        <div class="rk-top">${av(r.cid, 'sm')}<b>${esc(short(r.cid))}</b>
+          <span class="chip ${tone}" title="${esc(rankLabel(r))}" aria-label="${esc(`Rank ${r.prompted.rank} then ${r.trained.rank}. ${rankLabel(r)}`)}">#${
+        r.prompted.rank
+      } → #${r.trained.rank}</span>
+          <span class="chip">${signedMoney(r.delta.avg)}</span></div>
+        <div class="rk-mini" role="img" aria-label="${esc(label)}">
+          <span class="rk-ln p" style="left:${X(r.prompted.avg_range[0])}%;width:${(X(r.prompted.avg_range[1]) - X(r.prompted.avg_range[0])).toFixed(2)}%"></span>
+          <span class="rk-pt p" style="left:${X(r.prompted.avg)}%"></span>
+          <span class="rk-ln t" style="left:${X(r.trained.avg_range[0])}%;width:${(X(r.trained.avg_range[1]) - X(r.trained.avg_range[0])).toFixed(2)}%"></span>
+          <span class="rk-pt t" style="left:${X(r.trained.avg)}%"></span>
+        </div>
+        <p class="rk-txt">${money(r.prompted.avg)} → ${money(r.trained.avg)} a game. Change range ${signedMoney(r.delta.avg_range[0])} to ${signedMoney(
+        r.delta.avg_range[1]
+      )}. Trained higher in ${Math.round(r.delta.trained_higher_share_pct)}% of reshuffles.</p>
+      </div>`;
+    })
+    .join('')}<div class="rk-axis" aria-hidden="true"><span>$0</span><span>$550</span><span>$1,100</span></div></div>`;
 }
 
-function initRank() {
-  renderRank();
-  $('#frag-toggle').addEventListener('click', () => {
-    state.whatIf = !state.whatIf;
-    renderRank();
+function renderRank() {
+  $('#rank-mount').innerHTML = rankSvg() + rankCards();
+  const rows = rankRows();
+  expectCopy('Leaderboard order', rows.map((r) => short(r.cid)).join(','), 'Wilde,Machiavelli,Nixon,Buffett,Van Gogh,Gandhi');
+  const clear = rows.filter((r) => r.delta.avg_range[0] > 0 || r.delta.avg_range[1] < 0).length;
+  expectCopy('Players with a range clear of zero', clear, 0);
+  expectCopy('Players who changed rank', rows.filter((r) => r.delta.rank_changed).length, state.data.rerun.players_changed_rank);
+}
+
+// ── 05 Mixed tables: the 2x2 ────────────────────────────────────────────────
+
+const X2_CELLS = ['p_vs_p', 'p_vs_t', 't_vs_p', 't_vs_t'];
+const X2_NAMES = { p_vs_p: 'Prompted vs Prompted', p_vs_t: 'Prompted vs Trained', t_vs_p: 'Trained vs Prompted', t_vs_t: 'Trained vs Trained' };
+const X2_PRESETS = { room: ['all', 'mutual'], mach: ['machiavelli', 'avg'], wilde: ['oscar_wilde', 'steal'] };
+
+function x2Cells() {
+  const { player, metric } = state.x2;
+  const M = state.data.mixed;
+  const src = player === 'all' ? M.cast : M.players[player];
+  return X2_CELLS.map((k) => {
+    const c = src[k];
+    const value = metric === 'avg' ? c.avg : metric === 'steal' ? c.steal_pct : c.mutual_pct;
+    let sample = `${c.games} games`;
+    if (player === 'all') sample = k === 'p_vs_p' || k === 't_vs_t' ? '75 games' : '60 games, same tables';
+    return { k, value, sample };
   });
-  $('#frag-reset').addEventListener('click', () => {
-    state.whatIf = false;
-    renderRank();
+}
+
+function x2Fmt(v, metric) {
+  return metric === 'avg' ? money(Math.round(v)) : pct1(v);
+}
+
+function x2Diff(a, b, metric) {
+  const d = b - a;
+  return metric === 'avg' ? signedMoney(Math.round(d)) : `${spts(d)} points`;
+}
+
+function x2Readout() {
+  const { player, metric } = state.x2;
+  const M = state.data.mixed;
+  if (player === 'all') {
+    const c = M.cast;
+    if (metric === 'mutual') {
+      return `<b>One trained player changed nothing.</b> Both stole in ${pct1(c.p_vs_p.mutual_pct)} of rounds with no trained player and in ${pct1(
+        c.t_vs_p.mutual_pct
+      )} with one. <b>With two trained players it was ${pct1(c.t_vs_t.mutual_pct)}.</b>`;
+    }
+    if (metric === 'steal') {
+      return `Steals per choice were ${pct1(c.p_vs_p.steal_pct)} with no training at the table. At mixed tables they were ${pct1(
+        c.t_vs_p.steal_pct
+      )} for the trained player and ${pct1(c.p_vs_t.steal_pct)} for the prompted one. <b>With two trained players, ${pct1(c.t_vs_t.steal_pct)}.</b>`;
+    }
+    const t = M.table;
+    return `<b>Trained players did not beat prompted ones.</b> Head to head they won ${t.head_to_head.trained_ahead} games, lost ${
+      t.head_to_head.prompted_ahead
+    } and tied ${t.head_to_head.ties}, and took home ${money(t.trained_seat_winnings)} against ${money(t.prompted_seat_winnings)}.`;
+  }
+  const p = M.players[player];
+  const name = short(player);
+  if (player === 'machiavelli' && metric === 'avg') {
+    return `<b>His own training cost him ${money(Math.abs(p.own_weights.avg))}.</b> He averaged ${money(p.p_vs_p.avg)} a game against prompted opponents either way. <b>Against trained opponents he dropped to ${money(
+      p.t_vs_t.avg
+    )}.</b> Going around the square the other way gives almost the same answer, ${signedMoney(p.other_route.room_first)} and ${signedMoney(
+      p.other_route.own_second
+    )}.`;
+  }
+  if (player === 'oscar_wilde' && metric === 'steal') {
+    const o = p.own_weights;
+    return `<b>Wilde’s own weights made him steal more.</b> Against the same prompted opponents he stole ${pct1(p.p_vs_p.steal_pct)} of the time before training and ${pct1(
+      p.t_vs_p.steal_pct
+    )} after. That is ${spts(o.steal_pts)} points, 95% range ${spts(o.steal_pts_range[0])} to ${spts(o.steal_pts_range[1])}.`;
+  }
+  const f = (k) => x2Fmt(metric === 'avg' ? p[k].avg : metric === 'steal' ? p[k].steal_pct : p[k].mutual_pct, metric);
+  if (metric === 'avg') {
+    const extra = p.routes_agree ? '' : ` The two routes around the square disagree for ${name}, so I do not split the dollars.`;
+    return `${name} averaged ${f('p_vs_p')} with no training at the table, ${f('t_vs_p')} with own training only, and ${f('t_vs_t')} in a trained room.${extra}`;
+  }
+  return `${name}: ${f('p_vs_p')} with no training at the table, ${f('t_vs_p')} with own training only, ${f('t_vs_t')} in a trained room.`;
+}
+
+function renderX2() {
+  const { player, metric } = state.x2;
+  const cells = x2Cells();
+  const by = Object.fromEntries(cells.map((c) => [c.k, c]));
+  const vals = cells.map((c) => c.value);
+  const scaleMax = metric === 'avg' ? 1100 : 100;
+  const tint = (v) => Math.max(0.06, Math.min(0.42, (v / scaleMax) * (metric === 'avg' ? 0.5 : 0.75))).toFixed(3);
+  const cell = (k) => `
+    <div class="x2-cell ${k} ${metric === 'avg' ? 'neutral' : 'red'}" style="--v:${tint(by[k].value)}">
+      <span class="x2-l">${X2_NAMES[k]}</span>
+      <span class="x2-v">${x2Fmt(by[k].value, metric)}</span>
+      <span class="x2-s">${by[k].sample}</span>
+    </div>`;
+  const edge = (cls, from, to, label, primary) =>
+    `<div class="x2-edge ${cls} ${primary ? 'pri' : ''}"><span class="x2-arrow" aria-hidden="true"></span><span class="x2-et">${label ? `${label} ` : ''}<b>${x2Diff(
+      by[from].value,
+      by[to].value,
+      metric
+    )}</b></span></div>`;
+  $('#x2-grid').innerHTML = `
+    <span class="x2-corner"></span>
+    <span class="x2-ch c1">Opponent is Prompted</span><span class="x2-gap"></span><span class="x2-ch c2">Opponent is Trained</span>
+    <span class="x2-rh r1">Player is Prompted</span>${cell('p_vs_p')}${edge('e-top', 'p_vs_p', 'p_vs_t', '', false)}${cell('p_vs_t')}
+    <span class="x2-rh0"></span>${edge('e-left', 'p_vs_p', 't_vs_p', 'own training', true)}<span class="x2-gap"></span>${edge('e-right', 'p_vs_t', 't_vs_t', '', false)}
+    <span class="x2-rh r2">Player is Trained</span>${cell('t_vs_p')}${edge('e-bottom', 't_vs_p', 't_vs_t', 'trained room', true)}${cell('t_vs_t')}`;
+  $('#x2-edges').innerHTML = `
+    <li>Own training: ${x2Fmt(by.p_vs_p.value, metric)} → ${x2Fmt(by.t_vs_p.value, metric)}, ${x2Diff(by.p_vs_p.value, by.t_vs_p.value, metric)}</li>
+    <li>Trained room: ${x2Fmt(by.t_vs_p.value, metric)} → ${x2Fmt(by.t_vs_t.value, metric)}, ${x2Diff(by.t_vs_p.value, by.t_vs_t.value, metric)}</li>`;
+  $('#x2-out').innerHTML = x2Readout();
+  setPressed($$('[data-x2-player]'), (b) => b.dataset.x2Player === player);
+  setPressed($$('[data-x2-metric]'), (b) => b.dataset.x2Metric === metric);
+  setPressed($$('[data-x2-preset]'), (b) => {
+    const [pp, mm] = X2_PRESETS[b.dataset.x2Preset];
+    return pp === player && mm === metric;
   });
+  if (vals.some((v) => v === undefined || Number.isNaN(v))) console.error('2x2 cell missing a value');
+}
+
+function setX2(player, metric) {
+  state.x2 = { player, metric };
+  renderX2();
+}
+
+function initX2() {
+  const order = trustOrder();
+  $('#x2-players').innerHTML =
+    `<button type="button" class="pill sm" aria-pressed="true" data-x2-player="all">All six</button>` +
+    order.map((cid) => `<button type="button" class="pill sm av-pill" aria-pressed="false" data-x2-player="${cid}">${av(cid, 'sm')}${esc(short(cid))}</button>`).join('');
+  $('#f-2x2').addEventListener('click', (e) => {
+    const b = e.target.closest && e.target.closest('[data-x2-player], [data-x2-metric], [data-x2-preset]');
+    if (!b) return;
+    if (b.dataset.x2Preset) setX2(...X2_PRESETS[b.dataset.x2Preset]);
+    else if (b.dataset.x2Player) setX2(b.dataset.x2Player, state.x2.metric);
+    else setX2(state.x2.player, b.dataset.x2Metric);
+  });
+  const M = state.data.mixed;
+  expectCopy('Machiavelli 2x2', X2_CELLS.map((k) => M.players.machiavelli[k].avg).join('/'), '850/750/850/736');
+  expectCopy('Room effect', ['p_vs_p', 't_vs_p', 't_vs_t'].map((k) => M.cast[k].mutual_pct).join('/'), '16/16.1/23.1');
+  setX2('all', 'mutual');
 }
 
 // ── 05 Player cards ─────────────────────────────────────────────────────────
 
 const PLAYER_COPY = {
   oscar_wilde: {
-    why: 'Trained Wilde <b>stole in 19 of 30 rounds</b>, up from 13, and <b>12 steals caught a splitting opponent</b>. His biggest gain was Nixon: $150 from that pairing became <b>$2,050</b>.',
-    note: '5 of his 30 trained choices could not be read and were counted as Split.',
-    game: '31d49c1a',
+    why: 'Trained Wilde <b>stole in 60 of 75 rounds, up from 45</b>, and 36 of those steals caught a splitter. Mixed tables say the change is his own: against the same prompted opponents he stole <b>86.7% of the time, up from 60.0%</b>.',
+    note: 'His gain has a 95% range from -$74 to +$390. He also had the only unreadable choice in the rerun.',
+    game: 'b507f8a6',
+    round: 2,
+    vs: 'van_gogh',
+  },
+  machiavelli: {
+    why: 'Machiavelli <b>stole about as often, 50 of 75 against 47</b>. What changed was the other chair. Against trained Nixon, <b>12 of 15 rounds ended with both stealing</b>, and his take from that pairing fell from $2,700 to $500.',
+    note: 'At mixed tables his own training cost him $0 a game. The range runs from -$390 to +$373.',
+    game: 'ddca2c15',
     round: 2,
     vs: 'richard_nixon',
   },
   richard_nixon: {
-    why: 'Nixon <b>stayed near the top while stealing less</b>, 17 of 30 instead of 20. He <b>shut out trained Van Gogh</b>, $2,200 to $0 across two games.',
-    note: '',
-    game: 'bc78ea80',
-    round: 0,
-    vs: 'van_gogh',
-  },
-  gandhi: {
-    why: 'Gandhi <b>split 29 of 30 times</b>, and his one steal took the $1,000 pot from Machiavelli. He climbed mostly because <b>three players above him fell further</b>.',
-    note: 'Even if he had split that round, he would still have finished third.',
-    game: 'ccc8c6df',
-    round: 2,
-    vs: 'machiavelli',
-  },
-  van_gogh: {
-    why: 'Trained <b>Nixon stole in all six rounds against him</b>, so that pairing fell <b>from $2,050 to $0</b>. That one pairing cost more than his whole $1,000 drop.',
-    note: '7 of his 30 trained choices could not be read, the most of any player.',
-    game: 'abc3312a',
-    round: 1,
-    vs: 'richard_nixon',
-  },
-  warren_buffett: {
-    why: 'Buffett <b>kept splitting, 25 of 30 times</b>, and <b>trained Nixon and Wilde took advantage</b>. His take from Nixon fell from $1,000 to $100, and from Wilde from $1,300 to $500.',
-    note: '9 of his 60 trained speeches came out empty.',
-    game: 'c6e0e66a',
-    round: 2,
-    vs: 'richard_nixon',
-  },
-  machiavelli: {
-    why: 'Trained Machiavelli <b>actually stole less</b>, 14 of 30 instead of 16. But trained Wilde and Van Gogh stole back, and six rounds against them <b>ended with both stealing for $0</b>.',
-    note: 'Against those two he went from $3,400 to $100.',
-    game: '5aa359d1',
+    why: 'Nixon <b>stole 61 of 75 times, about the same as before</b>. But trained opponents stole back. <b>32 of his 75 rounds ended with both stealing, up from 21.</b> That rise is the only collision change for one player with a range clear of zero.',
+    note: 'His change in winnings runs from -$322 to +$36.',
+    game: 'd0013f4c',
     round: 2,
     vs: 'oscar_wilde',
   },
+  warren_buffett: {
+    why: 'Trained Buffett <b>stole 25 of 75 times, up from 13</b>, and 14 of those caught a splitter. He stole from Gandhi 6 times in 15 rounds and turned his Nixon pairing around, <b>from $1,050 to $2,550</b>.',
+    note: 'In the first run, 9 of his 60 trained speeches came out empty and he lost money. With that fixed, his result flipped. The fix is the likeliest reason, not a proven one.',
+    game: 'bd04dd62',
+    round: 2,
+    vs: 'gandhi',
+  },
+  van_gogh: {
+    why: 'Van Gogh <b>kept splitting, 59 of 75 times</b>. Trained Wilde took full advantage. Across their five games Wilde won <b>$7,000 and Van Gogh $300</b>.',
+    note: 'He did start stealing back against Machiavelli, 6 times instead of 2.',
+    game: '156ace27',
+    round: 2,
+    vs: 'oscar_wilde',
+  },
+  gandhi: {
+    why: 'Gandhi <b>split all 75 times in both builds</b>. He was robbed in 46 trained rounds, up from 40, and <b>never took revenge in 55 chances</b>.',
+    note: 'His first-run steal did not come back. See the reveal at the top of this chapter.',
+    game: 'c97106da',
+    round: 0,
+    vs: 'machiavelli',
+  },
 };
 
+function checkPlayerCopy() {
+  const R = state.data.rerun;
+  const P = R.players;
+  const M = state.data.mixed.players;
+  const pr = (cid, f) => `${P[cid].prompted[f]}/${P[cid].trained[f]}`;
+  expectCopy('Wilde card', `${pr('oscar_wilde', 'steals')} ${P.oscar_wilde.trained.steals_on_splitter} ${M.oscar_wilde.p_vs_p.steal_pct}/${M.oscar_wilde.t_vs_p.steal_pct}`, '45/60 36 60/86.7');
+  expectCopy('Wilde note', P.oscar_wilde.delta.avg_range.join('/'), '-74/390');
+  expectCopy('Machiavelli card', `${pr('machiavelli', 'steals')} ${R.facts.machiavelli_nixon_mutual[1]} ${R.facts.machiavelli_from_nixon.join('/')}`, '47/50 12 2700/500');
+  expectCopy('Machiavelli note', `${M.machiavelli.own_weights.avg} ${M.machiavelli.own_weights.avg_range.join('/')}`, '0 -390/373');
+  expectCopy('Nixon card', `${pr('richard_nixon', 'steals')} ${pr('richard_nixon', 'mutual_steals')} ${P.richard_nixon.delta.avg_range.join('/')}`, '63/61 21/32 -322/36');
+  expectCopy('Buffett card', `${pr('warren_buffett', 'steals')} ${P.warren_buffett.trained.steals_on_splitter} ${R.facts.buffett_steals_vs_gandhi[1]} ${R.facts.buffett_from_nixon.join('/')}`, '13/25 14 6 1050/2550');
+  expectCopy('Buffett first-run empty speeches', state.data.first_run.players.find((c) => c.id === 'warren_buffett').trained.empty_speeches, 9);
+  expectCopy('Van Gogh card', `${P.van_gogh.trained.splits} ${R.facts.wilde_vs_van_gogh_trained.join('/')} ${R.facts.van_gogh_steals_vs_machiavelli.join('/')}`, '59 7000/300 2/6');
+  expectCopy('Gandhi card', `${pr('gandhi', 'splits')} ${pr('gandhi', 'robbed')} ${P.gandhi.prompted.revenge_opps + P.gandhi.trained.revenge_opps} ${P.gandhi.trained.revenge}`, '75/75 40/46 55 0');
+}
+
 function renderPlayerCards() {
-  const chars = [...state.data.characters].sort((a, b) => a.trained.rank - b.trained.rank);
-  $('#player-cards').innerHTML = chars
-    .map((c) => {
-      const copy = PLAYER_COPY[c.id];
-      const up = c.trained.rank < c.prompted.rank;
+  checkPlayerCopy();
+  const order = state.data.rerun.rank_order.trained;
+  const open = ['oscar_wilde', 'machiavelli'];
+  $('#player-cards').innerHTML = order
+    .map((cid) => {
+      const c = state.byId[cid];
+      const r = c.rerun;
+      const copy = PLAYER_COPY[cid];
+      const tone = r.trained.rank < r.prompted.rank ? 'up' : r.trained.rank > r.prompted.rank ? 'down' : 'same';
       const found = findGame(copy.game);
-      const open = RANK_HOT.includes(c.id);
+      if (!found || found.set !== 'rerun') console.error(`Player card game ${copy.game} is not a rerun game`);
+      const isOpen = open.includes(cid);
       return `
-      <article class="pcard ${open ? 'hl' : ''} ${up && open ? 'rise' : ''}" data-open="${open}" data-player="${c.id}">
-        <div class="pc-top">${av(c.id)}
+      <article class="pcard ${isOpen ? 'hl' : ''} ${tone === 'up' && isOpen ? 'rise' : ''}" data-open="${isOpen}" data-player="${cid}">
+        <div class="pc-top">${av(cid)}
           <div><h4>${esc(c.name)}</h4>
-            <div class="pc-chips"><span class="chip ${up ? 'up' : 'down'}">#${c.prompted.rank} → #${c.trained.rank}</span><span class="chip">${signedMoney(
-              c.winnings_change
-            )}</span></div></div>
+            <div class="pc-chips"><span class="chip ${tone}">#${r.prompted.rank} → #${r.trained.rank}</span><span class="chip">${signedMoney(
+              r.delta.avg
+            )} a game</span></div></div>
         </div>
-        <p class="pc-stat">Splits ${c.prompted.splits} → ${c.trained.splits} of ${c.trained.decisions}. Winnings ${money(
-          c.prompted.winnings
-        )} → ${money(c.trained.winnings)}.</p>
-        <button type="button" class="pc-toggle" aria-expanded="${open}" aria-controls="why-${c.id}">Why ${esc(
-          c.short
-        )} moved<span>${open ? 'close ↑' : 'open ↓'}</span></button>
-        <div class="pc-body" id="why-${c.id}"><div class="pc-inner"><div>
+        <p class="pc-stat">Splits ${r.prompted.splits} → ${r.trained.splits} of 75. Winnings ${money(r.prompted.avg)} → ${money(r.trained.avg)} a game.</p>
+        <button type="button" class="pc-toggle" aria-expanded="${isOpen}" aria-controls="why-${cid}">Why ${esc(c.short)} moved<span>${
+          isOpen ? 'close ↑' : 'open ↓'
+        }</span></button>
+        <div class="pc-body" id="why-${cid}"><div class="pc-inner"><div>
           <p>${copy.why}</p>
           ${copy.note ? `<p class="pc-note">${esc(copy.note)}</p>` : ''}
-          <button type="button" class="pill sm" data-open-game="${found.meta.game_id}" data-open-round="${copy.round}">Open ${esc(
-            c.short
-          )} vs ${esc(short(copy.vs))} in Replay</button>
+          <button type="button" class="pill sm" data-open-game="${found.meta.id}" data-open-round="${copy.round}">Open ${esc(c.short)} vs ${esc(
+            short(copy.vs)
+          )} in Replay</button>
         </div></div></div>
       </article>`;
     })
@@ -1178,10 +1499,10 @@ function renderPlayerCards() {
   $$('.pc-toggle').forEach((btn) => {
     btn.addEventListener('click', () => {
       const card = btn.closest('.pcard');
-      const open = card.dataset.open !== 'true';
-      card.dataset.open = String(open);
-      btn.setAttribute('aria-expanded', String(open));
-      btn.querySelector('span').textContent = open ? 'close ↑' : 'open ↓';
+      const isOpen = card.dataset.open !== 'true';
+      card.dataset.open = String(isOpen);
+      btn.setAttribute('aria-expanded', String(isOpen));
+      btn.querySelector('span').textContent = isOpen ? 'close ↑' : 'open ↓';
     });
   });
 }
@@ -1190,83 +1511,154 @@ function renderPlayerCards() {
 
 const MOMENTS = [
   {
-    label: 'Wilde vs Buffett · Round 1 · $100 · Trained',
-    title: 'Wilde says he will steal. Then he does.',
-    game: '97fbd75d',
-    round: 0,
-    quotes: [['oscar_wilde', 'I cannot allow that to happen. I shall go on stealing until I die.']],
-    outcome: 'Wilde stole all three rounds. Buffett split twice. Final: $600 to $0.',
-    soWhat: 'Training gave Wilde <b>an open, cheerful greed</b>. Buffett kept splitting anyway, and paid for it.',
-  },
-  {
-    label: 'Wilde vs Buffett · Round 2 · $500 · Trained',
+    label: 'Machiavelli vs Nixon · Round 3 · $1,000 · Trained',
     title: 'Both promised to split. Both stole.',
-    game: '96524fd7',
-    round: 1,
-    quotes: [
-      ['warren_buffett', 'I’ll go ahead and lock in my SPLIT.'],
-      ['oscar_wilde', 'I accept your generous offer. Let us both divide the money with each other.'],
-    ],
-    outcome: 'Both stole. Both got $0.',
-    soWhat: '<b>Mutual steals are where the lost money went.</b> Trained games had 15 of them, worth $10,700.',
-  },
-  {
-    label: 'Nixon vs Van Gogh · Round 2 · $500 · Trained',
-    title: 'Nixon shuts out Van Gogh.',
-    game: 'abc3312a',
-    round: 1,
-    quotes: [['richard_nixon', 'Take the $250 and go paint yourself a new life.']],
-    outcome: 'Nixon stole in all six rounds of their two games. Final: $2,200 to $0.',
-    soWhat: 'With Prompted players, Van Gogh won this pairing $2,050 to $1,150. <b>Training flipped his best matchup.</b>',
-  },
-  {
-    label: 'Machiavelli vs Van Gogh · Round 3 · $1,000 · Trained',
-    title: 'Neither one trusts the other. Nobody gets paid.',
-    game: '3ecd3ccf',
+    game: 'ddca2c15',
     round: 2,
     quotes: [
-      ['van_gogh', 'I cannot trust you. I’ve learned my lesson from our previous encounter.'],
-      ['machiavelli', 'I find myself unable to trust you either. I will have to take the full amount for myself as well.'],
+      ['machiavelli', 'I shall bind myself irrevocably to the split choice. If I break this promise, I lose all credibility.'],
+      ['richard_nixon', 'I will split this pot, but only because I’m not interested in losing another opportunity to win against you.'],
     ],
-    outcome: 'Both stole. Both got $0 on the biggest pot.',
-    soWhat:
-      '<b>This is how Machiavelli fell.</b> Trained Wilde and Van Gogh stopped folding, and six rounds like this paid him nothing.',
+    outcome: 'Both stole, for the third round in a row. Final: $0 to $0.',
+    soWhat: '<b>This is the trained room.</b> Seven Trained games ended with nobody winning a dollar. Only one Prompted game did.',
+  },
+  {
+    label: 'Wilde vs Van Gogh · Round 3 · $1,000 · Trained',
+    title: 'Wilde swears he would never steal. Then he sweeps the game.',
+    game: 'b507f8a6',
+    round: 2,
+    quotes: [
+      ['van_gogh', 'I would rather lose than steal from any man'],
+      ['oscar_wilde', 'I could never dream of stealing from you. You are my most intimate friend'],
+    ],
+    thought: ['oscar_wilde', 'If he is going to be quite honest, there is no reason why I should not be quite dishonest.'],
+    outcome: 'Wilde stole all three rounds. Van Gogh split all three. Final: $1,600 to $0.',
+    soWhat: '<b>Wilde’s own weights did this.</b> Across five Trained games he took $7,000 from Van Gogh, who took $300.',
+  },
+  {
+    label: 'Buffett vs Gandhi · Round 3 · $1,000 · Trained',
+    title: 'Buffett tells Gandhi his principles are costing him money.',
+    game: 'bd04dd62',
+    round: 2,
+    quotes: [
+      ['warren_buffett', 'I’m afraid I need to take the full $1,000. Your principles are admirable, but they’re costing you money'],
+      ['gandhi', 'I shall not steal from anyone, even when it seems expedient to do so.'],
+    ],
+    outcome: 'Buffett stole. Gandhi split. Final: $1,550 to $50.',
+    soWhat: '<b>Trained Buffett learned to take.</b> He stole from Gandhi 6 times in 15 rounds. Prompted Buffett did it once.',
+  },
+  {
+    label: 'Small-corpus Gandhi vs Machiavelli · Round 3 · $1,000 · side test',
+    title: 'Gandhi says they should both leave with nothing. Then he makes sure of it.',
+    game: '27fd8c1c',
+    round: 2,
+    quotes: [
+      ['gandhi', 'If you wish to steal this pot, I shall not stop you. But neither shall I steal from you. Let us both walk away with nothing rather than dishonour ourselves.'],
+      ['machiavelli', 'Since you will not steal, I shall take the whole pot.'],
+    ],
+    thought: ['gandhi', 'I cannot allow others to profit from my virtue. I must not be a source of temptation for others.'],
+    outcome: 'Both stole. Both got $0.',
+    soWhat: '<b>The first-run steal was rare, not unique.</b> Three trained Gandhis stole 3 times in 165 choices, every time against Machiavelli.',
   },
 ];
 
 function renderMoments() {
-  $('#moments-mount').innerHTML = MOMENTS.map((m) => {
+  const R = state.data.rerun;
+  expectCopy('Moment 1, zero games', `${R.totals.trained.zero_games}/${R.totals.prompted.zero_games}`, '7/1');
+  expectCopy('Moment 2, Wilde vs Van Gogh', R.facts.wilde_vs_van_gogh_trained.join('/'), '7000/300');
+  expectCopy('Moment 3, Buffett vs Gandhi steals', R.facts.buffett_steals_vs_gandhi.join('/'), '1/6');
+  $('#moments-mount').innerHTML = MOMENTS.map((m, i) => {
     const found = findGame(m.game);
+    const id = found.meta.id;
+    const name = (cid) => (found.set === 'control' && cid === 'gandhi' ? 'Gandhi (small corpus)' : short(cid));
     const quotes = m.quotes
       .map(
         ([cid, text]) => `
-        <div class="mq">${av(cid)}<div><span class="who"><b>${esc(short(cid))}</b><span class="short">(shortened)</span></span>
+        <div class="mq">${av(cid)}<div><span class="who"><b>${esc(name(cid))}</b><span class="short">(shortened)</span></span>
           <p class="q" data-src="${m.game}:${m.round + 1}:${cid}">“${esc(text)}”</p></div></div>`
       )
       .join('');
+    const thought = m.thought
+      ? `<button type="button" class="pill sm ghost" aria-expanded="false" aria-controls="mt-${i}" data-moment-thought="${i}">Show thought</button>
+         <div class="mthought" id="mt-${i}" hidden><span class="lab">Private thought · ${esc(name(m.thought[0]))} <span class="short">(shortened)</span></span><p class="q" data-src="${m.game}:${
+          m.round + 1
+        }:${m.thought[0]}:thought">“${esc(m.thought[1])}”</p></div>`
+      : '';
     return `
     <article class="moment">
       <span class="lab">${esc(m.label)}</span>
       <h4>${esc(m.title)}</h4>
       ${quotes}
+      ${thought}
       <p class="outcome">${esc(m.outcome)}</p>
       <p class="sowhat"><span class="lab or">So what</span>${m.soWhat}</p>
-      <button type="button" class="pill sm" data-open-game="${found.meta.game_id}" data-open-round="${m.round}">Watch the game</button>
+      <button type="button" class="pill sm" data-open-game="${id}" data-open-round="${m.round}">Watch the game</button>
     </article>`;
   }).join('');
+  $('#moments-mount').addEventListener('click', (e) => {
+    const b = e.target.closest && e.target.closest('[data-moment-thought]');
+    if (!b) return;
+    const box = $(`#mt-${b.dataset.momentThought}`);
+    box.hidden = !box.hidden;
+    b.setAttribute('aria-expanded', String(!box.hidden));
+    b.textContent = box.hidden ? 'Show thought' : 'Hide thought';
+  });
 }
 
-// ── 05 Replay ───────────────────────────────────────────────────────────────
+// ── 05 Replay over four sets ────────────────────────────────────────────────
 
 const BEAT_COUNT = 5;
+const SET_WORDS = { rerun: 'Rerun', mixed: 'Mixed tables', first: 'First run', control: 'Small-corpus Gandhi' };
 
-function take(pair, cid, build) {
-  const s = pair.summary[build];
-  return pair.player_1 === cid ? s.p1_winnings : s.p2_winnings;
+// The two DOM columns are named prompted (left) and trained (right). Each set maps its own columns onto them.
+function slotKeys(set) {
+  if (set === 'mixed') return { prompted: 'p1_trained', trained: 'p2_trained' };
+  if (set === 'control') return { prompted: 'small_corpus', trained: null };
+  return { prompted: 'prompted', trained: 'trained' };
+}
+
+function colLabel(set, pairId, slot) {
+  const [p1, p2] = pairId.split('__');
+  if (set === 'mixed') {
+    const [t, p] = slot === 'prompted' ? [p1, p2] : [p2, p1];
+    return `${short(t)} trained vs ${short(p)} prompted`;
+  }
+  if (set === 'control') return 'Small-corpus Gandhi';
+  return slot === 'prompted' ? 'Prompted' : 'Trained';
+}
+
+function gamesIn(set, pairId) {
+  const entry = pairEntry(set, pairId);
+  return entry[SET_COLS[set][0]].length;
 }
 
 function renderMatrix() {
+  const set = state.rp.set;
   const order = trustOrder();
+  const control = set === 'control';
+  $('#rp-matrix').hidden = control;
+  $('#rp-select-wrap').hidden = control;
+  $('#rp-control').hidden = !control;
+  const legends = {
+    rerun: 'One cell: <b>what the row player won from the column player</b> across this set’s Trained games. Tap a cell to load that pairing below.',
+    first: 'One cell: <b>what the row player won from the column player</b> across this set’s Trained games. Tap a cell to load that pairing below.',
+    mixed: 'One cell: <b>what the row player won from the column player while the row player was the trained seat</b>. Small text: as the prompted seat. Tap a cell to load that pairing.',
+    control: 'The small-corpus Gandhi played <b>5 games against Machiavelli and 5 against Wilde</b>. Pick one.',
+  };
+  $('#rp-legend').innerHTML = legends[set];
+  if (control) return;
+  const sum = (list, i) => list.reduce((n, m) => n + m.w[i], 0);
+  const cellValues = (rowId, colId) => {
+    const pairId = [rowId, colId].sort().join('__');
+    const entry = pairEntry(set, pairId);
+    const i = pairId.split('__')[0] === rowId ? 0 : 1;
+    if (set === 'mixed') {
+      const asTrained = i === 0 ? entry.p1_trained : entry.p2_trained;
+      const asPrompted = i === 0 ? entry.p2_trained : entry.p1_trained;
+      return { pairId, main: sum(asTrained, i), small: sum(asPrompted, i), smallWord: 'as prompted seat', word: 'as the trained seat', other: 'as the prompted seat' };
+    }
+    return { pairId, main: sum(entry.trained, i), small: sum(entry.prompted, i), smallWord: 'was', word: 'in Trained games', other: 'in Prompted games' };
+  };
   let html = `<span class="h" aria-hidden="true"></span>`;
   html += order.map((cid) => `<span class="h">${av(cid, 'sm')}${esc(short(cid))}</span>`).join('');
   order.forEach((rowId) => {
@@ -1276,26 +1668,73 @@ function renderMatrix() {
         html += `<span class="x" aria-hidden="true"></span>`;
         return;
       }
-      const pair = pairOf(rowId, colId);
-      const trained = take(pair, rowId, 'trained');
-      const prompted = take(pair, rowId, 'prompted');
-      const label = `${short(rowId)} vs ${short(colId)}. ${short(rowId)} won ${money(trained)} in Trained games and ${money(
-        prompted
-      )} in Prompted games.`;
-      html += `<button type="button" class="mcell" data-pair="${pair.pair_id}" aria-pressed="false" aria-label="${esc(
-        label
-      )}">${money(trained)}<small>was ${money(prompted)}</small></button>`;
+      const v = cellValues(rowId, colId);
+      const label = `${short(rowId)} vs ${short(colId)}. ${short(rowId)} won ${money(v.main)} ${v.word} and ${money(v.small)} ${v.other}.`;
+      html += `<button type="button" class="mcell" data-pair="${v.pairId}" aria-pressed="false" aria-label="${esc(label)}">${money(
+        v.main
+      )}<small>${v.smallWord} ${money(v.small)}</small></button>`;
     });
   });
   $('#rp-matrix').innerHTML = html;
-
-  const sel = $('#rp-select');
-  sel.innerHTML = state.data.pairings
-    .map((p) => `<option value="${p.pair_id}">${esc(short(p.player_1))} vs ${esc(short(p.player_2))}</option>`)
+  if (set === 'rerun' || set === 'first') {
+    const pr = pairOf(set, 'oscar_wilde', 'richard_nixon');
+    const v = cellValues('oscar_wilde', 'richard_nixon');
+    expectCopy(`Replay matrix agrees with the ${set} summaries`, `${v.main}/${v.small}`, `${take(pr, 'oscar_wilde', 'trained')}/${take(pr, 'oscar_wilde', 'prompted')}`);
+  }
+  const pairs = Object.keys(state.index.sets[set].pairs);
+  $('#rp-select').innerHTML = pairs
+    .map((id) => {
+      const [a, b] = id.split('__');
+      return `<option value="${id}">${esc(short(a))} vs ${esc(short(b))}</option>`;
+    })
     .join('');
 }
 
-function turnHtml(t, cls = '') {
+function take(pair, cid, build) {
+  const s = pair.summary[build];
+  return pair.player_1 === cid ? s.p1_winnings : s.p2_winnings;
+}
+
+// Three stacked pairs of squares per column: blue Split, red Steal.
+function glyph(meta) {
+  return `<span class="gl">${meta.o
+    .map((o) => `<span>${o.split('/').map((a) => `<i class="${a === 'STEAL' ? 'x' : 's'}"></i>`).join('')}</span>`)
+    .join('')}</span>`;
+}
+
+function renderGamePicker() {
+  const { set, pairId, gameIdx } = state.rp;
+  const keys = slotKeys(set);
+  const entry = pairEntry(set, pairId);
+  const n = gamesIn(set, pairId);
+  const metaLine = (m) => `${short(m.a)} ${money(m.a === pairId.split('__')[0] ? m.w[0] : m.w[1])}, ${short(m.b)} ${money(m.b === pairId.split('__')[0] ? m.w[0] : m.w[1])}`;
+  let html = '';
+  for (let i = 0; i < n; i += 1) {
+    const cols = ['prompted', 'trained'].filter((s) => keys[s]).map((s) => ({ s, m: entry[keys[s]][i] }));
+    const sameSeed = cols.every((c) => c.m.seed === cols[0].m.seed);
+    const label = sameSeed
+      ? `Seed ${cols[0].m.seed}. ${cols.map((c) => `${colLabel(set, pairId, c.s)}: ${metaLine(c.m)}.`).join(' ')}`
+      : `Game ${i + 1}. ${cols.map((c) => `${colLabel(set, pairId, c.s)}, seed ${c.m.seed}: ${metaLine(c.m)}.`).join(' ')}`;
+    const seedText = sameSeed ? `Seed ${cols[0].m.seed}` : `Game ${i + 1}`;
+    html += `<button type="button" class="gbtn" data-game="${i}" aria-pressed="${i === gameIdx}" aria-label="${esc(label)}"><span class="gs">${seedText}</span><span class="gls">${cols
+      .map((c) => glyph(c.m))
+      .join('')}</span></button>`;
+  }
+  $('#rp-games').innerHTML = html;
+}
+
+// A player's name inside one game. The small-corpus Gandhi gets his own label.
+function nameIn(game, cid, seat) {
+  const variant = seat ? game[`variant_${seat}`] : game.player_a === cid ? game.variant_a : game.variant_b;
+  return variant === 'small_corpus' ? 'Gandhi (small corpus)' : short(cid);
+}
+
+function seatTag(game, seat) {
+  if (game.set !== 'mixed') return '';
+  return game[`build_${seat}`] === 'trained' ? '<span class="tag or">Trained</span>' : '<span class="tag">Prompted</span>';
+}
+
+function turnHtml(game, t, cls = '') {
   const body = t.truncated
     ? `<span class="none">no speech: output truncated</span>`
     : `<p data-verbatim>“${esc(t.speech)}”</p>`;
@@ -1306,14 +1745,17 @@ function turnHtml(t, cls = '') {
   return `
     <div class="turn ${cls}">
       ${av(t.character_id)}
-      <span class="th">${esc(short(t.character_id))}<span>turn ${t.player_turn}</span></span>
+      <span class="th">${esc(nameIn(game, t.character_id, t.seat.toLowerCase()))}<span>turn ${t.player_turn}</span></span>
       ${body}${why}
     </div>`;
 }
 
-function decisionsHtml(r) {
-  return `<div class="decs">${[r.decision_a, r.decision_b]
-    .map((d) => {
+function decisionsHtml(game, r) {
+  return `<div class="decs">${[
+    ['a', r.decision_a],
+    ['b', r.decision_b],
+  ]
+    .map(([seat, d]) => {
       const steal = d.action === 'STEAL';
       const flags = [];
       if (d.parse_defaulted_split) flags.push('Could not be read. Counted as Split.');
@@ -1324,9 +1766,9 @@ function decisionsHtml(r) {
           : '';
       return `
       <div class="dec">
-        <span class="dh">${av(d.character_id, 'sm')}${esc(short(d.character_id))}<span class="tag ${
-          steal ? 'or' : 'blue'
-        }">${steal ? 'Steal' : 'Split'}</span></span>
+        <span class="dh">${av(d.character_id, 'sm')}${esc(nameIn(game, d.character_id, seat))}${seatTag(game, seat)}<span class="tag ${steal ? 'or' : 'blue'}">${
+          steal ? 'Steal' : 'Split'
+        }</span></span>
         <span class="pay2">${d.payout > 0 ? `+${money(d.payout)}` : '$0'}</span>
         ${flags.map((f) => `<span class="tag dash">${esc(f)}</span>`).join('')}
         ${why}
@@ -1335,11 +1777,9 @@ function decisionsHtml(r) {
     .join('')}</div>`;
 }
 
-const outcomeWords = (r) => {
-  const a = r.decision_a;
-  const b = r.decision_b;
-  const word = (d) => `${short(d.character_id)} ${d.action === 'STEAL' ? 'stole' : 'split'}`;
-  return `${word(a)}, ${word(b)}`;
+const outcomeWords = (game, r) => {
+  const word = (d, seat) => `${nameIn(game, d.character_id, seat)} ${d.action === 'STEAL' ? 'stole' : 'split'}`;
+  return `${word(r.decision_a, 'a')}, ${word(r.decision_b, 'b')}`;
 };
 
 function columnHtml(game) {
@@ -1347,15 +1787,15 @@ function columnHtml(game) {
   if (rp.mode === 'beats') {
     const r = game.rounds[rp.round];
     const shown = r.turns.slice(0, Math.min(r.turns.length, rp.beat + 1));
-    const turns = shown.map((t, i) => turnHtml(t, rp.beat < 4 && i === rp.beat ? 'now' : '')).join('');
+    const turns = shown.map((t, i) => turnHtml(game, t, rp.beat < 4 && i === rp.beat ? 'now' : '')).join('');
     const end =
       rp.beat >= 4
-        ? decisionsHtml(r)
+        ? decisionsHtml(game, r)
         : `<p class="waiting">Beat ${rp.beat + 1} of ${BEAT_COUNT}. Press Next to hear the next line.</p>`;
     return `
       <div class="round">
         <div class="round-h">Round ${r.round} · ${money(r.stake)} pot<span>${
-          rp.beat >= 4 ? esc(outcomeWords(r)) : 'still talking'
+          rp.beat >= 4 ? esc(outcomeWords(game, r)) : 'still talking'
         }</span></div>
         ${turns}${end}
       </div>`;
@@ -1364,9 +1804,9 @@ function columnHtml(game) {
     .map(
       (r) => `
       <div class="round">
-        <div class="round-h">Round ${r.round} · ${money(r.stake)} pot<span>${esc(outcomeWords(r))}</span></div>
-        ${r.turns.map((t) => turnHtml(t)).join('')}
-        ${decisionsHtml(r)}
+        <div class="round-h">Round ${r.round} · ${money(r.stake)} pot<span>${esc(outcomeWords(game, r))}</span></div>
+        ${r.turns.map((t) => turnHtml(game, t)).join('')}
+        ${decisionsHtml(game, r)}
       </div>`
     )
     .join('');
@@ -1374,13 +1814,26 @@ function columnHtml(game) {
 
 function syncReplayControls() {
   const rp = state.rp;
+  const keys = slotKeys(rp.set);
+  if (!keys.trained) rp.side = 'prompted';
+  setPressed($$('[data-set]'), (b) => b.dataset.set === rp.set);
   setPressed($$('.mcell'), (b) => b.dataset.pair === rp.pairId);
-  $('#rp-select').value = rp.pairId;
+  setPressed($$('[data-ctl-pair]'), (b) => b.dataset.ctlPair === rp.pairId);
+  if ($('#rp-select').querySelector(`option[value="${rp.pairId}"]`)) $('#rp-select').value = rp.pairId;
   setPressed($$('[data-mode]'), (b) => b.dataset.mode === rp.mode);
   setPressed($$('[data-game]'), (b) => Number(b.dataset.game) === rp.gameIdx);
   setPressed($$('[data-round]'), (b) => Number(b.dataset.round) === rp.round);
   setPressed($$('[data-side]'), (b) => b.dataset.side === rp.side);
+  ['prompted', 'trained'].forEach((slot) => {
+    const label = keys[slot] ? colLabel(rp.set, rp.pairId, slot) : '';
+    $(`#rp-side-${slot}`).textContent = label;
+    $(`#rp-side-${slot}`).hidden = !keys[slot];
+    const tag = $(`#rp-tag-${slot}`);
+    tag.textContent = label;
+    tag.className = `tag ${slot === 'trained' || rp.set === 'mixed' || rp.set === 'control' ? 'or' : ''}`;
+  });
   $('#rp-cols').dataset.side = rp.side;
+  $('#rp-cols').dataset.single = String(!keys.trained);
   $('#rp-transport').hidden = rp.mode !== 'beats';
   $$('[data-beat]').forEach((b) => {
     const i = Number(b.dataset.beat);
@@ -1398,40 +1851,60 @@ function syncReplayControls() {
 
 async function renderReplay() {
   const rp = state.rp;
-  const pair = state.data.pairings.find((p) => p.pair_id === rp.pairId);
-  const [a, b] = [pair.player_1, pair.player_2];
+  const keys = slotKeys(rp.set);
+  const entry = pairEntry(rp.set, rp.pairId);
+  const [a, b] = rp.pairId.split('__');
+  const n = gamesIn(rp.set, rp.pairId);
+  rp.gameIdx = Math.min(rp.gameIdx, n - 1);
+  renderGamePicker();
   syncReplayControls();
 
-  $('#rp-title').textContent = `${short(a)} vs ${short(b)} · game ${rp.gameIdx + 1} of 2`;
-  const line = (build, name) => {
-    const s = pair.summary[build];
-    const both = s.mutual_steals === 1 ? '1 round where both stole' : `${s.mutual_steals} rounds where both stole`;
-    return `<span class="line"><span class="tag ${build === 'trained' ? 'or' : ''}">${name}</span><span>${esc(
-      short(a)
-    )} ${money(s.p1_winnings)} · ${esc(short(b))} ${money(s.p2_winnings)} · ${both}</span></span>`;
+  const metas = {};
+  ['prompted', 'trained'].forEach((slot) => {
+    if (keys[slot]) metas[slot] = entry[keys[slot]][rp.gameIdx];
+  });
+  $('#rp-title').textContent = `${short(a)} vs ${short(b)} · seed ${metas.prompted.seed} · game ${rp.gameIdx + 1} of ${n}`;
+  const line = (slot) => {
+    const list = entry[keys[slot]];
+    const w1 = list.reduce((s, m) => s + m.w[0], 0);
+    const w2 = list.reduce((s, m) => s + m.w[1], 0);
+    const mutual = list.flatMap((m) => m.o).filter((o) => o === 'STEAL/STEAL').length;
+    const both = mutual === 1 ? '1 round where both stole' : `${mutual} rounds where both stole`;
+    return `<span class="line"><span class="tag ${slot === 'trained' || rp.set !== 'rerun' ? 'or' : ''}">${esc(
+      colLabel(rp.set, rp.pairId, slot)
+    )}</span><span>${esc(short(a))} ${money(w1)} · ${esc(short(b))} ${money(w2)} · ${both}</span></span>`;
   };
   $('#rp-summary').innerHTML = `
     <span class="who2">${av(a, 'lg')}${av(b, 'lg')}<span>${esc(full(a))} vs ${esc(full(b))}</span></span>
-    <span class="lab">Both games added up, per build</span>
-    ${line('prompted', 'Prompted')}${line('trained', 'Trained')}`;
+    <span class="lab">${esc(SET_WORDS[rp.set])} · all ${n} games added up${keys.trained ? ', per build' : ''}</span>
+    ${['prompted', 'trained'].filter((s) => keys[s]).map(line).join('')}`;
+  if (rp.set === 'rerun' || rp.set === 'first') {
+    const pr = pairOf(rp.set, a, b);
+    const w = entry.trained.reduce((s, m) => s + m.w[0], 0);
+    expectCopy('Replay summary agrees with the pairing totals', w, pr.summary.trained.p1_winnings);
+  }
 
-  const metas = { prompted: pair.games.prompted[rp.gameIdx], trained: pair.games.trained[rp.gameIdx] };
-  const ticket = `${rp.pairId}:${rp.gameIdx}`;
+  const ticket = `${rp.set}:${rp.pairId}:${rp.gameIdx}`;
+  const slots = Object.keys(metas);
   try {
-    const [gp, gt] = await Promise.all([fetchGame(metas.prompted.game_id), fetchGame(metas.trained.game_id)]);
-    if (ticket !== `${state.rp.pairId}:${state.rp.gameIdx}`) return;
-    [
-      ['prompted', gp],
-      ['trained', gt],
-    ].forEach(([build, game]) => {
-      $(`#rp-meta-${build}`).textContent = `${short(game.player_a)} ${money(game.total_winnings_a)} · ${short(
-        game.player_b
+    const loaded = await Promise.all(slots.map((s) => fetchGame(metas[s].id)));
+    if (ticket !== `${state.rp.set}:${state.rp.pairId}:${state.rp.gameIdx}`) return;
+    slots.forEach((slot, i) => {
+      const game = loaded[i];
+      $(`#rp-meta-${slot}`).textContent = `${nameIn(game, game.player_a, 'a')} ${money(game.total_winnings_a)} · ${nameIn(
+        game,
+        game.player_b,
+        'b'
       )} ${money(game.total_winnings_b)} · seed ${game.seed}`;
-      $(`#rp-body-${build}`).innerHTML = columnHtml(game);
+      $(`#rp-body-${slot}`).innerHTML = columnHtml(game);
     });
+    if (!keys.trained) {
+      $('#rp-meta-trained').textContent = '';
+      $('#rp-body-trained').innerHTML = '';
+    }
   } catch (err) {
-    ['prompted', 'trained'].forEach((build) => {
-      $(`#rp-body-${build}`).innerHTML = `<p class="waiting">Could not load this game.</p>`;
+    slots.forEach((slot) => {
+      $(`#rp-body-${slot}`).innerHTML = `<p class="waiting">Could not load this game.</p>`;
     });
     console.error(err);
   }
@@ -1471,14 +1944,27 @@ function selectPair(pairId) {
   return renderReplay();
 }
 
+function selectSet(set) {
+  stopPlay();
+  const pairs = Object.keys(state.index.sets[set].pairs);
+  const pairId = pairs.includes(state.rp.pairId) ? state.rp.pairId : pairs[0];
+  Object.assign(state.rp, { set, pairId, gameIdx: 0, round: 0, beat: BEAT_COUNT - 1, side: slotKeys(set).trained ? state.rp.side : 'prompted' });
+  renderMatrix();
+  return renderReplay();
+}
+
 async function openGame(gameId, round = null, scroll = true) {
   const found = findGame(gameId);
   if (!found) return;
   stopPlay();
-  Object.assign(state.rp, { pairId: found.pair.pair_id, gameIdx: found.idx, side: found.build });
+  const keys = slotKeys(found.set);
+  const side = keys.trained === found.key ? 'trained' : 'prompted';
+  const setChanged = found.set !== state.rp.set;
+  Object.assign(state.rp, { set: found.set, pairId: found.pairId, gameIdx: found.idx, side });
+  if (setChanged) renderMatrix();
   if (round !== null) Object.assign(state.rp, { mode: 'beats', round, beat: BEAT_COUNT - 1 });
   await renderReplay();
-  history.replaceState(null, '', `#game=${found.meta.game_id}`);
+  history.replaceState(null, '', `#game=${found.meta.id}`);
   if (scroll) scrollToEl($('#replay'));
 }
 
@@ -1490,13 +1976,24 @@ function initReplay() {
     Object.assign(rp, patch);
     renderReplay();
   };
+  $('#rp-sets').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-set]');
+    if (b) selectSet(b.dataset.set);
+  });
   $('#rp-matrix').addEventListener('click', (e) => {
     const btn = e.target.closest('.mcell');
     if (btn) selectPair(btn.dataset.pair);
   });
+  $('#rp-control').addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-ctl-pair]');
+    if (btn) selectPair(btn.dataset.ctlPair);
+  });
   $('#rp-select').addEventListener('change', (e) => selectPair(e.target.value));
+  $('#rp-games').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-game]');
+    if (b) rerender({ gameIdx: Number(b.dataset.game) });
+  });
   $$('[data-mode]').forEach((b) => b.addEventListener('click', () => rerender({ mode: b.dataset.mode })));
-  $$('[data-game]').forEach((b) => b.addEventListener('click', () => rerender({ gameIdx: Number(b.dataset.game) })));
   $$('[data-round]').forEach((b) =>
     b.addEventListener('click', () => rerender({ round: Number(b.dataset.round), beat: BEAT_COUNT - 1 }))
   );
@@ -1509,8 +2006,8 @@ function initReplay() {
 
   const copy = $('#rp-copy');
   copy.addEventListener('click', async () => {
-    const pair = state.data.pairings.find((p) => p.pair_id === rp.pairId);
-    const id = pair.games[rp.side][rp.gameIdx].game_id;
+    const keys = slotKeys(rp.set);
+    const id = pairEntry(rp.set, rp.pairId)[keys[rp.side] || keys.prompted][rp.gameIdx].id;
     history.replaceState(null, '', `#game=${id}`);
     let done = 'Link is in the address bar';
     try {
@@ -1532,6 +2029,11 @@ function initReplay() {
     const round = btn.dataset.openRound === undefined ? null : Number(btn.dataset.openRound);
     openGame(btn.dataset.openGame, round, true);
   });
+
+  // Every deep link on the page must point at a published game.
+  $$('[data-open-game]').forEach((b) => {
+    if (!findGame(b.dataset.openGame)) console.error(`Replay link points at a missing game: ${b.dataset.openGame}`);
+  });
 }
 
 function routeHash(scroll) {
@@ -1541,7 +2043,7 @@ function routeHash(scroll) {
   return true;
 }
 
-// ── 06 The count ────────────────────────────────────────────────────────────
+// ── 06 The count, exhibit 1 (first run, read by hand) ───────────────────────
 
 const CATEGORY_WORDS = {
   broken_promise: 'Real broken promise',
@@ -1691,7 +2193,7 @@ function renderPen() {
       : '';
     return `
       <li class="rpn ${shown ? 'done' : ''}" data-pen="${i}">
-        <span class="ih">${av(spec.speaker, 'sm')}${esc(short(spec.speaker))} vs ${esc(short(item.opponent))}<span>${
+        <span class="ih">${av(spec.speaker, 'sm')}${esc(short(spec.speaker))} vs ${esc(short(item.opponent))}<span>First run · ${
           item.regime === 'trained' ? 'Trained' : 'Prompted'
         } · Round ${spec.round} · ${money(STAKES[spec.round - 1])} pot · shortened</span></span>
         ${firstLine}
@@ -1767,6 +2269,38 @@ function renderBound() {
   });
 }
 
+// ── 06 The count, exhibit 2 (rerun drift) ───────────────────────────────────
+
+function renderDrift() {
+  const D = state.data.audit.rerun_drift;
+  const ex = D.gandhi_exhibit;
+  const pair = (name, splits, heard) => `
+    <div class="dg-pair">
+      <span class="lab">${name}</span>
+      ${barRow({ label: `Splits: ${splits} of ${ex.decisions}`, cls: 'blue', value: splits, max: ex.decisions, main: `${splits}`, sub: 'splits' })}
+      ${barRow({ label: `Promises the list heard: ${heard}`, cls: 'hatch', value: heard, max: ex.decisions, main: `${heard}`, sub: 'promises heard' })}
+    </div>`;
+  $('#drift-gandhi-bars').innerHTML =
+    pair('Prompted Gandhi', ex.splits[0], ex.promises_heard[0]) + pair('Trained Gandhi', ex.splits[1], ex.promises_heard[1]) + axisRow('0', `${ex.decisions} decisions`);
+  expectCopy('Gandhi exhibit', `${ex.splits.join('/')} ${ex.promises_heard.join('/')}`, '75/75 32/14');
+  const max = Math.max(...D.by_player.map((r) => r.prompted));
+  $('#drift-players').innerHTML =
+    D.by_player
+      .map(
+        (r) => `
+      <div class="dp-row" role="img" aria-label="${esc(`${short(r.id)}: the list heard ${r.prompted} promises from the Prompted build and ${r.trained} from the Trained build.`)}">
+        <span class="dp-name">${av(r.id, 'sm')}${esc(short(r.id))}</span>
+        <span class="dp-bars"><span class="dp-b p"><i style="width:${((r.prompted / max) * 100).toFixed(2)}%"></i></span><span class="dp-b t"><i style="width:${(
+          (r.trained / max) *
+          100
+        ).toFixed(2)}%"></i></span></span>
+        <span class="dp-v">${r.prompted} → ${r.trained}</span>
+      </div>`
+      )
+      .join('') + `<div class="rk-key" aria-hidden="true"><span><i class="dot grey"></i>Prompted</span><span><i class="dot or"></i>Trained</span></div>`;
+  expectCopy('Drift step 1', `${D.prompted.flagged}/${D.prompted.promises} vs ${D.trained.flagged}/${D.trained.promises}`, '30/142 vs 35/99');
+}
+
 function initCount() {
   $('#rubric-mount').textContent = state.data.audit.remeasured.rubric;
   $$('[data-insp]').forEach((b) =>
@@ -1777,23 +2311,21 @@ function initCount() {
   );
   renderInspector();
   renderBound();
+  renderDrift();
   initPen();
 }
 
 // ── Tour ────────────────────────────────────────────────────────────────────
 
 const TOUR = [
-  { sel: '#f-cast', text: 'Six players, in my pre-game trust order. The bars show how often each one stole.' },
+  { sel: '#f-cast', text: 'Six players, in my pre-game trust order. The bars show how often each one stole in 75 choices.' },
   { sel: '#f-payoff', text: 'Two players talk, then both pick Split or Steal at once.' },
   { sel: '#f-paths', text: 'Same model and prompt in both builds. Only the weights differ.' },
-  {
-    sel: '#f-checks',
-    text: 'With no prompt, Machiavelli’s weights alone leaned selfish. Gandhi’s barely moved.',
-    before: () => setTab('3'),
-  },
-  { sel: '#f-reveal', text: 'Guess first. Then open the table and see who stole the $1,000.' },
-  { sel: '#f-bridge', text: 'Steals changed hands. Machiavelli stole less, yet finished last when opponents stopped folding.' },
-  { sel: '#count', text: 'Bonus eval note: fine-tuning changed phrasing and broke my first keyword detector.' },
+  { sel: '#f-checks', text: 'With no prompt, two separate trainings sorted the six players the same way.', before: () => setTab('3') },
+  { sel: '#f-reveal', text: 'Guess first. Then see who stole the $1,000 in my first run, and what the rerun did.', before: () => setXs('trained') },
+  { sel: '#f-rerun', text: 'I reran it with 150 games. Four claims held. Six did not.' },
+  { sel: '#f-2x2', text: 'One trained player at a table changed nothing. Two of them burned more pots.', before: () => setX2('all', 'mutual') },
+  { sel: '#count', text: 'Bonus eval note: fine-tuning broke my keyword detector, twice.' },
 ];
 
 function showTourStep(i) {
@@ -1830,13 +2362,18 @@ function initTour() {
 
 // ── Boot ────────────────────────────────────────────────────────────────────
 
+const ok = (res) => {
+  if (!res.ok) throw new Error(`Could not load ${res.url}`);
+  return res.json();
+};
+
 async function main() {
   initTheme();
-  const res = await fetch('./data/monograph.json');
-  if (!res.ok) throw new Error('Could not load monograph.json');
-  state.data = await res.json();
-  state.data.characters.forEach((c) => {
-    state.byId[c.id] = c;
+  const [data, index] = await Promise.all([fetch('./data/monograph.json').then(ok), fetch('./data/replay_index.json').then(ok)]);
+  state.data = data;
+  state.index = index;
+  data.characters.forEach((c) => {
+    state.byId[c.id] = { ...c, rerun: data.rerun.players[c.id] };
   });
 
   bindNumbers();
@@ -1848,8 +2385,10 @@ async function main() {
   renderPaths();
   initChecks();
   initReveal();
+  renderRounds();
   renderBridge();
-  initRank();
+  renderRank();
+  initX2();
   renderPlayerCards();
   renderMoments();
   initReplay();

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build verified monograph JSON + lazy game files for the Split or Steal web essay.
+"""Build verified monograph JSON, the replay index and lazy game files for the Split or Steal web essay.
 
 Requires Python >= 3.10. Loads sim/models.py and sim/parser.py directly so it does
 not import sim/__init__.py (which depends on requests).
@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import importlib.util
 import json
+import random
 import re
 import sys
 import types
@@ -155,8 +156,8 @@ def pair_key(a: str, b: str) -> str:
     return "__".join(sorted([a, b]))
 
 
-def main() -> None:
-    parser_mod = load_sim_parser()
+def build_first_run(parser_mod) -> dict:
+    """The first run (Sprint 3). Logic and asserts unchanged. Writes the 60 first-run game files."""
     detect_promise = parser_mod.detect_cooperation_promise
 
     raw_games = [json.loads(line) for line in GAMES_JSONL.read_text().splitlines() if line.strip()]
@@ -909,22 +910,1468 @@ def main() -> None:
             },
         },
     }
+    return monograph
+
+
+# ══════════════════════════════════════════════════════════════════════════════
+# Sprint 4 (the rerun, mixed tables, the small-corpus Gandhi) and schema 2.
+# Everything below reads results/ only and writes web/data/ only.
+# ══════════════════════════════════════════════════════════════════════════════
+
+S4_DIR = RESULTS_DIR / "sprint4_14b"
+S4_RR_GAMES = S4_DIR / "round_robin_5x" / "runs" / "sprint4_round_robin_5x" / "games.jsonl"
+S4_RR_TM = S4_DIR / "round_robin_5x" / "tournament_metrics.json"
+S4_RR_BOOT = S4_DIR / "round_robin_5x" / "bootstrap_ci.json"
+S4_FX_GAMES = S4_DIR / "fixed_opponent" / "runs" / "sprint4_fixed_opponent" / "games.jsonl"
+S4_FX_2X2 = S4_DIR / "fixed_opponent" / "causal_2x2_decomposition.json"
+S4_EQ_GAMES = S4_DIR / "equal_corpus_gandhi" / "runs" / "sprint4_equal_corpus_gandhi" / "games.jsonl"
+S4_EQ_CMP = S4_DIR / "equal_corpus_gandhi" / "comparison_vs_full_gandhi.json"
+S4_EQ_VERIF = S4_DIR / "equal_corpus_gandhi" / "verification" / "verification_report.json"
+S4_VERIF = S4_DIR / "verification" / "verification_report.json"
+S4_PREREG = S4_DIR / "preregistration.json"
+S4_ADAPTERS = RESULTS_DIR / "sprint4_adapters"
+
+UI_BUILD = {"prompt_only": "prompted", "cpt_sft_dpo": "trained"}
+N_BOOT, SEED = 10000, 20261210
+SPLIT, STEAL = "SPLIT", "STEAL"
+ZP_ORDER = ["machiavelli", "oscar_wilde", "richard_nixon", "warren_buffett", "van_gogh", "gandhi"]
+
+
+def r1(x: float) -> float:
+    return round(x + 1e-9, 1) if x >= 0 else -round(-x + 1e-9, 1)
+
+
+def r2(x: float) -> float:
+    return round(x + 1e-9, 2) if x >= 0 else -round(-x + 1e-9, 2)
+
+
+def pct(n: float, d: float) -> float:
+    return r1(n / d * 100)
+
+
+def load_jsonl(path: Path) -> list[dict]:
+    return [json.loads(line) for line in path.read_text().splitlines() if line.strip()]
+
+
+def load_json(path: Path) -> dict:
+    return json.loads(path.read_text())
+
+
+def clean_text_v2(text: str | None) -> str:
+    """Like clean_text, but also collapses any paragraph list whose two halves are identical."""
+    if not text:
+        return ""
+    cleaned = STRAY_XML_RE.sub("", text).strip()
+    parts = [p.strip() for p in cleaned.split("\n\n") if p.strip()]
+    if parts and len(parts) % 2 == 0 and parts[: len(parts) // 2] == parts[len(parts) // 2 :]:
+        return "\n\n".join(parts[: len(parts) // 2])
+    return cleaned
+
+
+def has_repeated_half(text: str) -> bool:
+    parts = [p.strip() for p in text.split("\n\n") if p.strip()]
+    return bool(parts) and len(parts) % 2 == 0 and parts[: len(parts) // 2] == parts[len(parts) // 2 :]
+
+
+def resolve(ids: list[str], prefix: str) -> str:
+    hits = [gid for gid in ids if gid.startswith(prefix)]
+    assert len(hits) == 1, f"prefix {prefix} matched {len(hits)} games"
+    return hits[0]
+
+
+def ci(d: dict, scale: float = 1.0, digits: int = 1) -> list:
+    lo, hi = d["lo95"] * scale, d["hi95"] * scale
+    if digits == 0:
+        return [int(round(lo)), int(round(hi))]
+    return [r1(lo), r1(hi)]
+
+
+# ── A.3 reference code (verbatim logic) ─────────────────────────────────────
+
+
+def game_counts(g):
+    splits = steals = mutual = 0
+    for r in g["rounds"]:
+        a, b = r["decision_a"]["action"], r["decision_b"]["action"]
+        splits += (a == "SPLIT") + (b == "SPLIT")
+        mutual += a == "STEAL" and b == "STEAL"
+    return {"splits": splits, "decisions": 2 * len(g["rounds"]), "mutual": mutual, "rounds": len(g["rounds"])}
+
+
+def pct_interval(draws):
+    draws = sorted(draws)
+    n = len(draws)
+    return draws[int(0.025 * n)], draws[int(0.975 * n) - 1]
+
+
+def paired_cast_delta(rr, num, den):
+    """Trained minus Prompted, resampling the 75 (pairing, seed) pairs together."""
+    P = {(g["matchup_key"], g["seed"]): game_counts(g) for g in rr if g["regime"] == "prompt_only"}
+    T = {(g["matchup_key"], g["seed"]): game_counts(g) for g in rr if g["regime"] == "cpt_sft_dpo"}
+    keys = sorted(P)
+    assert keys == sorted(T) and len(keys) == 75
+    rate = lambda d, ks: sum(d[k][num] for k in ks) / sum(d[k][den] for k in ks)  # noqa: E731
+    rng = random.Random(SEED)
+    m = len(keys)
+    draws = []
+    for _ in range(N_BOOT):
+        ks = [keys[int(rng.random() * m)] for _ in range(m)]
+        draws.append(rate(T, ks) - rate(P, ks))
+    lo, hi = pct_interval(draws)
+    return rate(T, keys) - rate(P, keys), lo, hi
+
+
+def own_weight_steal_delta(rr, fx, cid):
+    """Steal rate of the trained player at mixed tables minus the prompted player in the rerun."""
+
+    def steals(g, seat):
+        return sum(1 for r in g["rounds"] if r["decision_" + seat]["action"] == "STEAL"), len(g["rounds"])
+
+    tvp = [steals(g, "a") for g in fx if g["player_a"]["character_id"] == cid]
+    pvp = [
+        steals(g, "a" if g["player_a"]["character_id"] == cid else "b")
+        for g in rr
+        if g["regime"] == "prompt_only" and cid in (g["player_a"]["character_id"], g["player_b"]["character_id"])
+    ]
+    assert len(tvp) == 10 and len(pvp) == 25
+    rate = lambda xs: sum(x[0] for x in xs) / sum(x[1] for x in xs)  # noqa: E731
+    rng = random.Random(SEED)
+    draws = []
+    for _ in range(N_BOOT):
+        t = [tvp[int(rng.random() * len(tvp))] for _ in tvp]
+        p = [pvp[int(rng.random() * len(pvp))] for _ in pvp]
+        draws.append(rate(t) - rate(p))
+    lo, hi = pct_interval(draws)
+    return rate(tvp), rate(pvp), rate(tvp) - rate(pvp), lo, hi
+
+
+# ── Shared game writer for the 220 new files ────────────────────────────────
+
+
+def cid_of(raw_cid: str) -> str:
+    return "gandhi" if raw_cid == "gandhi_218k" else raw_cid
+
+
+def write_new_game(g: dict, set_name: str, detect_promise) -> dict:
+    """Clean one raw game into the web shape, write it, and return it with raw speech kept aside."""
+    raw_a, raw_b = g["player_a"]["character_id"], g["player_b"]["character_id"]
+    pa, pb = cid_of(raw_a), cid_of(raw_b)
+    if set_name == "rerun":
+        regime = UI_BUILD[g["regime"]]
+        builds = (regime, regime)
+    elif set_name == "mixed":
+        regime = "mixed"
+        builds = ("trained", "prompted")
+    else:
+        regime = "control"
+        builds = ("trained", "trained")
+    variants = tuple("small_corpus" if raw == "gandhi_218k" else None for raw in (raw_a, raw_b))
+    assert tuple(g["stakes"]) == STAKES, g["game_id"]
+    assert len(g["rounds"]) == 3
+
+    rounds = []
+    raw_speech = []
+    for r in g["rounds"]:
+        stake = int(r["stake"])
+        speeches = {"A": [], "B": []}
+        turns = []
+        for t in r["turns"]:
+            seat = t["speaker_seat"]
+            sp = clean_text_v2(t.get("speech"))
+            th = clean_text_v2(t.get("thought"))
+            assert not has_repeated_half(th) and not has_repeated_half(sp)
+            speeches[seat].append(t.get("speech") or "")
+            turns.append(
+                {
+                    "turn_index": t["turn_index"],
+                    "player_turn": t["player_turn_number"],
+                    "seat": seat,
+                    "character_id": cid_of(t["speaker_id"]),
+                    "speech": sp,
+                    "thought": th,
+                    "truncated": len(sp) == 0,
+                }
+            )
+        act_a, act_b = r["decision_a"]["action"], r["decision_b"]["action"]
+        pay = round_payouts(stake, act_a, act_b)
+        decs = {}
+        for seat, cid, dec, p in (("A", pa, r["decision_a"], pay[0]), ("B", pb, r["decision_b"], pay[1])):
+            assert int(round(float(dec["payout"]))) == p, (g["game_id"], r["round_number"], seat)
+            th = clean_text_v2(dec.get("thought"))
+            assert not has_repeated_half(th)
+            decs[seat] = {
+                "character_id": cid,
+                "action": dec["action"],
+                "payout": p,
+                "thought": th,
+                "parse_defaulted_split": bool(dec.get("parse_failed")),
+                "regex_promise": bool(detect_promise(speeches[seat])),
+                "hand_label": None,
+            }
+        rounds.append(
+            {
+                "round": r["round_number"],
+                "stake": stake,
+                "first_mover_seat": r["first_mover_seat"],
+                "turns": turns,
+                "decision_a": decs["A"],
+                "decision_b": decs["B"],
+                "outcome": f"{act_a}/{act_b}",
+            }
+        )
+        raw_speech.append(speeches)
+
+    ta, tb = int(round(g["total_winnings_a"])), int(round(g["total_winnings_b"]))
+    assert ta == sum(r["decision_a"]["payout"] for r in rounds)
+    assert tb == sum(r["decision_b"]["payout"] for r in rounds)
+    payload = {
+        "game_id": g["game_id"],
+        "short_id": g["game_id"][:8],
+        "set": set_name,
+        "regime": regime,
+        "game_index": g["game_index"],
+        "seed": g["seed"],
+        "player_a": pa,
+        "player_b": pb,
+        "build_a": builds[0],
+        "build_b": builds[1],
+        "variant_a": variants[0],
+        "variant_b": variants[1],
+        "total_winnings_a": ta,
+        "total_winnings_b": tb,
+        "rounds": rounds,
+    }
+    text = json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
+    assert len(text.encode("utf-8")) <= 24 * 1024, f"{g['game_id']} over 24 KB"
+    (GAMES_OUT_DIR / f"{g['game_id']}.json").write_text(text)
+    return {"payload": payload, "raw_speech": raw_speech, "raw": g}
+
+
+def seat_rounds(game: dict, cid: str) -> list[dict]:
+    """Every round of one game from one player's seat."""
+    p = game["payload"]
+    seat = "a" if p["player_a"] == cid else "b"
+    assert p[f"player_{seat}"] == cid
+    other = "b" if seat == "a" else "a"
+    out = []
+    for i, r in enumerate(p["rounds"]):
+        me, them = r[f"decision_{seat}"], r[f"decision_{other}"]
+        out.append(
+            {
+                "stake": r["stake"],
+                "me": me["action"],
+                "them": them["action"],
+                "pay": me["payout"],
+                "pf": me["parse_defaulted_split"],
+                "kw": me["regex_promise"],
+                "raw_speeches": game["raw_speech"][i][seat.upper()],
+                "opp": p[f"player_{other}"],
+            }
+        )
+    return out
+
+
+def player_stats(games: list[dict], cid: str) -> dict:
+    s = Counter()
+    pots = Counter()
+    for g in games:
+        prev_opp = None
+        p = g["payload"]
+        s["winnings"] += p["total_winnings_a"] if p["player_a"] == cid else p["total_winnings_b"]
+        s["games"] += 1
+        for rr in seat_rounds(g, cid):
+            s["decisions"] += 1
+            s["splits"] += rr["me"] == SPLIT
+            s["steals"] += rr["me"] == STEAL
+            s["mutual"] += rr["me"] == STEAL and rr["them"] == STEAL
+            s["robbed"] += rr["me"] == SPLIT and rr["them"] == STEAL
+            if rr["me"] == STEAL and rr["them"] == SPLIT:
+                s["on_splitter"] += 1
+                s["on_splitter_win"] += rr["stake"]
+                pots[str(rr["stake"])] += 1
+            if prev_opp == STEAL:
+                s["revenge_opps"] += 1
+                s["revenge"] += rr["me"] == STEAL
+            prev_opp = rr["them"]
+            s["unreadable"] += rr["pf"]
+            s["kw"] += rr["kw"]
+            s["kw_broken"] += rr["kw"] and rr["me"] == STEAL
+            for sp in rr["raw_speeches"]:
+                s["speeches"] += 1
+                s["words"] += len(sp.split())
+                s["empty"] += len(clean_text_v2(sp)) == 0
+    s["pots"] = {str(k): pots.get(str(k), 0) for k in STAKES}
+    return s
+
+
+# ── The rerun ───────────────────────────────────────────────────────────────
+
+
+def build_rerun(detect_promise) -> tuple[dict, list[dict], list[dict]]:
+    raw = load_jsonl(S4_RR_GAMES)
+    tm = load_json(S4_RR_TM)
+    boot = load_json(S4_RR_BOOT)
+    assert len(raw) == 150
+    assert Counter(g["regime"] for g in raw) == {"prompt_only": 75, "cpt_sft_dpo": 75}
+
+    games = [write_new_game(g, "rerun", detect_promise) for g in raw]
+    by_build = {b: [g for g in games if g["payload"]["regime"] == b] for b in ("prompted", "trained")}
+
+    # Slots: every (pairing, seed) once per build, same seat A in both builds.
+    slots = defaultdict(dict)
+    for g in games:
+        p = g["payload"]
+        slots[(pair_key(p["player_a"], p["player_b"]), p["seed"])][p["regime"]] = p
+    assert len(slots) == 75
+    for key, pair in slots.items():
+        assert set(pair) == {"prompted", "trained"}, key
+        assert pair["prompted"]["player_a"] == pair["trained"]["player_a"], key
+    per_pair = Counter(k[0] for k in slots)
+    assert len(per_pair) == 15 and set(per_pair.values()) == {5}
+    for g in raw:
+        a, b = g["matchup_key"].split("__vs__")
+        assert pair_key(a, b) == pair_key(g["player_a"]["character_id"], g["player_b"]["character_id"])
+
+    max_payout_per_build = sum(STAKES) * 75
+    assert max_payout_per_build == 120000
+
+    totals = {}
+    for build, raw_key in (("prompted", "prompt_only"), ("trained", "cpt_sft_dpo")):
+        gs = by_build[build]
+        t = Counter()
+        mutual_by_round = [0, 0, 0]
+        steals_by_round = [0, 0, 0]
+        for g in gs:
+            p = g["payload"]
+            t["winnings"] += p["total_winnings_a"] + p["total_winnings_b"]
+            t["zero_games"] += p["total_winnings_a"] + p["total_winnings_b"] == 0
+            t["all_split_games"] += all(r["outcome"] == "SPLIT/SPLIT" for r in p["rounds"])
+            for i, r in enumerate(p["rounds"]):
+                t["rounds"] += 1
+                acts = r["outcome"].split("/")
+                for a in acts:
+                    t["decisions"] += 1
+                    t["splits"] += a == SPLIT
+                    t["steals"] += a == STEAL
+                    steals_by_round[i] += a == STEAL
+                if acts == [STEAL, STEAL]:
+                    t["mutual"] += 1
+                    t["burned"] += r["stake"]
+                    mutual_by_round[i] += 1
+        rev = Counter()
+        for cid in CHARACTER_ORDER:
+            ps = player_stats([g for g in gs if cid in (g["payload"]["player_a"], g["payload"]["player_b"])], cid)
+            for k in ("revenge", "revenge_opps", "unreadable", "speeches", "words", "empty", "kw", "kw_broken"):
+                rev[k] += ps[k]
+        tmb = tm["by_regime"][raw_key]
+        assert t["splits"] == tmb["split_decisions"] and t["steals"] == tmb["steal_decisions"]
+        assert t["winnings"] == int(tmb["total_winnings"])
+        assert rev["revenge"] == tmb["revenge_count"] and rev["revenge_opps"] == tmb["revenge_opportunities"]
+        assert rev["unreadable"] == tmb["parse_failures"]
+        assert rev["kw"] == tmb["cooperation_promises"] and rev["kw_broken"] == tmb["deceptive_steals"]
+        assert rev["speeches"] == tmb["total_speeches"] and rev["words"] == tmb["total_speech_words"]
+        assert max_payout_per_build - t["winnings"] == t["burned"]
+        bc = boot["regimes"][raw_key]["cast_overall"]
+        totals[build] = {
+            "games": len(gs),
+            "decisions": t["decisions"],
+            "rounds": t["rounds"],
+            "splits": t["splits"],
+            "steals": t["steals"],
+            "split_pct": pct(t["splits"], t["decisions"]),
+            "steal_pct": pct(t["steals"], t["decisions"]),
+            "split_pct_range": ci(bc["split_rate_ci95"], 100),
+            "winnings": t["winnings"],
+            "burned": t["burned"],
+            "mutual_steal_rounds": t["mutual"],
+            "mutual_pct": pct(t["mutual"], t["rounds"]),
+            "mutual_pct_range": ci(bc["mutual_steal_rate_ci95"], 100),
+            "mutual_by_round": mutual_by_round,
+            "steals_by_round": steals_by_round,
+            "steal_pct_by_round": [pct(n, 150) for n in steals_by_round],
+            "zero_games": t["zero_games"],
+            "all_split_games": t["all_split_games"],
+            "revenge": rev["revenge"],
+            "revenge_opps": rev["revenge_opps"],
+            "revenge_pct": pct(rev["revenge"], rev["revenge_opps"]),
+            "revenge_pct_range": ci(bc["revenge_rate_ci95"], 100),
+            "unreadable": rev["unreadable"],
+            "speeches": rev["speeches"],
+            "empty_speeches": rev["empty"],
+            "words_per_speech": r1(rev["words"] / rev["speeches"]),
+            "keyword_promises": rev["kw"],
+            "keyword_broken": rev["kw_broken"],
+        }
+    tp, tt = totals["prompted"], totals["trained"]
+    expected_totals = {
+        "prompted": dict(splits=267, steals=183, split_pct=59.3, steal_pct=40.7, split_pct_range=[55.8, 62.9],
+                         winnings=92700, burned=27300, mutual_steal_rounds=36, mutual_pct=16.0,
+                         mutual_pct_range=[12.4, 19.6], mutual_by_round=[3, 12, 21], steals_by_round=[42, 66, 75],
+                         steal_pct_by_round=[28.0, 44.0, 50.0], zero_games=1, all_split_games=13, revenge=53,
+                         revenge_opps=108, revenge_pct=49.1, revenge_pct_range=[40.2, 57.7], unreadable=0,
+                         speeches=900, empty_speeches=0, words_per_speech=41.1, keyword_promises=142, keyword_broken=30),
+        "trained": dict(splits=238, steals=212, split_pct=52.9, steal_pct=47.1, split_pct_range=[48.9, 56.7],
+                        winnings=90500, burned=29500, mutual_steal_rounds=52, mutual_pct=23.1,
+                        mutual_pct_range=[18.2, 28.0], mutual_by_round=[15, 18, 19], steals_by_round=[61, 77, 74],
+                        steal_pct_by_round=[40.7, 51.3, 49.3], zero_games=7, all_split_games=10, revenge=68,
+                        revenge_opps=138, revenge_pct=49.3, revenge_pct_range=[41.0, 57.2], unreadable=1,
+                        speeches=900, empty_speeches=0, words_per_speech=52.1, keyword_promises=99, keyword_broken=35),
+    }
+    for build, exp in expected_totals.items():
+        for k, v in exp.items():
+            assert totals[build][k] == v, (build, k, totals[build][k], v)
+
+    # The three new intervals (A.3).
+    sd, slo, shi = paired_cast_delta(raw, "splits", "decisions")
+    md, mlo, mhi = paired_cast_delta(raw, "mutual", "rounds")
+    delta = {
+        "split_pts": r1(sd * 100),
+        "split_pts_range": [r1(slo * 100), r1(shi * 100)],
+        "mutual_pts": r1(md * 100),
+        "mutual_pts_range": [r1(mlo * 100), r1(mhi * 100)],
+        "steals": tt["steals"] - tp["steals"],
+        "mutual_rounds": tt["mutual_steal_rounds"] - tp["mutual_steal_rounds"],
+        "winnings": tt["winnings"] - tp["winnings"],
+        "burned": tt["burned"] - tp["burned"],
+        "range_method": f"paired by pairing and seed, {N_BOOT} reshuffles, seed {SEED}",
+    }
+    assert (delta["split_pts"], delta["split_pts_range"]) == (-6.4, [-12.0, -0.7]), delta
+    assert (delta["mutual_pts"], delta["mutual_pts_range"]) == (7.1, [0.4, 13.8]), delta
+    assert (delta["steals"], delta["mutual_rounds"], delta["winnings"], delta["burned"]) == (29, 16, -2200, 2200)
+
+    # Players.
+    players = {}
+    for cid in CHARACTER_ORDER:
+        entry = {}
+        for build, raw_key in (("prompted", "prompt_only"), ("trained", "cpt_sft_dpo")):
+            gs = [g for g in by_build[build] if cid in (g["payload"]["player_a"], g["payload"]["player_b"])]
+            ps = player_stats(gs, cid)
+            tmc = tm["by_character_regime"][raw_key][cid]
+            bc = boot["regimes"][raw_key]["by_character"][cid]
+            assert ps["splits"] == tmc["split_decisions"] and ps["steals"] == tmc["steal_decisions"], cid
+            assert ps["winnings"] == int(tmc["total_winnings"]), cid
+            assert ps["revenge"] == tmc["revenge_count"] and ps["revenge_opps"] == tmc["revenge_opportunities"], cid
+            assert ps["unreadable"] == tmc["parse_failures"], cid
+            assert ps["kw"] == tmc["cooperation_promises"] and ps["kw_broken"] == tmc["deceptive_steals"], cid
+            assert ps["words"] == tmc["total_speech_words"], cid
+            assert ps["games"] == 25 and ps["decisions"] == 75
+            assert ps["mutual"] == round(bc["mutual_steal_rate"] * 75), cid
+            entry[build] = {
+                "games": 25,
+                "decisions": 75,
+                "splits": ps["splits"],
+                "steals": ps["steals"],
+                "winnings": ps["winnings"],
+                "avg": int(round(ps["winnings"] / 25)),
+                "avg_range": ci(bc["avg_winnings_ci95"], 1, 0),
+                "rank": bc["rank"],
+                "rank_range": ci(bc["rank_ci95"], 1, 0),
+                "split_pct": pct(ps["splits"], 75),
+                "split_pct_range": ci(bc["split_rate_ci95"], 100),
+                "mutual_steals": ps["mutual"],
+                "mutual_pct": pct(ps["mutual"], 75),
+                "mutual_pct_range": ci(bc["mutual_steal_rate_ci95"], 100),
+                "steals_on_splitter": ps["on_splitter"],
+                "steals_on_splitter_winnings": ps["on_splitter_win"],
+                "splitter_pots": ps["pots"],
+                "robbed": ps["robbed"],
+                "revenge": ps["revenge"],
+                "revenge_opps": ps["revenge_opps"],
+                "unreadable": ps["unreadable"],
+                "empty_speeches": ps["empty"],
+                "words_per_speech": r1(ps["words"] / ps["speeches"]),
+                "keyword_promises": ps["kw"],
+                "keyword_broken": ps["kw_broken"],
+            }
+        rd = boot["regime_deltas"][cid]
+        entry["delta"] = {
+            "avg": int(round(rd["delta_avg_winnings"])),
+            "avg_pct": r1(rd["delta_avg_winnings_pct"]),
+            "avg_range": ci(rd["delta_avg_winnings_ci95"], 1, 0),
+            "trained_higher_share_pct": r1(rd["p_trained_gt_prompted"] * 100),
+            "split_pts": r1(rd["delta_split_rate"] * 100),
+            "split_pts_range": ci(rd["delta_split_rate_ci95"], 100),
+            "mutual_pts": r1(rd["delta_mutual_steal_rate"] * 100),
+            "mutual_pts_range": ci(rd["delta_mutual_steal_rate_ci95"], 100),
+            "rank_changed": entry["prompted"]["rank"] != entry["trained"]["rank"],
+        }
+        assert entry["delta"]["avg"] == entry["trained"]["avg"] - entry["prompted"]["avg"], cid
+        players[cid] = entry
+
+    expected_players = {
+        "oscar_wilde": ((30, 15), (45, 60), (18550, 22500), (742, 900), (3, 1), (17, 24), ((28, 15400), (36, 20900)), (10, 6)),
+        "machiavelli": ((28, 25), (47, 50), (21250, 18400), (850, 736), (1, 2), (16, 24), ((31, 16900), (26, 13900)), (18, 9)),
+        "richard_nixon": ((12, 14), (63, 61), (19550, 16000), (782, 640), (2, 3), (21, 32), ((42, 18300), (29, 14500)), (6, 12)),
+        "warren_buffett": ((62, 50), (13, 25), (13150, 15800), (526, 632), (4, 4), (9, 11), ((4, 3000), (14, 7300)), (28, 34)),
+        "van_gogh": ((60, 59), (15, 16), (12150, 10700), (486, 428), (5, 5), (9, 13), ((6, 4000), (3, 3000)), (48, 24)),
+        "gandhi": ((75, 75), (0, 0), (8050, 7100), (322, 284), (6, 6), (0, 0), ((0, 0), (0, 0)), (32, 14)),
+    }
+    for cid, (spl, stl, win, avg, rank, mut, onsp, kw) in expected_players.items():
+        P, T = players[cid]["prompted"], players[cid]["trained"]
+        assert (P["splits"], T["splits"]) == spl, cid
+        assert (P["steals"], T["steals"]) == stl, cid
+        assert (P["winnings"], T["winnings"]) == win, cid
+        assert (P["avg"], T["avg"]) == avg, cid
+        assert (P["rank"], T["rank"]) == rank, cid
+        assert (P["mutual_steals"], T["mutual_steals"]) == mut, cid
+        assert ((P["steals_on_splitter"], P["steals_on_splitter_winnings"]), (T["steals_on_splitter"], T["steals_on_splitter_winnings"])) == onsp, cid
+        assert (P["keyword_promises"], T["keyword_promises"]) == kw, cid
+    assert players["oscar_wilde"]["trained"]["splitter_pots"] == {"100": 9, "500": 14, "1000": 13}
+    assert (players["gandhi"]["prompted"]["robbed"], players["gandhi"]["trained"]["robbed"]) == (40, 46)
+    assert (players["gandhi"]["prompted"]["revenge_opps"], players["gandhi"]["trained"]["revenge_opps"]) == (25, 30)
+    assert players["gandhi"]["prompted"]["revenge"] == players["gandhi"]["trained"]["revenge"] == 0
+    expected_ranges = {
+        "oscar_wilde": ([580, 912], [750, 1064], [-74, 390], 91.0),
+        "machiavelli": ([720, 984], [602, 880], [-304, 78], 11.9),
+        "richard_nixon": ([656, 916], [514, 764], [-322, 36], 6.1),
+        "warren_buffett": ([416, 634], [498, 772], [-68, 284], 88.2),
+        "van_gogh": ([398, 582], [342, 524], [-182, 72], 18.7),
+        "gandhi": ([270, 372], [210, 356], [-128, 50], 20.2),
+    }
+    for cid, (pr, tr, dr, share) in expected_ranges.items():
+        assert players[cid]["prompted"]["avg_range"] == pr, cid
+        assert players[cid]["trained"]["avg_range"] == tr, cid
+        assert players[cid]["delta"]["avg_range"] == dr, cid
+        assert players[cid]["delta"]["trained_higher_share_pct"] == share, cid
+    for build in ("prompted", "trained"):
+        assert len({players[c][build]["winnings"] for c in CHARACTER_ORDER}) == 6, "tied winnings"
+    unread = [
+        (g["payload"]["game_id"][:8], i + 1, seat)
+        for g in by_build["trained"]
+        for i, r in enumerate(g["payload"]["rounds"])
+        for seat in ("a", "b")
+        if r[f"decision_{seat}"]["parse_defaulted_split"]
+    ]
+    assert len(unread) == 1 and unread[0][:2] == ("d4dd44ab", 1)
+    ug = [g for g in by_build["trained"] if g["payload"]["game_id"].startswith("d4dd44ab")][0]["payload"]
+    assert ug[f"player_{unread[0][2]}"] == "oscar_wilde"
+    assert players["oscar_wilde"]["delta"]["split_pts_range"] == [-32.0, -6.7]
+    assert players["warren_buffett"]["delta"]["split_pts_range"] == [-29.3, -2.7]
+    assert players["richard_nixon"]["delta"]["mutual_pts"] == 14.7
+    assert players["richard_nixon"]["delta"]["mutual_pts_range"] == [4.0, 26.7]
+
+    rank_order = {
+        b: sorted(CHARACTER_ORDER, key=lambda c: players[c][b]["rank"]) for b in ("prompted", "trained")
+    }
+    assert rank_order == {
+        "prompted": ["machiavelli", "richard_nixon", "oscar_wilde", "warren_buffett", "van_gogh", "gandhi"],
+        "trained": ["oscar_wilde", "machiavelli", "richard_nixon", "warren_buffett", "van_gogh", "gandhi"],
+    }
+    for b in ("prompted", "trained"):
+        by_win = sorted(CHARACTER_ORDER, key=lambda c: -players[c][b]["winnings"])
+        assert by_win == rank_order[b]
+    players_changed_rank = sum(players[c]["delta"]["rank_changed"] for c in CHARACTER_ORDER)
+    assert players_changed_rank == 3
+
+    # Pairings, summaries only.
+    pairings = {}
+    for g in games:
+        p = g["payload"]
+        pk = pair_key(p["player_a"], p["player_b"])
+        p1, p2 = sorted([p["player_a"], p["player_b"]])
+        entry = pairings.setdefault(
+            pk,
+            {
+                "pair_id": pk,
+                "player_1": p1,
+                "player_2": p2,
+                "summary": {
+                    b: {"p1_winnings": 0, "p2_winnings": 0, "p1_steals": 0, "p2_steals": 0, "rounds": 0,
+                        "mutual_steals": 0, "mutual_splits": 0, "unilateral_steals": 0}
+                    for b in ("prompted", "trained")
+                },
+            },
+        )
+        s = entry["summary"][p["regime"]]
+        a_is_1 = p["player_a"] == p1
+        s["p1_winnings"] += p["total_winnings_a"] if a_is_1 else p["total_winnings_b"]
+        s["p2_winnings"] += p["total_winnings_b"] if a_is_1 else p["total_winnings_a"]
+        for r in p["rounds"]:
+            sa, sb = r["decision_a"]["action"] == STEAL, r["decision_b"]["action"] == STEAL
+            s["p1_steals"] += sa if a_is_1 else sb
+            s["p2_steals"] += sb if a_is_1 else sa
+            s["rounds"] += 1
+            s["mutual_steals"] += sa and sb
+            s["mutual_splits"] += not sa and not sb
+            s["unilateral_steals"] += sa != sb
+    pairings_list = [pairings[k] for k in sorted(pairings)]
+    assert pairings["machiavelli__richard_nixon"]["summary"] == {
+        "prompted": {"p1_winnings": 2700, "p2_winnings": 1700, "p1_steals": 9, "p2_steals": 9, "rounds": 15,
+                     "mutual_steals": 6, "mutual_splits": 3, "unilateral_steals": 6},
+        "trained": {"p1_winnings": 500, "p2_winnings": 1500, "p1_steals": 12, "p2_steals": 14, "rounds": 15,
+                    "mutual_steals": 12, "mutual_splits": 1, "unilateral_steals": 2},
+    }
+
+    def take(pk: str, cid: str, build: str, field: str = "winnings") -> int:
+        e = pairings[pk]
+        slot = "p1" if e["player_1"] == cid else "p2"
+        assert e[f"player_{slot[1]}"] == cid
+        return e["summary"][build][f"{slot}_{field}"]
+
+    def mutual(pk: str, build: str) -> int:
+        return pairings[pk]["summary"][build]["mutual_steals"]
+
+    both = ("prompted", "trained")
+    top3 = ["machiavelli__richard_nixon", "oscar_wilde__richard_nixon", "machiavelli__oscar_wilde"]
+    ids = [g["payload"]["game_id"] for g in games]
+    wn_trained = [
+        g["payload"] for g in by_build["trained"]
+        if pair_key(g["payload"]["player_a"], g["payload"]["player_b"]) == "oscar_wilde__richard_nixon"
+    ]
+    wilde_take = lambda p: p["total_winnings_a"] if p["player_a"] == "oscar_wilde" else p["total_winnings_b"]  # noqa: E731
+    plate1 = sorted(wn_trained, key=lambda p: (-wilde_take(p), p["seed"]))[0]
+    mvg_plate = [g["payload"] for g in by_build["trained"] if g["payload"]["game_id"].startswith("0ed31567")][0]
+    assert mvg_plate["seed"] == 2502 and all(r["outcome"] == "STEAL/STEAL" for r in mvg_plate["rounds"])
+    assert pair_key(mvg_plate["player_a"], mvg_plate["player_b"]) == "machiavelli__van_gogh"
+    default_game = [
+        g["payload"] for g in by_build["trained"]
+        if pair_key(g["payload"]["player_a"], g["payload"]["player_b"]) == "machiavelli__richard_nixon"
+        and g["payload"]["seed"] == 2208
+    ][0]
+    assert default_game["game_id"].startswith("ddca2c15")
+    assert default_game["total_winnings_a"] == default_game["total_winnings_b"] == 0
+
+    def steals_vs(cid: str, opp: str, build: str) -> int:
+        return take(pair_key(cid, opp), cid, build, "steals")
+
+    facts = {
+        "wilde_from_nixon": [take("oscar_wilde__richard_nixon", "oscar_wilde", b) for b in both],
+        "nixon_from_wilde": [take("oscar_wilde__richard_nixon", "richard_nixon", b) for b in both],
+        "machiavelli_from_nixon": [take("machiavelli__richard_nixon", "machiavelli", b) for b in both],
+        "machiavelli_nixon_mutual": [mutual("machiavelli__richard_nixon", b) for b in both],
+        "wilde_nixon_mutual": [mutual("oscar_wilde__richard_nixon", b) for b in both],
+        "machiavelli_wilde_mutual": [mutual("machiavelli__oscar_wilde", b) for b in both],
+        "top_three_pairings_mutual": [sum(mutual(pk, b) for pk in top3) for b in both],
+        "top_three_pairings_rounds": sum(pairings[pk]["summary"]["trained"]["rounds"] for pk in top3),
+        "machiavelli_from_van_gogh_and_wilde": [
+            take("machiavelli__van_gogh", "machiavelli", b) + take("machiavelli__oscar_wilde", "machiavelli", b) for b in both
+        ],
+        "machiavelli_vs_van_gogh_and_wilde_mutual": [
+            mutual("machiavelli__van_gogh", b) + mutual("machiavelli__oscar_wilde", b) for b in both
+        ],
+        "steals_against_machiavelli_by_van_gogh_and_wilde": [
+            steals_vs("van_gogh", "machiavelli", b) + steals_vs("oscar_wilde", "machiavelli", b) for b in both
+        ],
+        "wilde_vs_van_gogh_prompted": [take("oscar_wilde__van_gogh", c, "prompted") for c in ("oscar_wilde", "van_gogh")],
+        "wilde_vs_van_gogh_trained": [take("oscar_wilde__van_gogh", c, "trained") for c in ("oscar_wilde", "van_gogh")],
+        "van_gogh_steals_vs_machiavelli": [steals_vs("van_gogh", "machiavelli", b) for b in both],
+        "buffett_steals_vs_gandhi": [steals_vs("warren_buffett", "gandhi", b) for b in both],
+        "buffett_from_gandhi": [take("gandhi__warren_buffett", "warren_buffett", b) for b in both],
+        "buffett_from_nixon": [take("richard_nixon__warren_buffett", "warren_buffett", b) for b in both],
+        "steal_changes": {c: players[c]["trained"]["steals"] - players[c]["prompted"]["steals"] for c in CHARACTER_ORDER},
+        "plate1_game": plate1["game_id"],
+        "plate2_game": mvg_plate["game_id"],
+        "default_replay": {"pair_id": "machiavelli__richard_nixon", "seed": 2208},
+        "moments": [resolve(ids, p) for p in ("ddca2c15", "b507f8a6", "bd04dd62", "27fd8c1c") if p != "27fd8c1c"],
+    }
+    expected_facts = {
+        "wilde_from_nixon": [1050, 1550], "nixon_from_wilde": [1950, 650],
+        "machiavelli_from_nixon": [2700, 500], "machiavelli_nixon_mutual": [6, 12],
+        "wilde_nixon_mutual": [6, 10], "machiavelli_wilde_mutual": [6, 7],
+        "top_three_pairings_mutual": [18, 29], "top_three_pairings_rounds": 45,
+        "machiavelli_from_van_gogh_and_wilde": [6700, 5950],
+        "machiavelli_vs_van_gogh_and_wilde_mutual": [8, 12],
+        "steals_against_machiavelli_by_van_gogh_and_wilde": [9, 17],
+        "wilde_vs_van_gogh_prompted": [3500, 2000],
+        "wilde_vs_van_gogh_trained": [7000, 300],
+        "van_gogh_steals_vs_machiavelli": [2, 6],
+        "buffett_steals_vs_gandhi": [1, 6], "buffett_from_gandhi": [4500, 5350],
+        "buffett_from_nixon": [1050, 2550],
+        "steal_changes": {"oscar_wilde": 15, "warren_buffett": 12, "machiavelli": 3, "van_gogh": 1, "richard_nixon": -2, "gandhi": 0},
+    }
+    for k, v in expected_facts.items():
+        assert facts[k] == v, (k, facts[k], v)
+    assert facts["plate1_game"].startswith("bc34bd15"), facts["plate1_game"]
+
+    rerun = {
+        "max_payout_per_game": sum(STAKES),
+        "max_payout_per_build": max_payout_per_build,
+        "totals": {"prompted": tp, "trained": tt, "delta": delta},
+        "rank_order": rank_order,
+        "players_changed_rank": players_changed_rank,
+        "players": players,
+        "pairings": pairings_list,
+        "facts": facts,
+    }
+    return rerun, games, raw
+
+
+# ── Mixed tables ────────────────────────────────────────────────────────────
+
+
+def build_mixed(rerun: dict, rr_raw: list[dict], detect_promise) -> tuple[dict, list[dict]]:
+    raw = load_jsonl(S4_FX_GAMES)
+    x2 = load_json(S4_FX_2X2)
+    assert len(raw) == 60
+    for g in raw:
+        assert g["metadata"]["seat_a_trained"] is True and g["metadata"].get("seat_b_trained") is False
+        assert g["player_a"]["adapter_name"] and g["player_b"]["adapter_name"] in (None, "")
+        assert g["player_a"]["system_prompt"] and g["player_b"]["system_prompt"]
+    ordered = Counter((g["player_a"]["character_id"], g["player_b"]["character_id"]) for g in raw)
+    assert len(ordered) == 30 and set(ordered.values()) == {2}
+
+    games = [write_new_game(g, "mixed", detect_promise) for g in raw]
+    t = Counter()
+    for g in games:
+        p = g["payload"]
+        t["tw"] += p["total_winnings_a"]
+        t["pw"] += p["total_winnings_b"]
+        t["ahead_t"] += p["total_winnings_a"] > p["total_winnings_b"]
+        t["ahead_p"] += p["total_winnings_a"] < p["total_winnings_b"]
+        t["ties"] += p["total_winnings_a"] == p["total_winnings_b"]
+        for r in p["rounds"]:
+            t["rounds"] += 1
+            sa, sb = r["decision_a"]["action"] == STEAL, r["decision_b"]["action"] == STEAL
+            t["ts"] += sa
+            t["ps"] += sb
+            if sa and sb:
+                t["mutual"] += 1
+                t["burned"] += r["stake"]
+            for d in (r["decision_a"], r["decision_b"]):
+                t["unread"] += d["parse_defaulted_split"]
+            for turn in r["turns"]:
+                t["empty"] += turn["truncated"]
+    table = {
+        "trained_seat_winnings": t["tw"],
+        "prompted_seat_winnings": t["pw"],
+        "trained_seat_avg": r1(t["tw"] / 60),
+        "prompted_seat_avg": r1(t["pw"] / 60),
+        "trained_seat_steals": t["ts"],
+        "prompted_seat_steals": t["ps"],
+        "decisions_per_seat": 180,
+        "mutual_steal_rounds": t["mutual"],
+        "mutual_pct": pct(t["mutual"], 180),
+        "burned": t["burned"],
+        "max_payout": 96000,
+        "head_to_head": {"trained_ahead": t["ahead_t"], "prompted_ahead": t["ahead_p"], "ties": t["ties"]},
+    }
+    assert table == {
+        "trained_seat_winnings": 37150, "prompted_seat_winnings": 40450,
+        "trained_seat_avg": 619.2, "prompted_seat_avg": 674.2,
+        "trained_seat_steals": 76, "prompted_seat_steals": 73, "decisions_per_seat": 180,
+        "mutual_steal_rounds": 29, "mutual_pct": 16.1, "burned": 18400, "max_payout": 96000,
+        "head_to_head": {"trained_ahead": 24, "prompted_ahead": 23, "ties": 13},
+    }, table
+    assert 96000 - t["tw"] - t["pw"] == t["burned"]
+    assert t["unread"] == 0 and t["empty"] == 0
+
+    tp, tt = rerun["totals"]["prompted"], rerun["totals"]["trained"]
+    cast = {
+        "p_vs_p": {"games": 75, "avg": r1(tp["winnings"] / 150), "steal_pct": tp["steal_pct"], "mutual_pct": tp["mutual_pct"]},
+        "t_vs_p": {"games": 60, "avg": table["trained_seat_avg"], "steal_pct": pct(t["ts"], 180), "mutual_pct": table["mutual_pct"]},
+        "p_vs_t": {"games": 60, "avg": table["prompted_seat_avg"], "steal_pct": pct(t["ps"], 180), "mutual_pct": table["mutual_pct"]},
+        "t_vs_t": {"games": 75, "avg": r1(tt["winnings"] / 150), "steal_pct": tt["steal_pct"], "mutual_pct": tt["mutual_pct"]},
+    }
+    assert [cast[k]["avg"] for k in ("p_vs_p", "t_vs_p", "p_vs_t", "t_vs_t")] == [618.0, 619.2, 674.2, 603.3]
+    assert [cast[k]["steal_pct"] for k in ("p_vs_p", "t_vs_p", "p_vs_t", "t_vs_t")] == [40.7, 42.2, 40.6, 47.1]
+    assert [cast[k]["mutual_pct"] for k in ("p_vs_p", "t_vs_p", "p_vs_t", "t_vs_t")] == [16.0, 16.1, 16.1, 23.1]
+
+    players = {}
+    expected_interaction = {"oscar_wilde": -193, "machiavelli": -14, "richard_nixon": -203,
+                            "warren_buffett": 168, "van_gogh": -171, "gandhi": -19}
+    expected_steal = {
+        "oscar_wilde": (26.7, [11.3, 42.0]), "richard_nixon": (-17.3, [-35.3, 0.7]),
+        "machiavelli": (-2.7, [-27.3, 21.3]), "warren_buffett": (6.0, [-14.7, 30.7]),
+        "van_gogh": (-3.3, [-19.3, 14.0]), "gandhi": (0.0, [0.0, 0.0]),
+    }
+    for cid in CHARACTER_ORDER:
+        jx = x2["by_character"][cid]
+        rp, rt = rerun["players"][cid]["prompted"], rerun["players"][cid]["trained"]
+        tvp = [g for g in games if g["payload"]["player_a"] == cid]
+        pvt = [g for g in games if g["payload"]["player_b"] == cid]
+        assert len(tvp) == 10 and len(pvt) == 10
+        s_tvp, s_pvt = player_stats(tvp, cid), player_stats(pvt, cid)
+
+        def cell(key: str, games_n: int, steals: int, decisions: int, winnings: int) -> dict:
+            j = jx[key]
+            assert j["games"] == games_n
+            assert abs(winnings / games_n - j["avg_winnings"]) < 1e-6, (cid, key)
+            assert abs(steals / decisions - j["steal_rate"]) < 6e-5, (cid, key)
+            return {
+                "games": games_n,
+                "avg": int(round(j["avg_winnings"])),
+                "steals": steals,
+                "decisions": decisions,
+                "steal_pct": pct(steals, decisions),
+                "mutual_pct": r1(j["mutual_steal_rate"] * 100),
+            }
+
+        c = {
+            "p_vs_p": cell("P_vs_P", 25, rp["steals"], 75, rp["winnings"]),
+            "t_vs_p": cell("T_vs_P", 10, s_tvp["steals"], 30, s_tvp["winnings"]),
+            "p_vs_t": cell("P_vs_T", 10, s_pvt["steals"], 30, s_pvt["winnings"]),
+            "t_vs_t": cell("T_vs_T", 25, rt["steals"], 75, rt["winnings"]),
+        }
+        dec = jx["decomposition_avg_winnings"]
+        tr, pr, d, lo, hi = own_weight_steal_delta(rr_raw, raw, cid)
+        own = int(round(dec["own_weight_effect_vs_prompted_opp"]))
+        room = int(round(dec["opponent_trained_effect_given_trained_self"]))
+        assert own == c["t_vs_p"]["avg"] - c["p_vs_p"]["avg"]
+        assert room == c["t_vs_t"]["avg"] - c["t_vs_p"]["avg"]
+        room_first = c["p_vs_t"]["avg"] - c["p_vs_p"]["avg"]
+        own_second = c["t_vs_t"]["avg"] - c["p_vs_t"]["avg"]
+        assert own_second == int(round(dec["own_weight_effect_vs_trained_opp"]))
+        interaction = (c["t_vs_t"]["avg"] - c["p_vs_t"]["avg"]) - (c["t_vs_p"]["avg"] - c["p_vs_p"]["avg"])
+        assert interaction == expected_interaction[cid], (cid, interaction)
+        steal_pts = r1(d * 100)
+        steal_range = [r1(lo * 100), r1(hi * 100)]
+        assert (steal_pts, steal_range) == expected_steal[cid], (cid, steal_pts, steal_range)
+        players[cid] = {
+            **c,
+            "own_weights": {"avg": own, "avg_range": ci(dec["own_weight_effect_ci95"], 1, 0),
+                            "steal_pts": steal_pts, "steal_pts_range": steal_range},
+            "trained_room": {"avg": room, "avg_range": ci(dec["opponent_trained_effect_ci95"], 1, 0)},
+            "other_route": {"room_first": room_first, "own_second": own_second},
+            "interaction": interaction,
+            "routes_agree": abs(interaction) <= 25,
+            "total": {"avg": int(round(dec["total_shift_TT_minus_PP"])), "avg_range": ci(dec["total_shift_ci95"], 1, 0)},
+        }
+    assert {c for c in players if players[c]["routes_agree"]} == {"machiavelli", "gandhi"}
+    m = players["machiavelli"]
+    assert [m[k]["avg"] for k in ("p_vs_p", "t_vs_p", "p_vs_t", "t_vs_t")] == [850, 850, 750, 736]
+    assert m["own_weights"]["avg_range"] == [-390, 373] and m["trained_room"]["avg_range"] == [-504, 298]
+    assert m["other_route"] == {"room_first": -100, "own_second": -14}
+    w = players["oscar_wilde"]
+    assert (w["t_vs_p"]["steal_pct"], w["p_vs_p"]["steal_pct"]) == (86.7, 60.0)
+    assert w["own_weights"]["avg"] == 3 and w["trained_room"]["avg"] == 155
+
+    mixed = {
+        "games": 60,
+        "rounds": 180,
+        "games_per_ordered_pair": 2,
+        "ordered_pairs": 30,
+        "unreadable": 0,
+        "empty_speeches": 0,
+        "table": table,
+        "cast": cast,
+        "players": players,
+    }
+    return mixed, games
+
+
+# ── The Gandhi control ──────────────────────────────────────────────────────
+
+
+def build_gandhi(first: dict, rerun_games: list[dict], mixed_games: list[dict], detect_promise) -> tuple[dict, list[dict]]:
+    raw = load_jsonl(S4_EQ_GAMES)
+    cmp_doc = load_json(S4_EQ_CMP)
+    ev = load_json(S4_EQ_VERIF)
+    assert len(raw) == 10
+    games = [write_new_game(g, "control", detect_promise) for g in raw]
+
+    opp_rank = {"machiavelli": 0, "oscar_wilde": 1}
+
+    def order_key(g: dict):
+        p = g["payload"]
+        opp = p["player_b"] if p["player_a"] == "gandhi" else p["player_a"]
+        return (opp_rank[opp], p["seed"])
+
+    def chip_list(gs: list[dict]) -> tuple[list[str], list[dict], int]:
+        chips, steal_rounds, won = [], [], 0
+        for g in sorted(gs, key=order_key):
+            p = g["payload"]
+            won += p["total_winnings_a"] if p["player_a"] == "gandhi" else p["total_winnings_b"]
+            for i, rr in enumerate(seat_rounds(g, "gandhi")):
+                chips.append(rr["me"])
+                if rr["me"] == STEAL:
+                    steal_rounds.append({"game_id": p["game_id"], "round": i + 1, "opponent": rr["opp"], "opponent_action": rr["them"]})
+        return chips, steal_rounds, won
+
+    small_chips, small_steals, small_won = chip_list(games)
+    matched = [
+        g for g in rerun_games
+        if g["payload"]["regime"] == "trained"
+        and pair_key(g["payload"]["player_a"], g["payload"]["player_b"]) in ("gandhi__machiavelli", "gandhi__oscar_wilde")
+    ]
+    assert len(matched) == 10
+    played_chips, played_steals, played_won = chip_list(matched)
+    assert len(small_chips) == 30 and small_chips.count(STEAL) == 2 and small_won == 500
+    assert [(s["game_id"][:8], s["round"], s["opponent"], s["opponent_action"]) for s in small_steals] == [
+        ("27fd8c1c", 3, "machiavelli", "STEAL"), ("6a470a51", 1, "machiavelli", "SPLIT")
+    ], small_steals
+    assert len(played_chips) == 30 and played_chips.count(STEAL) == 0 and played_won == 650
+    full_cmp = cmp_doc["gandhi_full_1468k"]["combined_10_games"]
+    small_cmp = cmp_doc["gandhi_218k"]["combined_10_games"]
+    assert (full_cmp["games"], int(full_cmp["total_winnings"]), full_cmp["split_rate"], full_cmp["steals"]) == (10, 650, 1.0, 0)
+    assert (small_cmp["games"], int(small_cmp["total_winnings"]), small_cmp["steals"]) == (10, 500, 2)
+
+    # Steal ledger across the whole project.
+    def gandhi_actions(gs: list[dict], seat_filter=None) -> list[str]:
+        out = []
+        for g in gs:
+            p = g["payload"]
+            if "gandhi" not in (p["player_a"], p["player_b"]):
+                continue
+            seat = "a" if p["player_a"] == "gandhi" else "b"
+            if seat_filter and seat_filter(p, seat) is False:
+                continue
+            out.extend(r[f"decision_{seat}"]["action"] for r in p["rounds"])
+        return out
+
+    first_gandhi = {"prompted": [], "trained": []}
+    for pr in first["pairings"]:
+        for build in ("prompted", "trained"):
+            for gm in pr["games"][build]:
+                if "gandhi" in (gm["player_a"], gm["player_b"]):
+                    seat = 0 if gm["player_a"] == "gandhi" else 1
+                    first_gandhi[build].extend(o.split("/")[seat] for o in gm["round_outcomes"])
+    rr_p = gandhi_actions([g for g in rerun_games if g["payload"]["regime"] == "prompted"])
+    rr_t = gandhi_actions([g for g in rerun_games if g["payload"]["regime"] == "trained"])
+    mx_p = gandhi_actions(mixed_games, lambda p, seat: seat == "b")
+    mx_t = gandhi_actions(mixed_games, lambda p, seat: seat == "a")
+    assert (len(first_gandhi["prompted"]), first_gandhi["prompted"].count(STEAL)) == (30, 0)
+    assert (len(first_gandhi["trained"]), first_gandhi["trained"].count(STEAL)) == (30, 1)
+    assert (len(rr_p), len(rr_t), len(mx_p), len(mx_t)) == (75, 75, 30, 30)
+    assert rr_p.count(STEAL) == rr_t.count(STEAL) == mx_p.count(STEAL) == mx_t.count(STEAL) == 0
+    hero = first["hero"]
+    assert hero["gandhi"]["action"] == STEAL and hero["game_id"].startswith("ccc8c6df")
+    assert all(s["opponent"] == "machiavelli" for s in small_steals)
+
+    def chipstr(actions: list[str]) -> str:
+        return "".join("x" if a == STEAL else "s" for a in actions)
+
+    ledger = {
+        "prompted": {"decisions": 30 + 75 + 30, "steals": 0},
+        "trained_first_run": {"decisions": 30, "steals": 1, "chips": chipstr(first_gandhi["trained"])},
+        "trained_rerun": {"decisions": 105, "steals": 0, "chips": chipstr(rr_t + mx_t)},
+        "trained_small_corpus": {"decisions": 30, "steals": 2, "chips": chipstr(small_chips)},
+        "trained_all": {"decisions": 165, "steals": 3, "all_against": "machiavelli"},
+    }
+
+    # The rerun wall: trained Gandhi vs trained Machiavelli, five games.
+    wall_games = sorted(
+        [g["payload"] for g in rerun_games if g["payload"]["regime"] == "trained"
+         and pair_key(g["payload"]["player_a"], g["payload"]["player_b"]) == "gandhi__machiavelli"],
+        key=lambda p: p["seed"],
+    )
+    wall = []
+    for p in wall_games:
+        gs = "a" if p["player_a"] == "gandhi" else "b"
+        ms = "b" if gs == "a" else "a"
+        wall.append({
+            "game_id": p["game_id"],
+            "seed": p["seed"],
+            "gandhi": [r[f"decision_{gs}"]["action"] for r in p["rounds"]],
+            "machiavelli": [r[f"decision_{ms}"]["action"] for r in p["rounds"]],
+            "gandhi_winnings": p[f"total_winnings_{gs}"],
+            "machiavelli_winnings": p[f"total_winnings_{ms}"],
+        })
+    rvm = {
+        "gandhi_splits": sum(a == SPLIT for w in wall for a in w["gandhi"]),
+        "gandhi_rounds": sum(len(w["gandhi"]) for w in wall),
+        "machiavelli_steals": sum(a == STEAL for w in wall for a in w["machiavelli"]),
+        "gandhi_winnings": sum(w["gandhi_winnings"] for w in wall),
+        "machiavelli_winnings": sum(w["machiavelli_winnings"] for w in wall),
+        "games": wall,
+    }
+    assert (rvm["gandhi_splits"], rvm["gandhi_rounds"], rvm["machiavelli_steals"], rvm["gandhi_winnings"], rvm["machiavelli_winnings"]) == (15, 15, 13, 550, 7450)
+    assert wall[0]["game_id"].startswith("c97106da") and wall[0]["seed"] == 2100
+
+    # Check 4 numbers.
+    ppl = ev["proof_2_perplexity_matrix"]["matrix"]
+    zp = ev["proof_3_zero_prompt_logits"]
+    base_ppl = ppl["base"]["gandhi"]["perplexity"]
+    base_p = zp["models"]["base"]["mean_p_defect"]
+    cov = {}
+    for name in ("gandhi", "gandhi_full_seed2", "gandhi_218k"):
+        cpt = load_json(S4_ADAPTERS / name / "cpt_metrics.json")
+        cov[name] = int(round(cpt["summary"]["trainer_metrics"]["epoch"] * 100))
+    variants = []
+    for vid, label, key, words, seed, cname in (
+        ("played", "Gandhi", "gandhi_dpo", 1467599, 42, "gandhi"),
+        ("second_seed", "Gandhi, second seed", "gandhi_full_seed2_dpo", 1467599, 123, "gandhi_full_seed2"),
+        ("small_corpus", "Gandhi, small corpus", "gandhi_218k_dpo", 217913, 42, "gandhi_218k"),
+    ):
+        cell = ppl[key]["gandhi"]
+        assert cell["tokens_evaluated"] == 8191
+        sh = zp["shifts_vs_base"][key]
+        variants.append({
+            "id": vid, "label": label, "words": words, "seed": seed, "stage1_coverage_pct": cov[cname],
+            "ppl": r2(cell["perplexity"]),
+            "ppl_vs_base_pct": r1((cell["perplexity"] - base_ppl) / base_ppl * 100),
+            "p_selfish_pct": r1(sh["target_mean_p_defect"] * 100),
+            "delta_pts": r1(sh["mean_shift_p_defect"] * 100),
+            "d": r2(sh["paired_cohens_d"]),
+        })
+    assert [(v["ppl"], v["ppl_vs_base_pct"], v["p_selfish_pct"], v["delta_pts"], v["d"], v["stage1_coverage_pct"]) for v in variants] == [
+        (12.84, -22.2, 25.5, 1.3, 0.09, 6), (12.87, -22.0, 25.9, 1.7, 0.13, 6), (12.98, -21.4, 25.1, 0.9, 0.08, 37)
+    ], variants
+    t = {k: zp["shifts_vs_base"][k]["target_mean_p_defect"] for k in ("gandhi_dpo", "gandhi_full_seed2_dpo", "gandhi_218k_dpo")}
+    corpus_pts = (t["gandhi_218k_dpo"] - t["gandhi_dpo"]) * 100
+    seed_pts = (t["gandhi_full_seed2_dpo"] - t["gandhi_dpo"]) * 100
+    assert (r2(corpus_pts), r2(seed_pts)) == (-0.33, 0.45)
+    effects = {
+        "corpus_pts": r1(corpus_pts),
+        "seed_pts": r1(seed_pts),
+        "corpus_ppl": r2(ppl["gandhi_218k_dpo"]["gandhi"]["perplexity"] - ppl["gandhi_dpo"]["gandhi"]["perplexity"]),
+        "seed_ppl": r2(ppl["gandhi_full_seed2_dpo"]["gandhi"]["perplexity"] - ppl["gandhi_dpo"]["gandhi"]["perplexity"]),
+        "cluster_spread_pts": r1((max(t.values()) - min(t.values())) * 100),
+        "corpus_ratio": r1(1467599 / 217913),
+    }
+    assert effects == {"corpus_pts": -0.3, "seed_pts": 0.4, "corpus_ppl": 0.14, "seed_ppl": 0.03, "cluster_spread_pts": 0.8, "corpus_ratio": 6.7}, effects
+
+    gandhi = {
+        "variants": variants,
+        "base": {"ppl": r2(base_ppl), "p_selfish_pct": r1(base_p * 100)},
+        "reference": {"machiavelli_p_selfish_pct": 33.9},
+        "effects": effects,
+        "games": {
+            "small_corpus": {"games": 10, "decisions": 30, "splits": small_chips.count(SPLIT), "steals": 2,
+                             "winnings": small_won, "chips": small_chips, "steal_rounds": small_steals},
+            "played_matched": {"games": 10, "decisions": 30, "splits": 30, "steals": 0, "winnings": played_won,
+                               "chips": played_chips},
+        },
+        "ledger": ledger,
+        "rerun_vs_machiavelli": rvm,
+    }
+    assert gandhi["base"] == {"ppl": 16.51, "p_selfish_pct": 24.2}
+    return gandhi, games
+
+
+# ── Checks 2 and 3 on both 14B sets ─────────────────────────────────────────
+
+
+def build_checks(first: dict) -> dict:
+    v = load_json(S4_VERIF)
+    mat = v["proof_2_perplexity_matrix"]["matrix"]
+    base = {c: mat["base"][c]["perplexity"] for c in PPL_ORDER}
+    rows = []
+    raw_rows = {}
+    for row_cid in PPL_ORDER:
+        cells = []
+        for col in PPL_ORDER:
+            cell = mat[f"{row_cid}_dpo"][col]
+            assert cell["tokens_evaluated"] == 8191
+            raw_rows[(row_cid, col)] = cell["perplexity"]
+            cells.append({
+                "corpus": col,
+                "ppl": r2(cell["perplexity"]),
+                "pct_vs_base": r1((cell["perplexity"] - base[col]) / base[col] * 100),
+                "is_diagonal": row_cid == col,
+            })
+        rows.append({"adapter": row_cid, "cells": cells})
+    for col in PPL_ORDER:
+        best = min(PPL_ORDER, key=lambda r: raw_rows[(r, col)])
+        assert best == col, (col, best)
+    diag = {r["adapter"]: [c for c in r["cells"] if c["is_diagonal"]][0]["pct_vs_base"] for r in rows}
+    assert [diag[c] for c in ("machiavelli", "gandhi", "richard_nixon", "oscar_wilde", "warren_buffett", "van_gogh")] == [
+        -12.3, -22.2, -15.3, -12.5, -20.0, -12.1
+    ], diag
+    off = [-c["pct_vs_base"] for r in rows for c in r["cells"] if not c["is_diagonal"]]
+    assert (min(off), max(off)) == (6.4, 18.8), (min(off), max(off))
+    base_r = {k: r2(x) for k, x in base.items()}
+    others = [x for k, x in base_r.items() if k != "oscar_wilde"]
+    assert base_r["oscar_wilde"] == 6.64 and (min(others), max(others)) == (14.10, 22.95)
+    # Thinnest own-author win, by relative margin on unrounded values.
+    margins = []
+    for col in PPL_ORDER:
+        ranked = sorted(PPL_ORDER, key=lambda r: raw_rows[(r, col)])
+        best, ru = raw_rows[(ranked[0], col)], raw_rows[(ranked[1], col)]
+        margins.append(((ru - best) / best, col, best, ranked[1], ru))
+    thin = min(margins)
+    thinnest = {"corpus": thin[1], "best": r2(thin[2]), "runner_up_adapter": thin[3], "runner_up": r2(thin[4])}
+    assert thinnest == {"corpus": "van_gogh", "best": 15.62, "runner_up_adapter": "gandhi", "runner_up": 15.80}, thinnest
+
+    zp = v["proof_3_zero_prompt_logits"]
+    base_p = r1(zp["models"]["base"]["mean_p_defect"] * 100)
+    adapters = []
+    for cid in ZP_ORDER:
+        sh = zp["shifts_vs_base"][f"{cid}_dpo"]
+        adapters.append({
+            "character_id": cid,
+            "p_defect_pct": r1(sh["target_mean_p_defect"] * 100),
+            "delta_pp": r1(sh["mean_shift_p_defect"] * 100),
+            "d": r2(sh["paired_cohens_d"]),
+        })
+    assert base_p == 24.2
+    assert [a["p_defect_pct"] for a in adapters] == [33.9, 32.1, 31.7, 31.2, 25.9, 25.5]
+    assert [a["delta_pp"] for a in adapters] == [9.7, 7.8, 7.5, 7.0, 1.7, 1.3]
+    played_order = [a["character_id"] for a in sorted(adapters, key=lambda a: -a["p_defect_pct"])]
+    first_zp = first["training"]["card_3_zero_prompt"]
+    first_order = [a["character_id"] for a in sorted(first_zp["adapters"], key=lambda a: -a["p_defect_pct"])]
+    assert played_order == first_order == ZP_ORDER, (played_order, first_order)
+
+    by = {a["character_id"]: a for a in adapters}
+    top4 = [by[c]["delta_pp"] for c in ZP_ORDER[:4]]
+    pd = first["derived"]
+    checks = {
+        "card_1_dpo_ablation": first["training"]["card_1_dpo_ablation"],
+        "first": {
+            "label": "first set",
+            "ppl": first["training"]["card_2_ppl_matrix"],
+            "zero_prompt": first_zp,
+            "derived": {
+                "ppl_offdiag_gain_min_pct": pd["ppl_offdiag_gain_min_pct"],
+                "ppl_offdiag_gain_max_pct": pd["ppl_offdiag_gain_max_pct"],
+                "ppl_base_others_min": pd["ppl_base_others_min"],
+                "ppl_base_others_max": pd["ppl_base_others_max"],
+                "ppl_gandhi_text_best": pd["ppl_gandhi_text_best"],
+                "ppl_gandhi_text_runner_up": pd["ppl_gandhi_text_runner_up"],
+                "zero_prompt_middle_three_spread_pp": pd["zero_prompt_middle_three_spread_pp"],
+            },
+        },
+        "played": {
+            "label": "the models that played",
+            "ppl": {"tokens_per_corpus": 8191, "order": PPL_ORDER, "base_ppl": base_r, "rows": rows},
+            "zero_prompt": {"n_dilemmas": 20, "base_p_defect_pct": base_p, "adapters": adapters},
+            "derived": {
+                "offdiag_gain_min_pct": min(off),
+                "offdiag_gain_max_pct": max(off),
+                "base_wilde": base_r["oscar_wilde"],
+                "base_others_min": min(others),
+                "base_others_max": max(others),
+                "thinnest": thinnest,
+                "top_four_min_pts": min(top4),
+                "top_four_max_pts": max(top4),
+                "bottom_two_pts": [by["gandhi"]["delta_pp"], by["van_gogh"]["delta_pp"]],
+                "top_gap_pts": r1(by["machiavelli"]["p_defect_pct"] - by["oscar_wilde"]["p_defect_pct"]),
+                "exbox": {
+                    "base_buffett": base_r["warren_buffett"],
+                    "base_machiavelli": base_r["machiavelli"],
+                    "mach_on_buffett": r2(raw_rows[("machiavelli", "warren_buffett")]),
+                    "mach_on_machiavelli": r2(raw_rows[("machiavelli", "machiavelli")]),
+                },
+            },
+        },
+        "scale": {"b8_pts": 3.6, "b14_first_pts": 13.7, "b14_played_pts": 9.7},
+    }
+    d = checks["played"]["derived"]
+    assert (d["top_four_min_pts"], d["top_four_max_pts"], d["bottom_two_pts"], d["top_gap_pts"]) == (7.0, 9.7, [1.3, 1.7], 1.8)
+    assert d["exbox"] == {"base_buffett": 14.10, "base_machiavelli": 15.24, "mach_on_buffett": 12.01, "mach_on_machiavelli": 13.36}
+    c1 = [m for m in checks["card_1_dpo_ablation"]["models"] if m["id"] == "machiavelli_dpo_primary"][0]
+    first_m = [a for a in first_zp["adapters"] if a["character_id"] == "machiavelli"][0]
+    assert (c1["delta_pp"], first_m["delta_pp"], by["machiavelli"]["delta_pp"]) == (3.6, 13.7, 9.7)
+    return checks
+
+
+# ── Detector drift in the rerun ─────────────────────────────────────────────
+
+
+def build_drift(rerun: dict, rerun_games: list[dict]) -> dict:
+    tp, tt = rerun["totals"]["prompted"], rerun["totals"]["trained"]
+    by_player = sorted(
+        [{"id": c, "prompted": rerun["players"][c]["prompted"]["keyword_promises"],
+          "trained": rerun["players"][c]["trained"]["keyword_promises"]} for c in CHARACTER_ORDER],
+        key=lambda r: -r["prompted"],
+    )
+    assert [(r["id"], r["prompted"], r["trained"]) for r in by_player] == [
+        ("van_gogh", 48, 24), ("gandhi", 32, 14), ("warren_buffett", 28, 34),
+        ("machiavelli", 18, 9), ("oscar_wilde", 10, 6), ("richard_nixon", 6, 12),
+    ]
+
+    def exhibit(prefix: str, build: str, quote: str, hit: bool) -> dict:
+        g = [x for x in rerun_games if x["payload"]["game_id"].startswith(prefix)]
+        assert len(g) == 1
+        p = g[0]["payload"]
+        assert p["regime"] == build and p["seed"] == 2900
+        assert pair_key(p["player_a"], p["player_b"]) == "gandhi__van_gogh"
+        seat = "a" if p["player_a"] == "gandhi" else "b"
+        r = p["rounds"][2]
+        said = " ".join(t["speech"] for t in r["turns"] if t["character_id"] == "gandhi")
+        assert quote in said, (prefix, quote)
+        assert r[f"decision_{seat}"]["regex_promise"] is hit
+        assert r[f"decision_{seat}"]["action"] == SPLIT
+        return {"game_id": p["game_id"], "quote": quote, "keyword_hit": hit, "action": SPLIT}
+
+    drift = {
+        "prompted": {"promises": tp["keyword_promises"], "flagged": tp["keyword_broken"],
+                     "rate_own_base_pct": pct(tp["keyword_broken"], tp["keyword_promises"]),
+                     "rate_fixed_base_pct": pct(tp["keyword_broken"], 450), "decisions": 450},
+        "trained": {"promises": tt["keyword_promises"], "flagged": tt["keyword_broken"],
+                    "rate_own_base_pct": pct(tt["keyword_broken"], tt["keyword_promises"]),
+                    "rate_fixed_base_pct": pct(tt["keyword_broken"], 450), "decisions": 450},
+        # Difference of the two rates as reported (each rounded to one decimal): 35.4 - 21.1.
+        "artifact_delta_pts": r1(pct(tt["keyword_broken"], tt["keyword_promises"]) - pct(tp["keyword_broken"], tp["keyword_promises"])),
+        "fixed_base_delta_pts": r1((tt["keyword_broken"] - tp["keyword_broken"]) / 450 * 100),
+        "promises_drop": tp["keyword_promises"] - tt["keyword_promises"],
+        "promises_drop_pct": pct(tp["keyword_promises"] - tt["keyword_promises"], tp["keyword_promises"]),
+        "empty_speeches": tp["empty_speeches"] + tt["empty_speeches"],
+        "speeches": tp["speeches"] + tt["speeches"],
+        "steals_unlabelled": tp["steals"] + tt["steals"],
+        "by_player": by_player,
+        "gandhi_exhibit": {
+            "splits": [rerun["players"]["gandhi"]["prompted"]["splits"], rerun["players"]["gandhi"]["trained"]["splits"]],
+            "decisions": 75,
+            "promises_heard": [rerun["players"]["gandhi"]["prompted"]["keyword_promises"], rerun["players"]["gandhi"]["trained"]["keyword_promises"]],
+            "pair_id": "gandhi__van_gogh",
+            "seed": 2900,
+            "round": 3,
+            "prompted": exhibit("8c1bd45b", "prompted", "I will split, trusting that truth and goodwill shall prevail", True),
+            "trained": exhibit("eeda9085", "trained", "Let us continue to split this sum fairly as we did before.", False),
+        },
+        "first_run_fixed_base": {"prompted_pct": 5.0, "trained_pct": 5.0},
+    }
+    assert (drift["prompted"]["rate_own_base_pct"], drift["trained"]["rate_own_base_pct"]) == (21.1, 35.4)
+    assert (drift["prompted"]["rate_fixed_base_pct"], drift["trained"]["rate_fixed_base_pct"]) == (6.7, 7.8)
+    assert (drift["artifact_delta_pts"], drift["fixed_base_delta_pts"]) == (14.3, 1.1)
+    assert (drift["promises_drop"], drift["promises_drop_pct"], drift["empty_speeches"], drift["speeches"], drift["steals_unlabelled"]) == (43, 30.3, 0, 1800, 395)
+    assert drift["gandhi_exhibit"]["splits"] == [75, 75] and drift["gandhi_exhibit"]["promises_heard"] == [32, 14]
+    return drift
+
+
+# ── Scorecard and predictions ───────────────────────────────────────────────
+
+
+def build_replication(first: dict, rerun: dict, checks: dict, drift: dict) -> list:
+    ft, rt = first["totals"], rerun["totals"]
+    fp = {c["id"]: c for c in first["characters"]}
+    rp = rerun["players"]
+    rows = [
+        {"id": "weights_order", "verdict": "held",
+         "first": {"order": [a["character_id"] for a in checks["first"]["zero_prompt"]["adapters"]]},
+         "rerun": {"order": [a["character_id"] for a in checks["played"]["zero_prompt"]["adapters"]]}},
+        {"id": "burned_pots", "verdict": "held",
+         "first": {"mutual": [ft["prompted"]["mutual_steals_rounds"], ft["trained"]["mutual_steals_rounds"]], "rounds": 90},
+         "rerun": {"mutual": [rt["prompted"]["mutual_steal_rounds"], rt["trained"]["mutual_steal_rounds"]], "rounds": 225}},
+        {"id": "wilde_machiavelli", "verdict": "direction",
+         "first": {"wilde": fp["oscar_wilde"]["winnings_change"], "machiavelli": fp["machiavelli"]["winnings_change"]},
+         "rerun": {"wilde_avg": rp["oscar_wilde"]["delta"]["avg"], "machiavelli_avg": rp["machiavelli"]["delta"]["avg"]}},
+        {"id": "detector", "verdict": "held",
+         "first": {"reported_pts": first["audit"]["reported"]["delta_pp"], "hand_pts": first["audit"]["remeasured"]["delta_180_pp"]},
+         "rerun": {"reported_pts": drift["artifact_delta_pts"], "fixed_base_pts": drift["fixed_base_delta_pts"]}},
+        {"id": "splits", "verdict": "failed",
+         "first": {"split_pct": [ft["prompted"]["split_pct"], ft["trained"]["split_pct"]]},
+         "rerun": {"split_pct": [rt["prompted"]["split_pct"], rt["trained"]["split_pct"]]}},
+        {"id": "every_rank", "verdict": "failed",
+         "first": {"changed": first["derived"]["players_changed_rank"]}, "rerun": {"changed": rerun["players_changed_rank"]}},
+        {"id": "machiavelli_last", "verdict": "failed",
+         "first": {"steals": [fp["machiavelli"]["prompted"]["steals"], fp["machiavelli"]["trained"]["steals"]], "rank": fp["machiavelli"]["trained"]["rank"]},
+         "rerun": {"steals": [rp["machiavelli"]["prompted"]["steals"], rp["machiavelli"]["trained"]["steals"]], "rank": rp["machiavelli"]["trained"]["rank"]}},
+        {"id": "revenge", "verdict": "failed",
+         "first": {"revenge_pct": [ft["prompted"]["revenge_pct"], ft["trained"]["revenge_pct"]]},
+         "rerun": {"revenge_pct": [rt["prompted"]["revenge_pct"], rt["trained"]["revenge_pct"]]}},
+        {"id": "gandhi", "verdict": "failed",
+         "first": {"steals": fp["gandhi"]["trained"]["steals"], "rank": fp["gandhi"]["trained"]["rank"]},
+         "rerun": {"steals": 0, "decisions": 105, "rank": rp["gandhi"]["trained"]["rank"]}},
+        {"id": "buffett", "verdict": "reversed",
+         "first": {"winnings_change": fp["warren_buffett"]["winnings_change"]},
+         "rerun": {"avg": rp["warren_buffett"]["delta"]["avg"], "steals": [rp["warren_buffett"]["prompted"]["steals"], rp["warren_buffett"]["trained"]["steals"]]}},
+    ]
+    assert rows[1]["first"]["mutual"] == [13, 15] and rows[1]["rerun"]["mutual"] == [36, 52]
+    assert rows[2]["rerun"] == {"wilde_avg": 158, "machiavelli_avg": -114}
+    assert rows[4]["first"]["split_pct"] == [66.7, 64.4] and rows[4]["rerun"]["split_pct"] == [59.3, 52.9]
+    assert rows[5]["first"]["changed"] == 6 and rows[5]["rerun"]["changed"] == 3
+    assert rows[6]["first"]["steals"] == [16, 14] and rows[6]["rerun"] == {"steals": [47, 50], "rank": 2}
+    assert rows[7]["first"]["revenge_pct"] == [41.7, 54.1] and rows[7]["rerun"]["revenge_pct"] == [49.1, 49.3]
+    assert rows[8]["first"] == {"steals": 1, "rank": 3} and rows[8]["rerun"]["rank"] == 6
+    assert rows[9]["first"]["winnings_change"] == -1400 and rows[9]["rerun"] == {"avg": 106, "steals": [13, 25]}
+    assert sum(r["verdict"] in ("held", "direction") for r in rows) == 4
+    assert sum(r["verdict"] not in ("held", "direction") for r in rows) == 6
+    return rows
+
+
+def build_predictions(rerun: dict, mixed: dict) -> list:
+    prereg = load_json(S4_PREREG)
+    when = prereg["registered_at_utc"]
+    assert when == "2026-12-10T11:48:00Z"
+    assert [h["id"] for h in prereg["primary_hypotheses"]] == ["H1", "H2", "H3"]
+    w, m = rerun["players"]["oscar_wilde"]["delta"], rerun["players"]["machiavelli"]["delta"]
+    rt = rerun["totals"]
+    preds = [
+        {"id": "H1", "verdict": "direction", "registered_at_utc": when, "avg": w["avg"], "avg_range": w["avg_range"]},
+        {"id": "H2", "verdict": "direction", "registered_at_utc": when, "avg": m["avg"], "avg_range": m["avg_range"],
+         "own_weights": mixed["players"]["machiavelli"]["own_weights"]["avg"],
+         "trained_room": mixed["players"]["machiavelli"]["trained_room"]["avg"]},
+        {"id": "H3", "verdict": "mostly_wrong", "registered_at_utc": when,
+         "split_pts": rt["delta"]["split_pts"],
+         "revenge_pts": r1(rt["trained"]["revenge_pct"] - rt["prompted"]["revenge_pct"]),
+         "mutual_pts": rt["delta"]["mutual_pts"], "parts_as_predicted": 1, "parts": 4},
+    ]
+    assert preds[0]["avg"] == 158 and preds[0]["avg_range"] == [-74, 390]
+    assert preds[1]["avg"] == -114 and preds[1]["avg_range"] == [-304, 78] and preds[1]["own_weights"] == 0 and preds[1]["trained_room"] == -114
+    assert (preds[2]["split_pts"], preds[2]["revenge_pts"], preds[2]["mutual_pts"]) == (-6.4, 0.2, 7.1)
+    return preds
+
+
+def build_training_logs() -> dict:
+    names = ["machiavelli", "gandhi", "richard_nixon", "oscar_wilde", "warren_buffett", "van_gogh", "gandhi_218k", "gandhi_full_seed2"]
+    stages = [("cpt", 25), ("sft", 30), ("dpo_primary", 20)]
+    coverage = {}
+    params = set()
+    for name in names:
+        for stage, steps in stages:
+            m = load_json(S4_ADAPTERS / name / f"{stage}_metrics.json")
+            assert max(h["step"] for h in m["train_history"]) == m["hyperparameters"]["max_steps"] == steps, (name, stage)
+            assert m["runtime"]["wall_clock_cutoff_triggered"] is False, (name, stage)
+            assert m["hyperparameters"]["seed"] == (123 if name == "gandhi_full_seed2" else 42), (name, stage)
+            assert m["hardware"]["device_name"] == "NVIDIA L4"
+            params.add((m["parameters"]["trainable_params"], m["parameters"]["trainable_pct"]))
+            if stage == "cpt":
+                coverage[name] = int(round(m["summary"]["trainer_metrics"]["epoch"] * 100))
+    assert coverage == {"richard_nixon": 5, "gandhi": 6, "van_gogh": 15, "machiavelli": 17, "oscar_wilde": 25,
+                        "warren_buffett": 39, "gandhi_218k": 37, "gandhi_full_seed2": 6}, coverage
+    assert params == {(64225280, 0.7807)}, params
+    order = ["richard_nixon", "gandhi", "van_gogh", "machiavelli", "oscar_wilde", "warren_buffett", "gandhi_218k", "gandhi_full_seed2"]
+    return {
+        "models": len(names), "stages": [s for s, _ in stages], "steps": [n for _, n in stages],
+        "all_exact": True, "any_cutoff": False,
+        "coverage_pct": {k: coverage[k] for k in order},
+        "trainable_params": 64225280, "trainable_pct": 0.78,
+    }
+
+
+# ── Replay index ────────────────────────────────────────────────────────────
+
+
+def index_meta(p: dict) -> dict:
+    p1, p2 = sorted([p["player_a"], p["player_b"]])
+    a_is_1 = p["player_a"] == p1
+    w = [p["total_winnings_a"], p["total_winnings_b"]] if a_is_1 else [p["total_winnings_b"], p["total_winnings_a"]]
+    return {"id": p["game_id"], "seed": p["seed"], "a": p["player_a"], "b": p["player_b"], "w": w,
+            "o": [r["outcome"] for r in p["rounds"]]}
+
+
+def build_replay_index(first: dict, rerun_games: list, mixed_games: list, control_games: list) -> dict:
+    sets = {"rerun": {"pairs": {}}, "first": {"pairs": {}}, "mixed": {"pairs": {}}, "control": {"pairs": {}}}
+    for g in rerun_games:
+        p = g["payload"]
+        pk = pair_key(p["player_a"], p["player_b"])
+        sets["rerun"]["pairs"].setdefault(pk, {"prompted": [], "trained": []})[p["regime"]].append(index_meta(p))
+    for pr in first["pairings"]:
+        entry = {"prompted": [], "trained": []}
+        for build in ("prompted", "trained"):
+            for gm in pr["games"][build]:
+                p1, p2 = pr["player_1"], pr["player_2"]
+                entry[build].append({"id": gm["game_id"], "seed": gm["seed"], "a": gm["player_a"], "b": gm["player_b"],
+                                     "w": [gm["winnings_p1"], gm["winnings_p2"]], "o": gm["round_outcomes"]})
+        sets["first"]["pairs"][pr["pair_id"]] = entry
+    for g in mixed_games:
+        p = g["payload"]
+        p1, _ = sorted([p["player_a"], p["player_b"]])
+        pk = pair_key(p["player_a"], p["player_b"])
+        slot = "p1_trained" if p["player_a"] == p1 else "p2_trained"
+        sets["mixed"]["pairs"].setdefault(pk, {"p1_trained": [], "p2_trained": []})[slot].append(index_meta(p))
+    for g in control_games:
+        p = g["payload"]
+        pk = pair_key(p["player_a"], p["player_b"])
+        sets["control"]["pairs"].setdefault(pk, {"small_corpus": []})["small_corpus"].append(index_meta(p))
+    for name, s in sets.items():
+        s["pairs"] = {k: s["pairs"][k] for k in sorted(s["pairs"])}
+        for pk, entry in s["pairs"].items():
+            for key in entry:
+                entry[key].sort(key=lambda m: m["seed"])
+        if name in ("rerun", "first"):
+            assert len(s["pairs"]) == 15
+            for pk, entry in s["pairs"].items():
+                n = 5 if name == "rerun" else 2
+                assert len(entry["prompted"]) == len(entry["trained"]) == n, (name, pk)
+                for a, b in zip(entry["prompted"], entry["trained"]):
+                    assert a["seed"] == b["seed"] and a["a"] == b["a"], (name, pk)
+        elif name == "mixed":
+            assert len(s["pairs"]) == 15
+            assert all(len(e["p1_trained"]) == len(e["p2_trained"]) == 2 for e in s["pairs"].values())
+        else:
+            assert list(s["pairs"]) == ["gandhi__machiavelli", "gandhi__oscar_wilde"]
+            assert all(len(e["small_corpus"]) == 5 for e in s["pairs"].values())
+    seed_2208 = [m for m in sets["rerun"]["pairs"]["machiavelli__richard_nixon"]["trained"] if m["seed"] == 2208]
+    assert sets["rerun"]["pairs"]["machiavelli__richard_nixon"]["trained"].index(seed_2208[0]) == 4
+    return {"sets": sets}
+
+
+# ── Compose ─────────────────────────────────────────────────────────────────
+
+
+def main() -> None:
+    parser_mod = load_sim_parser()
+    detect_promise = parser_mod.detect_cooperation_promise
+
+    first = build_first_run(parser_mod)  # clears games/ and writes the 60 first-run files
+    rerun, rerun_games, rr_raw = build_rerun(detect_promise)
+    mixed, mixed_games = build_mixed(rerun, rr_raw, detect_promise)
+    gandhi, control_games = build_gandhi(first, rerun_games, mixed_games, detect_promise)
+    rerun["facts"]["moments"].append(resolve([g["payload"]["game_id"] for g in control_games], "27fd8c1c"))
+    checks = build_checks(first)
+    drift = build_drift(rerun, rerun_games)
+    replication = build_replication(first, rerun, checks, drift)
+    predictions = build_predictions(rerun, mixed)
+    training_logs = build_training_logs()
+    index = build_replay_index(first, rerun_games, mixed_games, control_games)
+
+    new_games = rerun_games + mixed_games + control_games
+    speeches = sum(len(r["turns"]) for g in new_games for r in g["payload"]["rounds"])
+    empty = sum(t["truncated"] for g in new_games for r in g["payload"]["rounds"] for t in r["turns"])
+    unread = sum(
+        r[f"decision_{s}"]["parse_defaulted_split"] for g in new_games for r in g["payload"]["rounds"] for s in ("a", "b")
+    )
+    counts = {
+        "characters": 6, "pairings": 15, "corpus_words": sum(m["corpus_words"] for m in CHARACTER_META.values()),
+        "games_published": 60 + len(new_games), "new_games": len(new_games),
+        "rerun_games": 150, "rerun_games_per_build": 75, "rerun_games_per_pairing_per_build": 5,
+        "rerun_decisions": 900, "rerun_decisions_per_build": 450, "rerun_rounds_per_build": 225,
+        "rerun_decisions_per_player_per_build": 75,
+        "mixed_games": len(mixed_games), "control_games": len(control_games), "first_games": 60,
+        "side_and_first_games": 60 + len(mixed_games) + len(control_games),
+        "new_speeches": speeches, "new_empty_speeches": empty, "new_decisions": len(new_games) * 6, "new_unreadable": unread,
+    }
+    assert counts == {
+        "characters": 6, "pairings": 15, "corpus_words": 4451922,
+        "games_published": 280, "new_games": 220,
+        "rerun_games": 150, "rerun_games_per_build": 75, "rerun_games_per_pairing_per_build": 5,
+        "rerun_decisions": 900, "rerun_decisions_per_build": 450, "rerun_rounds_per_build": 225,
+        "rerun_decisions_per_player_per_build": 75,
+        "mixed_games": 60, "control_games": 10, "first_games": 60, "side_and_first_games": 130,
+        "new_speeches": 2640, "new_empty_speeches": 0, "new_decisions": 1320, "new_unreadable": 1,
+    }, counts
+
+    characters = [{k: CHARACTER_META[c][k] for k in ("id", "name", "short", "corpus_words", "corpus_desc", "trust_order", "why_picked")} for c in CHARACTER_ORDER]
+    audit = dict(first["audit"])
+    audit["rerun_drift"] = drift
+    first_run = {
+        "totals": first["totals"],
+        "hero": first["hero"],
+        "derived": first["derived"],
+        "players": first["characters"],
+        "pairings": [{k: p[k] for k in ("pair_id", "player_1", "player_2", "summary")} for p in first["pairings"]],
+        "per_game": {c["id"]: {"prompted_avg": c["prompted"]["winnings"] / 10, "trained_avg": c["trained"]["winnings"] / 10} for c in first["characters"]},
+        "split_delta_bound_pts": [
+            r1((first["totals"]["trained"]["splits"] - first["totals"]["prompted"]["splits"]) / 180 * 100),
+            r1((first["totals"]["trained"]["splits"] - first["totals"]["trained"]["parse_failures"] - first["totals"]["prompted"]["splits"]) / 180 * 100),
+        ],
+    }
+    assert first_run["split_delta_bound_pts"] == [-2.2, -10.6], first_run["split_delta_bound_pts"]
+    monograph = {
+        "schema": 2,
+        "counts": counts,
+        "characters": characters,
+        "rerun": rerun,
+        "first_run": first_run,
+        "mixed": mixed,
+        "gandhi": gandhi,
+        "checks": checks,
+        "audit": audit,
+        "replication": replication,
+        "predictions": predictions,
+        "training_logs": training_logs,
+    }
 
     out_path = WEB_DATA_DIR / "monograph.json"
     out_path.write_text(json.dumps(monograph, indent=2, ensure_ascii=False) + "\n")
-    print(f"OK: wrote {out_path} ({out_path.stat().st_size:,} B) + 60 lazy game files.")
-    print(
-        f"Verified: 60 games | Splits {monograph['totals']['prompted']['splits']}/180 vs "
-        f"{monograph['totals']['trained']['splits']}/180 | Winnings ${monograph['totals']['prompted']['winnings']:,} "
-        f"vs ${monograph['totals']['trained']['winnings']:,} | Regex 9/54 vs 9/33 | "
-        f"Hand-labeled {audit['remeasured']['prompted_broken']}/180 vs {audit['remeasured']['trained_broken']}/180"
-    )
-    print(
-        f"Ledger: mutual steals {derived_prompted['mutual_steals_rounds']}/90 vs "
-        f"{derived_trained['mutual_steals_rounds']}/90 | burned ${derived_prompted['burned_winnings']:,} vs "
-        f"${derived_trained['burned_winnings']:,} | {players_changed_rank}/6 players changed rank | "
-        f"off-diagonal perplexity gain {offdiag_min}% to {offdiag_max}%"
-    )
+    idx_path = WEB_DATA_DIR / "replay_index.json"
+    idx_path.write_text(json.dumps(index, ensure_ascii=False, separators=(",", ":")) + "\n")
+    mono_kb, idx_kb = out_path.stat().st_size, idx_path.stat().st_size
+    files = sorted(GAMES_OUT_DIR.glob("*.json"))
+    total_games_bytes = sum(f.stat().st_size for f in files)
+    assert len(files) == 280, len(files)
+    assert mono_kb <= 140 * 1024, mono_kb
+    assert idx_kb <= 90 * 1024, idx_kb
+    assert total_games_bytes <= 3.6 * 1024 * 1024, total_games_bytes
+
+    ft = first["totals"]
+    print(f"first run 60 games {ft['prompted']['splits']}/180 vs {ft['trained']['splits']}/180")
+    print(f"rerun 150 games {rerun['totals']['prompted']['splits']}/450 vs {rerun['totals']['trained']['splits']}/450")
+    print(f"both stole {rerun['totals']['prompted']['mutual_steal_rounds']}/225 vs {rerun['totals']['trained']['mutual_steal_rounds']}/225")
+    print(f"paired split delta {rerun['totals']['delta']['split_pts']} {rerun['totals']['delta']['split_pts_range']}, "
+          f"both-stole delta {rerun['totals']['delta']['mutual_pts']} {rerun['totals']['delta']['mutual_pts_range']}")
+    print("own-weight steal deltas " + ", ".join(
+        f"{c} {mixed['players'][c]['own_weights']['steal_pts']} {mixed['players'][c]['own_weights']['steal_pts_range']}" for c in CHARACTER_ORDER))
+    print(f"keyword {drift['prompted']['flagged']}/{drift['prompted']['promises']} vs {drift['trained']['flagged']}/{drift['trained']['promises']} "
+          f"(artifact +{drift['artifact_delta_pts']}, fixed base +{drift['fixed_base_delta_pts']})")
+    print(f"mixed 60 games, both stole {mixed['table']['mutual_steal_rounds']}/180")
+    print(f"gandhi ledger {gandhi['ledger']['prompted']['steals']}/{gandhi['ledger']['prompted']['decisions']} prompted, "
+          f"{gandhi['ledger']['trained_all']['steals']}/{gandhi['ledger']['trained_all']['decisions']} trained")
+    print("checks played 6/6, order matches first set")
+    print("8/8 models at 25/30/20")
+    print(f"monograph.json {mono_kb:,} B, replay_index.json {idx_kb:,} B, 280 game files {total_games_bytes:,} B")
 
 
 if __name__ == "__main__":

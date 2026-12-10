@@ -360,3 +360,23 @@ Subsampled Gandhi's cleaned corpus `6.7×` from `1,467,599` words down to **`217
 - **Broken-promise eval correction (`ADR-010`):** Entry 007 above reported the original regex output (`+10.6 pp`, `16.7% -> 27.3%`). Hand-labeling all 124 STEAL rounds (`web/data/promise_labels.json`) proved that jump came from denominator shrinkage (`54 -> 33`) plus `13/18` false positives and `21/26` missed promises. Corrected rate against a fixed 180-decision denominator: **`11/180 (6.1%)` Prompted vs. `15/180 (8.3%)` Trained (`+2.2 pp`)**.
 - **Gandhi steal denominator:** Gandhi's lone steal was **1 of 30 Trained decisions** (and 1 of 60 decisions across both Prompted and Trained combined).
 - **Live site & full briefs:** See `AGENTS.md`, `docs/DECISIONS.md` (`ADR-010`–`ADR-012`), `docs/PROJECT_BRIEF_NEON.md`, and `docs/PROJECT_BRIEF_OPUS.md`.
+
+## Addendum (2026-12-10): Sprint 4 Audit Corrections
+
+- **Deception gap (`+14.3 pp`) is the ADR-010 artifact, not a finding.** Promises 142 -> 99, flags 30 -> 35,
+  fixed-base 6.67% -> 7.78%. Sprint 4 steals are unlabelled. See ADR-013.
+- **Sprint 3's rank flip did not replicate.** Entry 008's table shows it. Entry 008 does not say it. It should.
+- **"Sharply separated" is too strong.** Per-build ranges overlap for split rate and both-stole rate.
+  Paired ranges: split -6.4 [-12.0, -0.7], both-stole +7.1 [+0.4, +13.8].
+- **"100% of Machiavelli's drop" is a point estimate.** Own-weight range [-390, +373], room range [-504, +298].
+  Both routes around the 2x2 agree for him (-$114 / $0 and -$100 / -$14).
+- **Cast-level 2x2 (not in Entry 008):** both-stole 16.0% / 16.1% / 23.1% for P-P / mixed / T-T.
+  Trained seats went 24-23-13 against prompted seats and earned $37,150 vs $40,450.
+- **`P(T>P)` values are bootstrap shares, not posteriors.** Exact: Wilde 91.0%, Buffett 88.2%, Machiavelli 11.9%, Nixon 6.1%.
+- **Held-out perplexity used 8,191 tokens per author**, not 8,192.
+- **`gandhi_218k` stole 2 of 30** (both vs Machiavelli). On perplexity the corpus effect (+0.14) exceeds the seed effect (+0.03).
+  "Corpus size did not drive Gandhi's behavior" should read "no sign on the weight probes, open for play".
+- **H3 mostly failed** (split rate fell, revenge flat, deception is the artifact, collisions rose).
+- **Cross-run comparisons are confounded** by the 2-3 sentence thought instruction and higher caps applied to both builds.
+  The Sprint 3 bound on the split change was -2.2 to -10.6 points. Sprint 4 measured -6.4.
+- **Counts:** 0/2,664 and 1/1,332 include 2 smoke games. Published sets are 0/2,640 speeches and 1/1,320 decisions.

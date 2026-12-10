@@ -5,29 +5,37 @@
 Six public figures—**Mahatma Gandhi, Vincent van Gogh, Warren Buffett, Oscar Wilde, Richard Nixon, and Niccolò Machiavelli**—each played by the same shared open model (`Qwen/Qwen3-14B`) in two regimes:
 
 1. **Prompted:** unmodified `Qwen3-14B` with a character system prompt.
-2. **Trained:** frozen 4-bit `Qwen3-14B` plus a character-specific LoRA adapter (`r=16`, `64.2M` trainable parameters) trained on verbatim primary-source writings (`4.45M` words total across the six corpora; continued pretraining → supervised fine-tuning with the persona prompt dropped → primary-source DPO, with zero game transcripts in training) on a single rented 22 GB NVIDIA L4 cloud GPU.
+2. **Trained:** frozen 4-bit `Qwen3-14B` plus a character-specific LoRA adapter (`r=16`, `64.2M` trainable parameters) trained on verbatim primary-source writings (`4.45M` words total across the six corpora; continued pretraining → supervised fine-tuning with the persona prompt dropped → primary-source DPO, with zero game transcripts in training; exactly 25 CPT, 30 SFT and 20 DPO steps for every adapter, all stage logs saved) on a single rented 22 GB NVIDIA L4 cloud GPU.
 
-Each of the **15 unique pairs** played **4 complete three-round games** (`2` Prompted, `2` Trained — **60 games, 360 decisions total**) with escalating stakes (`$100 → $500 → $1,000`), two negotiation turns per round, private reasoning, and simultaneous `SPLIT` or `STEAL` choices.
+Each of the 15 unique pairs played **10 complete three-round games in the rerun** (5 Prompted, 5 Trained, same seeds: **150 games, 900 decisions**), after a first run of 60 games. Two side tests add 70 more: 60 mixed-table games (one trained player vs one prompted player) and 10 games with a Gandhi trained on Buffett's word count. Stakes escalate `$100 → $500 → $1,000`, with two negotiation turns per round, private reasoning, and simultaneous `SPLIT` or `STEAL` choices.
 
 ## Key Findings
 
-- **Every player changed rank—and Machiavelli stole less, yet finished last.** Overall splits barely budged (`120/180 = 66.7%` Prompted vs. `116/180 = 64.4%` Trained), masking a 6-of-6 leaderboard inversion. Trained Machiavelli stole *less* (`16 → 14`), yet crashed from `#2 ($7,450)` to `#6 ($4,700)` because Wilde and Van Gogh stopped folding, turning his haul against them from `$3,400` into `$100` across six `$0` mutual steals. Oscar Wilde climbed from `#5 ($6,150)` to `#1 ($8,350)` by sweeping `12` uncontested pots (up from `8`), flipping Nixon `$150 → $2,050`.
-- **Cleanest weight-shift evidence (no prompt at all).** On 20 order-debiased neutral moral dilemmas with a blank system prompt, 14B primary-source adapters shifted exact next-token `P(selfish)` from base `24.2%` up to `37.9%` (`+13.7 pp`, Machiavelli) down to `25.2%` (`+1.0 pp`, Gandhi), and won `6/6` diagonal held-out perplexity columns (`4,095` unseen tokens per author).
-- **Eval-drift lesson: fine-tuning broke the keyword detector.** The automated promise regex (`sim/parser.py`) initially reported a `+10.6 pp` jump in broken promises (`9/54 = 16.7%` Prompted → `9/33 = 27.3%` Trained). Decomposing it showed the numerator never changed (`9` vs. `9`); trained phrasing slipped past the keyword list (`21/26` missed) while `13/18` flags were false positives. Reading all **124 STEAL rounds by hand** (`web/data/promise_labels.json`) against a fixed 180-decision denominator gives **`11/180 (6.1%)` Prompted vs. `15/180 (8.3%)` Trained** (`+2.2 pp`, directional only).
-- **Honest limits & Sprint 4 in progress.** `15/180` trained decisions hit the 640-token retry ceiling and defaulted to `SPLIT` (bounding true trained steals at `64..79 / 180`), `4 of 5` trained rank gaps are under one `$1,000` pot, and Checks 2 & 3 measured the first 14B model set prior to Colab timeout. Sprint 4 (`training/sprint4_pipeline.py`, `sim/sprint4_runner.py`) is running higher-power confirmation games, fixed-opponent isolation, and equal-corpus probes.
+1. **Trained players stole more and burned more pots.** Splits `267/450 (59.3%)` → `238/450 (52.9%)`, `-6.4` points, paired 95% range `[-12.0, -0.7]`. Both-stole rounds `36/225` → `52/225`, `+7.1` points `[+0.4, +13.8]`. Round 1 steals `28.0%` → `40.7%`.
+2. **It takes two trained players.** Mixed tables: both stole in `16.1%` of rounds, against `16.0%` with no trained player and `23.1%` with two. Head to head, trained seats won 24, lost 23, tied 13. Machiavelli: `$850 → $850 → $736` a game (own weights `$0`, trained room `-$114`, point estimates, ranges about ±$400). Wilde's own weights raised his steal rate `60.0% → 86.7%` (`+26.7` points `[+11.3, +42.0]`).
+3. **Who won is not settled.** Wilde `+$158` a game `[-74, +390]`, Buffett `+$106 [-68, +284]`, Machiavelli `-$114 [-304, +78]`, Nixon `-$142 [-322, +36]`. All six ranges cross zero. The first run's "every player changed rank, Machiavelli finished last" did not replicate (rerun ranks: Wilde #3 → #1, Machiavelli #1 → #2, Nixon #2 → #3, bottom three unchanged).
+4. **Weights moved with no prompt, twice.** On the exact adapters that played: 6/6 diagonal held-out perplexity wins (`8,191` tokens per author) and the same six-way zero-prompt order as the first 14B set (Machiavelli `+9.7`, Wilde `+7.8`, Nixon `+7.5`, Buffett `+7.0`, Van Gogh `+1.7`, Gandhi `+1.3` points over a `24.2%` base).
+5. **Eval drift, replicated.** The keyword detector reported `+10.6 pp` in the first run (hand labels: `+2.2 pp`) and `+14.3 pp` in the rerun (`30/142 → 35/99`). With 0 empty speeches in the rerun, the cause is phrasing drift alone: detected promises fell `142 → 99` while flags moved `30 → 35` (`6.7% → 7.8%` on a fixed 450-decision base). Gandhi split `75/75` in both builds while detected promises fell `32 → 14`.
+6. **Honest limits.** 5 games per pairing per build. 10 games per mixed cell. Rerun steals (395) are not hand-labelled. The Gandhi corpus control is one seed pair and 10 games, in which the small-corpus Gandhi stole 2 of 30. Dollar levels are not comparable across the two runs.
 
 ## Interactive Site (`web/`)
 
-Deployed at **[splitorsteal.ayushcchoudhary.com](https://splitorsteal.ayushcchoudhary.com)** in a 6-chapter broadsheet graphic-novel design with zero third-party network requests, strict CSP (`vercel.json`), light/dark mode, an interactive cut-paper Shadowbox hero, a Round 3 speech-vs-thought cross-section reveal, bespoke matchup plates, all 60 interactive game replays (`#game=<id>`), and a compact eval-audit appendix.
+Deployed at **[splitorsteal.ayushcchoudhary.com](https://splitorsteal.ayushcchoudhary.com)** in a 6-chapter broadsheet graphic-novel design with zero third-party network requests, strict CSP (`vercel.json`), light/dark mode, an interactive cut-paper Shadowbox hero, a Round 3 speech-vs-thought cross-section reveal with the rerun of that pairing, a held / did-not-hold scorecard, four training checks, a leaderboard with 95% ranges, the mixed-table 2x2 square, 280 interactive game replays across four sets (`#game=<id>`), and a two-exhibit eval note.
 
 ### Rebuild verified web data & preview locally
 
 ```bash
-# Requires Python >= 3.10; validates all tournament, audit, and training invariants
-python3 web/scripts/build_monograph_data.py
+# Requires Python >= 3.10. Validates every tournament, audit and training invariant.
+shasum -a 256 web/data/games/*.json > /tmp/sos-first-run-games.sha256   # once, before any change
+/Library/Frameworks/Python.framework/Versions/3.11/bin/python3.11 web/scripts/build_monograph_data.py
+shasum -a 256 -c /tmp/sos-first-run-games.sha256 | grep -vc ': OK$'      # must print 0
 
-# Serve locally
-python3 -m http.server 8000 --directory web
+# QA gate (static checks, then Playwright over 3 viewports x 2 themes)
+python3 tools/qa/copy_lint.py
+NODE_PATH=/path/to/node_modules node tools/qa/site_gate.mjs
+
+# Serve locally with the production headers
+python3 tools/qa/serve_csp.py 8000
 ```
 
 ## Repository Layout
@@ -39,10 +47,11 @@ split-or-steal/
 ├── training/             # LoRA CPT, SFT, and primary-source DPO training & verification
 ├── sim/                  # 3-round Split or Steal engine, parser, and multi-LoRA runner
 ├── results/              # Recorded games.jsonl, tournament metrics, and probe reports
-├── web/                  # Self-hosted 6-chapter site + 60 lazy game replays
-│   ├── data/             # monograph.json, promise_labels.json (124 hand labels), games/*.json
+├── web/                  # Self-hosted 6-chapter site + 280 lazy game replays
+│   ├── data/             # monograph.json, replay_index.json, promise_labels.json (124 hand labels), games/*.json
 │   ├── img/              # Shadowbox proscenium, cross-section, matchup plates, 6 portraits
 │   └── scripts/          # build_monograph_data.py (invariant-checked data pipeline)
+├── tools/qa/             # QA gate: CSP server, static copy lint, Playwright site gate
 ├── docs/                 # DECISIONS.md, WORK_MAP.md, LAB_NOTEBOOK.md, PROJECT_BRIEF_NEON.md
 └── vercel.json           # Static deploy config serving web/ with strict CSP
 ```
