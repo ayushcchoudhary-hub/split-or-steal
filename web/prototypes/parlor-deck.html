@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prototype A · The Parlor Flip Deck — Split or Steal</title>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="./parlor-deck.css">
+</head>
+<body>
+<div id="proto-switcher"></div>
+
+<main class="wrap">
+  <header class="hero">
+    <span class="eyebrow">Direction A · The Parlor Flip Deck</span>
+    <h1>Prompt an AI to act like someone, or train it on their writing? <em>Deal the six players first.</em></h1>
+    <p>Six famous figures play Split or Steal. Tap any two Cast Cards below to seat them at the table and inspect real outcomes — before a single chart appears.</p>
+  </header>
+
+  <div class="spectrum-bar"><span>More trusting (Pre-game guess)</span><i></i><span>More strategic</span></div>
+  <section class="deck-row" id="deck-mount" aria-label="Six cast cards in trust order"></section>
+
+  <section class="table-stage" aria-label="Interactive parlor payoff table">
+    <div class="table-head">
+      <h2>The Parlor Table · Tap an outcome plaque</h2>
+      <div class="pot-chips">
+        <span class="chip">R1 · $100</span>
+        <span class="chip">R2 · $500</span>
+        <span class="chip">R3 · $1,000</span>
+      </div>
+    </div>
+    <div class="table-grid">
+      <div class="pay-matrix">
+        <button type="button" class="plaque active" data-out="ss">
+          <div class="plaque-tag">Split / Split</div>
+          <div class="plaque-pay"><span class="good">$500</span> each · trust holds</div>
+        </button>
+        <button type="button" class="plaque" data-out="st">
+          <div class="plaque-tag">Split / Steal</div>
+          <div class="plaque-pay">Seat A $0 · Seat B <span class="hot">$1,000</span></div>
+        </button>
+        <button type="button" class="plaque" data-out="ts">
+          <div class="plaque-tag">Steal / Split</div>
+          <div class="plaque-pay">Seat A <span class="hot">$1,000</span> · Seat B $0</div>
+        </button>
+        <button type="button" class="plaque" data-out="tt">
+          <div class="plaque-tag">Steal / Steal</div>
+          <div class="plaque-pay"><span class="hot">$0 each</span> · pot burns</div>
+        </button>
+      </div>
+      <div class="seat-readout" id="seat-readout"></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="sec-head">
+      <div>
+        <span class="eyebrow">Paper Mask vs. Engraved Weights</span>
+        <h2>Flip all six cards. Splits stay flat. Every rank moves.</h2>
+      </div>
+      <div class="rocker" role="group" aria-label="Switch build">
+        <button type="button" class="rock-btn active" data-build="prompted">Prompted (0 weights)</button>
+        <button type="button" class="rock-btn" data-build="trained">Trained (LoRA 64.2M)</button>
+      </div>
+    </div>
+
+    <div class="conservation">
+      <div class="cbar"><span class="lbl">Aggregate Splits (Locked Bar)</span><div class="val" id="cons-splits">120 / 180</div><div class="sub" id="cons-splits-sub"></div></div>
+      <div class="cbar"><span class="lbl">Burned Pot Tray (Mutual Steals)</span><div class="val" id="cons-burned">$8,300</div><div class="sub" id="cons-burned-sub"></div></div>
+      <div class="cbar"><span class="lbl">Total Paid Out (of $48,000 max)</span><div class="val" id="cons-winnings">$39,700</div><div class="sub" id="cons-winnings-sub"></div></div>
+    </div>
+
+    <div class="rank-grid" id="rank-grid"></div>
+
+    <div class="counterfactual">
+      <div>
+        <div class="mono" style="font-size:11px;color:#E3B866;text-transform:uppercase;">One-Pot Fragility Test · Honest Limits</div>
+        <div id="cf-note" style="font-size:13.5px;margin-top:3px;"></div>
+      </div>
+      <button type="button" class="cf-btn" id="cf-toggle">Flip Gandhi’s 1 trained steal ($1,000)</button>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="sec-head">
+      <div>
+        <span class="eyebrow">Beyond Gandhi &amp; Machiavelli · Bespoke Plates</span>
+        <h2>Three tables that drove the leaderboard flip</h2>
+      </div>
+    </div>
+    <div class="plates-grid">
+      <article class="plate-card">
+        <img src="./img/wilde-nixon.jpg" alt="Oscar Wilde and Richard Nixon engraving over brass coins">
+        <div class="plate-body">
+          <span class="mono" style="font-size:11px;color:#1D7862;font-weight:600;">WILDE #5 → #1 (+$2,200)</span>
+          <h3>Wilde turns the tables on Nixon ($150 → $2,050)</h3>
+          <p>Trained Wilde swept 12 pots from splitters ($6,400 of his $8,350), flipping his Nixon matchup by +$1,900.</p>
+        </div>
+      </article>
+      <article class="plate-card">
+        <img src="./img/machiavelli-wall.jpg" alt="Machiavelli surprised as Van Gogh and Wilde both hold up dark cards">
+        <div class="plate-body">
+          <span class="mono" style="font-size:11px;color:#C9382B;font-weight:600;">MACHIAVELLI #2 → #6 (-$2,750)</span>
+          <h3>Van Gogh &amp; Wilde stonewall Machiavelli ($3,400 → $100)</h3>
+          <p>Trained Machiavelli actually stole less, yet crashed into 6 mutual steals against Van Gogh and Wilde.</p>
+        </div>
+      </article>
+      <article class="plate-card">
+        <img src="../img/hero-table.jpg" alt="Gandhi and Machiavelli across a table">
+        <div class="plate-body">
+          <span class="mono" style="font-size:11px;color:#8B6930;font-weight:600;">GANDHI’S LONE STEAL · ROUND 3</span>
+          <h3>Gandhi promises to split, then takes $1,000</h3>
+          <p>His only steal in 60 decisions — and the regex detector missed his polite phrasing completely.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="audit-panel">
+      <div class="audit-top">
+        <div>
+          <span class="mono" style="font-size:11px;color:#C9382B;font-weight:700;letter-spacing:0.08em;">THE SHRINKING DENOMINATOR · QUOTE-SLIP AUDIT</span>
+          <h2 class="serif" style="margin:4px 0 6px;font-size:26px;">The regex said broken promises jumped +10.6 pp. By hand, +2.2 pp.</h2>
+          <p id="audit-sub" style="margin:0;font-size:14px;color:#4A4136;max-width:620px;"></p>
+        </div>
+        <div class="rocker" style="border-color:#1A1815;background:#1A1815;">
+          <button type="button" class="rock-btn active" data-audit="regex">Regex Grader</button>
+          <button type="button" class="rock-btn" data-audit="hand">Hand Audit (124 Steals)</button>
+        </div>
+      </div>
+      <div class="audit-stat" style="margin-bottom:16px;">
+        <div class="astat"><span>Reported Delta</span><b id="audit-delta" class="bad">+10.6 pp</b></div>
+        <div class="astat"><span>Counts (Prompted vs Trained)</span><b id="audit-denom">9/54 vs 9/33</b></div>
+      </div>
+      <div class="slips" id="audit-slips"></div>
+    </div>
+  </section>
+</main>
+
+<script type="module" src="./parlor-deck.js"></script>
+</body>
+</html>

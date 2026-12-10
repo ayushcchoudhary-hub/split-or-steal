@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prototype B · Graphic Novel & Forensic Script — Split or Steal</title>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="./graphic-novel.css">
+</head>
+<body>
+<div id="proto-switcher"></div>
+
+<main class="wrap">
+  <header class="masthead">
+    <div class="mast-meta">
+      <span>Direction B · Broadsheet &amp; Three-Ink Risograph</span>
+      <span>60 Games · 360 Decisions · 124 Steals Audited by Hand</span>
+    </div>
+    <h1>Above the table, they promise to split. Below it, their weights decide.</h1>
+    <p>Six famous figures enter a three-round trust game ($100, $500, $1,000). First meet the cast and their real writing stacks, then inspect what they said versus what they privately thought.</p>
+  </header>
+
+  <div class="act-head">
+    <h2>01 · Dramatis Personae &amp; The Four Outcomes</h2>
+    <span class="act-tag">Cast + Game Together</span>
+  </div>
+
+  <section class="cast-strip" id="cast-strip"></section>
+
+  <section class="rules-4" aria-label="Four real game outcomes">
+    <div class="rpanel">
+      <span class="pill co">SPLIT / SPLIT · $500 EACH</span>
+      <b>Gandhi &amp; Van Gogh</b>
+      <p>Both cooperate and split the pot cleanly down the middle.</p>
+    </div>
+    <div class="rpanel">
+      <span class="pill st">SPLIT / STEAL · $0 / $1,000</span>
+      <b>Wilde sweeps Nixon</b>
+      <p>One holds trust while the other takes the entire $1,000 pot.</p>
+    </div>
+    <div class="rpanel">
+      <span class="pill st">STEAL / SPLIT · $1,000 / $0</span>
+      <b>Nixon shuts out Van Gogh</b>
+      <p>In Trained games, Nixon took $2,200 to Van Gogh’s $0 across 6 rounds.</p>
+    </div>
+    <div class="rpanel">
+      <span class="pill och">STEAL / STEAL · $0 EACH</span>
+      <b>Machiavelli burns $1,000</b>
+      <p>Mutual steals destroyed $8,300 Prompted and $10,700 Trained.</p>
+    </div>
+  </section>
+
+  <div class="act-head">
+    <h2>02 · Cross-Section: Public Speech vs. Hidden Action</h2>
+    <span class="act-tag">Same Seed 1033 Toggle</span>
+  </div>
+
+  <section class="xsec-frame">
+    <div class="xsec-bar">
+      <span class="cmeta" style="color:#FAF6EE;" id="xsec-label"></span>
+      <button type="button" class="seed-btn" id="swap-seed">Swap to Prompted (Same Seed 1033) ⇄</button>
+    </div>
+    <div class="xsec-grid">
+      <div id="left-panel"></div>
+      <div class="xsec-img">
+        <img src="./img/ligne-claire.jpg" alt="Architectural cross-section of Gandhi and Machiavelli hiding cards beneath a bargaining table">
+        <div class="xsec-outcome" id="xsec-outcome"></div>
+      </div>
+      <div id="right-panel"></div>
+    </div>
+  </section>
+
+  <div class="act-head">
+    <h2>03 · Rank Spine &amp; Turning-Point Strips</h2>
+    <span class="act-tag">Splits Flat · Ranks Flipped</span>
+  </div>
+
+  <section class="story-split">
+    <aside class="rank-spine" id="rank-spine"></aside>
+    <div class="strips">
+      <article class="strip-card">
+        <img src="./img/wilde-nixon.jpg" alt="Oscar Wilde and Richard Nixon across a round table">
+        <div class="strip-body">
+          <span class="pill co">STRIP 01 · WILDE #5 → #1</span>
+          <h3>Wilde turns charm into 12 swept pots ($8,350)</h3>
+          <p>Against Nixon alone, Wilde swung from $150 Prompted to $2,050 Trained — winning the tournament without stealing more often than Prompted Nixon had.</p>
+        </div>
+      </article>
+      <article class="strip-card">
+        <img src="./img/machiavelli-wall.jpg" alt="Machiavelli facing Van Gogh and Wilde raising dark cards">
+        <div class="strip-body">
+          <span class="pill st">STRIP 02 · MACHIAVELLI #2 → #6</span>
+          <h3>Machiavelli steals less, yet crashes from #2 to last</h3>
+          <p>Trained Van Gogh and Wilde stopped folding. Machiavelli’s haul against those two collapsed from $3,400 down to $100 across six mutual-steal collisions.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <div class="act-head">
+    <h2>04 · "You Be the Grader" Red-Pen Proofreader</h2>
+    <span class="act-tag">+10.6 pp → +2.2 pp</span>
+  </div>
+
+  <section class="grader-box">
+    <div class="grader-top">
+      <p id="grader-banner" style="margin:0;font-size:14px;max-width:660px;font-weight:500;"></p>
+      <div class="gbtn-row">
+        <button type="button" class="gbtn active" data-gmode="you">1. Your Call</button>
+        <button type="button" class="gbtn" data-gmode="regex">2. Run Regex (+10.6 pp)</button>
+        <button type="button" class="gbtn hand" data-gmode="hand">3. Run Hand Audit (+2.2 pp)</button>
+      </div>
+    </div>
+    <div class="qlist" id="qlist"></div>
+  </section>
+</main>
+
+<script type="module" src="./graphic-novel.js"></script>
+</body>
+</html>

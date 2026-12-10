@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prototype D · "Call It" Forecast Ledger — Split or Steal</title>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="./call-it-ledger.css">
+</head>
+<body>
+<div id="proto-switcher"></div>
+
+<main class="wrap">
+  <header class="hero">
+    <span class="kicker">Direction D · "Call It" Forecast Ledger</span>
+    <h1>Make your predictions <em>in pencil</em> before the real data lands in ink.</h1>
+    <p>Same crisp editorial ledger as the control, turned into an interactive forecast test. Every gate has a one-click skip so skimmers never get stuck.</p>
+  </header>
+
+  <section class="gate">
+    <div class="gate-top">
+      <h2>01 · Order the six players from most trusting to most strategic</h2>
+      <span class="pencil-tag">Your Pencil Order</span>
+    </div>
+    <p id="order-note" style="margin:0 0 12px;font-size:14px;color:#3A3732;"></p>
+    <div class="swap-grid" id="swap-grid"></div>
+    <div class="btn-row">
+      <button type="button" class="btn blue" id="lock-order">Lock my order &amp; reveal Prompted steals</button>
+      <button type="button" class="btn ghost" id="use-ayush">Just show me (Use Ayush’s guess)</button>
+    </div>
+  </section>
+
+  <section class="gate">
+    <div class="gate-top">
+      <h2>02 · Call what happened after training on 4.45M words of their writing</h2>
+      <span class="pencil-tag">Forecast vs. Outcome</span>
+    </div>
+    <p style="margin:0 0 6px;font-size:14px;"><b>First:</b> Did fine-tuning make overall sharing go up, down, or stay flat?</p>
+    <div class="choice-pills">
+      <button type="button" class="cpill" data-sg="up">Sharing went up</button>
+      <button type="button" class="cpill" data-sg="flat">Barely moved</button>
+      <button type="button" class="cpill" data-sg="down">Sharing plunged</button>
+    </div>
+    <p style="margin:12px 0 6px;font-size:14px;"><b>Second:</b> Who finished #1 in Trained winnings?</p>
+    <div class="choice-pills">
+      <button type="button" class="cpill" data-wg="gandhi">Gandhi</button>
+      <button type="button" class="cpill" data-wg="van_gogh">Van Gogh</button>
+      <button type="button" class="cpill" data-wg="warren_buffett">Buffett</button>
+      <button type="button" class="cpill" data-wg="oscar_wilde">Wilde</button>
+      <button type="button" class="cpill" data-wg="richard_nixon">Nixon</button>
+      <button type="button" class="cpill" data-wg="machiavelli">Machiavelli</button>
+    </div>
+    <div class="btn-row">
+      <button type="button" class="btn blue" id="reveal-rank">Reveal actual leaderboard</button>
+    </div>
+    <div class="reveal-box" id="rank-reveal" hidden></div>
+  </section>
+
+  <section class="gate">
+    <div class="gate-top">
+      <h2>03 · You grade four real steals before seeing the regex and hand audit</h2>
+      <span class="pencil-tag">Eval Rigor Test</span>
+    </div>
+    <p style="margin:0;font-size:14px;color:#3A3732;">Every player below chose <b>STEAL</b>. Read what they said, mark whether they broke a promise, and compare your calls against both the keyword matcher (+10.6 pp) and the hand audit (+2.2 pp).</p>
+    <div class="audit-cards" id="audit-cards"></div>
+    <div class="btn-row">
+      <button type="button" class="btn blue" id="reveal-audit">Compare with Regex &amp; Hand Audit</button>
+    </div>
+  </section>
+
+  <section class="scorecard" aria-label="Personal forecast scorecard">
+    <div class="sc-col">
+      <span>Cast Order Match</span>
+      <b id="sc-order">Not locked</b>
+      <p>Prompted steals ran 0, 5, 6, 13, 20, 16 of 30 in trust order.</p>
+    </div>
+    <div class="sc-col">
+      <span>Leaderboard Call</span>
+      <b id="sc-call">Pending</b>
+      <p>Wilde jumped #5 → #1 ($8,350). Machiavelli fell #2 → #6 ($4,700).</p>
+    </div>
+    <div class="sc-col">
+      <span>Audit Agreement</span>
+      <b id="sc-audit">0 / 4</b>
+      <p>Even human raters can disagree on borderline phrasing — one reason hand labels still have limits.</p>
+    </div>
+  </section>
+</main>
+
+<script type="module" src="./call-it-ledger.js"></script>
+</body>
+</html>

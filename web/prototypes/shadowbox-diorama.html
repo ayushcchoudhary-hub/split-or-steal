@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prototype C · The 2.5D Shadowbox Diorama — Split or Steal</title>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="./shadowbox-diorama.css">
+</head>
+<body>
+<div id="proto-switcher"></div>
+
+<main class="wrap">
+  <section class="stage-shell" id="stage-shell" aria-label="Interactive 2.5D shadowbox diorama">
+    <div class="stage-bg">
+      <img id="stage-img" src="./img/shadowbox-stage.jpg" alt="Cut-paper museum shadowbox of all six figures around three brass coin stacks">
+      <div class="stage-scrim"></div>
+      <div class="stage-hud-top">
+        <h1 class="stage-title">Six minds around one table. <em>Move your cursor to pan the diorama.</em></h1>
+        <span class="stage-badge">Direction C · 2.5D Cut-Paper Stage</span>
+      </div>
+      <div class="stage-hud-bot">
+        <div class="cast-dock" id="cast-dock"></div>
+        <div class="spot-card" id="spot-card"></div>
+      </div>
+    </div>
+  </section>
+
+  <nav class="room-tabs" aria-label="Five diorama rooms">
+    <button type="button" class="rtab active" data-room="1">01 · Six-Chair Salon</button>
+    <button type="button" class="rtab" data-room="2">02 · LoRA Rack-Focus</button>
+    <button type="button" class="rtab" data-room="3">03 · Plinth Reshuffle</button>
+    <button type="button" class="rtab" data-room="4">04 · Regex Stencil</button>
+    <button type="button" class="rtab" data-room="5">05 · Empty Chairs Archive</button>
+  </nav>
+
+  <section class="room-box" id="room-box"></section>
+</main>
+
+<dialog id="lab-dialog">
+  <h3 style="margin-top:0;font-family:'Iowan Old Style',Georgia,serif;">Sprint 3 Lab Sheet · Raw Receipts</h3>
+  <p style="font-size:13.5px;color:rgba(243,237,226,0.85);">
+    <b>Model:</b> Qwen3-14B (4-bit) + LoRA r=16 (64.2M trainable params, 0.78% of 8.2B).<br>
+    <b>Games:</b> 60 total (30 Prompted, 30 Trained), 360 decisions, 124 steals hand-labeled.<br>
+    <b>Totals:</b> Prompted $39,700 (120 splits, 13 mutual steals burning $8,300) vs Trained $37,300 (116 splits, 15 mutual steals burning $10,700).<br>
+    <b>Caveat:</b> 15 trained parse failures defaulted to Split; 18 trained empty speeches; Checks 2 &amp; 3 measured the first 14B model set.
+  </p>
+  <button type="button" class="dlg-btn" id="close-dlg">Close Sheet</button>
+</dialog>
+
+<script type="module" src="./shadowbox-diorama.js"></script>
+</body>
+</html>
