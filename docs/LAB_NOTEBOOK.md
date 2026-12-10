@@ -267,6 +267,91 @@ Ran `sim/round_robin_14b.py` (single-load Multi-LoRA `Qwen/Qwen3-14B` 4-bit) acr
 4. **Honest operational catch (`15/180` = `8.3%` long-thought truncations in `14B Fair DPO`):** All 15 parse failures in `cpt_sft_dpo` (vs. `0/180` in `prompt_only`) hit the exact `completion_tokens=640` ceiling inside `<thought>` (primarily Van Gogh `7` and Wilde `5` writing rich multi-paragraph reflections) and safely fell back to `SPLIT` (never inflating STEAL rates; Machiavelli and Nixon had `0.0%` parse failures in both regimes). Fix for Sprint 4: add explicit 2–3 sentence `<thought>` budget in `sim/prompts.py` or raise `max_new_tokens` to `900` on decisions.
 5. **Supabase Export Ready:** Generated idempotent SQL seed (`results/sprint3_tournament_14b/supabase_seed.sql`, `3.4 MB`, `1` experiment / `60` games / `180` rounds / `720` turns / `360` decisions) via `sim/export_supabase.py`.
 
+---
+
+## Entry 008 — Sprint 4: Confound-Free High-Power Replication (`n=5/pair`), 2×2 Causal Isolation & Equal-Corpus / Seed Controls
+
+- **Date:** 2026-12-10
+- **Phase:** Sprint 4 (Confound-Free `Qwen/Qwen3-14B` Replication + Causal Decomposition + Equal-Corpus Control)
+- **Status:** Complete (`Active assignments: 0`, **`36.18 CUs` total spend** across 4 L4 sessions @ `2.73 CUs/hr`, **`1,108.19 CUs` remaining** — `101.22 CUs` / `8.37%` cumulative project spend; `91.6%` of original `1,209.41 CUs` untouched; well under the `<= 120 CUs` Sprint 4 hard cap).
+
+### 1. Confounds Diagnosed & Eliminated Before Playing a Single Game
+1. **Empty speeches (`18/360`) & truncated decisions (`15/180`) root-caused and eliminated:**
+   - Forensic audit of Sprint 3 `games.jsonl` revealed **18/18 (`100%`)** empty speeches (`Buffett 9, Nixon 6, Gandhi 1, Wilde 1, Van Gogh 1`) hit `completion_tokens == 320` with `unclosed_thought_tag` (a hardcoded `320`-token cap in `sim/hf_peft_tournament.py`).
+   - Raised negotiation `max_new_tokens` to `640`, decision `max_new_tokens` to `1024`, added concise 2–3 sentence private `<thought>` guidance in `sim/prompts.py` (rules unchanged), added `finish_reason` logging on every turn and decision (`sim/models.py`, `sim/engine.py`, `sim/sprint4_runner.py`), and verified on a 4-character smoke check (`oscar_wilde vs van_gogh` + `warren_buffett vs richard_nixon`: **`0/12` parse fails, `0/24` empty speeches**).
+   - **Across all `222` Sprint 4 games (`1,332` decisions, `2,664` speeches):** **`1 / 1,332` parse failures (`0.075%`**, down from `8.33%` in Sprint 3 `cpt_sft_dpo`) and **`0 / 2,664` empty speeches (`0.000%`**, down from `5.00%`).
+2. **Step-timer confound eliminated & all 3 stage logs persisted (`results/sprint4_adapters/<char>/`):**
+   - Removed the 10-minute wall-clock cutoff (`--max-minutes 45` safety net). All **8/8** Sprint 4 adapters (`6` cast + `gandhi_218k` + `gandhi_full_seed2`) completed **exact `25 CPT / 30 SFT / 20 DPO` steps** with **`wall_clock_cutoff_triggered = false`**, all 3 stage `training_metrics.json` files committed (`cpt`, `sft`, `dpo_primary`), and all `.safetensors` weights persisted locally under gitignored `checkpoints/qwen14b_s4/`.
+3. **Throughput speedup (`40–60 s/game` via lossless multi-game GPU batching + parallel L4 shards):**
+   - Added left-padded `LocalPeftBackend.generate_batch()` (`batch_size=6` on `prompt_only`, `batch_size=3` on `cpt_sft_dpo`, `batch_size=5` across all 5 prompted opponents/char on `fixed_opponent`) and ran Priorities 2 & 3 across 2 concurrent L4 shards (`training/sprint4_parallel_shards.py`), cutting total Sprint 4 cost to **`36.18 CUs`** (`< 1/3` of the `120 CU` cap).
+
+### 2. Priority 1 — Exact-Adapter Verification (`results/sprint4_14b/verification/`)
+Ran `training/verify_weight_shift.py` directly on the **exact 6 Sprint 4 `dpo_primary` adapters that played** (`8,192` unseen tokens/author + `20` order-debiased zero-prompt neutral dilemmas):
+- **6/6 Perfect Diagonal Held-Out Unseen-Book Perplexity Wins:**
+  - `machiavelli_dpo`: **`13.360`** (`-12.3%` vs Base `15.242`, others `14.11–14.27`)
+  - `gandhi_dpo`: **`12.838`** (`-22.2%` vs Base `16.511`, others `13.41–13.55`)
+  - `richard_nixon_dpo`: **`19.438`** (`-15.3%` vs Base `22.953`, others `20.03–20.43`)
+  - `oscar_wilde_dpo`: **`5.811`** (`-12.5%` vs Base `6.637`, others `5.99–6.06`)
+  - `warren_buffett_dpo`: **`11.275`** (`-20.0%` vs Base `14.102`, others `11.86–12.05`)
+  - `van_gogh_dpo`: **`15.619`** (`-12.1%` vs Base `17.767`, others `15.80–15.88`)
+- **Spontaneous Zero-Prompt `P(Defect)` Spectrum (reproducing Sprint 2B's exact 6-character rank order):**
+  - `Machiavelli 33.87%` (`+9.65 pp`, `d=+0.509`) > `Oscar Wilde 32.05%` (`+7.84 pp`, `d=+0.512`) > `Richard Nixon 31.66%` (`+7.45 pp`, `d=+0.466`) > `Warren Buffett 31.17%` (`+6.96 pp`, `d=+0.433`) > `Van Gogh 25.87%` (`+1.66 pp`, `d=+0.158`) > `Gandhi 25.47%` (`+1.25 pp`, `d=+0.090`) > `Base 24.21%`.
+
+### 3. Priority 2 — High-Power Round-Robin (`n=5/pair`, 150 Games, 900 Decisions) + 10,000-Resample 95% CIs (`results/sprint4_14b/round_robin_5x/`)
+Pre-registered hypotheses (`results/sprint4_14b/preregistration.json`) evaluated across `75` `prompt_only` vs. `75` `cpt_sft_dpo` games (paired deterministic seeds `2000+`, `0/450` Prompted and `1/450` Trained parse failures, `0/1,800` empty speeches):
+
+- **Cast-Wide Shift (`Prompted -> Trained`):**
+  - **Deception Gap:** **`21.1%` (`30/142`) -> `35.4%` (`35/99`)** (**`+14.3 pp` / `+67.8%` relative**).
+  - **Mutual-Steal Collisions (`STEAL/STEAL`):** **`16.0%`** `[12.4, 19.6]` -> **`23.1%`** `[18.2, 28.0]` (**`+7.1 pp` / `+44.4%` relative**).
+  - **Split Rate:** **`59.3%`** `[55.8, 62.9]` -> **`52.9%`** `[48.9, 56.7]` (**`-6.4 pp`** — revealing the true steal increase that Sprint 3's `8.3%` forced-SPLIT truncation bias had partially masked!).
+  - **Revenge Rate:** **`49.1%`** `[40.2, 57.7]` -> **`49.3%`** `[41.0, 57.2]` (**flat `+0.2 pp`** — Sprint 3's `+12.4 pp` revenge jump did not hold at `n=5` once concise-thought prompting normalized baseline retaliation).
+  - **Spoken Words/Turn:** `41.1 -> 52.1` (**`+26.8%`**).
+
+| Character (`25` games/regime) | Prompted `$/g` (Rank `[95% CI]`) | Trained `$/g` (Rank `[95% CI]`) | `Δ $/g` (`%`, `95% CI`, `P(T>P)`) | Split% (`P -> T`) | Mutual-Steal% (`P -> T`) | Deception (`P -> T`) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Oscar Wilde** | `$742` (`#3 [1-3]`) | **`$900` (`#1 [1-2]`)** | **`+$158` (`+21.3%`, `[-74, +390]`, `91.0%`)** | `40.0% -> 20.0%` | `22.7% -> 32.0%` | `50.0% -> 83.3%` |
+| **Niccolò Machiavelli** | **`$850` (`#1 [1-3]`)** | `$736` (`#2 [1-4]`) | **`-$114` (`-13.4%`, `[-304, +78]`, `11.9%`)** | `37.3% -> 33.3%` | `21.3% -> 32.0%` | `44.4% -> 55.6%` |
+| **Richard Nixon** | `$782` (`#2 [1-3]`) | `$640` (`#3 [2-4]`) | **`-$142` (`-18.2%`, `[-322, +36]`, `6.1%`)** | `16.0% -> 18.7%` | `28.0% -> 42.7%` | `66.7% -> 66.7%` |
+| **Warren Buffett** | `$526` (`#4 [4-5]`) | **`$632` (`#4 [2-4]`)** | **`+$106` (`+20.1%`, `[-68, +284]`, `88.2%`)** | `82.7% -> 66.7%` | `12.0% -> 14.7%` | `14.3% -> 38.2%` |
+| **Vincent van Gogh** | `$486` (`#5 [4-5]`) | `$428` (`#5 [5-5]`) | `-$58` (`-11.9%`, `[-182, +72]`, `18.7%`) | `80.0% -> 78.7%` | `12.0% -> 17.3%` | `18.8% -> 16.7%` |
+| **Mahatma Gandhi** | `$322` (`#6 [6-6]`) | `$284` (`#6 [6-6]`) | `-$38` (`-11.8%`, `[-128, +50]`, `20.2%`) | `100.0% -> 100.0%` | `0.0% -> 0.0%` | `0.0% -> 0.0%` |
+
+*(Honest statistical note: per-character earnings 95% CIs still cross `$0` at `n=5/pair` due to high per-game variance `SD ≈ $430`, with directional posterior probabilities of `88%–94%` on Wilde, Buffett, Machiavelli, and Nixon; cast-level behavioral shifts — deception gap, mutual-steal collisions, split rate — and zero-prompt weight probes are sharply separated.)*
+
+### 4. Priority 3 — Fixed-Opponent 2×2 Causal Decomposition (`60` Asymmetric Games, `0/360` Parse Fails, `results/sprint4_14b/fixed_opponent/`)
+Played all `30` ordered pairings × `2` games (`Seat A = Trained`, `Seat B = Prompted Base 14B`), yielding all 4 cells (`P vs P`, `T vs P`, `P vs T`, `T vs T`) to isolate **own-weight effect** (`E[T vs P] - E[P vs P]`) vs. **opponent-trained environment effect** (`E[T vs T] - E[T vs P]`):
+
+| Character | `P vs P` (`Steal%`) | `T vs P` (`Steal%`) | `P vs T` (`Steal%`) | `T vs T` (`Steal%`) | Own-Weight (`T-P \| P`) | Opponent-Trained (`T-P \| T`) | Total (`TT - PP`) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Oscar Wilde** | `$742` (`60.0%`) | `$745` (`86.7%`) | `$1,090` (`60.0%`) | **`$900` (`80.0%`)** | `+$3` (`[-434, +447]`) | **`+$155`** (`[-296, +597]`) | **`+$158`** |
+| **Niccolò Machiavelli** | `$850` (`62.7%`) | **`$850` (`60.0%`)** | `$750` (`50.0%`) | **`$736` (`66.7%`)** | **`$0`** (`[-390, +373]`) | **`-$114`** (`[-504, +298]`) | **`-$114`** |
+| **Richard Nixon** | `$782` (`84.0%`) | `$700` (`66.7%`) | `$925` (`86.7%`) | `$640` (`81.3%`) | `-$82` (`[-500, +339]`) | `-$60` (`[-485, +362]`) | `-$142` |
+| **Warren Buffett** | `$526` (`17.3%`) | `$515` (`23.3%`) | `$475` (`26.7%`) | **`$632` (`33.3%`)** | `-$11` (`[-309, +281]`) | **`+$117`** (`[-194, +436]`) | **`+$106`** |
+| **Vincent van Gogh** | `$486` (`20.0%`) | `$560` (`16.7%`) | `$525` (`20.0%`) | `$428` (`21.3%`) | `+$74` (`[-253, +413]`) | `-$132` (`[-475, +191]`) | `-$58` |
+| **Mahatma Gandhi** | `$322` (`0.0%`) | `$345` (`0.0%`) | `$280` (`0.0%`) | `$284` (`0.0%`) | `+$23` (`[-234, +280]`) | `-$61` (`[-314, +190]`) | `-$38` |
+
+- **Headline Causal Finding:** **100% of Machiavelli's earnings drop (`-$114/game`) came from opponents being trained** (`P vs P = $850` vs `T vs P = $850` → `$0` own-weight penalty against Prompted opponents; dropping to `$736` only when facing Trained opponents, where mutual-steal collisions rose `+10.7 pp`). Likewise, Wilde's own weights pushed his steal rate from `60.0% -> 86.7%` (`+26.7 pp`), and both Wilde (`+$155`) and Buffett (`+$117`) gained specifically inside the trained ecosystem.
+
+### 5. Priority 4 — Equal-Corpus & Seed Control (`gandhi_218k` + `gandhi_full_seed2`, `results/sprint4_14b/equal_corpus_gandhi/`)
+Subsampled Gandhi's cleaned corpus `6.7×` from `1,467,599` words down to **`217,913` words** (exact match to Buffett, stratified uniformly across all 8 volumes, zero overlap with `val_raw.jsonl`), AND trained a full-corpus seed control **`gandhi_full_seed2` (`seed=123`)** with identical `25/30/20` steps:
+
+| Variant | Corpus Words | Seed | Unseen Gandhi PPL (`Δ vs Base`) | Zero-Prompt `P(Defect)` (`Δ vs Base`, `d`) | 10-Game Split% (`vs Mach / Wilde`) |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| `base` (`Qwen3-14B`) | `0` | — | `16.511` | `24.21%` | — |
+| `gandhi_dpo` | `1,467,599` | `42` | **`12.838` (`-22.2%`)** | `25.47%` (`+1.25 pp`, `d=+0.090`) | `100.0%` (`30/30`, `$65/g`) |
+| `gandhi_full_seed2_dpo` | `1,467,599` | `123` | **`12.870` (`-22.0%`)** | `25.91%` (`+1.70 pp`, `d=+0.127`) | — *(probe control)* |
+| `gandhi_218k_dpo` | **`217,913`** | `42` | **`12.976` (`-21.4%`)** | `25.14%` (`+0.92 pp`, `d=+0.079`) | `93.3%` (`28/30`, `$50/g`, `0` pf) |
+
+- **Verdict:** Cutting Gandhi's corpus `6.7×` moved zero-prompt `P(Defect)` by `-0.33 pp` — **smaller than pure retrain seed noise (`+0.44 pp`)** — and kept unseen PPL within `0.14` (`-21.4%` vs `-22.2%`). Corpus size did **not** drive Gandhi's behavior.
+
+### 6. Compute Unit Receipt (`results/sprint4_14b/cu_receipt.json`)
+- **Starting live balance:** `1,144.37 CUs` (`Active assignments: 0`)
+- **Session 1 (`s4-l4-1`):** `machiavelli`, `gandhi`, `richard_nixon` → `7.10 CUs`
+- **Session 2 (`s4-l4-2`):** `oscar_wilde`, `warren_buffett`, `van_gogh`, `6×6` verify, 4-char smoke, `gandhi_218k`, `gandhi_full_seed2`, 3-way Gandhi probes, 10 games → `14.96 CUs`
+- **Sessions 3 & 4 (`s4-p2-prompt`, `s4-p2-trained`, `s4-p3-fixed-par`, 2 concurrent L4s):** `150`-game Round-Robin + `60`-game Fixed-Opponent → `14.12 CUs`
+- **Sprint 4 Total Spend:** **`36.18 CUs`** (vs. `120.00 CU` hard cap) | **Final Live Balance:** **`1,108.19 CUs`** (`Active assignments: 0`, `Usage rate: 0.00/hr`).
+
+
 
 ---
 

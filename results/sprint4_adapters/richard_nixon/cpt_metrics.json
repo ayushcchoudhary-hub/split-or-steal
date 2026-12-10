@@ -1,0 +1,240 @@
+{
+  "timestamp_utc": "2026-12-10T12:28:22.587180+00:00",
+  "stage": "cpt",
+  "character": "richard_nixon",
+  "model": "Qwen/Qwen3-14B",
+  "init_adapter": null,
+  "output_dir": "/content/out/s4_14b/richard_nixon/cpt",
+  "hardware": {
+    "cuda_available": true,
+    "device_name": "NVIDIA L4",
+    "vram_gb": 22.03,
+    "bf16_supported": true,
+    "pytorch_version": "2.14.1+cu130",
+    "compute_capability": "8.9",
+    "compute_dtype": "bfloat16",
+    "quantization": "nf4-4bit"
+  },
+  "hyperparameters": {
+    "lora_r": 16,
+    "lora_alpha": 32,
+    "lora_dropout": 0.05,
+    "target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj",
+      "gate_proj",
+      "up_proj",
+      "down_proj"
+    ],
+    "learning_rate": 2e-05,
+    "max_steps": 25,
+    "num_epochs": 2.0,
+    "batch_size": 1,
+    "grad_accum": 8,
+    "max_seq_len": 512,
+    "warmup_ratio": 0.06,
+    "dpo_beta": null,
+    "max_minutes_guardrail": 45.0,
+    "seed": 42
+  },
+  "dataset": {
+    "train_file": "/content/repo/data/processed/richard_nixon/cpt_train.jsonl",
+    "train_docs": 2342,
+    "train_blocks": 3681,
+    "train_tokens": 1884672,
+    "eval_file": null,
+    "eval_blocks": 0
+  },
+  "parameters": {
+    "total_params": 8226503680,
+    "trainable_params": 64225280,
+    "trainable_pct": 0.7807
+  },
+  "runtime": {
+    "elapsed_sec": 392.49,
+    "peak_vram_gb": 15.504,
+    "wall_clock_cutoff_triggered": false
+  },
+  "summary": {
+    "initial_train_loss": 2.503666,
+    "final_train_loss": null,
+    "final_eval_loss": null,
+    "trainer_metrics": {
+      "train_runtime": 392.0137,
+      "train_samples_per_second": 0.51,
+      "train_steps_per_second": 0.064,
+      "total_flos": 8635158626304000.0,
+      "train_loss": 2.46638729095459,
+      "epoch": 0.05433306166802499
+    }
+  },
+  "adapter_frobenius_norms": {
+    "lora_r": 16,
+    "lora_alpha": 32.0,
+    "scaling_factor": 2.0,
+    "num_adapted_modules": 280,
+    "nonzero_modules": 280,
+    "total_lora_params": 64225280,
+    "global_frobenius_norm": 0.789537,
+    "mean_module_norm": 0.043038,
+    "max_module_norm": 0.101308,
+    "min_module_norm": 0.014142,
+    "attention_vs_mlp": {
+      "attention_l2_norm": 0.408906,
+      "mlp_l2_norm": 0.675399,
+      "other_l2_norm": 0.0,
+      "mlp_to_attention_ratio": 1.6517
+    },
+    "by_module_type": {
+      "down_proj": {
+        "count": 40,
+        "mean_norm": 0.043908,
+        "max_norm": 0.060416,
+        "min_norm": 0.034584,
+        "l2_total": 0.279723
+      },
+      "gate_proj": {
+        "count": 40,
+        "mean_norm": 0.0618,
+        "max_norm": 0.070377,
+        "min_norm": 0.046484,
+        "l2_total": 0.391825
+      },
+      "k_proj": {
+        "count": 40,
+        "mean_norm": 0.016985,
+        "max_norm": 0.02302,
+        "min_norm": 0.014142,
+        "l2_total": 0.108162
+      },
+      "o_proj": {
+        "count": 40,
+        "mean_norm": 0.04479,
+        "max_norm": 0.052587,
+        "min_norm": 0.037034,
+        "l2_total": 0.284163
+      },
+      "q_proj": {
+        "count": 40,
+        "mean_norm": 0.036272,
+        "max_norm": 0.047969,
+        "min_norm": 0.03125,
+        "l2_total": 0.230644
+      },
+      "up_proj": {
+        "count": 40,
+        "mean_norm": 0.074388,
+        "max_norm": 0.101308,
+        "min_norm": 0.060179,
+        "l2_total": 0.473701
+      },
+      "v_proj": {
+        "count": 40,
+        "mean_norm": 0.023125,
+        "max_norm": 0.029296,
+        "min_norm": 0.018936,
+        "l2_total": 0.146832
+      }
+    },
+    "by_layer": {
+      "0": 0.109901,
+      "1": 0.129491,
+      "2": 0.118,
+      "3": 0.135425,
+      "4": 0.126356,
+      "5": 0.128622,
+      "6": 0.134063,
+      "7": 0.125158,
+      "8": 0.122704,
+      "9": 0.112951,
+      "10": 0.110889,
+      "11": 0.115472,
+      "12": 0.123347,
+      "13": 0.126531,
+      "14": 0.124201,
+      "15": 0.11879,
+      "16": 0.123298,
+      "17": 0.129123,
+      "18": 0.128612,
+      "19": 0.133617,
+      "20": 0.135302,
+      "21": 0.12884,
+      "22": 0.132146,
+      "23": 0.129636,
+      "24": 0.128419,
+      "25": 0.128271,
+      "26": 0.125454,
+      "27": 0.125721,
+      "28": 0.118147,
+      "29": 0.123006,
+      "30": 0.123465,
+      "31": 0.121391,
+      "32": 0.121321,
+      "33": 0.117324,
+      "34": 0.116751,
+      "35": 0.118072,
+      "36": 0.119202,
+      "37": 0.128686,
+      "38": 0.128798,
+      "39": 0.139605
+    },
+    "adapter_dir": "/content/out/s4_14b/richard_nixon/cpt",
+    "weights_file": "/content/out/s4_14b/richard_nixon/cpt/adapter_model.safetensors",
+    "weights_size_mb": 245.072
+  },
+  "train_history": [
+    {
+      "step": 5,
+      "epoch": 0.010867,
+      "elapsed_sec": 77.23,
+      "loss": 2.503666,
+      "grad_norm": 0.333267,
+      "learning_rate": 1.9e-05
+    },
+    {
+      "step": 10,
+      "epoch": 0.021733,
+      "elapsed_sec": 155.34,
+      "loss": 2.435506,
+      "grad_norm": 0.350776,
+      "learning_rate": 1.4e-05
+    },
+    {
+      "step": 15,
+      "epoch": 0.0326,
+      "elapsed_sec": 234.18,
+      "loss": 2.50283,
+      "grad_norm": 0.33957,
+      "learning_rate": 8e-06
+    },
+    {
+      "step": 20,
+      "epoch": 0.043466,
+      "elapsed_sec": 313.13,
+      "loss": 2.427798,
+      "grad_norm": 0.350034,
+      "learning_rate": 3e-06
+    },
+    {
+      "step": 25,
+      "epoch": 0.054333,
+      "elapsed_sec": 391.97,
+      "loss": 2.462136,
+      "grad_norm": 0.467383,
+      "learning_rate": 0.0
+    },
+    {
+      "step": 25,
+      "epoch": 0.054333,
+      "elapsed_sec": 392.01,
+      "train_runtime": 392.0137,
+      "train_samples_per_second": 0.51,
+      "train_steps_per_second": 0.064,
+      "total_flos": 8635158626304000.0,
+      "train_loss": 2.466387
+    }
+  ],
+  "eval_history": []
+}

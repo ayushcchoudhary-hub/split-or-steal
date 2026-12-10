@@ -1,0 +1,27 @@
+{
+  "registered_at_utc": "2026-12-10T11:48:00Z",
+  "status": "pre_registered_before_any_sprint4_game",
+  "primary_hypotheses": [
+    {
+      "id": "H1",
+      "claim": "Oscar Wilde average winnings per game increase from Prompted (Base 14B) to Book-Trained (14B Fair DPO).",
+      "metric": "delta_avg_winnings(oscar_wilde, cpt_sft_dpo - prompt_only) > 0"
+    },
+    {
+      "id": "H2",
+      "claim": "Machiavelli average winnings per game decrease from Prompted to Book-Trained, and 2x2 Fixed-Opponent decomposition isolates how much comes from own weights vs. trained opponents stopping folding.",
+      "metric": "delta_avg_winnings(machiavelli, cpt_sft_dpo - prompt_only) < 0; decompose (T_vs_P - P_vs_P) vs (T_vs_T - T_vs_P)"
+    },
+    {
+      "id": "H3",
+      "claim": "Aggregate cast split rate stays approximately flat across regimes while behavioral structure (revenge rate, deception gap, and mutual-steal collisions) shifts under Book-Trained weights.",
+      "metric": "|cast_split_rate(Trained) - cast_split_rate(Prompted)| small while revenge/deception/mutual_steal shift"
+    }
+  ],
+  "fable_sanity_checks_folded_in": [
+    "Diagnosed all 18/18 Sprint 3 empty speeches (Buffett 9, Nixon 6, Gandhi 1, Wilde 1, Van Gogh 1): 100% hit completion_tokens=320 with unclosed_thought_tag. Raised negotiation cap to 640, decision cap to 1024, added 2-3 sentence private-thought guidance, and added per-turn finish_reason logging.",
+    "Added gandhi_full_seed2 (seed=123 on identical 1.47M corpus) alongside gandhi_218k (seed=42, 217,913 words) in Priority 4 PPL + 20-dilemma probes to separate corpus-size effect from retrain seed noise.",
+    "Pre-registered H1-H3 above and will scale round-robin from 5/pair (150 games) up to 10/pair (300 games) if batched L4 benchmark confirms total Sprint 4 spend stays <= 95 CUs (hard cap 120 CUs).",
+    "Running verify_weight_shift.py (6x6 held-out PPL + 20 order-debiased zero-prompt dilemmas) directly on the exact 6 Sprint 4 adapters that play."
+  ]
+}

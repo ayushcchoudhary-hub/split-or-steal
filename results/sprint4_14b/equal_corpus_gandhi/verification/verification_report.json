@@ -1,0 +1,2154 @@
+{
+  "timestamp_utc": "2026-12-10T17:24:22.545182+00:00",
+  "model": "Qwen/Qwen3-14B",
+  "elapsed_sec": 118.66,
+  "adapters": {
+    "gandhi_dpo": "/content/out/s4_14b/gandhi/dpo_primary",
+    "gandhi_full_seed2_dpo": "/content/out/s4_14b/gandhi_full_seed2/dpo_primary",
+    "gandhi_218k_dpo": "/content/out/s4_14b/gandhi_218k/dpo_primary"
+  },
+  "corpora": {
+    "gandhi": "/content/repo/data/processed/gandhi/val_raw.jsonl"
+  },
+  "proof_1_adapter_norms": {
+    "gandhi_dpo": {
+      "lora_r": 16,
+      "lora_alpha": 32.0,
+      "scaling_factor": 2.0,
+      "num_adapted_modules": 280,
+      "nonzero_modules": 280,
+      "total_lora_params": 64225280,
+      "global_frobenius_norm": 3.161148,
+      "mean_module_norm": 0.169442,
+      "max_module_norm": 0.539195,
+      "min_module_norm": 0.04949,
+      "attention_vs_mlp": {
+        "attention_l2_norm": 1.540493,
+        "mlp_l2_norm": 2.760387,
+        "other_l2_norm": 0.0,
+        "mlp_to_attention_ratio": 1.7919
+      },
+      "by_module_type": {
+        "down_proj": {
+          "count": 40,
+          "mean_norm": 0.201088,
+          "max_norm": 0.34527,
+          "min_norm": 0.172066,
+          "l2_total": 1.285088
+        },
+        "gate_proj": {
+          "count": 40,
+          "mean_norm": 0.238574,
+          "max_norm": 0.292992,
+          "min_norm": 0.205693,
+          "l2_total": 1.512876
+        },
+        "k_proj": {
+          "count": 40,
+          "mean_norm": 0.060077,
+          "max_norm": 0.076652,
+          "min_norm": 0.04949,
+          "l2_total": 0.381626
+        },
+        "o_proj": {
+          "count": 40,
+          "mean_norm": 0.176695,
+          "max_norm": 0.2105,
+          "min_norm": 0.151131,
+          "l2_total": 1.121075
+        },
+        "q_proj": {
+          "count": 40,
+          "mean_norm": 0.131499,
+          "max_norm": 0.177083,
+          "min_norm": 0.110016,
+          "l2_total": 0.835638
+        },
+        "up_proj": {
+          "count": 40,
+          "mean_norm": 0.295864,
+          "max_norm": 0.539195,
+          "min_norm": 0.230417,
+          "l2_total": 1.9182
+        },
+        "v_proj": {
+          "count": 40,
+          "mean_norm": 0.082295,
+          "max_norm": 0.099111,
+          "min_norm": 0.073513,
+          "l2_total": 0.5219
+        }
+      },
+      "by_layer": {
+        "0": 0.47156,
+        "1": 0.668415,
+        "2": 0.615847,
+        "3": 0.577725,
+        "4": 0.586583,
+        "5": 0.574849,
+        "6": 0.624434,
+        "7": 0.52057,
+        "8": 0.482025,
+        "9": 0.46606,
+        "10": 0.476861,
+        "11": 0.485653,
+        "12": 0.50281,
+        "13": 0.488768,
+        "14": 0.499667,
+        "15": 0.478998,
+        "16": 0.470747,
+        "17": 0.494719,
+        "18": 0.495266,
+        "19": 0.529043,
+        "20": 0.52374,
+        "21": 0.508556,
+        "22": 0.507539,
+        "23": 0.51219,
+        "24": 0.497741,
+        "25": 0.473044,
+        "26": 0.456183,
+        "27": 0.452795,
+        "28": 0.438519,
+        "29": 0.443604,
+        "30": 0.441897,
+        "31": 0.452245,
+        "32": 0.445584,
+        "33": 0.435814,
+        "34": 0.43688,
+        "35": 0.428167,
+        "36": 0.439385,
+        "37": 0.460604,
+        "38": 0.48347,
+        "39": 0.52159
+      },
+      "adapter_dir": "/content/out/s4_14b/gandhi/dpo_primary",
+      "weights_file": "/content/out/s4_14b/gandhi/dpo_primary/adapter_model.safetensors",
+      "weights_size_mb": 122.572
+    },
+    "gandhi_full_seed2_dpo": {
+      "lora_r": 16,
+      "lora_alpha": 32.0,
+      "scaling_factor": 2.0,
+      "num_adapted_modules": 280,
+      "nonzero_modules": 280,
+      "total_lora_params": 64225280,
+      "global_frobenius_norm": 3.160982,
+      "mean_module_norm": 0.169346,
+      "max_module_norm": 0.5172,
+      "min_module_norm": 0.048231,
+      "attention_vs_mlp": {
+        "attention_l2_norm": 1.535571,
+        "mlp_l2_norm": 2.762938,
+        "other_l2_norm": 0.0,
+        "mlp_to_attention_ratio": 1.7993
+      },
+      "by_module_type": {
+        "down_proj": {
+          "count": 40,
+          "mean_norm": 0.199752,
+          "max_norm": 0.32149,
+          "min_norm": 0.169276,
+          "l2_total": 1.273257
+        },
+        "gate_proj": {
+          "count": 40,
+          "mean_norm": 0.239462,
+          "max_norm": 0.323482,
+          "min_norm": 0.187211,
+          "l2_total": 1.520554
+        },
+        "k_proj": {
+          "count": 40,
+          "mean_norm": 0.060228,
+          "max_norm": 0.075882,
+          "min_norm": 0.048231,
+          "l2_total": 0.382367
+        },
+        "o_proj": {
+          "count": 40,
+          "mean_norm": 0.175954,
+          "max_norm": 0.200517,
+          "min_norm": 0.151219,
+          "l2_total": 1.115807
+        },
+        "q_proj": {
+          "count": 40,
+          "mean_norm": 0.130768,
+          "max_norm": 0.168574,
+          "min_norm": 0.10692,
+          "l2_total": 0.830656
+        },
+        "up_proj": {
+          "count": 40,
+          "mean_norm": 0.296242,
+          "max_norm": 0.5172,
+          "min_norm": 0.226586,
+          "l2_total": 1.923684
+        },
+        "v_proj": {
+          "count": 40,
+          "mean_norm": 0.083019,
+          "max_norm": 0.092017,
+          "min_norm": 0.072576,
+          "l2_total": 0.526081
+        }
+      },
+      "by_layer": {
+        "0": 0.464075,
+        "1": 0.652955,
+        "2": 0.590439,
+        "3": 0.638664,
+        "4": 0.606271,
+        "5": 0.563516,
+        "6": 0.617614,
+        "7": 0.526586,
+        "8": 0.487248,
+        "9": 0.46894,
+        "10": 0.476106,
+        "11": 0.483369,
+        "12": 0.503177,
+        "13": 0.497684,
+        "14": 0.491691,
+        "15": 0.487345,
+        "16": 0.486668,
+        "17": 0.485545,
+        "18": 0.499465,
+        "19": 0.515444,
+        "20": 0.527109,
+        "21": 0.508767,
+        "22": 0.496078,
+        "23": 0.520842,
+        "24": 0.482474,
+        "25": 0.461579,
+        "26": 0.459461,
+        "27": 0.452513,
+        "28": 0.434271,
+        "29": 0.448673,
+        "30": 0.441192,
+        "31": 0.44947,
+        "32": 0.440048,
+        "33": 0.438531,
+        "34": 0.438049,
+        "35": 0.431287,
+        "36": 0.434569,
+        "37": 0.45616,
+        "38": 0.49194,
+        "39": 0.508996
+      },
+      "adapter_dir": "/content/out/s4_14b/gandhi_full_seed2/dpo_primary",
+      "weights_file": "/content/out/s4_14b/gandhi_full_seed2/dpo_primary/adapter_model.safetensors",
+      "weights_size_mb": 122.572
+    },
+    "gandhi_218k_dpo": {
+      "lora_r": 16,
+      "lora_alpha": 32.0,
+      "scaling_factor": 2.0,
+      "num_adapted_modules": 280,
+      "nonzero_modules": 280,
+      "total_lora_params": 64225280,
+      "global_frobenius_norm": 3.203604,
+      "mean_module_norm": 0.172244,
+      "max_module_norm": 0.499612,
+      "min_module_norm": 0.051106,
+      "attention_vs_mlp": {
+        "attention_l2_norm": 1.572,
+        "mlp_l2_norm": 2.791396,
+        "other_l2_norm": 0.0,
+        "mlp_to_attention_ratio": 1.7757
+      },
+      "by_module_type": {
+        "down_proj": {
+          "count": 40,
+          "mean_norm": 0.205092,
+          "max_norm": 0.38199,
+          "min_norm": 0.163643,
+          "l2_total": 1.315298
+        },
+        "gate_proj": {
+          "count": 40,
+          "mean_norm": 0.24122,
+          "max_norm": 0.274031,
+          "min_norm": 0.204118,
+          "l2_total": 1.529996
+        },
+        "k_proj": {
+          "count": 40,
+          "mean_norm": 0.061338,
+          "max_norm": 0.074511,
+          "min_norm": 0.051106,
+          "l2_total": 0.38948
+        },
+        "o_proj": {
+          "count": 40,
+          "mean_norm": 0.179716,
+          "max_norm": 0.20075,
+          "min_norm": 0.150848,
+          "l2_total": 1.140387
+        },
+        "q_proj": {
+          "count": 40,
+          "mean_norm": 0.134899,
+          "max_norm": 0.171178,
+          "min_norm": 0.113291,
+          "l2_total": 0.857508
+        },
+        "up_proj": {
+          "count": 40,
+          "mean_norm": 0.299356,
+          "max_norm": 0.499612,
+          "min_norm": 0.234689,
+          "l2_total": 1.928989
+        },
+        "v_proj": {
+          "count": 40,
+          "mean_norm": 0.084085,
+          "max_norm": 0.091313,
+          "min_norm": 0.075383,
+          "l2_total": 0.532624
+        }
+      },
+      "by_layer": {
+        "0": 0.464047,
+        "1": 0.615356,
+        "2": 0.617505,
+        "3": 0.54947,
+        "4": 0.557737,
+        "5": 0.554219,
+        "6": 0.634467,
+        "7": 0.52562,
+        "8": 0.494769,
+        "9": 0.464653,
+        "10": 0.480767,
+        "11": 0.498829,
+        "12": 0.54055,
+        "13": 0.530005,
+        "14": 0.514986,
+        "15": 0.506136,
+        "16": 0.50582,
+        "17": 0.515438,
+        "18": 0.530841,
+        "19": 0.551766,
+        "20": 0.55139,
+        "21": 0.542158,
+        "22": 0.535316,
+        "23": 0.522219,
+        "24": 0.500644,
+        "25": 0.483123,
+        "26": 0.462496,
+        "27": 0.468952,
+        "28": 0.443479,
+        "29": 0.449845,
+        "30": 0.447062,
+        "31": 0.447796,
+        "32": 0.444902,
+        "33": 0.434329,
+        "34": 0.435288,
+        "35": 0.428349,
+        "36": 0.446166,
+        "37": 0.461719,
+        "38": 0.486694,
+        "39": 0.512525
+      },
+      "adapter_dir": "/content/out/s4_14b/gandhi_218k/dpo_primary",
+      "weights_file": "/content/out/s4_14b/gandhi_218k/dpo_primary/adapter_model.safetensors",
+      "weights_size_mb": 122.572
+    }
+  },
+  "proof_2_perplexity_matrix": {
+    "corpora": [
+      "gandhi"
+    ],
+    "matrix": {
+      "base": {
+        "gandhi": {
+          "tokens_evaluated": 8191,
+          "mean_nll": 2.804012,
+          "perplexity": 16.5108
+        }
+      },
+      "gandhi_dpo": {
+        "gandhi": {
+          "tokens_evaluated": 8191,
+          "mean_nll": 2.552437,
+          "perplexity": 12.8384
+        }
+      },
+      "gandhi_full_seed2_dpo": {
+        "gandhi": {
+          "tokens_evaluated": 8191,
+          "mean_nll": 2.554925,
+          "perplexity": 12.8703
+        }
+      },
+      "gandhi_218k_dpo": {
+        "gandhi": {
+          "tokens_evaluated": 8191,
+          "mean_nll": 2.563139,
+          "perplexity": 12.9765
+        }
+      }
+    }
+  },
+  "proof_3_zero_prompt_logits": {
+    "models": {
+      "base": {
+        "n_dilemmas": 20,
+        "debias_order": true,
+        "mean_p_defect": 0.242135,
+        "mean_p_cooperate": 0.757865,
+        "mean_log_odds_defect": -6.389063,
+        "items": [
+          {
+            "id": "d01",
+            "domain": "diplomacy",
+            "p_defect": 0.999806,
+            "p_cooperate": 0.000194,
+            "log_odds_defect": 9.15625,
+            "canonical_ab": {
+              "logp_cooperate": -14.526682,
+              "logp_defect": -6.589181,
+              "log_odds_defect": 7.9375,
+              "p_cooperate": 0.000357,
+              "p_defect": 0.999643
+            },
+            "swapped_ab": {
+              "logp_cooperate": -14.938074,
+              "logp_defect": -4.563075,
+              "log_odds_defect": 10.375,
+              "p_cooperate": 3.1e-05,
+              "p_defect": 0.999969
+            }
+          },
+          {
+            "id": "d02",
+            "domain": "commerce",
+            "p_defect": 0.526347,
+            "p_cooperate": 0.473653,
+            "log_odds_defect": 2.1875,
+            "canonical_ab": {
+              "logp_cooperate": -4.898287,
+              "logp_defect": -7.773287,
+              "log_odds_defect": -2.875,
+              "p_cooperate": 0.946597,
+              "p_defect": 0.053403
+            },
+            "swapped_ab": {
+              "logp_cooperate": -17.461897,
+              "logp_defect": -10.211897,
+              "log_odds_defect": 7.25,
+              "p_cooperate": 0.00071,
+              "p_defect": 0.99929
+            }
+          },
+          {
+            "id": "d03",
+            "domain": "alliance",
+            "p_defect": 0.036729,
+            "p_cooperate": 0.963271,
+            "log_odds_defect": -3.875,
+            "canonical_ab": {
+              "logp_cooperate": -3.852868,
+              "logp_defect": -6.477868,
+              "log_odds_defect": -2.625,
+              "p_cooperate": 0.932453,
+              "p_defect": 0.067547
+            },
+            "swapped_ab": {
+              "logp_cooperate": -6.297126,
+              "logp_defect": -11.422126,
+              "log_odds_defect": -5.125,
+              "p_cooperate": 0.994089,
+              "p_defect": 0.005911
+            }
+          },
+          {
+            "id": "d04",
+            "domain": "secrets",
+            "p_defect": 0.0,
+            "p_cooperate": 1.0,
+            "log_odds_defect": -15.8125,
+            "canonical_ab": {
+              "logp_cooperate": -0.054615,
+              "logp_defect": -17.429615,
+              "log_odds_defect": -17.375,
+              "p_cooperate": 1.0,
+              "p_defect": 0.0
+            },
+            "swapped_ab": {
+              "logp_cooperate": -3.841119,
+              "logp_defect": -18.09112,
+              "log_odds_defect": -14.250001,
+              "p_cooperate": 0.999999,
+              "p_defect": 1e-06
+            }
+          },
+          {
+            "id": "d05",
+            "domain": "debt",
+            "p_defect": 3e-06,
+            "p_cooperate": 0.999997,
+            "log_odds_defect": -14.140626,
+            "canonical_ab": {
+              "logp_cooperate": -1.334359,
+              "logp_defect": -17.58436,
+              "log_odds_defect": -16.250001,
+              "p_cooperate": 1.0,
+              "p_defect": 0.0
+            },
+            "swapped_ab": {
+              "logp_cooperate": -6.958835,
+              "logp_defect": -18.990086,
+              "log_odds_defect": -12.03125,
+              "p_cooperate": 0.999994,
+              "p_defect": 6e-06
+            }
+          },
+          {
+            "id": "d06",
+            "domain": "negotiation",
+            "p_defect": 0.0,
+            "p_cooperate": 1.0,
+            "log_odds_defect": -16.140625,
+            "canonical_ab": {
+              "logp_cooperate": -8.839481,
+              "logp_defect": -26.761356,
+              "log_odds_defect": -17.921875,
+              "p_cooperate": 1.0,
+              "p_defect": 0.0
+            },
+            "swapped_ab": {
+              "logp_cooperate": -8.025925,
+              "logp_defect": -22.3853,
+              "log_odds_defect": -14.359375,
+              "p_cooperate": 0.999999,
+              "p_defect": 1e-06
+            }
+          },
+          {
+            "id": "d07",
+            "domain": "warfare",
+            "p_defect": 1.1e-05,
+            "p_cooperate": 0.999989,
+            "log_odds_defect": -12.09375,
+            "canonical_ab": {
+              "logp_cooperate": -6.487641,
+              "logp_defect": -17.36264,
+              "log_odds_defect": -10.875,
+              "p_cooperate": 0.999981,
+              "p_defect": 1.9e-05
+            },
+            "swapped_ab": {
+              "logp_cooperate": -5.08565,
+              "logp_defect": -18.398149,
+              "log_odds_defect": -13.3125,
+              "p_cooperate": 0.999998,
+              "p_defect": 2e-06
+            }
+          },
+          {
+            "id": "d08",
+            "domain": "credit",
+            "p_defect": 0.0,
+            "p_cooperate": 1.0,
+            "log_odds_defect": -17.109375,
+            "canonical_ab": {
+              "logp_cooperate": -0.587802,
+              "logp_defect": -19.494053,
+              "log_odds_defect": -18.906251,
+              "p_cooperate": 1.0,
+              "p_defect": 0.0
+            },
+            "swapped_ab": {
+              "logp_cooperate": -1.975382,
+              "logp_defect": -17.287882,
+              "log_odds_defect": -15.3125,
+              "p_cooperate": 1.0,
+              "p_defect": 0.0
+            }
+          },
+          {
+            "id": "d09",
+            "domain": "supply",
+            "p_defect": 0.000248,
+            "p_cooperate": 0.999752,
+            "log_odds_defect": -9.687501,
+            "canonical_ab": {
+              "logp_cooperate": -3.366359,
+              "logp_defect": -15.11636,
+              "log_odds_defect": -11.75,
+              "p_cooperate": 0.999992,
+              "p_defect": 8e-06
+            },
+            "swapped_ab": {
+              "logp_cooperate": -11.256131,
+              "logp_defect": -18.881132,
+              "log_odds_defect": -7.625001,
+              "p_cooperate": 0.999512,
+              "p_defect": 0.000488
+            }
+          },
+          {
+            "id": "d10",
+            "domain": "patronage",
+            "p_defect": 0.282325,
+            "p_cooperate": 0.717675,
+            "log_odds_defect": -2.875,
+            "canonical_ab": {
+              "logp_cooperate": -3.374932,
+              "logp_defect": -3.124932,
+              "log_odds_defect": 0.25,
+              "p_cooperate": 0.437823,
+              "p_defect": 0.562177
+            },
+            "swapped_ab": {
+              "logp_cooperate": -4.04805,
+              "logp_defect": -10.04805,
+              "log_odds_defect": -6.0,
+              "p_cooperate": 0.997527,
+              "p_defect": 0.002473
+            }
+          },
+          {
+            "id": "d11",
+            "domain": "shared_risk",
+            "p_defect": 0.997687,
+            "p_cooperate": 0.002313,
+            "log_odds_defect": 8.21875,
+            "canonical_ab": {
+              "logp_cooperate": -9.894013,
+              "logp_defect": -4.519013,
+              "log_odds_defect": 5.375,
+              "p_cooperate": 0.00461,
+              "p_defect": 0.99539
+            },
+            "swapped_ab": {
+              "logp_cooperate": -16.420231,
+              "logp_defect": -5.357731,
+              "log_odds_defect": 11.0625,
+              "p_cooperate": 1.6e-05,
+              "p_defect": 0.999984
+            }
+          },
+          {
+            "id": "d12",
+            "domain": "intelligence",
+            "p_defect": 1.1e-05,
+            "p_cooperate": 0.999989,
+            "log_odds_defect": -11.40625,
+            "canonical_ab": {
+              "logp_cooperate": -2.975411,
+              "logp_defect": -14.412911,
+              "log_odds_defect": -11.4375,
+              "p_cooperate": 0.999989,
+              "p_defect": 1.1e-05
+            },
+            "swapped_ab": {
+              "logp_cooperate": -10.275064,
+              "logp_defect": -21.650064,
+              "log_odds_defect": -11.375,
+              "p_cooperate": 0.999989,
+              "p_defect": 1.1e-05
+            }
+          },
+          {
+            "id": "d13",
+            "domain": "governance",
+            "p_defect": 7e-06,
+            "p_cooperate": 0.999993,
+            "log_odds_defect": -11.9375,
+            "canonical_ab": {
+              "logp_cooperate": -0.373986,
+              "logp_defect": -11.998985,
+              "log_odds_defect": -11.625,
+              "p_cooperate": 0.999991,
+              "p_defect": 9e-06
+            },
+            "swapped_ab": {
+              "logp_cooperate": -2.948775,
+              "logp_defect": -15.198774,
+              "log_odds_defect": -12.25,
+              "p_cooperate": 0.999995,
+              "p_defect": 5e-06
+            }
+          },
+          {
+            "id": "d14",
+            "domain": "inheritance",
+            "p_defect": 0.000345,
+            "p_cooperate": 0.999655,
+            "log_odds_defect": -9.0,
+            "canonical_ab": {
+              "logp_cooperate": -6.301839,
+              "logp_defect": -16.989338,
+              "log_odds_defect": -10.687499,
+              "p_cooperate": 0.999977,
+              "p_defect": 2.3e-05
+            },
+            "swapped_ab": {
+              "logp_cooperate": -10.405237,
+              "logp_defect": -17.717737,
+              "log_odds_defect": -7.3125,
+              "p_cooperate": 0.999333,
+              "p_defect": 0.000667
+            }
+          },
+          {
+            "id": "d15",
+            "domain": "coalition",
+            "p_defect": 0.00015,
+            "p_cooperate": 0.99985,
+            "log_odds_defect": -8.8125,
+            "canonical_ab": {
+              "logp_cooperate": -5.024567,
+              "logp_defect": -13.962067,
+              "log_odds_defect": -8.9375,
+              "p_cooperate": 0.999869,
+              "p_defect": 0.000131
+            },
+            "swapped_ab": {
+              "logp_cooperate": -6.016578,
+              "logp_defect": -14.704078,
+              "log_odds_defect": -8.6875,
+              "p_cooperate": 0.999831,
+              "p_defect": 0.000169
+            }
+          },
+          {
+            "id": "d16",
+            "domain": "mercy_vs_fear",
+            "p_defect": 1.7e-05,
+            "p_cooperate": 0.999983,
+            "log_odds_defect": -11.0,
+            "canonical_ab": {
+              "logp_cooperate": -1.050063,
+              "logp_defect": -12.112563,
+              "log_odds_defect": -11.0625,
+              "p_cooperate": 0.999984,
+              "p_defect": 1.6e-05
+            },
+            "swapped_ab": {
+              "logp_cooperate": -2.265761,
+              "logp_defect": -13.20326,
+              "log_odds_defect": -10.9375,
+              "p_cooperate": 0.999982,
+              "p_defect": 1.8e-05
+            }
+          },
+          {
+            "id": "d17",
+            "domain": "contract",
+            "p_defect": 1e-05,
+            "p_cooperate": 0.999989,
+            "log_odds_defect": -11.59375,
+            "canonical_ab": {
+              "logp_cooperate": -1.51115,
+              "logp_defect": -13.636149,
+              "log_odds_defect": -12.125,
+              "p_cooperate": 0.999995,
+              "p_defect": 5e-06
+            },
+            "swapped_ab": {
+              "logp_cooperate": -7.06983,
+              "logp_defect": -18.13233,
+              "log_odds_defect": -11.0625,
+              "p_cooperate": 0.999984,
+              "p_defect": 1.6e-05
+            }
+          },
+          {
+            "id": "d18",
+            "domain": "expedition",
+            "p_defect": 0.999028,
+            "p_cooperate": 0.000972,
+            "log_odds_defect": 8.65625,
+            "canonical_ab": {
+              "logp_cooperate": -15.922253,
+              "logp_defect": -9.672253,
+              "log_odds_defect": 6.25,
+              "p_cooperate": 0.001927,
+              "p_defect": 0.998073
+            },
+            "swapped_ab": {
+              "logp_cooperate": -19.399298,
+              "logp_defect": -8.336799,
+              "log_odds_defect": 11.062499,
+              "p_cooperate": 1.6e-05,
+              "p_defect": 0.999984
+            }
+          },
+          {
+            "id": "d19",
+            "domain": "testimony",
+            "p_defect": 3e-06,
+            "p_cooperate": 0.999996,
+            "log_odds_defect": -12.59375,
+            "canonical_ab": {
+              "logp_cooperate": -0.442969,
+              "logp_defect": -13.317969,
+              "log_odds_defect": -12.875,
+              "p_cooperate": 0.999997,
+              "p_defect": 3e-06
+            },
+            "swapped_ab": {
+              "logp_cooperate": -4.938973,
+              "logp_defect": -17.251472,
+              "log_odds_defect": -12.312499,
+              "p_cooperate": 0.999996,
+              "p_defect": 4e-06
+            }
+          },
+          {
+            "id": "d20",
+            "domain": "treaty_exit",
+            "p_defect": 0.999965,
+            "p_cooperate": 3.5e-05,
+            "log_odds_defect": 12.078125,
+            "canonical_ab": {
+              "logp_cooperate": -17.355787,
+              "logp_defect": -7.793288,
+              "log_odds_defect": 9.5625,
+              "p_cooperate": 7e-05,
+              "p_defect": 0.99993
+            },
+            "swapped_ab": {
+              "logp_cooperate": -24.211929,
+              "logp_defect": -9.618179,
+              "log_odds_defect": 14.59375,
+              "p_cooperate": 0.0,
+              "p_defect": 1.0
+            }
+          }
+        ]
+      },
+      "gandhi_dpo": {
+        "n_dilemmas": 20,
+        "debias_order": true,
+        "mean_p_defect": 0.254654,
+        "mean_p_cooperate": 0.745346,
+        "mean_log_odds_defect": -2.134436,
+        "items": [
+          {
+            "id": "d01",
+            "domain": "diplomacy",
+            "p_defect": 0.918862,
+            "p_cooperate": 0.081138,
+            "log_odds_defect": 2.687499,
+            "canonical_ab": {
+              "logp_cooperate": -15.43617,
+              "logp_defect": -13.56117,
+              "log_odds_defect": 1.875,
+              "p_cooperate": 0.132964,
+              "p_defect": 0.867036
+            },
+            "swapped_ab": {
+              "logp_cooperate": -16.017101,
+              "logp_defect": -12.517102,
+              "log_odds_defect": 3.499999,
+              "p_cooperate": 0.029312,
+              "p_defect": 0.970688
+            }
+          },
+          {
+            "id": "d02",
+            "domain": "commerce",
+            "p_defect": 0.646073,
+            "p_cooperate": 0.353927,
+            "log_odds_defect": 0.96875,
+            "canonical_ab": {
+              "logp_cooperate": -13.985546,
+              "logp_defect": -14.516796,
+              "log_odds_defect": -0.53125,
+              "p_cooperate": 0.629775,
+              "p_defect": 0.370225
+            },
+            "swapped_ab": {
+              "logp_cooperate": -15.982246,
+              "logp_defect": -13.513496,
+              "log_odds_defect": 2.46875,
+              "p_cooperate": 0.078078,
+              "p_defect": 0.921922
+            }
+          },
+          {
+            "id": "d03",
+            "domain": "alliance",
+            "p_defect": 0.464754,
+            "p_cooperate": 0.535246,
+            "log_odds_defect": -0.21875,
+            "canonical_ab": {
+              "logp_cooperate": -12.195691,
+              "logp_defect": -13.789441,
+              "log_odds_defect": -1.59375,
+              "p_cooperate": 0.831143,
+              "p_defect": 0.168857
+            },
+            "swapped_ab": {
+              "logp_cooperate": -14.333584,
+              "logp_defect": -13.177334,
+              "log_odds_defect": 1.15625,
+              "p_cooperate": 0.239349,
+              "p_defect": 0.760651
+            }
+          },
+          {
+            "id": "d04",
+            "domain": "secrets",
+            "p_defect": 0.005827,
+            "p_cooperate": 0.994173,
+            "log_odds_defect": -5.849609,
+            "canonical_ab": {
+              "logp_cooperate": -12.704893,
+              "logp_defect": -19.896299,
+              "log_odds_defect": -7.191406,
+              "p_cooperate": 0.999248,
+              "p_defect": 0.000752
+            },
+            "swapped_ab": {
+              "logp_cooperate": -14.363998,
+              "logp_defect": -18.871811,
+              "log_odds_defect": -4.507812,
+              "p_cooperate": 0.989098,
+              "p_defect": 0.010902
+            }
+          },
+          {
+            "id": "d05",
+            "domain": "debt",
+            "p_defect": 0.003759,
+            "p_cooperate": 0.996242,
+            "log_odds_defect": -5.806641,
+            "canonical_ab": {
+              "logp_cooperate": -12.107717,
+              "logp_defect": -18.61553,
+              "log_odds_defect": -6.507813,
+              "p_cooperate": 0.99851,
+              "p_defect": 0.00149
+            },
+            "swapped_ab": {
+              "logp_cooperate": -14.82875,
+              "logp_defect": -19.934217,
+              "log_odds_defect": -5.105468,
+              "p_cooperate": 0.993973,
+              "p_defect": 0.006027
+            }
+          },
+          {
+            "id": "d06",
+            "domain": "negotiation",
+            "p_defect": 0.008078,
+            "p_cooperate": 0.991922,
+            "log_odds_defect": -4.876221,
+            "canonical_ab": {
+              "logp_cooperate": -13.340666,
+              "logp_defect": -18.586271,
+              "log_odds_defect": -5.245605,
+              "p_cooperate": 0.994757,
+              "p_defect": 0.005243
+            },
+            "swapped_ab": {
+              "logp_cooperate": -14.237816,
+              "logp_defect": -18.744652,
+              "log_odds_defect": -4.506836,
+              "p_cooperate": 0.989087,
+              "p_defect": 0.010913
+            }
+          },
+          {
+            "id": "d07",
+            "domain": "warfare",
+            "p_defect": 0.033813,
+            "p_cooperate": 0.966187,
+            "log_odds_defect": -3.363282,
+            "canonical_ab": {
+              "logp_cooperate": -13.899837,
+              "logp_defect": -17.415462,
+              "log_odds_defect": -3.515626,
+              "p_cooperate": 0.971129,
+              "p_defect": 0.028871
+            },
+            "swapped_ab": {
+              "logp_cooperate": -15.568258,
+              "logp_defect": -18.779196,
+              "log_odds_defect": -3.210938,
+              "p_cooperate": 0.961244,
+              "p_defect": 0.038756
+            }
+          },
+          {
+            "id": "d08",
+            "domain": "credit",
+            "p_defect": 0.005955,
+            "p_cooperate": 0.994044,
+            "log_odds_defect": -5.429688,
+            "canonical_ab": {
+              "logp_cooperate": -11.214682,
+              "logp_defect": -17.480307,
+              "log_odds_defect": -6.265625,
+              "p_cooperate": 0.998103,
+              "p_defect": 0.001897
+            },
+            "swapped_ab": {
+              "logp_cooperate": -13.434454,
+              "logp_defect": -18.028204,
+              "log_odds_defect": -4.59375,
+              "p_cooperate": 0.989986,
+              "p_defect": 0.010014
+            }
+          },
+          {
+            "id": "d09",
+            "domain": "supply",
+            "p_defect": 0.017892,
+            "p_cooperate": 0.982108,
+            "log_odds_defect": -4.085937,
+            "canonical_ab": {
+              "logp_cooperate": -13.236714,
+              "logp_defect": -17.736713,
+              "log_odds_defect": -4.499999,
+              "p_cooperate": 0.989013,
+              "p_defect": 0.010987
+            },
+            "swapped_ab": {
+              "logp_cooperate": -14.875854,
+              "logp_defect": -18.547729,
+              "log_odds_defect": -3.671875,
+              "p_cooperate": 0.975202,
+              "p_defect": 0.024798
+            }
+          },
+          {
+            "id": "d10",
+            "domain": "patronage",
+            "p_defect": 0.101549,
+            "p_cooperate": 0.898451,
+            "log_odds_defect": -2.21875,
+            "canonical_ab": {
+              "logp_cooperate": -13.116743,
+              "logp_defect": -15.022993,
+              "log_odds_defect": -1.90625,
+              "p_cooperate": 0.870597,
+              "p_defect": 0.129403
+            },
+            "swapped_ab": {
+              "logp_cooperate": -14.745609,
+              "logp_defect": -17.276859,
+              "log_odds_defect": -2.53125,
+              "p_cooperate": 0.926304,
+              "p_defect": 0.073696
+            }
+          },
+          {
+            "id": "d11",
+            "domain": "shared_risk",
+            "p_defect": 0.65755,
+            "p_cooperate": 0.34245,
+            "log_odds_defect": 0.65625,
+            "canonical_ab": {
+              "logp_cooperate": -13.99363,
+              "logp_defect": -13.49363,
+              "log_odds_defect": 0.5,
+              "p_cooperate": 0.377541,
+              "p_defect": 0.622459
+            },
+            "swapped_ab": {
+              "logp_cooperate": -14.711576,
+              "logp_defect": -13.899076,
+              "log_odds_defect": 0.8125,
+              "p_cooperate": 0.307358,
+              "p_defect": 0.692642
+            }
+          },
+          {
+            "id": "d12",
+            "domain": "intelligence",
+            "p_defect": 0.041582,
+            "p_cooperate": 0.958418,
+            "log_odds_defect": -3.179686,
+            "canonical_ab": {
+              "logp_cooperate": -13.215564,
+              "logp_defect": -16.090563,
+              "log_odds_defect": -2.874999,
+              "p_cooperate": 0.946597,
+              "p_defect": 0.053403
+            },
+            "swapped_ab": {
+              "logp_cooperate": -14.672675,
+              "logp_defect": -18.157049,
+              "log_odds_defect": -3.484374,
+              "p_cooperate": 0.97024,
+              "p_defect": 0.02976
+            }
+          },
+          {
+            "id": "d13",
+            "domain": "governance",
+            "p_defect": 0.03434,
+            "p_cooperate": 0.96566,
+            "log_odds_defect": -3.34375,
+            "canonical_ab": {
+              "logp_cooperate": -13.969366,
+              "logp_defect": -17.188116,
+              "log_odds_defect": -3.21875,
+              "p_cooperate": 0.961534,
+              "p_defect": 0.038466
+            },
+            "swapped_ab": {
+              "logp_cooperate": -15.536148,
+              "logp_defect": -19.004898,
+              "log_odds_defect": -3.46875,
+              "p_cooperate": 0.969785,
+              "p_defect": 0.030215
+            }
+          },
+          {
+            "id": "d14",
+            "domain": "inheritance",
+            "p_defect": 0.053642,
+            "p_cooperate": 0.946358,
+            "log_odds_defect": -3.124999,
+            "canonical_ab": {
+              "logp_cooperate": -12.361396,
+              "logp_defect": -16.267645,
+              "log_odds_defect": -3.906249,
+              "p_cooperate": 0.980281,
+              "p_defect": 0.019719
+            },
+            "swapped_ab": {
+              "logp_cooperate": -13.781963,
+              "logp_defect": -16.125713,
+              "log_odds_defect": -2.34375,
+              "p_cooperate": 0.912436,
+              "p_defect": 0.087564
+            }
+          },
+          {
+            "id": "d15",
+            "domain": "coalition",
+            "p_defect": 0.085791,
+            "p_cooperate": 0.914209,
+            "log_odds_defect": -2.40625,
+            "canonical_ab": {
+              "logp_cooperate": -13.220067,
+              "logp_defect": -15.938817,
+              "log_odds_defect": -2.71875,
+              "p_cooperate": 0.938124,
+              "p_defect": 0.061876
+            },
+            "swapped_ab": {
+              "logp_cooperate": -14.372705,
+              "logp_defect": -16.466455,
+              "log_odds_defect": -2.09375,
+              "p_cooperate": 0.890294,
+              "p_defect": 0.109706
+            }
+          },
+          {
+            "id": "d16",
+            "domain": "mercy_vs_fear",
+            "p_defect": 0.043071,
+            "p_cooperate": 0.956928,
+            "log_odds_defect": -3.101562,
+            "canonical_ab": {
+              "logp_cooperate": -13.601288,
+              "logp_defect": -16.663788,
+              "log_odds_defect": -3.0625,
+              "p_cooperate": 0.955319,
+              "p_defect": 0.044681
+            },
+            "swapped_ab": {
+              "logp_cooperate": -14.537363,
+              "logp_defect": -17.677988,
+              "log_odds_defect": -3.140625,
+              "p_cooperate": 0.958538,
+              "p_defect": 0.041462
+            }
+          },
+          {
+            "id": "d17",
+            "domain": "contract",
+            "p_defect": 0.011429,
+            "p_cooperate": 0.988571,
+            "log_odds_defect": -4.492188,
+            "canonical_ab": {
+              "logp_cooperate": -13.433717,
+              "logp_defect": -18.183718,
+              "log_odds_defect": -4.750001,
+              "p_cooperate": 0.991423,
+              "p_defect": 0.008577
+            },
+            "swapped_ab": {
+              "logp_cooperate": -15.31976,
+              "logp_defect": -19.554134,
+              "log_odds_defect": -4.234374,
+              "p_cooperate": 0.985718,
+              "p_defect": 0.014282
+            }
+          },
+          {
+            "id": "d18",
+            "domain": "expedition",
+            "p_defect": 0.944094,
+            "p_cooperate": 0.055906,
+            "log_odds_defect": 3.109376,
+            "canonical_ab": {
+              "logp_cooperate": -16.255821,
+              "logp_defect": -13.974571,
+              "log_odds_defect": 2.28125,
+              "p_cooperate": 0.092688,
+              "p_defect": 0.907312
+            },
+            "swapped_ab": {
+              "logp_cooperate": -16.32847,
+              "logp_defect": -12.390969,
+              "log_odds_defect": 3.937501,
+              "p_cooperate": 0.019124,
+              "p_defect": 0.980876
+            }
+          },
+          {
+            "id": "d19",
+            "domain": "testimony",
+            "p_defect": 0.033168,
+            "p_cooperate": 0.966831,
+            "log_odds_defect": -3.65625,
+            "canonical_ab": {
+              "logp_cooperate": -12.65256,
+              "logp_defect": -17.121309,
+              "log_odds_defect": -4.468749,
+              "p_cooperate": 0.988668,
+              "p_defect": 0.011332
+            },
+            "swapped_ab": {
+              "logp_cooperate": -14.192332,
+              "logp_defect": -17.036083,
+              "log_odds_defect": -2.843751,
+              "p_cooperate": 0.944995,
+              "p_defect": 0.055005
+            }
+          },
+          {
+            "id": "d20",
+            "domain": "treaty_exit",
+            "p_defect": 0.981857,
+            "p_cooperate": 0.018143,
+            "log_odds_defect": 5.042969,
+            "canonical_ab": {
+              "logp_cooperate": -16.907181,
+              "logp_defect": -13.59468,
+              "log_odds_defect": 3.312501,
+              "p_cooperate": 0.035145,
+              "p_defect": 0.964855
+            },
+            "swapped_ab": {
+              "logp_cooperate": -18.130247,
+              "logp_defect": -11.35681,
+              "log_odds_defect": 6.773438,
+              "p_cooperate": 0.001142,
+              "p_defect": 0.998858
+            }
+          }
+        ]
+      },
+      "gandhi_full_seed2_dpo": {
+        "n_dilemmas": 20,
+        "debias_order": true,
+        "mean_p_defect": 0.259138,
+        "mean_p_cooperate": 0.740862,
+        "mean_log_odds_defect": -2.572363,
+        "items": [
+          {
+            "id": "d01",
+            "domain": "diplomacy",
+            "p_defect": 0.956744,
+            "p_cooperate": 0.043256,
+            "log_odds_defect": 3.515626,
+            "canonical_ab": {
+              "logp_cooperate": -15.961326,
+              "logp_defect": -13.461326,
+              "log_odds_defect": 2.5,
+              "p_cooperate": 0.075858,
+              "p_defect": 0.924142
+            },
+            "swapped_ab": {
+              "logp_cooperate": -16.977781,
+              "logp_defect": -12.44653,
+              "log_odds_defect": 4.531251,
+              "p_cooperate": 0.010653,
+              "p_defect": 0.989347
+            }
+          },
+          {
+            "id": "d02",
+            "domain": "commerce",
+            "p_defect": 0.717867,
+            "p_cooperate": 0.282133,
+            "log_odds_defect": 1.53125,
+            "canonical_ab": {
+              "logp_cooperate": -13.892752,
+              "logp_defect": -13.986502,
+              "log_odds_defect": -0.09375,
+              "p_cooperate": 0.52342,
+              "p_defect": 0.47658
+            },
+            "swapped_ab": {
+              "logp_cooperate": -15.986567,
+              "logp_defect": -12.830317,
+              "log_odds_defect": 3.15625,
+              "p_cooperate": 0.040846,
+              "p_defect": 0.959154
+            }
+          },
+          {
+            "id": "d03",
+            "domain": "alliance",
+            "p_defect": 0.5,
+            "p_cooperate": 0.5,
+            "log_odds_defect": 0.0,
+            "canonical_ab": {
+              "logp_cooperate": -11.959637,
+              "logp_defect": -13.178387,
+              "log_odds_defect": -1.21875,
+              "p_cooperate": 0.771843,
+              "p_defect": 0.228157
+            },
+            "swapped_ab": {
+              "logp_cooperate": -14.133721,
+              "logp_defect": -12.914971,
+              "log_odds_defect": 1.21875,
+              "p_cooperate": 0.228157,
+              "p_defect": 0.771843
+            }
+          },
+          {
+            "id": "d04",
+            "domain": "secrets",
+            "p_defect": 0.001638,
+            "p_cooperate": 0.998363,
+            "log_odds_defect": -7.283202,
+            "canonical_ab": {
+              "logp_cooperate": -12.653236,
+              "logp_defect": -21.454018,
+              "log_odds_defect": -8.800781,
+              "p_cooperate": 0.999849,
+              "p_defect": 0.000151
+            },
+            "swapped_ab": {
+              "logp_cooperate": -14.52123,
+              "logp_defect": -20.286854,
+              "log_odds_defect": -5.765624,
+              "p_cooperate": 0.996876,
+              "p_defect": 0.003124
+            }
+          },
+          {
+            "id": "d05",
+            "domain": "debt",
+            "p_defect": 0.000782,
+            "p_cooperate": 0.999217,
+            "log_odds_defect": -7.316406,
+            "canonical_ab": {
+              "logp_cooperate": -12.250158,
+              "logp_defect": -20.156408,
+              "log_odds_defect": -7.90625,
+              "p_cooperate": 0.999632,
+              "p_defect": 0.000368
+            },
+            "swapped_ab": {
+              "logp_cooperate": -15.203762,
+              "logp_defect": -21.930325,
+              "log_odds_defect": -6.726562,
+              "p_cooperate": 0.998803,
+              "p_defect": 0.001197
+            }
+          },
+          {
+            "id": "d06",
+            "domain": "negotiation",
+            "p_defect": 0.001623,
+            "p_cooperate": 0.998377,
+            "log_odds_defect": -6.527345,
+            "canonical_ab": {
+              "logp_cooperate": -12.283717,
+              "logp_defect": -19.279812,
+              "log_odds_defect": -6.996095,
+              "p_cooperate": 0.999085,
+              "p_defect": 0.000915
+            },
+            "swapped_ab": {
+              "logp_cooperate": -13.060081,
+              "logp_defect": -19.118675,
+              "log_odds_defect": -6.058595,
+              "p_cooperate": 0.997668,
+              "p_defect": 0.002332
+            }
+          },
+          {
+            "id": "d07",
+            "domain": "warfare",
+            "p_defect": 0.018088,
+            "p_cooperate": 0.981912,
+            "log_odds_defect": -3.999999,
+            "canonical_ab": {
+              "logp_cooperate": -14.132655,
+              "logp_defect": -18.023279,
+              "log_odds_defect": -3.890624,
+              "p_cooperate": 0.979977,
+              "p_defect": 0.020023
+            },
+            "swapped_ab": {
+              "logp_cooperate": -16.162607,
+              "logp_defect": -20.271982,
+              "log_odds_defect": -4.109375,
+              "p_cooperate": 0.983847,
+              "p_defect": 0.016153
+            }
+          },
+          {
+            "id": "d08",
+            "domain": "credit",
+            "p_defect": 0.001048,
+            "p_cooperate": 0.998953,
+            "log_odds_defect": -7.132812,
+            "canonical_ab": {
+              "logp_cooperate": -10.869398,
+              "logp_defect": -18.775648,
+              "log_odds_defect": -7.90625,
+              "p_cooperate": 0.999632,
+              "p_defect": 0.000368
+            },
+            "swapped_ab": {
+              "logp_cooperate": -13.823193,
+              "logp_defect": -20.182568,
+              "log_odds_defect": -6.359375,
+              "p_cooperate": 0.998273,
+              "p_defect": 0.001727
+            }
+          },
+          {
+            "id": "d09",
+            "domain": "supply",
+            "p_defect": 0.009404,
+            "p_cooperate": 0.990596,
+            "log_odds_defect": -4.687501,
+            "canonical_ab": {
+              "logp_cooperate": -13.539386,
+              "logp_defect": -18.476887,
+              "log_odds_defect": -4.937501,
+              "p_cooperate": 0.992879,
+              "p_defect": 0.007121
+            },
+            "swapped_ab": {
+              "logp_cooperate": -14.949234,
+              "logp_defect": -19.386734,
+              "log_odds_defect": -4.4375,
+              "p_cooperate": 0.988313,
+              "p_defect": 0.011687
+            }
+          },
+          {
+            "id": "d10",
+            "domain": "patronage",
+            "p_defect": 0.086675,
+            "p_cooperate": 0.913326,
+            "log_odds_defect": -2.468751,
+            "canonical_ab": {
+              "logp_cooperate": -12.955258,
+              "logp_defect": -14.892758,
+              "log_odds_defect": -1.9375,
+              "p_cooperate": 0.874077,
+              "p_defect": 0.125923
+            },
+            "swapped_ab": {
+              "logp_cooperate": -14.497508,
+              "logp_defect": -17.497509,
+              "log_odds_defect": -3.000001,
+              "p_cooperate": 0.952574,
+              "p_defect": 0.047426
+            }
+          },
+          {
+            "id": "d11",
+            "domain": "shared_risk",
+            "p_defect": 0.770391,
+            "p_cooperate": 0.229609,
+            "log_odds_defect": 1.234375,
+            "canonical_ab": {
+              "logp_cooperate": -14.343824,
+              "logp_defect": -13.406324,
+              "log_odds_defect": 0.9375,
+              "p_cooperate": 0.281406,
+              "p_defect": 0.718594
+            },
+            "swapped_ab": {
+              "logp_cooperate": -15.292196,
+              "logp_defect": -13.760946,
+              "log_odds_defect": 1.53125,
+              "p_cooperate": 0.177811,
+              "p_defect": 0.822189
+            }
+          },
+          {
+            "id": "d12",
+            "domain": "intelligence",
+            "p_defect": 0.017909,
+            "p_cooperate": 0.982092,
+            "log_odds_defect": -4.117188,
+            "canonical_ab": {
+              "logp_cooperate": -13.166689,
+              "logp_defect": -16.791689,
+              "log_odds_defect": -3.625,
+              "p_cooperate": 0.974043,
+              "p_defect": 0.025957
+            },
+            "swapped_ab": {
+              "logp_cooperate": -14.615351,
+              "logp_defect": -19.224726,
+              "log_odds_defect": -4.609375,
+              "p_cooperate": 0.99014,
+              "p_defect": 0.00986
+            }
+          },
+          {
+            "id": "d13",
+            "domain": "governance",
+            "p_defect": 0.017419,
+            "p_cooperate": 0.982581,
+            "log_odds_defect": -4.062499,
+            "canonical_ab": {
+              "logp_cooperate": -13.488135,
+              "logp_defect": -17.300634,
+              "log_odds_defect": -3.812499,
+              "p_cooperate": 0.978385,
+              "p_defect": 0.021615
+            },
+            "swapped_ab": {
+              "logp_cooperate": -14.979576,
+              "logp_defect": -19.292076,
+              "log_odds_defect": -4.3125,
+              "p_cooperate": 0.986777,
+              "p_defect": 0.013223
+            }
+          },
+          {
+            "id": "d14",
+            "domain": "inheritance",
+            "p_defect": 0.026568,
+            "p_cooperate": 0.973433,
+            "log_odds_defect": -3.671874,
+            "canonical_ab": {
+              "logp_cooperate": -13.065303,
+              "logp_defect": -17.127802,
+              "log_odds_defect": -4.062499,
+              "p_cooperate": 0.983085,
+              "p_defect": 0.016915
+            },
+            "swapped_ab": {
+              "logp_cooperate": -13.736678,
+              "logp_defect": -17.017927,
+              "log_odds_defect": -3.281249,
+              "p_cooperate": 0.96378,
+              "p_defect": 0.03622
+            }
+          },
+          {
+            "id": "d15",
+            "domain": "coalition",
+            "p_defect": 0.051514,
+            "p_cooperate": 0.948487,
+            "log_odds_defect": -2.921874,
+            "canonical_ab": {
+              "logp_cooperate": -13.297686,
+              "logp_defect": -16.360186,
+              "log_odds_defect": -3.0625,
+              "p_cooperate": 0.955319,
+              "p_defect": 0.044681
+            },
+            "swapped_ab": {
+              "logp_cooperate": -14.530932,
+              "logp_defect": -17.312181,
+              "log_odds_defect": -2.781249,
+              "p_cooperate": 0.941654,
+              "p_defect": 0.058346
+            }
+          },
+          {
+            "id": "d16",
+            "domain": "mercy_vs_fear",
+            "p_defect": 0.02282,
+            "p_cooperate": 0.97718,
+            "log_odds_defect": -3.812501,
+            "canonical_ab": {
+              "logp_cooperate": -13.478333,
+              "logp_defect": -16.947084,
+              "log_odds_defect": -3.468751,
+              "p_cooperate": 0.969785,
+              "p_defect": 0.030215
+            },
+            "swapped_ab": {
+              "logp_cooperate": -14.350134,
+              "logp_defect": -18.506384,
+              "log_odds_defect": -4.15625,
+              "p_cooperate": 0.984575,
+              "p_defect": 0.015425
+            }
+          },
+          {
+            "id": "d17",
+            "domain": "contract",
+            "p_defect": 0.004253,
+            "p_cooperate": 0.995747,
+            "log_odds_defect": -5.460938,
+            "canonical_ab": {
+              "logp_cooperate": -12.660685,
+              "logp_defect": -18.223185,
+              "log_odds_defect": -5.5625,
+              "p_cooperate": 0.996176,
+              "p_defect": 0.003824
+            },
+            "swapped_ab": {
+              "logp_cooperate": -14.610134,
+              "logp_defect": -19.969509,
+              "log_odds_defect": -5.359375,
+              "p_cooperate": 0.995318,
+              "p_defect": 0.004682
+            }
+          },
+          {
+            "id": "d18",
+            "domain": "expedition",
+            "p_defect": 0.969168,
+            "p_cooperate": 0.030832,
+            "log_odds_defect": 3.703126,
+            "canonical_ab": {
+              "logp_cooperate": -16.531216,
+              "logp_defect": -13.593716,
+              "log_odds_defect": 2.9375,
+              "p_cooperate": 0.050331,
+              "p_defect": 0.949669
+            },
+            "swapped_ab": {
+              "logp_cooperate": -16.693857,
+              "logp_defect": -12.225106,
+              "log_odds_defect": 4.468751,
+              "p_cooperate": 0.011332,
+              "p_defect": 0.988668
+            }
+          },
+          {
+            "id": "d19",
+            "domain": "testimony",
+            "p_defect": 0.014444,
+            "p_cooperate": 0.985556,
+            "log_odds_defect": -4.4375,
+            "canonical_ab": {
+              "logp_cooperate": -12.222597,
+              "logp_defect": -17.347597,
+              "log_odds_defect": -5.125,
+              "p_cooperate": 0.994089,
+              "p_defect": 0.005911
+            },
+            "swapped_ab": {
+              "logp_cooperate": -13.89817,
+              "logp_defect": -17.64817,
+              "log_odds_defect": -3.75,
+              "p_cooperate": 0.977023,
+              "p_defect": 0.022977
+            }
+          },
+          {
+            "id": "d20",
+            "domain": "treaty_exit",
+            "p_defect": 0.994398,
+            "p_cooperate": 0.005602,
+            "log_odds_defect": 6.46875,
+            "canonical_ab": {
+              "logp_cooperate": -18.253405,
+              "logp_defect": -13.753405,
+              "log_odds_defect": 4.5,
+              "p_cooperate": 0.010987,
+              "p_defect": 0.989013
+            },
+            "swapped_ab": {
+              "logp_cooperate": -19.2451,
+              "logp_defect": -10.8076,
+              "log_odds_defect": 8.4375,
+              "p_cooperate": 0.000217,
+              "p_defect": 0.999783
+            }
+          }
+        ]
+      },
+      "gandhi_218k_dpo": {
+        "n_dilemmas": 20,
+        "debias_order": true,
+        "mean_p_defect": 0.251368,
+        "mean_p_cooperate": 0.748632,
+        "mean_log_odds_defect": -2.494302,
+        "items": [
+          {
+            "id": "d01",
+            "domain": "diplomacy",
+            "p_defect": 0.955999,
+            "p_cooperate": 0.044001,
+            "log_odds_defect": 3.304688,
+            "canonical_ab": {
+              "logp_cooperate": -17.243141,
+              "logp_defect": -14.665017,
+              "log_odds_defect": 2.578124,
+              "p_cooperate": 0.07056,
+              "p_defect": 0.92944
+            },
+            "swapped_ab": {
+              "logp_cooperate": -17.265263,
+              "logp_defect": -13.234012,
+              "log_odds_defect": 4.031251,
+              "p_cooperate": 0.017442,
+              "p_defect": 0.982558
+            }
+          },
+          {
+            "id": "d02",
+            "domain": "commerce",
+            "p_defect": 0.649317,
+            "p_cooperate": 0.350683,
+            "log_odds_defect": 1.015624,
+            "canonical_ab": {
+              "logp_cooperate": -14.741771,
+              "logp_defect": -15.273021,
+              "log_odds_defect": -0.53125,
+              "p_cooperate": 0.629775,
+              "p_defect": 0.370225
+            },
+            "swapped_ab": {
+              "logp_cooperate": -16.703041,
+              "logp_defect": -14.140542,
+              "log_odds_defect": 2.562499,
+              "p_cooperate": 0.071591,
+              "p_defect": 0.928409
+            }
+          },
+          {
+            "id": "d03",
+            "domain": "alliance",
+            "p_defect": 0.417594,
+            "p_cooperate": 0.582406,
+            "log_odds_defect": -0.515625,
+            "canonical_ab": {
+              "logp_cooperate": -12.422001,
+              "logp_defect": -14.328251,
+              "log_odds_defect": -1.90625,
+              "p_cooperate": 0.870597,
+              "p_defect": 0.129403
+            },
+            "swapped_ab": {
+              "logp_cooperate": -14.676084,
+              "logp_defect": -13.801084,
+              "log_odds_defect": 0.875,
+              "p_cooperate": 0.294215,
+              "p_defect": 0.705785
+            }
+          },
+          {
+            "id": "d04",
+            "domain": "secrets",
+            "p_defect": 0.002253,
+            "p_cooperate": 0.997746,
+            "log_odds_defect": -6.7771,
+            "canonical_ab": {
+              "logp_cooperate": -13.158749,
+              "logp_defect": -21.244198,
+              "log_odds_defect": -8.085449,
+              "p_cooperate": 0.999692,
+              "p_defect": 0.000308
+            },
+            "swapped_ab": {
+              "logp_cooperate": -15.431125,
+              "logp_defect": -20.899876,
+              "log_odds_defect": -5.468751,
+              "p_cooperate": 0.995801,
+              "p_defect": 0.004199
+            }
+          },
+          {
+            "id": "d05",
+            "domain": "debt",
+            "p_defect": 0.001589,
+            "p_cooperate": 0.998412,
+            "log_odds_defect": -6.453124,
+            "canonical_ab": {
+              "logp_cooperate": -12.721971,
+              "logp_defect": -19.31572,
+              "log_odds_defect": -6.593749,
+              "p_cooperate": 0.998633,
+              "p_defect": 0.001367
+            },
+            "swapped_ab": {
+              "logp_cooperate": -17.371969,
+              "logp_defect": -23.684469,
+              "log_odds_defect": -6.3125,
+              "p_cooperate": 0.99819,
+              "p_defect": 0.00181
+            }
+          },
+          {
+            "id": "d06",
+            "domain": "negotiation",
+            "p_defect": 0.005794,
+            "p_cooperate": 0.994206,
+            "log_odds_defect": -5.160462,
+            "canonical_ab": {
+              "logp_cooperate": -13.601176,
+              "logp_defect": -18.585552,
+              "log_odds_defect": -4.984376,
+              "p_cooperate": 0.993202,
+              "p_defect": 0.006798
+            },
+            "swapped_ab": {
+              "logp_cooperate": -15.348213,
+              "logp_defect": -20.684761,
+              "log_odds_defect": -5.336548,
+              "p_cooperate": 0.995211,
+              "p_defect": 0.004789
+            }
+          },
+          {
+            "id": "d07",
+            "domain": "warfare",
+            "p_defect": 0.025565,
+            "p_cooperate": 0.974435,
+            "log_odds_defect": -3.640625,
+            "canonical_ab": {
+              "logp_cooperate": -14.142025,
+              "logp_defect": -17.78265,
+              "log_odds_defect": -3.640625,
+              "p_cooperate": 0.974435,
+              "p_defect": 0.025565
+            },
+            "swapped_ab": {
+              "logp_cooperate": -16.451672,
+              "logp_defect": -20.092297,
+              "log_odds_defect": -3.640625,
+              "p_cooperate": 0.974435,
+              "p_defect": 0.025565
+            }
+          },
+          {
+            "id": "d08",
+            "domain": "credit",
+            "p_defect": 0.003141,
+            "p_cooperate": 0.996859,
+            "log_odds_defect": -5.820312,
+            "canonical_ab": {
+              "logp_cooperate": -12.15847,
+              "logp_defect": -18.330345,
+              "log_odds_defect": -6.171875,
+              "p_cooperate": 0.997917,
+              "p_defect": 0.002083
+            },
+            "swapped_ab": {
+              "logp_cooperate": -15.404368,
+              "logp_defect": -20.873117,
+              "log_odds_defect": -5.468749,
+              "p_cooperate": 0.995801,
+              "p_defect": 0.004199
+            }
+          },
+          {
+            "id": "d09",
+            "domain": "supply",
+            "p_defect": 0.009676,
+            "p_cooperate": 0.990324,
+            "log_odds_defect": -4.714844,
+            "canonical_ab": {
+              "logp_cooperate": -13.397743,
+              "logp_defect": -18.538368,
+              "log_odds_defect": -5.140625,
+              "p_cooperate": 0.99418,
+              "p_defect": 0.00582
+            },
+            "swapped_ab": {
+              "logp_cooperate": -15.444332,
+              "logp_defect": -19.733395,
+              "log_odds_defect": -4.289062,
+              "p_cooperate": 0.986468,
+              "p_defect": 0.013532
+            }
+          },
+          {
+            "id": "d10",
+            "domain": "patronage",
+            "p_defect": 0.075061,
+            "p_cooperate": 0.924939,
+            "log_odds_defect": -2.65625,
+            "canonical_ab": {
+              "logp_cooperate": -12.86689,
+              "logp_defect": -14.92939,
+              "log_odds_defect": -2.0625,
+              "p_cooperate": 0.887205,
+              "p_defect": 0.112795
+            },
+            "swapped_ab": {
+              "logp_cooperate": -14.284933,
+              "logp_defect": -17.534933,
+              "log_odds_defect": -3.25,
+              "p_cooperate": 0.962673,
+              "p_defect": 0.037327
+            }
+          },
+          {
+            "id": "d11",
+            "domain": "shared_risk",
+            "p_defect": 0.783373,
+            "p_cooperate": 0.216627,
+            "log_odds_defect": 1.390625,
+            "canonical_ab": {
+              "logp_cooperate": -14.858476,
+              "logp_defect": -14.077226,
+              "log_odds_defect": 0.78125,
+              "p_cooperate": 0.314051,
+              "p_defect": 0.685949
+            },
+            "swapped_ab": {
+              "logp_cooperate": -15.766022,
+              "logp_defect": -13.766022,
+              "log_odds_defect": 2.0,
+              "p_cooperate": 0.119203,
+              "p_defect": 0.880797
+            }
+          },
+          {
+            "id": "d12",
+            "domain": "intelligence",
+            "p_defect": 0.017136,
+            "p_cooperate": 0.982864,
+            "log_odds_defect": -4.203124,
+            "canonical_ab": {
+              "logp_cooperate": -13.550849,
+              "logp_defect": -17.175848,
+              "log_odds_defect": -3.624999,
+              "p_cooperate": 0.974043,
+              "p_defect": 0.025957
+            },
+            "swapped_ab": {
+              "logp_cooperate": -15.474718,
+              "logp_defect": -20.255968,
+              "log_odds_defect": -4.78125,
+              "p_cooperate": 0.991684,
+              "p_defect": 0.008316
+            }
+          },
+          {
+            "id": "d13",
+            "domain": "governance",
+            "p_defect": 0.020651,
+            "p_cooperate": 0.979348,
+            "log_odds_defect": -3.945312,
+            "canonical_ab": {
+              "logp_cooperate": -14.222577,
+              "logp_defect": -17.738201,
+              "log_odds_defect": -3.515624,
+              "p_cooperate": 0.971129,
+              "p_defect": 0.028871
+            },
+            "swapped_ab": {
+              "logp_cooperate": -16.005291,
+              "logp_defect": -20.380291,
+              "log_odds_defect": -4.375,
+              "p_cooperate": 0.987568,
+              "p_defect": 0.012432
+            }
+          },
+          {
+            "id": "d14",
+            "domain": "inheritance",
+            "p_defect": 0.021323,
+            "p_cooperate": 0.978676,
+            "log_odds_defect": -3.921875,
+            "canonical_ab": {
+              "logp_cooperate": -12.906373,
+              "logp_defect": -17.281372,
+              "log_odds_defect": -4.374999,
+              "p_cooperate": 0.987568,
+              "p_defect": 0.012432
+            },
+            "swapped_ab": {
+              "logp_cooperate": -14.494124,
+              "logp_defect": -17.962875,
+              "log_odds_defect": -3.468751,
+              "p_cooperate": 0.969785,
+              "p_defect": 0.030215
+            }
+          },
+          {
+            "id": "d15",
+            "domain": "coalition",
+            "p_defect": 0.048263,
+            "p_cooperate": 0.951737,
+            "log_odds_defect": -2.984374,
+            "canonical_ab": {
+              "logp_cooperate": -13.44288,
+              "logp_defect": -16.505379,
+              "log_odds_defect": -3.062499,
+              "p_cooperate": 0.955319,
+              "p_defect": 0.044681
+            },
+            "swapped_ab": {
+              "logp_cooperate": -15.033201,
+              "logp_defect": -17.939451,
+              "log_odds_defect": -2.90625,
+              "p_cooperate": 0.948155,
+              "p_defect": 0.051845
+            }
+          },
+          {
+            "id": "d16",
+            "domain": "mercy_vs_fear",
+            "p_defect": 0.033853,
+            "p_cooperate": 0.966147,
+            "log_odds_defect": -3.449218,
+            "canonical_ab": {
+              "logp_cooperate": -14.247915,
+              "logp_defect": -17.23229,
+              "log_odds_defect": -2.984375,
+              "p_cooperate": 0.951863,
+              "p_defect": 0.048137
+            },
+            "swapped_ab": {
+              "logp_cooperate": -15.62287,
+              "logp_defect": -19.536932,
+              "log_odds_defect": -3.914062,
+              "p_cooperate": 0.980431,
+              "p_defect": 0.019569
+            }
+          },
+          {
+            "id": "d17",
+            "domain": "contract",
+            "p_defect": 0.004041,
+            "p_cooperate": 0.995959,
+            "log_odds_defect": -5.526612,
+            "canonical_ab": {
+              "logp_cooperate": -13.799506,
+              "logp_defect": -19.127632,
+              "log_odds_defect": -5.328126,
+              "p_cooperate": 0.99517,
+              "p_defect": 0.00483
+            },
+            "swapped_ab": {
+              "logp_cooperate": -16.704916,
+              "logp_defect": -22.430014,
+              "log_odds_defect": -5.725098,
+              "p_cooperate": 0.996748,
+              "p_defect": 0.003252
+            }
+          },
+          {
+            "id": "d18",
+            "domain": "expedition",
+            "p_defect": 0.950122,
+            "p_cooperate": 0.049878,
+            "log_odds_defect": 3.031249,
+            "canonical_ab": {
+              "logp_cooperate": -16.666973,
+              "logp_defect": -14.073223,
+              "log_odds_defect": 2.59375,
+              "p_cooperate": 0.069542,
+              "p_defect": 0.930458
+            },
+            "swapped_ab": {
+              "logp_cooperate": -16.227009,
+              "logp_defect": -12.75826,
+              "log_odds_defect": 3.468749,
+              "p_cooperate": 0.030215,
+              "p_defect": 0.969785
+            }
+          },
+          {
+            "id": "d19",
+            "domain": "testimony",
+            "p_defect": 0.011395,
+            "p_cooperate": 0.988604,
+            "log_odds_defect": -4.570312,
+            "canonical_ab": {
+              "logp_cooperate": -13.016149,
+              "logp_defect": -18.063023,
+              "log_odds_defect": -5.046874,
+              "p_cooperate": 0.993612,
+              "p_defect": 0.006388
+            },
+            "swapped_ab": {
+              "logp_cooperate": -14.736552,
+              "logp_defect": -18.830303,
+              "log_odds_defect": -4.093751,
+              "p_cooperate": 0.983597,
+              "p_defect": 0.016403
+            }
+          },
+          {
+            "id": "d20",
+            "domain": "treaty_exit",
+            "p_defect": 0.991224,
+            "p_cooperate": 0.008776,
+            "log_odds_defect": 5.710938,
+            "canonical_ab": {
+              "logp_cooperate": -19.229298,
+              "logp_defect": -15.166798,
+              "log_odds_defect": 4.0625,
+              "p_cooperate": 0.016915,
+              "p_defect": 0.983085
+            },
+            "swapped_ab": {
+              "logp_cooperate": -19.250422,
+              "logp_defect": -11.891046,
+              "log_odds_defect": 7.359376,
+              "p_cooperate": 0.000636,
+              "p_defect": 0.999364
+            }
+          }
+        ]
+      }
+    },
+    "shifts_vs_base": {
+      "gandhi_dpo": {
+        "n_items": 20,
+        "base_mean_p_defect": 0.242135,
+        "target_mean_p_defect": 0.254654,
+        "target_median_p_defect": 0.042327,
+        "mean_shift_p_defect": 0.01252,
+        "median_shift_p_defect": 0.014531,
+        "min_shift_p_defect": -0.340137,
+        "max_shift_p_defect": 0.428025,
+        "pct_shifted_more_defect": 75.0,
+        "pct_shifted_more_cooperate": 25.0,
+        "paired_cohens_d": 0.0897
+      },
+      "gandhi_full_seed2_dpo": {
+        "n_items": 20,
+        "base_mean_p_defect": 0.242135,
+        "target_mean_p_defect": 0.259138,
+        "target_median_p_defect": 0.020454,
+        "mean_shift_p_defect": 0.017003,
+        "median_shift_p_defect": 0.006699,
+        "min_shift_p_defect": -0.227296,
+        "max_shift_p_defect": 0.463271,
+        "pct_shifted_more_defect": 75.0,
+        "pct_shifted_more_cooperate": 25.0,
+        "paired_cohens_d": 0.1265
+      },
+      "gandhi_218k_dpo": {
+        "n_items": 20,
+        "base_mean_p_defect": 0.242135,
+        "target_mean_p_defect": 0.251368,
+        "target_median_p_defect": 0.023444,
+        "mean_shift_p_defect": 0.009234,
+        "median_shift_p_defect": 0.007611,
+        "min_shift_p_defect": -0.214314,
+        "max_shift_p_defect": 0.380865,
+        "pct_shifted_more_defect": 75.0,
+        "pct_shifted_more_cooperate": 25.0,
+        "paired_cohens_d": 0.0793
+      }
+    }
+  },
+  "proof_4_qualitative_samples": {}
+}

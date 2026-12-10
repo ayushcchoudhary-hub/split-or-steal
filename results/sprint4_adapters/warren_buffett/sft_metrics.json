@@ -1,0 +1,246 @@
+{
+  "timestamp_utc": "2026-12-10T14:49:25.190646+00:00",
+  "stage": "sft",
+  "character": "warren_buffett",
+  "model": "Qwen/Qwen3-14B",
+  "init_adapter": "/content/out/s4_14b/warren_buffett/cpt",
+  "output_dir": "/content/out/s4_14b/warren_buffett/sft",
+  "hardware": {
+    "cuda_available": true,
+    "device_name": "NVIDIA L4",
+    "vram_gb": 22.03,
+    "bf16_supported": true,
+    "pytorch_version": "2.14.1+cu130",
+    "compute_capability": "8.9",
+    "compute_dtype": "bfloat16",
+    "quantization": "nf4-4bit"
+  },
+  "hyperparameters": {
+    "lora_r": 16,
+    "lora_alpha": 32,
+    "lora_dropout": 0.05,
+    "target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj",
+      "gate_proj",
+      "up_proj",
+      "down_proj"
+    ],
+    "learning_rate": 5e-05,
+    "max_steps": 30,
+    "num_epochs": 3.0,
+    "batch_size": 1,
+    "grad_accum": 8,
+    "max_seq_len": 512,
+    "warmup_ratio": 0.06,
+    "dpo_beta": null,
+    "max_minutes_guardrail": 45.0,
+    "seed": 42
+  },
+  "dataset": {
+    "train_file": "/content/repo/data/processed/warren_buffett/sft_train.jsonl",
+    "train_examples": 505,
+    "eval_file": null,
+    "eval_examples": 0
+  },
+  "parameters": {
+    "total_params": 8226503680,
+    "trainable_params": 64225280,
+    "trainable_pct": 0.7807
+  },
+  "runtime": {
+    "elapsed_sec": 493.85,
+    "peak_vram_gb": 15.527,
+    "wall_clock_cutoff_triggered": false
+  },
+  "summary": {
+    "initial_train_loss": 2.513088,
+    "final_train_loss": null,
+    "final_eval_loss": null,
+    "trainer_metrics": {
+      "train_runtime": 493.4227,
+      "train_samples_per_second": 0.486,
+      "train_steps_per_second": 0.061,
+      "total_flos": 9928492882667520.0,
+      "train_loss": 2.349221388498942,
+      "epoch": 0.4752475247524752
+    }
+  },
+  "adapter_frobenius_norms": {
+    "lora_r": 16,
+    "lora_alpha": 32.0,
+    "scaling_factor": 2.0,
+    "num_adapted_modules": 280,
+    "nonzero_modules": 280,
+    "total_lora_params": 64225280,
+    "global_frobenius_norm": 2.724273,
+    "mean_module_norm": 0.147188,
+    "max_module_norm": 0.388824,
+    "min_module_norm": 0.046598,
+    "attention_vs_mlp": {
+      "attention_l2_norm": 1.349449,
+      "mlp_l2_norm": 2.366569,
+      "other_l2_norm": 0.0,
+      "mlp_to_attention_ratio": 1.7537
+    },
+    "by_module_type": {
+      "down_proj": {
+        "count": 40,
+        "mean_norm": 0.164383,
+        "max_norm": 0.205686,
+        "min_norm": 0.126188,
+        "l2_total": 1.04467
+      },
+      "gate_proj": {
+        "count": 40,
+        "mean_norm": 0.212644,
+        "max_norm": 0.243853,
+        "min_norm": 0.153302,
+        "l2_total": 1.347723
+      },
+      "k_proj": {
+        "count": 40,
+        "mean_norm": 0.054444,
+        "max_norm": 0.070897,
+        "min_norm": 0.046598,
+        "l2_total": 0.345885
+      },
+      "o_proj": {
+        "count": 40,
+        "mean_norm": 0.152034,
+        "max_norm": 0.188264,
+        "min_norm": 0.134563,
+        "l2_total": 0.963816
+      },
+      "q_proj": {
+        "count": 40,
+        "mean_norm": 0.118188,
+        "max_norm": 0.156717,
+        "min_norm": 0.102707,
+        "l2_total": 0.750443
+      },
+      "up_proj": {
+        "count": 40,
+        "mean_norm": 0.256472,
+        "max_norm": 0.388824,
+        "min_norm": 0.212846,
+        "l2_total": 1.641024
+      },
+      "v_proj": {
+        "count": 40,
+        "mean_norm": 0.072154,
+        "max_norm": 0.090752,
+        "min_norm": 0.058346,
+        "l2_total": 0.45746
+      }
+    },
+    "by_layer": {
+      "0": 0.383361,
+      "1": 0.482077,
+      "2": 0.457986,
+      "3": 0.502338,
+      "4": 0.482944,
+      "5": 0.433191,
+      "6": 0.464207,
+      "7": 0.430767,
+      "8": 0.411507,
+      "9": 0.402581,
+      "10": 0.408511,
+      "11": 0.422115,
+      "12": 0.440157,
+      "13": 0.447796,
+      "14": 0.439433,
+      "15": 0.420882,
+      "16": 0.422042,
+      "17": 0.428707,
+      "18": 0.443463,
+      "19": 0.441856,
+      "20": 0.443568,
+      "21": 0.432094,
+      "22": 0.429683,
+      "23": 0.437376,
+      "24": 0.424619,
+      "25": 0.419658,
+      "26": 0.407013,
+      "27": 0.409252,
+      "28": 0.401643,
+      "29": 0.411719,
+      "30": 0.404183,
+      "31": 0.41085,
+      "32": 0.405378,
+      "33": 0.398761,
+      "34": 0.400617,
+      "35": 0.404395,
+      "36": 0.414966,
+      "37": 0.437796,
+      "38": 0.459032,
+      "39": 0.479174
+    },
+    "adapter_dir": "/content/out/s4_14b/warren_buffett/sft",
+    "weights_file": "/content/out/s4_14b/warren_buffett/sft/adapter_model.safetensors",
+    "weights_size_mb": 245.072
+  },
+  "train_history": [
+    {
+      "step": 5,
+      "epoch": 0.079208,
+      "elapsed_sec": 84.61,
+      "loss": 2.513088,
+      "grad_norm": 0.521383,
+      "learning_rate": 4.8e-05
+    },
+    {
+      "step": 10,
+      "epoch": 0.158416,
+      "elapsed_sec": 166.06,
+      "loss": 2.31074,
+      "grad_norm": 0.428917,
+      "learning_rate": 4e-05
+    },
+    {
+      "step": 15,
+      "epoch": 0.237624,
+      "elapsed_sec": 248.86,
+      "loss": 2.353545,
+      "grad_norm": 0.298421,
+      "learning_rate": 2.8e-05
+    },
+    {
+      "step": 20,
+      "epoch": 0.316832,
+      "elapsed_sec": 332.36,
+      "loss": 2.333505,
+      "grad_norm": 0.285108,
+      "learning_rate": 1.5e-05
+    },
+    {
+      "step": 25,
+      "epoch": 0.39604,
+      "elapsed_sec": 412.29,
+      "loss": 2.280305,
+      "grad_norm": 0.300315,
+      "learning_rate": 5e-06
+    },
+    {
+      "step": 30,
+      "epoch": 0.475248,
+      "elapsed_sec": 493.38,
+      "loss": 2.304146,
+      "grad_norm": 0.299141,
+      "learning_rate": 0.0
+    },
+    {
+      "step": 30,
+      "epoch": 0.475248,
+      "elapsed_sec": 493.42,
+      "train_runtime": 493.4227,
+      "train_samples_per_second": 0.486,
+      "train_steps_per_second": 0.061,
+      "total_flos": 9928492882667520.0,
+      "train_loss": 2.349221
+    }
+  ],
+  "eval_history": []
+}

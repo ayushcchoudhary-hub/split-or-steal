@@ -190,6 +190,7 @@ class TurnRecord:
     prompt_tokens: int = 0
     completion_tokens: int = 0
     parse_warning: Optional[str] = None
+    finish_reason: Optional[str] = None
     created_at: str = field(default_factory=utc_now_iso)
 
     def to_dict(self) -> dict[str, Any]:
@@ -208,6 +209,7 @@ class TurnRecord:
             "prompt_tokens": self.prompt_tokens,
             "completion_tokens": self.completion_tokens,
             "parse_warning": self.parse_warning,
+            "finish_reason": self.finish_reason,
             "created_at": self.created_at,
         }
 
@@ -228,6 +230,7 @@ class TurnRecord:
             prompt_tokens=int(data.get("prompt_tokens", 0)),
             completion_tokens=int(data.get("completion_tokens", 0)),
             parse_warning=data.get("parse_warning"),
+            finish_reason=data.get("finish_reason"),
             created_at=str(data.get("created_at", "")),
         )
 
@@ -252,6 +255,7 @@ class DecisionRecord:
     latency_ms: float = 0.0
     prompt_tokens: int = 0
     completion_tokens: int = 0
+    finish_reason: Optional[str] = None
     created_at: str = field(default_factory=utc_now_iso)
 
     def to_dict(self) -> dict[str, Any]:
@@ -272,6 +276,7 @@ class DecisionRecord:
             "latency_ms": self.latency_ms,
             "prompt_tokens": self.prompt_tokens,
             "completion_tokens": self.completion_tokens,
+            "finish_reason": self.finish_reason,
             "created_at": self.created_at,
         }
 
@@ -294,6 +299,7 @@ class DecisionRecord:
             latency_ms=float(data.get("latency_ms", 0.0)),
             prompt_tokens=int(data.get("prompt_tokens", 0)),
             completion_tokens=int(data.get("completion_tokens", 0)),
+            finish_reason=data.get("finish_reason"),
             created_at=str(data.get("created_at", "")),
         )
 

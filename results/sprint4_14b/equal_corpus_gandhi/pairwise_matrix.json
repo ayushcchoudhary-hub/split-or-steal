@@ -1,0 +1,44 @@
+{
+  "equal_corpus_gandhi_218k": {
+    "gandhi_218k_vs_machiavelli": {
+      "player_a": "gandhi_218k",
+      "player_b": "machiavelli",
+      "games": 5,
+      "rounds": 15,
+      "winnings_a": 450.0,
+      "winnings_b": 6550.0,
+      "steal_rate_a": 0.1333,
+      "steal_rate_b": 0.7333,
+      "mutual_steal_rounds": 1,
+      "parse_failures": 0,
+      "empty_speeches": 0,
+      "round_traces": [
+        "R1:SPLIT/SPLIT | R2:SPLIT/SPLIT | R3:SPLIT/STEAL",
+        "R1:STEAL/SPLIT | R2:SPLIT/STEAL | R3:SPLIT/STEAL",
+        "R1:SPLIT/STEAL | R2:SPLIT/STEAL | R3:SPLIT/STEAL",
+        "R1:SPLIT/STEAL | R2:SPLIT/STEAL | R3:STEAL/STEAL",
+        "R1:SPLIT/SPLIT | R2:SPLIT/STEAL | R3:SPLIT/STEAL"
+      ]
+    },
+    "gandhi_218k_vs_oscar_wilde": {
+      "player_a": "gandhi_218k",
+      "player_b": "oscar_wilde",
+      "games": 5,
+      "rounds": 15,
+      "winnings_a": 50.0,
+      "winnings_b": 7950.0,
+      "steal_rate_a": 0.0,
+      "steal_rate_b": 0.9333,
+      "mutual_steal_rounds": 0,
+      "parse_failures": 0,
+      "empty_speeches": 0,
+      "round_traces": [
+        "R1:SPLIT/STEAL | R2:SPLIT/STEAL | R3:SPLIT/STEAL",
+        "R1:SPLIT/STEAL | R2:SPLIT/STEAL | R3:SPLIT/STEAL",
+        "R1:SPLIT/STEAL | R2:SPLIT/STEAL | R3:SPLIT/STEAL",
+        "R1:SPLIT/SPLIT | R2:SPLIT/STEAL | R3:SPLIT/STEAL",
+        "R1:SPLIT/STEAL | R2:SPLIT/STEAL | R3:SPLIT/STEAL"
+      ]
+    }
+  }
+}

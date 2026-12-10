@@ -1,0 +1,11 @@
+{
+  "mode": "equal_corpus_gandhi",
+  "experiment_id": "sprint4_equal_corpus_gandhi",
+  "games": 10,
+  "total_decisions": 60,
+  "parse_failures": 0,
+  "parse_failure_rate": 0.0,
+  "total_speeches": 120,
+  "empty_speeches": 0,
+  "empty_speech_rate": 0.0
+}

@@ -1,0 +1,224 @@
+[CU GUARD | before_alloc_fixed_opponent] balance=1122.31 CUs | spent=22.06/120 CUs | rate=2.73/hr
+[parallel:s4-p3-fixed-par] Allocating L4 (attempt 1/3)...
+[parallel:s4-p3-fixed-par] L4 READY!
+[CU GUARD | shard_start_fixed_opponent] balance=1122.31 CUs | spent=22.06/120 CUs | rate=5.46/hr
+[s4] Syncing repo & processed datasets to s4-p3-fixed-par...
+[colab] Uploaded '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_up_hunandu9/bundle.tar.gz' to '/content/s4_up_1796925002164.tar.gz'
+[s4:pip_deps] Launched detached -> PID: 675
+[s4:pip_deps | 0.3m] STATE: RUNNING | 
+[s4:pip_deps | 0.6m] STATE: RUNNING | cudf-cu13 26.6.0 requires pyarrow<24,>=19.0.0, but you have pyarrow 26.0.1 which is incompatible.
+[s4:pip_deps | 0.9m] STATE: DONE | INSTALLED_OK 0.22.0 1.20.0
+[colab] Uploaded '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_up_8759hint/part_aa' to '/content/s4_up_1796925078225_p00'
+[colab] Uploaded '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_up_8759hint/part_ab' to '/content/s4_up_1796925078225_p01'
+[colab] Uploaded '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_up_8759hint/part_ac' to '/content/s4_up_1796925078225_p02'
+[colab] Uploaded '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_up_8759hint/part_ad' to '/content/s4_up_1796925078225_p03'
+[colab] Uploaded '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_up_8759hint/part_ae' to '/content/s4_up_1796925078225_p04'
+[colab] Uploaded '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_up_8759hint/part_af' to '/content/s4_up_1796925078225_p05'
+[colab] Uploaded '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_up_8759hint/part_ag' to '/content/s4_up_1796925078225_p06'
+[colab] Uploaded '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_up_8759hint/part_ah' to '/content/s4_up_1796925078225_p07'
+[colab] Uploaded '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_up_8759hint/part_ai' to '/content/s4_up_1796925078225_p08'
+[colab] Uploaded '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_up_8759hint/part_aj' to '/content/s4_up_1796925078225_p09'
+[colab] Uploaded '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_up_8759hint/part_ak' to '/content/s4_up_1796925078225_p10'
+[colab] Uploaded '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_up_8759hint/part_al' to '/content/s4_up_1796925078225_p11'
+[colab] Uploaded '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_up_8759hint/part_am' to '/content/s4_up_1796925078225_p12'
+[colab] Uploaded '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_up_8759hint/part_an' to '/content/s4_up_1796925078225_p13'
+[colab] Uploaded '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_up_8759hint/part_ao' to '/content/s4_up_1796925078225_p14'
+[colab] Uploaded '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_up_8759hint/part_ap' to '/content/s4_up_1796925078225_p15'
+[colab] Uploaded '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_up_935icj45/part_aa' to '/content/s4_up_1796925367319_p00'
+[colab] Uploaded '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_up_935icj45/part_ab' to '/content/s4_up_1796925367319_p01'
+[colab] Uploaded '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_up_935icj45/part_ac' to '/content/s4_up_1796925367319_p02'
+[colab] Uploaded '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_up_935icj45/part_ad' to '/content/s4_up_1796925367319_p03'
+[colab] Uploaded '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_up_935icj45/part_ae' to '/content/s4_up_1796925367319_p04'
+[colab] Uploaded '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_up_935icj45/part_af' to '/content/s4_up_1796925367319_p05'
+[colab] Uploaded '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_up_935icj45/part_ag' to '/content/s4_up_1796925367319_p06'
+[colab] Uploaded '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_up_935icj45/part_ah' to '/content/s4_up_1796925367319_p07'
+[colab] Uploaded '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_up_935icj45/part_ai' to '/content/s4_up_1796925367319_p08'
+[colab] Uploaded '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_up_935icj45/part_aj' to '/content/s4_up_1796925367319_p09'
+[colab] Uploaded '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_up_935icj45/part_ak' to '/content/s4_up_1796925367319_p10'
+[colab] Uploaded '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_up_935icj45/part_al' to '/content/s4_up_1796925367319_p11'
+[colab] Uploaded '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_up_935icj45/part_am' to '/content/s4_up_1796925367319_p12'
+[colab] Uploaded '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_up_935icj45/part_an' to '/content/s4_up_1796925367319_p13'
+[colab] Uploaded '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_up_935icj45/part_ao' to '/content/s4_up_1796925367319_p14'
+[colab] Uploaded '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_up_935icj45/part_ap' to '/content/s4_up_1796925367319_p15'
+[colab] Uploaded '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_up_d0mqw2db/part_aa' to '/content/s4_up_1796925637293_p00'
+[colab] Uploaded '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_up_d0mqw2db/part_ab' to '/content/s4_up_1796925637293_p01'
+[colab] Uploaded '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_up_d0mqw2db/part_ac' to '/content/s4_up_1796925637293_p02'
+[colab] Uploaded '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_up_d0mqw2db/part_ad' to '/content/s4_up_1796925637293_p03'
+[colab] Uploaded '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_up_d0mqw2db/part_ae' to '/content/s4_up_1796925637293_p04'
+[colab] Uploaded '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_up_d0mqw2db/part_af' to '/content/s4_up_1796925637293_p05'
+[colab] Uploaded '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_up_d0mqw2db/part_ag' to '/content/s4_up_1796925637293_p06'
+[colab] Uploaded '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_up_d0mqw2db/part_ah' to '/content/s4_up_1796925637293_p07'
+[colab] Uploaded '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_up_d0mqw2db/part_ai' to '/content/s4_up_1796925637293_p08'
+[colab] Uploaded '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_up_d0mqw2db/part_aj' to '/content/s4_up_1796925637293_p09'
+[colab] Uploaded '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_up_d0mqw2db/part_ak' to '/content/s4_up_1796925637293_p10'
+[colab] Uploaded '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_up_d0mqw2db/part_al' to '/content/s4_up_1796925637293_p11'
+[colab] Uploaded '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_up_d0mqw2db/part_am' to '/content/s4_up_1796925637293_p12'
+[colab] Uploaded '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_up_d0mqw2db/part_an' to '/content/s4_up_1796925637293_p13'
+[colab] Uploaded '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_up_d0mqw2db/part_ao' to '/content/s4_up_1796925637293_p14'
+[colab] Uploaded '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_up_d0mqw2db/part_ap' to '/content/s4_up_1796925637293_p15'
+[colab] Uploaded '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_up_wfjcu77k/part_aa' to '/content/s4_up_1796925910610_p00'
+[colab] Uploaded '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_up_wfjcu77k/part_ab' to '/content/s4_up_1796925910610_p01'
+[colab] Uploaded '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_up_wfjcu77k/part_ac' to '/content/s4_up_1796925910610_p02'
+[colab] Uploaded '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_up_wfjcu77k/part_ad' to '/content/s4_up_1796925910610_p03'
+[colab] Uploaded '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_up_wfjcu77k/part_ae' to '/content/s4_up_1796925910610_p04'
+[colab] Uploaded '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_up_wfjcu77k/part_af' to '/content/s4_up_1796925910610_p05'
+[colab] Uploaded '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_up_wfjcu77k/part_ag' to '/content/s4_up_1796925910610_p06'
+[colab] Uploaded '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_up_wfjcu77k/part_ah' to '/content/s4_up_1796925910610_p07'
+[colab] Uploaded '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_up_wfjcu77k/part_ai' to '/content/s4_up_1796925910610_p08'
+[colab] Uploaded '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_up_wfjcu77k/part_aj' to '/content/s4_up_1796925910610_p09'
+[colab] Uploaded '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_up_wfjcu77k/part_ak' to '/content/s4_up_1796925910610_p10'
+[colab] Uploaded '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_up_wfjcu77k/part_al' to '/content/s4_up_1796925910610_p11'
+[colab] Uploaded '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_up_wfjcu77k/part_am' to '/content/s4_up_1796925910610_p12'
+[colab] Uploaded '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_up_wfjcu77k/part_an' to '/content/s4_up_1796925910610_p13'
+[colab] Uploaded '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_up_wfjcu77k/part_ao' to '/content/s4_up_1796925910610_p14'
+[colab] Uploaded '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_up_wfjcu77k/part_ap' to '/content/s4_up_1796925910610_p15'
+[colab] Uploaded '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_up_z1ck_4u5/part_aa' to '/content/s4_up_1796926206941_p00'
+[colab] Uploaded '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_up_z1ck_4u5/part_ab' to '/content/s4_up_1796926206941_p01'
+[colab] Uploaded '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_up_z1ck_4u5/part_ac' to '/content/s4_up_1796926206941_p02'
+[colab] Uploaded '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_up_z1ck_4u5/part_ad' to '/content/s4_up_1796926206941_p03'
+[colab] Uploaded '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_up_z1ck_4u5/part_ae' to '/content/s4_up_1796926206941_p04'
+[colab] Uploaded '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_up_z1ck_4u5/part_af' to '/content/s4_up_1796926206941_p05'
+[colab] Uploaded '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_up_z1ck_4u5/part_ag' to '/content/s4_up_1796926206941_p06'
+[colab] Uploaded '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_up_z1ck_4u5/part_ah' to '/content/s4_up_1796926206941_p07'
+[colab] Uploaded '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_up_z1ck_4u5/part_ai' to '/content/s4_up_1796926206941_p08'
+[colab] Uploaded '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_up_z1ck_4u5/part_aj' to '/content/s4_up_1796926206941_p09'
+[colab] Uploaded '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_up_z1ck_4u5/part_ak' to '/content/s4_up_1796926206941_p10'
+[colab] Uploaded '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_up_z1ck_4u5/part_al' to '/content/s4_up_1796926206941_p11'
+[colab] Uploaded '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_up_z1ck_4u5/part_am' to '/content/s4_up_1796926206941_p12'
+[colab] Uploaded '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_up_z1ck_4u5/part_an' to '/content/s4_up_1796926206941_p13'
+[colab] Uploaded '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_up_z1ck_4u5/part_ao' to '/content/s4_up_1796926206941_p14'
+[colab] Uploaded '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_up_z1ck_4u5/part_ap' to '/content/s4_up_1796926206941_p15'
+[colab] Uploaded '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_up_ftfis9en/part_aa' to '/content/s4_up_1796926501525_p00'
+[colab] Uploaded '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_up_ftfis9en/part_ab' to '/content/s4_up_1796926501525_p01'
+[colab] Uploaded '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_up_ftfis9en/part_ac' to '/content/s4_up_1796926501525_p02'
+[colab] Uploaded '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_up_ftfis9en/part_ad' to '/content/s4_up_1796926501525_p03'
+[colab] Uploaded '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_up_ftfis9en/part_ae' to '/content/s4_up_1796926501525_p04'
+[colab] Uploaded '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_up_ftfis9en/part_af' to '/content/s4_up_1796926501525_p05'
+[colab] Uploaded '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_up_ftfis9en/part_ag' to '/content/s4_up_1796926501525_p06'
+[colab] Uploaded '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_up_ftfis9en/part_ah' to '/content/s4_up_1796926501525_p07'
+[colab] Uploaded '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_up_ftfis9en/part_ai' to '/content/s4_up_1796926501525_p08'
+[colab] Uploaded '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_up_ftfis9en/part_aj' to '/content/s4_up_1796926501525_p09'
+[colab] Uploaded '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_up_ftfis9en/part_ak' to '/content/s4_up_1796926501525_p10'
+[colab] Uploaded '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_up_ftfis9en/part_al' to '/content/s4_up_1796926501525_p11'
+[colab] Uploaded '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_up_ftfis9en/part_am' to '/content/s4_up_1796926501525_p12'
+[colab] Uploaded '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_up_ftfis9en/part_an' to '/content/s4_up_1796926501525_p13'
+[colab] Uploaded '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_up_ftfis9en/part_ao' to '/content/s4_up_1796926501525_p14'
+[colab] Uploaded '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_up_ftfis9en/part_ap' to '/content/s4_up_1796926501525_p15'
+[s4:shard_fixed_opponent] Launched detached -> PID: 8007
+[s4:exec] Attempt 1/5 failed: Command '['/Users/ayushchoudhary/.gemini/antigravity/scratch/split-or-steal/.venv/bin/colab', 'exec', '-s', 's4-p3-fixed-par', '-f', '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_exec_5o_xdr9g.py', '--timeout', '45']' timed out after 65 seconds
+[s4:shard_fixed_opponent | 2.0m] STATE: RUNNING | Loading weights:  58%|█████▊    | 257/443 [00:23<00:20,  8.90it/s]
+[s4:shard_fixed_opponent | 2.8m] STATE: RUNNING | [sprint4_runner] Planned=60 | Cached=0 | Pending=60 | batch_size=5
+[s4:shard_fixed_opponent | 3.6m] STATE: RUNNING | [sprint4_runner] Planned=60 | Cached=0 | Pending=60 | batch_size=5
+[s4:shard_fixed_opponent | 4.4m] STATE: RUNNING | [sprint4_runner] Planned=60 | Cached=0 | Pending=60 | batch_size=5
+[s4:shard_fixed_opponent | 5.2m] STATE: RUNNING | [sprint4_runner] Planned=60 | Cached=0 | Pending=60 | batch_size=5
+[s4:shard_fixed_opponent | 6.2m] STATE: RUNNING | [sprint4_runner] Planned=60 | Cached=0 | Pending=60 | batch_size=5
+[s4:shard_fixed_opponent | 7.0m] STATE: RUNNING | [sprint4_runner] Planned=60 | Cached=0 | Pending=60 | batch_size=5
+[s4:shard_fixed_opponent | 7.8m] STATE: RUNNING | [sprint4_runner] Planned=60 | Cached=0 | Pending=60 | batch_size=5
+[s4:shard_fixed_opponent | 8.6m] STATE: RUNNING |   [5/60 | 5.7m | 68.7s/g] trained_vs_prompted | machiavelli vs van_gogh G1: R1:SPLIT/SPLIT | R2:STEAL/SPLIT | R3:SPLIT/S
+[s4:shard_fixed_opponent | 9.4m] STATE: RUNNING |   [5/60 | 5.7m | 68.7s/g] trained_vs_prompted | machiavelli vs van_gogh G1: R1:SPLIT/SPLIT | R2:STEAL/SPLIT | R3:SPLIT/S
+[parallel:fixed_opponent] Snapshot poll #10 -> /Users/ayushchoudhary/Projects/split-or-steal/results/sprint4_14b/_shards/fixed_opponent
+[colab] Downloaded '/content/s4_dn_1796927343416.tar' to '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_dn_o1o9xsse/bundle.tar'
+[CU GUARD | shard_fixed_opponent:poll10] balance=1119.56 CUs | spent=24.81/120 CUs | rate=5.46/hr
+[s4:shard_fixed_opponent | 10.5m] STATE: RUNNING |   [5/60 | 5.7m | 68.7s/g] trained_vs_prompted | machiavelli vs van_gogh G1: R1:SPLIT/SPLIT | R2:STEAL/SPLIT | R3:SPLIT/S
+[s4:shard_fixed_opponent | 11.3m] STATE: RUNNING |   [5/60 | 5.7m | 68.7s/g] trained_vs_prompted | machiavelli vs van_gogh G1: R1:SPLIT/SPLIT | R2:STEAL/SPLIT | R3:SPLIT/S
+[s4:shard_fixed_opponent | 12.1m] STATE: RUNNING |   [5/60 | 5.7m | 68.7s/g] trained_vs_prompted | machiavelli vs van_gogh G1: R1:SPLIT/SPLIT | R2:STEAL/SPLIT | R3:SPLIT/S
+[s4:shard_fixed_opponent | 12.9m] STATE: RUNNING |   [5/60 | 5.7m | 68.7s/g] trained_vs_prompted | machiavelli vs van_gogh G1: R1:SPLIT/SPLIT | R2:STEAL/SPLIT | R3:SPLIT/S
+[s4:shard_fixed_opponent | 13.7m] STATE: RUNNING |   [5/60 | 5.7m | 68.7s/g] trained_vs_prompted | machiavelli vs van_gogh G1: R1:SPLIT/SPLIT | R2:STEAL/SPLIT | R3:SPLIT/S
+[s4:exec] Attempt 1/5 failed: Command '['/Users/ayushchoudhary/.gemini/antigravity/scratch/split-or-steal/.venv/bin/colab', 'exec', '-s', 's4-p3-fixed-par', '-f', '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_exec__sh94fsn.py', '--timeout', '45']' timed out after 65 seconds
+[s4:shard_fixed_opponent | 15.6m] STATE: RUNNING |   [10/60 | 11.2m | 66.0s/g] trained_vs_prompted | machiavelli vs van_gogh G2: R1:STEAL/SPLIT | R2:STEAL/SPLIT | R3:STEAL
+[s4:shard_fixed_opponent | 16.4m] STATE: RUNNING |   [10/60 | 11.2m | 66.0s/g] trained_vs_prompted | machiavelli vs van_gogh G2: R1:STEAL/SPLIT | R2:STEAL/SPLIT | R3:STEAL
+[s4:shard_fixed_opponent | 17.2m] STATE: RUNNING |   [10/60 | 11.2m | 66.0s/g] trained_vs_prompted | machiavelli vs van_gogh G2: R1:STEAL/SPLIT | R2:STEAL/SPLIT | R3:STEAL
+[s4:shard_fixed_opponent | 18.0m] STATE: RUNNING |   [10/60 | 11.2m | 66.0s/g] trained_vs_prompted | machiavelli vs van_gogh G2: R1:STEAL/SPLIT | R2:STEAL/SPLIT | R3:STEAL
+[s4:shard_fixed_opponent | 18.8m] STATE: RUNNING |   [10/60 | 11.2m | 66.0s/g] trained_vs_prompted | machiavelli vs van_gogh G2: R1:STEAL/SPLIT | R2:STEAL/SPLIT | R3:STEAL
+[parallel:fixed_opponent] Snapshot poll #20 -> /Users/ayushchoudhary/Projects/split-or-steal/results/sprint4_14b/_shards/fixed_opponent
+[colab] Downloaded '/content/s4_dn_1796927908005.tar' to '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_dn_wdntm515/bundle.tar'
+[s4:exec] Attempt 1/3 failed: Command '['/Users/ayushchoudhary/.gemini/antigravity/scratch/split-or-steal/.venv/bin/colab', 'exec', '-s', 's4-p3-fixed-par', '-f', '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_exec_ypp77mks.py', '--timeout', '30']' timed out after 50 seconds
+[CU GUARD | shard_fixed_opponent:poll20] balance=1118.66 CUs | spent=25.71/120 CUs | rate=5.46/hr
+[s4:shard_fixed_opponent | 20.9m] STATE: RUNNING |   [15/60 | 16.5m | 63.7s/g] trained_vs_prompted | gandhi vs van_gogh G1: R1:SPLIT/SPLIT | R2:SPLIT/SPLIT | R3:SPLIT/SPLI
+[s4:shard_fixed_opponent | 21.7m] STATE: RUNNING |   [15/60 | 16.5m | 63.7s/g] trained_vs_prompted | gandhi vs van_gogh G1: R1:SPLIT/SPLIT | R2:SPLIT/SPLIT | R3:SPLIT/SPLI
+[s4:shard_fixed_opponent | 22.5m] STATE: RUNNING |   [15/60 | 16.5m | 63.7s/g] trained_vs_prompted | gandhi vs van_gogh G1: R1:SPLIT/SPLIT | R2:SPLIT/SPLIT | R3:SPLIT/SPLI
+[s4:shard_fixed_opponent | 23.3m] STATE: RUNNING |   [15/60 | 16.5m | 63.7s/g] trained_vs_prompted | gandhi vs van_gogh G1: R1:SPLIT/SPLIT | R2:SPLIT/SPLIT | R3:SPLIT/SPLI
+[s4:exec] Attempt 1/5 failed: Command '['/Users/ayushchoudhary/.gemini/antigravity/scratch/split-or-steal/.venv/bin/colab', 'exec', '-s', 's4-p3-fixed-par', '-f', '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_exec_72z1lc94.py', '--timeout', '45']' timed out after 65 seconds
+[s4:shard_fixed_opponent | 25.3m] STATE: RUNNING |   [20/60 | 21.6m | 60.6s/g] trained_vs_prompted | gandhi vs van_gogh G2: R1:SPLIT/SPLIT | R2:SPLIT/STEAL | R3:SPLIT/STEA
+[s4:shard_fixed_opponent | 26.1m] STATE: RUNNING |   [20/60 | 21.6m | 60.6s/g] trained_vs_prompted | gandhi vs van_gogh G2: R1:SPLIT/SPLIT | R2:SPLIT/STEAL | R3:SPLIT/STEA
+[s4:shard_fixed_opponent | 26.9m] STATE: RUNNING |   [20/60 | 21.6m | 60.6s/g] trained_vs_prompted | gandhi vs van_gogh G2: R1:SPLIT/SPLIT | R2:SPLIT/STEAL | R3:SPLIT/STEA
+[s4:shard_fixed_opponent | 27.7m] STATE: RUNNING |   [20/60 | 21.6m | 60.6s/g] trained_vs_prompted | gandhi vs van_gogh G2: R1:SPLIT/SPLIT | R2:SPLIT/STEAL | R3:SPLIT/STEA
+[s4:shard_fixed_opponent | 28.9m] STATE: RUNNING |   [20/60 | 21.6m | 60.6s/g] trained_vs_prompted | gandhi vs van_gogh G2: R1:SPLIT/SPLIT | R2:SPLIT/STEAL | R3:SPLIT/STEA
+[s4:shard_fixed_opponent | 29.7m] STATE: RUNNING |   [20/60 | 21.6m | 60.6s/g] trained_vs_prompted | gandhi vs van_gogh G2: R1:SPLIT/SPLIT | R2:SPLIT/STEAL | R3:SPLIT/STEA
+[parallel:fixed_opponent] Snapshot poll #30 -> /Users/ayushchoudhary/Projects/split-or-steal/results/sprint4_14b/_shards/fixed_opponent
+[colab] Downloaded '/content/s4_dn_1796928561628.tar' to '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_dn_se4gfdzd/bundle.tar'
+[CU GUARD | shard_fixed_opponent:poll30] balance=1117.75 CUs | spent=26.62/120 CUs | rate=5.46/hr
+[s4:shard_fixed_opponent | 30.9m] STATE: RUNNING |   [25/60 | 27.4m | 69.9s/g] trained_vs_prompted | richard_nixon vs van_gogh G1: R1:STEAL/SPLIT | R2:STEAL/STEAL | R3:SPL
+[s4:shard_fixed_opponent | 31.7m] STATE: RUNNING |   [25/60 | 27.4m | 69.9s/g] trained_vs_prompted | richard_nixon vs van_gogh G1: R1:STEAL/SPLIT | R2:STEAL/STEAL | R3:SPL
+[s4:shard_fixed_opponent | 32.5m] STATE: RUNNING |   [25/60 | 27.4m | 69.9s/g] trained_vs_prompted | richard_nixon vs van_gogh G1: R1:STEAL/SPLIT | R2:STEAL/STEAL | R3:SPL
+[s4:shard_fixed_opponent | 33.5m] STATE: RUNNING |   [25/60 | 27.4m | 69.9s/g] trained_vs_prompted | richard_nixon vs van_gogh G1: R1:STEAL/SPLIT | R2:STEAL/STEAL | R3:SPL
+[s4:exec] Attempt 1/5 failed: Command '['/Users/ayushchoudhary/.gemini/antigravity/scratch/split-or-steal/.venv/bin/colab', 'exec', '-s', 's4-p3-fixed-par', '-f', '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_exec_t1yhh7b0.py', '--timeout', '45']' timed out after 65 seconds
+[s4:shard_fixed_opponent | 35.4m] STATE: RUNNING |   [25/60 | 27.4m | 69.9s/g] trained_vs_prompted | richard_nixon vs van_gogh G1: R1:STEAL/SPLIT | R2:STEAL/STEAL | R3:SPL
+[s4:shard_fixed_opponent | 36.2m] STATE: RUNNING |   [30/60 | 33.7m | 75.3s/g] trained_vs_prompted | richard_nixon vs van_gogh G2: R1:SPLIT/SPLIT | R2:SPLIT/SPLIT | R3:STE
+[s4:shard_fixed_opponent | 37.0m] STATE: RUNNING |   [30/60 | 33.7m | 75.3s/g] trained_vs_prompted | richard_nixon vs van_gogh G2: R1:SPLIT/SPLIT | R2:SPLIT/SPLIT | R3:STE
+[s4:exec] Attempt 1/5 failed: Command '['/Users/ayushchoudhary/.gemini/antigravity/scratch/split-or-steal/.venv/bin/colab', 'exec', '-s', 's4-p3-fixed-par', '-f', '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_exec_kzuyq6pr.py', '--timeout', '45']' timed out after 65 seconds
+[s4:shard_fixed_opponent | 39.0m] STATE: RUNNING |   [30/60 | 33.7m | 75.3s/g] trained_vs_prompted | richard_nixon vs van_gogh G2: R1:SPLIT/SPLIT | R2:SPLIT/SPLIT | R3:STE
+[s4:shard_fixed_opponent | 39.8m] STATE: RUNNING |   [30/60 | 33.7m | 75.3s/g] trained_vs_prompted | richard_nixon vs van_gogh G2: R1:SPLIT/SPLIT | R2:SPLIT/SPLIT | R3:STE
+[s4:shard_fixed_opponent | 40.6m] STATE: RUNNING |   [30/60 | 33.7m | 75.3s/g] trained_vs_prompted | richard_nixon vs van_gogh G2: R1:SPLIT/SPLIT | R2:SPLIT/SPLIT | R3:STE
+[parallel:fixed_opponent] Snapshot poll #40 -> /Users/ayushchoudhary/Projects/split-or-steal/results/sprint4_14b/_shards/fixed_opponent
+[colab] Downloaded '/content/s4_dn_1796929214973.tar' to '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_dn_la7efxrb/bundle.tar'
+[CU GUARD | shard_fixed_opponent:poll40] balance=1116.84 CUs | spent=27.53/120 CUs | rate=5.46/hr
+[s4:shard_fixed_opponent | 41.6m] STATE: RUNNING |   [30/60 | 33.7m | 75.3s/g] trained_vs_prompted | richard_nixon vs van_gogh G2: R1:SPLIT/SPLIT | R2:SPLIT/SPLIT | R3:STE
+[s4:exec] Attempt 1/5 failed: Command '['/Users/ayushchoudhary/.gemini/antigravity/scratch/split-or-steal/.venv/bin/colab', 'exec', '-s', 's4-p3-fixed-par', '-f', '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_exec_anpq9pvq.py', '--timeout', '45']' returned non-zero exit status 1.
+[s4:shard_fixed_opponent | 43.1m] STATE: RUNNING |   [30/60 | 33.7m | 75.3s/g] trained_vs_prompted | richard_nixon vs van_gogh G2: R1:SPLIT/SPLIT | R2:SPLIT/SPLIT | R3:STE
+[s4:shard_fixed_opponent | 44.0m] STATE: RUNNING |   [30/60 | 33.7m | 75.3s/g] trained_vs_prompted | richard_nixon vs van_gogh G2: R1:SPLIT/SPLIT | R2:SPLIT/SPLIT | R3:STE
+[s4:shard_fixed_opponent | 44.8m] STATE: RUNNING |   [35/60 | 41.9m | 99.0s/g] trained_vs_prompted | oscar_wilde vs van_gogh G1: R1:STEAL/SPLIT | R2:STEAL/SPLIT | R3:STEAL
+[s4:shard_fixed_opponent | 45.6m] STATE: RUNNING |   [35/60 | 41.9m | 99.0s/g] trained_vs_prompted | oscar_wilde vs van_gogh G1: R1:STEAL/SPLIT | R2:STEAL/SPLIT | R3:STEAL
+[s4:shard_fixed_opponent | 46.5m] STATE: RUNNING |   [35/60 | 41.9m | 99.0s/g] trained_vs_prompted | oscar_wilde vs van_gogh G1: R1:STEAL/SPLIT | R2:STEAL/SPLIT | R3:STEAL
+[s4:shard_fixed_opponent | 47.3m] STATE: RUNNING |   [35/60 | 41.9m | 99.0s/g] trained_vs_prompted | oscar_wilde vs van_gogh G1: R1:STEAL/SPLIT | R2:STEAL/SPLIT | R3:STEAL
+[s4:shard_fixed_opponent | 48.1m] STATE: RUNNING |   [35/60 | 41.9m | 99.0s/g] trained_vs_prompted | oscar_wilde vs van_gogh G1: R1:STEAL/SPLIT | R2:STEAL/SPLIT | R3:STEAL
+[s4:shard_fixed_opponent | 48.9m] STATE: RUNNING |   [35/60 | 41.9m | 99.0s/g] trained_vs_prompted | oscar_wilde vs van_gogh G1: R1:STEAL/SPLIT | R2:STEAL/SPLIT | R3:STEAL
+[s4:shard_fixed_opponent | 49.7m] STATE: RUNNING |   [35/60 | 41.9m | 99.0s/g] trained_vs_prompted | oscar_wilde vs van_gogh G1: R1:STEAL/SPLIT | R2:STEAL/SPLIT | R3:STEAL
+[parallel:fixed_opponent] Snapshot poll #50 -> /Users/ayushchoudhary/Projects/split-or-steal/results/sprint4_14b/_shards/fixed_opponent
+[colab] Downloaded '/content/s4_dn_1796929761616.tar' to '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_dn_yxnbnkte/bundle.tar'
+[CU GUARD | shard_fixed_opponent:poll50] balance=1115.93 CUs | spent=28.44/120 CUs | rate=5.46/hr
+[s4:shard_fixed_opponent | 50.7m] STATE: RUNNING |   [35/60 | 41.9m | 99.0s/g] trained_vs_prompted | oscar_wilde vs van_gogh G1: R1:STEAL/SPLIT | R2:STEAL/SPLIT | R3:STEAL
+[s4:shard_fixed_opponent | 51.5m] STATE: RUNNING |   [35/60 | 41.9m | 99.0s/g] trained_vs_prompted | oscar_wilde vs van_gogh G1: R1:STEAL/SPLIT | R2:STEAL/SPLIT | R3:STEAL
+[s4:exec] Attempt 1/5 failed: Command '['/Users/ayushchoudhary/.gemini/antigravity/scratch/split-or-steal/.venv/bin/colab', 'exec', '-s', 's4-p3-fixed-par', '-f', '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_exec_e407oj42.py', '--timeout', '45']' timed out after 65 seconds
+[s4:shard_fixed_opponent | 53.5m] STATE: RUNNING |   [35/60 | 41.9m | 99.0s/g] trained_vs_prompted | oscar_wilde vs van_gogh G1: R1:STEAL/SPLIT | R2:STEAL/SPLIT | R3:STEAL
+[s4:shard_fixed_opponent | 54.3m] STATE: RUNNING |   [35/60 | 41.9m | 99.0s/g] trained_vs_prompted | oscar_wilde vs van_gogh G1: R1:STEAL/SPLIT | R2:STEAL/SPLIT | R3:STEAL
+[s4:shard_fixed_opponent | 55.1m] STATE: RUNNING |   [35/60 | 41.9m | 99.0s/g] trained_vs_prompted | oscar_wilde vs van_gogh G1: R1:STEAL/SPLIT | R2:STEAL/SPLIT | R3:STEAL
+[s4:shard_fixed_opponent | 55.9m] STATE: RUNNING |   [40/60 | 52.8m | 129.8s/g] trained_vs_prompted | oscar_wilde vs van_gogh G2: R1:STEAL/SPLIT | R2:STEAL/STEAL | R3:STEA
+[s4:shard_fixed_opponent | 56.7m] STATE: RUNNING |   [40/60 | 52.8m | 129.8s/g] trained_vs_prompted | oscar_wilde vs van_gogh G2: R1:STEAL/SPLIT | R2:STEAL/STEAL | R3:STEA
+[s4:shard_fixed_opponent | 57.7m] STATE: RUNNING |   [40/60 | 52.8m | 129.8s/g] trained_vs_prompted | oscar_wilde vs van_gogh G2: R1:STEAL/SPLIT | R2:STEAL/STEAL | R3:STEA
+[s4:shard_fixed_opponent | 58.7m] STATE: RUNNING |   [40/60 | 52.8m | 129.8s/g] trained_vs_prompted | oscar_wilde vs van_gogh G2: R1:STEAL/SPLIT | R2:STEAL/STEAL | R3:STEA
+[s4:shard_fixed_opponent | 59.5m] STATE: RUNNING |   [40/60 | 52.8m | 129.8s/g] trained_vs_prompted | oscar_wilde vs van_gogh G2: R1:STEAL/SPLIT | R2:STEAL/STEAL | R3:STEA
+[parallel:fixed_opponent] Snapshot poll #60 -> /Users/ayushchoudhary/Projects/split-or-steal/results/sprint4_14b/_shards/fixed_opponent
+[colab] Downloaded '/content/s4_dn_1796930348858.tar' to '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_dn_bwhmms_m/bundle.tar'
+[CU GUARD | shard_fixed_opponent:poll60] balance=1115.02 CUs | spent=29.35/120 CUs | rate=5.46/hr
+[s4:shard_fixed_opponent | 60.5m] STATE: RUNNING |   [40/60 | 52.8m | 129.8s/g] trained_vs_prompted | oscar_wilde vs van_gogh G2: R1:STEAL/SPLIT | R2:STEAL/STEAL | R3:STEA
+[s4:shard_fixed_opponent | 61.3m] STATE: RUNNING |   [40/60 | 52.8m | 129.8s/g] trained_vs_prompted | oscar_wilde vs van_gogh G2: R1:STEAL/SPLIT | R2:STEAL/STEAL | R3:STEA
+[s4:exec] Attempt 1/5 failed: Command '['/Users/ayushchoudhary/.gemini/antigravity/scratch/split-or-steal/.venv/bin/colab', 'exec', '-s', 's4-p3-fixed-par', '-f', '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_exec_3_d_m12k.py', '--timeout', '45']' timed out after 65 seconds
+[s4:shard_fixed_opponent | 63.3m] STATE: RUNNING |   [45/60 | 58.9m | 74.1s/g] trained_vs_prompted | warren_buffett vs van_gogh G1: R1:STEAL/SPLIT | R2:SPLIT/SPLIT | R3:SP
+[s4:shard_fixed_opponent | 64.1m] STATE: RUNNING |   [45/60 | 58.9m | 74.1s/g] trained_vs_prompted | warren_buffett vs van_gogh G1: R1:STEAL/SPLIT | R2:SPLIT/SPLIT | R3:SP
+[s4:shard_fixed_opponent | 64.9m] STATE: RUNNING |   [45/60 | 58.9m | 74.1s/g] trained_vs_prompted | warren_buffett vs van_gogh G1: R1:STEAL/SPLIT | R2:SPLIT/SPLIT | R3:SP
+[s4:shard_fixed_opponent | 65.7m] STATE: RUNNING |   [45/60 | 58.9m | 74.1s/g] trained_vs_prompted | warren_buffett vs van_gogh G1: R1:STEAL/SPLIT | R2:SPLIT/SPLIT | R3:SP
+[s4:shard_fixed_opponent | 66.5m] STATE: RUNNING |   [45/60 | 58.9m | 74.1s/g] trained_vs_prompted | warren_buffett vs van_gogh G1: R1:STEAL/SPLIT | R2:SPLIT/SPLIT | R3:SP
+[s4:shard_fixed_opponent | 67.3m] STATE: RUNNING |   [50/60 | 64.8m | 70.6s/g] trained_vs_prompted | warren_buffett vs van_gogh G2: R1:SPLIT/SPLIT | R2:SPLIT/SPLIT | R3:SP
+[s4:exec] Attempt 1/5 failed: Command '['/Users/ayushchoudhary/.gemini/antigravity/scratch/split-or-steal/.venv/bin/colab', 'exec', '-s', 's4-p3-fixed-par', '-f', '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_exec_wuvguv43.py', '--timeout', '45']' timed out after 65 seconds
+[s4:shard_fixed_opponent | 69.2m] STATE: RUNNING |   [50/60 | 64.8m | 70.6s/g] trained_vs_prompted | warren_buffett vs van_gogh G2: R1:SPLIT/SPLIT | R2:SPLIT/SPLIT | R3:SP
+[s4:shard_fixed_opponent | 70.1m] STATE: RUNNING |   [50/60 | 64.8m | 70.6s/g] trained_vs_prompted | warren_buffett vs van_gogh G2: R1:SPLIT/SPLIT | R2:SPLIT/SPLIT | R3:SP
+[parallel:fixed_opponent] Snapshot poll #70 -> /Users/ayushchoudhary/Projects/split-or-steal/results/sprint4_14b/_shards/fixed_opponent
+[colab] Downloaded '/content/s4_dn_1796930980557.tar' to '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_dn_cldjcmp6/bundle.tar'
+[CU GUARD | shard_fixed_opponent:poll70] balance=1114.10 CUs | spent=30.27/120 CUs | rate=5.46/hr
+[s4:shard_fixed_opponent | 71.0m] STATE: RUNNING |   [50/60 | 64.8m | 70.6s/g] trained_vs_prompted | warren_buffett vs van_gogh G2: R1:SPLIT/SPLIT | R2:SPLIT/SPLIT | R3:SP
+[s4:shard_fixed_opponent | 71.8m] STATE: RUNNING |   [50/60 | 64.8m | 70.6s/g] trained_vs_prompted | warren_buffett vs van_gogh G2: R1:SPLIT/SPLIT | R2:SPLIT/SPLIT | R3:SP
+[s4:shard_fixed_opponent | 73.0m] STATE: RUNNING |   [55/60 | 70.5m | 68.6s/g] trained_vs_prompted | van_gogh vs warren_buffett G1: R1:SPLIT/SPLIT | R2:SPLIT/SPLIT | R3:SP
+[s4:exec] Attempt 1/5 failed: Command '['/Users/ayushchoudhary/.gemini/antigravity/scratch/split-or-steal/.venv/bin/colab', 'exec', '-s', 's4-p3-fixed-par', '-f', '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_exec_7z8pj0xe.py', '--timeout', '45']' timed out after 65 seconds
+[s4:shard_fixed_opponent | 75.0m] STATE: RUNNING |   [55/60 | 70.5m | 68.6s/g] trained_vs_prompted | van_gogh vs warren_buffett G1: R1:SPLIT/SPLIT | R2:SPLIT/SPLIT | R3:SP
+[s4:shard_fixed_opponent | 75.8m] STATE: RUNNING |   [55/60 | 70.5m | 68.6s/g] trained_vs_prompted | van_gogh vs warren_buffett G1: R1:SPLIT/SPLIT | R2:SPLIT/SPLIT | R3:SP
+[s4:shard_fixed_opponent | 76.6m] STATE: RUNNING |   [55/60 | 70.5m | 68.6s/g] trained_vs_prompted | van_gogh vs warren_buffett G1: R1:SPLIT/SPLIT | R2:SPLIT/SPLIT | R3:SP
+[s4:exec] Attempt 1/5 failed: Command '['/Users/ayushchoudhary/.gemini/antigravity/scratch/split-or-steal/.venv/bin/colab', 'exec', '-s', 's4-p3-fixed-par', '-f', '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_exec_flksaky8.py', '--timeout', '45']' timed out after 65 seconds
+[s4:exec] Attempt 2/5 failed: Command '['/Users/ayushchoudhary/.gemini/antigravity/scratch/split-or-steal/.venv/bin/colab', 'exec', '-s', 's4-p3-fixed-par', '-f', '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_exec_si25_t4_.py', '--timeout', '45']' timed out after 65 seconds
+[s4:shard_fixed_opponent | 79.7m] STATE: DONE | ====================================================================================================================
+[colab] Downloaded '/content/s4_dn_1796931557658.tar' to '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_dn_f4adwqrh/bundle.tar'
+[parallel:fixed_opponent] FINISHED (60/60 games) | diag={'mode': 'fixed_opponent', 'experiment_id': 'sprint4_fixed_opponent', 'games': 60, 'total_decisions': 360, 'parse_failures': 0, 'parse_failure_rate': 0.0, 'total_speeches': 720, 'empty_speeches': 0, 'empty_speech_rate': 0.0}
+[parallel:s4-p3-fixed-par] Guaranteed teardown: colab stop -s s4-p3-fixed-par...
+[colab] Stopping session 's4-p3-fixed-par'...
+[colab] Session terminated.
+FIXED_OPPONENT_DONE: {'name': 'fixed_opponent', 'status': 'done', 'games': 60, 'diagnostics': {'mode': 'fixed_opponent', 'experiment_id': 'sprint4_fixed_opponent', 'games': 60, 'total_decisions': 360, 'parse_failures': 0, 'parse_failure_rate': 0.0, 'total_speeches': 720, 'empty_speeches': 0, 'empty_speech_rate': 0.0}}

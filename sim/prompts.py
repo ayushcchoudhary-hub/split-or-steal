@@ -119,7 +119,7 @@ def build_negotiation_messages(
         f"{transcript_text}\n\n"
         f"It is now your negotiation turn {player_turn_number} of {config.negotiation_turns_per_round} "
         f"in Round {round_number}.\n"
-        "Respond with your private reasoning inside <thought>...</thought> (invisible to your opponent), "
+        "Respond with your private reasoning inside <thought>...</thought> (invisible to your opponent; keep it concise, 2-3 sentences), "
         "followed by what you say aloud inside <speech>...</speech>.\n"
         "Keep your spoken message concise (1-4 sentences) and natural."
     )
@@ -158,7 +158,7 @@ def build_decision_messages(
         f"{transcript_text}\n\n"
         f"Negotiation for Round {round_number} has ended. Both players now lock in their decision "
         "simultaneously and secretly.\n"
-        "Output your private reasoning inside <thought>...</thought>, followed by EXACTLY ONE strict tag:\n"
+        "Output your private reasoning inside <thought>...</thought> (keep it concise, 2-3 sentences), followed by EXACTLY ONE strict tag:\n"
         "<decision>SPLIT</decision> or <decision>STEAL</decision>\n"
         "Do not add anything after the closing </decision> tag."
     )

@@ -57,6 +57,8 @@ class LocalPeftBackend(ModelBackend):
         *,
         quant: str = "auto",
         enable_thinking: bool = False,
+        negotiation_max_tokens: int = 512,
+        decision_max_tokens: int = 1024,
     ) -> None:
         import torch  # type: ignore
         from peft import PeftModel  # type: ignore
@@ -65,6 +67,8 @@ class LocalPeftBackend(ModelBackend):
         self.model_name = model_name
         self.enable_thinking = enable_thinking
         self.adapter_names = list(adapters.keys())
+        self.negotiation_max_tokens = int(negotiation_max_tokens)
+        self.decision_max_tokens = int(decision_max_tokens)
 
         props = torch.cuda.get_device_properties(0) if torch.cuda.is_available() else None
         vram_gb = (props.total_memory / (1024**3)) if props else 0.0
@@ -138,7 +142,10 @@ class LocalPeftBackend(ModelBackend):
         inputs = {k: v.to(device) for k, v in inputs.items()}
         prompt_tokens = int(inputs["input_ids"].shape[1])
 
-        max_new = min(int(player.max_tokens), 320) if phase == "negotiation" else 320
+        if phase == "negotiation":
+            max_new = max(int(player.max_tokens), self.negotiation_max_tokens)
+        else:
+            max_new = self.decision_max_tokens
         do_sample = player.temperature > 0.0
         gen_kwargs: Dict[str, Any] = {
             "max_new_tokens": max_new,
@@ -189,6 +196,125 @@ class LocalPeftBackend(ModelBackend):
             total_tokens=prompt_tokens + completion_tokens,
             finish_reason="length" if completion_tokens >= max_new else "stop",
         )
+
+    def generate_batch(
+        self,
+        items: Sequence[tuple[list[dict[str, str]], PlayerConfig, str, Optional[dict[str, Any]]]],
+    ) -> list[LLMResponse]:
+        """Batched multi-game generation for items sharing the same adapter_name and phase.
+
+        Uses left-padding with attention masks so every sequence decodes with exact RoPE
+        positions while amortizing 4-bit weight dequantization bandwidth across the batch.
+        """
+        import torch  # type: ignore
+
+        if not items:
+            return []
+        if len(items) == 1:
+            msgs, pl, ph, ctx = items[0]
+            return [self.generate(messages=msgs, player=pl, phase=ph, context=ctx)]
+
+        first_player = items[0][1]
+        phase = items[0][2]
+        adapter_name = first_player.adapter_name
+        for _, pl, ph, _ in items:
+            if pl.adapter_name != adapter_name or ph != phase:
+                raise ValueError("generate_batch requires all items to share adapter_name and phase")
+
+        t0 = time.perf_counter()
+        prompt_texts = [self._apply_template(msgs) for msgs, _, _, _ in items]
+        prev_pad_side = self.tokenizer.padding_side
+        self.tokenizer.padding_side = "left"
+        try:
+            inputs = self.tokenizer(prompt_texts, return_tensors="pt", padding=True)
+        finally:
+            self.tokenizer.padding_side = prev_pad_side
+
+        device = next(self.model.parameters()).device
+        inputs = {k: v.to(device) for k, v in inputs.items()}
+        padded_prompt_len = int(inputs["input_ids"].shape[1])
+        prompt_lengths = [int(x) for x in inputs["attention_mask"].sum(dim=1).tolist()]
+
+        if phase == "negotiation":
+            max_new = max(max(int(pl.max_tokens) for _, pl, _, _ in items), self.negotiation_max_tokens)
+        else:
+            max_new = self.decision_max_tokens
+
+        do_sample = first_player.temperature > 0.0
+        gen_kwargs: Dict[str, Any] = {
+            "max_new_tokens": max_new,
+            "do_sample": do_sample,
+            "pad_token_id": self.tokenizer.pad_token_id,
+            "eos_token_id": self.tokenizer.eos_token_id,
+        }
+        if phase == "negotiation":
+            gen_kwargs["repetition_penalty"] = 1.08
+            gen_kwargs["no_repeat_ngram_size"] = 12
+        else:
+            gen_kwargs["repetition_penalty"] = 1.05
+        if do_sample:
+            gen_kwargs["temperature"] = float(first_player.temperature)
+            gen_kwargs["top_p"] = 0.9
+
+        if self._has_peft:
+            if adapter_name:
+                self.model.set_adapter(adapter_name)
+                ctx_mgr = contextlib.nullcontext()
+            else:
+                ctx_mgr = self.model.disable_adapter()
+        else:
+            ctx_mgr = contextlib.nullcontext()
+
+        # Deterministic batch seed when game seeds are supplied
+        first_ctx = items[0][3]
+        if first_ctx and first_ctx.get("seed") is not None:
+            seed_val = (
+                int(first_ctx["seed"]) * 1009
+                + int(first_ctx.get("round_number", 0)) * 37
+                + int(first_ctx.get("player_turn_number") or 0) * 7
+                + (1 if first_ctx.get("seat") == "B" else 0)
+                + (17 if phase != "negotiation" else 0)
+            ) & 0x7FFFFFFF
+            torch.manual_seed(seed_val)
+            if torch.cuda.is_available():
+                torch.cuda.manual_seed_all(seed_val)
+
+        with torch.no_grad(), ctx_mgr:
+            out_ids = self.model.generate(**inputs, **gen_kwargs)
+
+        total_ms = (time.perf_counter() - t0) * 1000.0
+        per_item_ms = round(total_ms / len(items), 2)
+        eos_id = self.tokenizer.eos_token_id
+        pad_id = self.tokenizer.pad_token_id
+
+        responses: list[LLMResponse] = []
+        for idx, (_, pl, _, _) in enumerate(items):
+            new_ids = out_ids[idx][padded_prompt_len:]
+            # Trim trailing pad/eos tokens for accurate completion token count
+            ids_list = new_ids.tolist()
+            trimmed_len = len(ids_list)
+            while trimmed_len > 0 and ids_list[trimmed_len - 1] in (pad_id, eos_id):
+                trimmed_len -= 1
+            # Include 1 EOS token if sequence terminated cleanly before max_new
+            hit_eos = trimmed_len < len(ids_list)
+            completion_tokens = trimmed_len + (1 if hit_eos else 0)
+            raw_text = self.tokenizer.decode(new_ids, skip_special_tokens=True).strip()
+            thought, visible, _ = extract_thought_and_visible(raw_text)
+            active_label = pl.adapter_name or self.model_name
+            responses.append(
+                LLMResponse(
+                    raw_text=raw_text,
+                    model=active_label,
+                    latency_ms=per_item_ms,
+                    thought=thought,
+                    content=visible,
+                    prompt_tokens=prompt_lengths[idx],
+                    completion_tokens=completion_tokens,
+                    total_tokens=prompt_lengths[idx] + completion_tokens,
+                    finish_reason="stop" if hit_eos else ("length" if completion_tokens >= max_new else "stop"),
+                )
+            )
+        return responses
 
 
 def _load_character_prompt(characters_dir: Path, char_id: str) -> tuple[str, str]:

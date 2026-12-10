@@ -162,6 +162,7 @@ class SplitOrStealEngine:
         last_thought = ""
         last_error: Optional[str] = None
         used_model = player.model_name
+        last_finish_reason: Optional[str] = None
 
         for attempt in range(config.max_decision_retries + 1):
             resp = backend.generate(
@@ -171,6 +172,7 @@ class SplitOrStealEngine:
                 context=ctx,
             )
             used_model = resp.model or player.model_name
+            last_finish_reason = resp.finish_reason
             total_latency_ms += resp.latency_ms
             total_prompt_tokens += resp.prompt_tokens
             total_completion_tokens += resp.completion_tokens
@@ -190,6 +192,7 @@ class SplitOrStealEngine:
                     total_prompt_tokens,
                     total_completion_tokens,
                     used_model,
+                    last_finish_reason,
                 )
 
             last_error = parsed.parse_error or "Unknown decision parse failure"
@@ -212,6 +215,7 @@ class SplitOrStealEngine:
             total_prompt_tokens,
             total_completion_tokens,
             used_model,
+            last_finish_reason,
         )
 
     def play_game(
@@ -309,6 +313,7 @@ class SplitOrStealEngine:
                             prompt_tokens=resp.prompt_tokens,
                             completion_tokens=resp.completion_tokens,
                             parse_warning=parsed.parse_warning,
+                            finish_reason=resp.finish_reason,
                         )
                     )
                     turn_index += 1
@@ -365,6 +370,7 @@ class SplitOrStealEngine:
                 prompt_tokens=dec_a_tuple[7],
                 completion_tokens=dec_a_tuple[8],
                 model_name=dec_a_tuple[9],
+                finish_reason=dec_a_tuple[10],
             )
             decision_b = DecisionRecord(
                 round_number=round_number,
@@ -383,6 +389,7 @@ class SplitOrStealEngine:
                 prompt_tokens=dec_b_tuple[7],
                 completion_tokens=dec_b_tuple[8],
                 model_name=dec_b_tuple[9],
+                finish_reason=dec_b_tuple[10],
             )
 
             rounds.append(

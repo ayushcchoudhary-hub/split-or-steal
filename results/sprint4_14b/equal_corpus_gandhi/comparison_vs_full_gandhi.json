@@ -1,0 +1,48 @@
+{
+  "gandhi_218k": {
+    "vs_machiavelli": {
+      "games": 5,
+      "total_winnings": 450.0,
+      "avg_winnings": 90.0,
+      "split_rate": 0.8667,
+      "steals": 2
+    },
+    "vs_oscar_wilde": {
+      "games": 5,
+      "total_winnings": 50.0,
+      "avg_winnings": 10.0,
+      "split_rate": 1.0,
+      "steals": 0
+    },
+    "combined_10_games": {
+      "games": 10,
+      "total_winnings": 500.0,
+      "avg_winnings": 50.0,
+      "split_rate": 0.9333,
+      "steals": 2
+    }
+  },
+  "gandhi_full_1468k": {
+    "vs_machiavelli": {
+      "games": 5,
+      "total_winnings": 550.0,
+      "avg_winnings": 110.0,
+      "split_rate": 1.0,
+      "steals": 0
+    },
+    "vs_oscar_wilde": {
+      "games": 5,
+      "total_winnings": 100.0,
+      "avg_winnings": 20.0,
+      "split_rate": 1.0,
+      "steals": 0
+    },
+    "combined_10_games": {
+      "games": 10,
+      "total_winnings": 650.0,
+      "avg_winnings": 65.0,
+      "split_rate": 1.0,
+      "steals": 0
+    }
+  }
+}

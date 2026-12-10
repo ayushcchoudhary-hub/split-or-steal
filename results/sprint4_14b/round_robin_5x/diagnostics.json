@@ -1,0 +1,11 @@
+{
+  "mode": "round_robin_5x",
+  "experiment_id": "sprint4_round_robin_5x",
+  "games": 150,
+  "total_decisions": 900,
+  "parse_failures": 1,
+  "parse_failure_rate": 0.001111,
+  "total_speeches": 1800,
+  "empty_speeches": 0,
+  "empty_speech_rate": 0.0
+}

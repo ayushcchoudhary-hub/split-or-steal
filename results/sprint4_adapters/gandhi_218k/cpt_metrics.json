@@ -1,0 +1,240 @@
+{
+  "timestamp_utc": "2026-12-10T16:19:19.883411+00:00",
+  "stage": "cpt",
+  "character": "gandhi_218k",
+  "model": "Qwen/Qwen3-14B",
+  "init_adapter": null,
+  "output_dir": "/content/out/s4_14b/gandhi_218k/cpt",
+  "hardware": {
+    "cuda_available": true,
+    "device_name": "NVIDIA L4",
+    "vram_gb": 22.03,
+    "bf16_supported": true,
+    "pytorch_version": "2.14.1+cu130",
+    "compute_capability": "8.9",
+    "compute_dtype": "bfloat16",
+    "quantization": "nf4-4bit"
+  },
+  "hyperparameters": {
+    "lora_r": 16,
+    "lora_alpha": 32,
+    "lora_dropout": 0.05,
+    "target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj",
+      "gate_proj",
+      "up_proj",
+      "down_proj"
+    ],
+    "learning_rate": 2e-05,
+    "max_steps": 25,
+    "num_epochs": 2.0,
+    "batch_size": 1,
+    "grad_accum": 8,
+    "max_seq_len": 512,
+    "warmup_ratio": 0.06,
+    "dpo_beta": null,
+    "max_minutes_guardrail": 45.0,
+    "seed": 42
+  },
+  "dataset": {
+    "train_file": "/content/repo/data/processed/gandhi_218k/cpt_train.jsonl",
+    "train_docs": 349,
+    "train_blocks": 536,
+    "train_tokens": 274432,
+    "eval_file": null,
+    "eval_blocks": 0
+  },
+  "parameters": {
+    "total_params": 8226503680,
+    "trainable_params": 64225280,
+    "trainable_pct": 0.7807
+  },
+  "runtime": {
+    "elapsed_sec": 422.76,
+    "peak_vram_gb": 15.504,
+    "wall_clock_cutoff_triggered": false
+  },
+  "summary": {
+    "initial_train_loss": 3.123532,
+    "final_train_loss": null,
+    "final_eval_loss": null,
+    "trainer_metrics": {
+      "train_runtime": 422.3409,
+      "train_samples_per_second": 0.474,
+      "train_steps_per_second": 0.059,
+      "total_flos": 8635158626304000.0,
+      "train_loss": 3.1286533737182616,
+      "epoch": 0.373134328358209
+    }
+  },
+  "adapter_frobenius_norms": {
+    "lora_r": 16,
+    "lora_alpha": 32.0,
+    "scaling_factor": 2.0,
+    "num_adapted_modules": 280,
+    "nonzero_modules": 280,
+    "total_lora_params": 64225280,
+    "global_frobenius_norm": 0.840744,
+    "mean_module_norm": 0.045729,
+    "max_module_norm": 0.106725,
+    "min_module_norm": 0.014106,
+    "attention_vs_mlp": {
+      "attention_l2_norm": 0.4312,
+      "mlp_l2_norm": 0.721745,
+      "other_l2_norm": 0.0,
+      "mlp_to_attention_ratio": 1.6738
+    },
+    "by_module_type": {
+      "down_proj": {
+        "count": 40,
+        "mean_norm": 0.046828,
+        "max_norm": 0.063327,
+        "min_norm": 0.033998,
+        "l2_total": 0.298414
+      },
+      "gate_proj": {
+        "count": 40,
+        "mean_norm": 0.06501,
+        "max_norm": 0.072279,
+        "min_norm": 0.055418,
+        "l2_total": 0.411851
+      },
+      "k_proj": {
+        "count": 40,
+        "mean_norm": 0.01791,
+        "max_norm": 0.024602,
+        "min_norm": 0.014106,
+        "l2_total": 0.114175
+      },
+      "o_proj": {
+        "count": 40,
+        "mean_norm": 0.047083,
+        "max_norm": 0.058128,
+        "min_norm": 0.038513,
+        "l2_total": 0.298863
+      },
+      "q_proj": {
+        "count": 40,
+        "mean_norm": 0.038194,
+        "max_norm": 0.053672,
+        "min_norm": 0.030589,
+        "l2_total": 0.243375
+      },
+      "up_proj": {
+        "count": 40,
+        "mean_norm": 0.080462,
+        "max_norm": 0.106725,
+        "min_norm": 0.065989,
+        "l2_total": 0.512098
+      },
+      "v_proj": {
+        "count": 40,
+        "mean_norm": 0.024612,
+        "max_norm": 0.029429,
+        "min_norm": 0.020706,
+        "l2_total": 0.156037
+      }
+    },
+    "by_layer": {
+      "0": 0.116934,
+      "1": 0.14314,
+      "2": 0.133149,
+      "3": 0.133161,
+      "4": 0.132411,
+      "5": 0.138885,
+      "6": 0.144845,
+      "7": 0.135771,
+      "8": 0.132201,
+      "9": 0.118711,
+      "10": 0.121634,
+      "11": 0.1227,
+      "12": 0.135866,
+      "13": 0.134486,
+      "14": 0.133803,
+      "15": 0.125915,
+      "16": 0.12772,
+      "17": 0.130798,
+      "18": 0.137329,
+      "19": 0.141787,
+      "20": 0.141443,
+      "21": 0.135683,
+      "22": 0.135214,
+      "23": 0.137219,
+      "24": 0.136807,
+      "25": 0.135342,
+      "26": 0.130301,
+      "27": 0.136431,
+      "28": 0.125403,
+      "29": 0.127812,
+      "30": 0.13142,
+      "31": 0.131134,
+      "32": 0.130362,
+      "33": 0.12751,
+      "34": 0.124102,
+      "35": 0.122954,
+      "36": 0.12996,
+      "37": 0.135548,
+      "38": 0.138546,
+      "39": 0.15483
+    },
+    "adapter_dir": "/content/out/s4_14b/gandhi_218k/cpt",
+    "weights_file": "/content/out/s4_14b/gandhi_218k/cpt/adapter_model.safetensors",
+    "weights_size_mb": 245.072
+  },
+  "train_history": [
+    {
+      "step": 5,
+      "epoch": 0.074627,
+      "elapsed_sec": 84.77,
+      "loss": 3.123532,
+      "grad_norm": 0.382115,
+      "learning_rate": 1.9e-05
+    },
+    {
+      "step": 10,
+      "epoch": 0.149254,
+      "elapsed_sec": 169.21,
+      "loss": 3.056663,
+      "grad_norm": 0.396907,
+      "learning_rate": 1.4e-05
+    },
+    {
+      "step": 15,
+      "epoch": 0.223881,
+      "elapsed_sec": 253.48,
+      "loss": 3.203515,
+      "grad_norm": 0.465753,
+      "learning_rate": 8e-06
+    },
+    {
+      "step": 20,
+      "epoch": 0.298507,
+      "elapsed_sec": 337.93,
+      "loss": 3.142885,
+      "grad_norm": 0.41494,
+      "learning_rate": 3e-06
+    },
+    {
+      "step": 25,
+      "epoch": 0.373134,
+      "elapsed_sec": 422.3,
+      "loss": 3.116671,
+      "grad_norm": 0.442664,
+      "learning_rate": 0.0
+    },
+    {
+      "step": 25,
+      "epoch": 0.373134,
+      "elapsed_sec": 422.33,
+      "train_runtime": 422.3409,
+      "train_samples_per_second": 0.474,
+      "train_steps_per_second": 0.059,
+      "total_flos": 8635158626304000.0,
+      "train_loss": 3.128653
+    }
+  ],
+  "eval_history": []
+}

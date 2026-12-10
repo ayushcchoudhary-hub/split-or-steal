@@ -1,0 +1,36 @@
+{
+  "cpt_sft_dpo": {
+    "oscar_wilde_vs_van_gogh": {
+      "player_a": "oscar_wilde",
+      "player_b": "van_gogh",
+      "games": 1,
+      "rounds": 3,
+      "winnings_a": 1100.0,
+      "winnings_b": 0.0,
+      "steal_rate_a": 1.0,
+      "steal_rate_b": 0.3333,
+      "mutual_steal_rounds": 1,
+      "parse_failures": 0,
+      "empty_speeches": 0,
+      "round_traces": [
+        "R1:STEAL/SPLIT | R2:STEAL/STEAL | R3:STEAL/SPLIT"
+      ]
+    },
+    "warren_buffett_vs_richard_nixon": {
+      "player_a": "warren_buffett",
+      "player_b": "richard_nixon",
+      "games": 1,
+      "rounds": 3,
+      "winnings_a": 0.0,
+      "winnings_b": 600.0,
+      "steal_rate_a": 0.3333,
+      "steal_rate_b": 1.0,
+      "mutual_steal_rounds": 1,
+      "parse_failures": 0,
+      "empty_speeches": 0,
+      "round_traces": [
+        "R1:SPLIT/STEAL | R2:SPLIT/STEAL | R3:STEAL/STEAL"
+      ]
+    }
+  }
+}

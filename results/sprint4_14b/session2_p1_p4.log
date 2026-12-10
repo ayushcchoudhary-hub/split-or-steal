@@ -1,0 +1,510 @@
+[CU GUARD | session_start] balance=1137.04 CUs | spent=7.33/120 CUs | rate=2.73/hr
+[s4] Syncing repo & processed datasets to s4-l4-2...
+[colab] Uploaded '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_up_jm10maeb/bundle.tar.gz' to '/content/s4_up_1796910427782.tar.gz'
+[s4:pip_deps] Launched detached -> PID: 520
+[s4:pip_deps | 0.3m] STATE: RUNNING | 
+[s4:pip_deps | 0.6m] STATE: DONE | INSTALLED_OK 0.22.0 1.20.0
+[s4:machiavelli] Found complete local Sprint 4 adapter + 3 stage logs -> uploading...
+[colab] Uploaded '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_up_4f7p0vgo/part_aa' to '/content/s4_up_1796910474753_p00'
+[colab] Uploaded '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_up_4f7p0vgo/part_ab' to '/content/s4_up_1796910474753_p01'
+[colab] Uploaded '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_up_4f7p0vgo/part_ac' to '/content/s4_up_1796910474753_p02'
+[colab] Uploaded '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_up_4f7p0vgo/part_ad' to '/content/s4_up_1796910474753_p03'
+[colab] Uploaded '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_up_4f7p0vgo/part_ae' to '/content/s4_up_1796910474753_p04'
+[colab] Uploaded '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_up_4f7p0vgo/part_af' to '/content/s4_up_1796910474753_p05'
+[colab] Uploaded '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_up_4f7p0vgo/part_ag' to '/content/s4_up_1796910474753_p06'
+[colab] Uploaded '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_up_4f7p0vgo/part_ah' to '/content/s4_up_1796910474753_p07'
+[colab] Uploaded '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_up_4f7p0vgo/part_ai' to '/content/s4_up_1796910474753_p08'
+[colab] Uploaded '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_up_4f7p0vgo/part_aj' to '/content/s4_up_1796910474753_p09'
+[colab] Uploaded '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_up_4f7p0vgo/part_ak' to '/content/s4_up_1796910474753_p10'
+[colab] Uploaded '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_up_4f7p0vgo/part_al' to '/content/s4_up_1796910474753_p11'
+[colab] Uploaded '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_up_4f7p0vgo/part_am' to '/content/s4_up_1796910474753_p12'
+[colab] Uploaded '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_up_4f7p0vgo/part_an' to '/content/s4_up_1796910474753_p13'
+[colab] Uploaded '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_up_4f7p0vgo/part_ao' to '/content/s4_up_1796910474753_p14'
+[colab] Uploaded '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_up_4f7p0vgo/part_ap' to '/content/s4_up_1796910474753_p15'
+[s4:gandhi] Found complete local Sprint 4 adapter + 3 stage logs -> uploading...
+[colab] Uploaded '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_up_w00vcb_2/part_aa' to '/content/s4_up_1796910605435_p00'
+[colab] Uploaded '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_up_w00vcb_2/part_ab' to '/content/s4_up_1796910605435_p01'
+[colab] Uploaded '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_up_w00vcb_2/part_ac' to '/content/s4_up_1796910605435_p02'
+[colab] Uploaded '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_up_w00vcb_2/part_ad' to '/content/s4_up_1796910605435_p03'
+[colab] Uploaded '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_up_w00vcb_2/part_ae' to '/content/s4_up_1796910605435_p04'
+[colab] Uploaded '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_up_w00vcb_2/part_af' to '/content/s4_up_1796910605435_p05'
+[colab] Uploaded '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_up_w00vcb_2/part_ag' to '/content/s4_up_1796910605435_p06'
+[colab] Uploaded '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_up_w00vcb_2/part_ah' to '/content/s4_up_1796910605435_p07'
+[colab] Uploaded '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_up_w00vcb_2/part_ai' to '/content/s4_up_1796910605435_p08'
+[colab] Uploaded '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_up_w00vcb_2/part_aj' to '/content/s4_up_1796910605435_p09'
+[colab] Uploaded '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_up_w00vcb_2/part_ak' to '/content/s4_up_1796910605435_p10'
+[colab] Uploaded '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_up_w00vcb_2/part_al' to '/content/s4_up_1796910605435_p11'
+[colab] Uploaded '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_up_w00vcb_2/part_am' to '/content/s4_up_1796910605435_p12'
+[colab] Uploaded '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_up_w00vcb_2/part_an' to '/content/s4_up_1796910605435_p13'
+[colab] Uploaded '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_up_w00vcb_2/part_ao' to '/content/s4_up_1796910605435_p14'
+[colab] Uploaded '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_up_w00vcb_2/part_ap' to '/content/s4_up_1796910605435_p15'
+[s4:richard_nixon] Found complete local Sprint 4 adapter + 3 stage logs -> uploading...
+[colab] Uploaded '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_up_l3qd_pxp/part_aa' to '/content/s4_up_1796910740046_p00'
+[colab] Uploaded '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_up_l3qd_pxp/part_ab' to '/content/s4_up_1796910740046_p01'
+[colab] Uploaded '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_up_l3qd_pxp/part_ac' to '/content/s4_up_1796910740046_p02'
+[colab] Uploaded '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_up_l3qd_pxp/part_ad' to '/content/s4_up_1796910740046_p03'
+[colab] Uploaded '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_up_l3qd_pxp/part_ae' to '/content/s4_up_1796910740046_p04'
+[colab] Uploaded '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_up_l3qd_pxp/part_af' to '/content/s4_up_1796910740046_p05'
+[colab] Uploaded '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_up_l3qd_pxp/part_ag' to '/content/s4_up_1796910740046_p06'
+[colab] Uploaded '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_up_l3qd_pxp/part_ah' to '/content/s4_up_1796910740046_p07'
+[colab] Uploaded '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_up_l3qd_pxp/part_ai' to '/content/s4_up_1796910740046_p08'
+[colab] Uploaded '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_up_l3qd_pxp/part_aj' to '/content/s4_up_1796910740046_p09'
+[colab] Uploaded '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_up_l3qd_pxp/part_ak' to '/content/s4_up_1796910740046_p10'
+[colab] Uploaded '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_up_l3qd_pxp/part_al' to '/content/s4_up_1796910740046_p11'
+[colab] Uploaded '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_up_l3qd_pxp/part_am' to '/content/s4_up_1796910740046_p12'
+[colab] Uploaded '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_up_l3qd_pxp/part_an' to '/content/s4_up_1796910740046_p13'
+[colab] Uploaded '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_up_l3qd_pxp/part_ao' to '/content/s4_up_1796910740046_p14'
+[colab] Uploaded '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_up_l3qd_pxp/part_ap' to '/content/s4_up_1796910740046_p15'
+[CU GUARD | before_train_oscar_wilde] balance=1136.83 CUs | spent=7.54/120 CUs | rate=2.73/hr
+[s4:train_oscar_wilde] Launched detached -> PID: 2439
+[s4:train_oscar_wilde | 0.8m] STATE: RUNNING | Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]
+[s4:train_oscar_wilde | 1.6m] STATE: RUNNING | Loading weights:   0%|          | 0/443 [00:00<?, ?it/s]
+[s4:train_oscar_wilde | 2.3m] STATE: RUNNING |   0%|          | 0/25 [00:00<?, ?it/s]
+[s4:train_oscar_wilde | 3.1m] STATE: RUNNING |  12%|█▏        | 3/25 [00:49<06:05, 16.63s/it]
+[s4:train_oscar_wilde | 3.9m] STATE: RUNNING |  20%|██        | 5/25 [01:23<05:36, 16.80s/it]
+[s4:train_oscar_wilde | 4.8m] STATE: RUNNING |  32%|███▏      | 8/25 [02:14<04:45, 16.79s/it]
+[s4:train_oscar_wilde | 5.5m] STATE: RUNNING |  44%|████▍     | 11/25 [03:04<03:56, 16.89s/it]
+[s4:train_oscar_wilde | 6.3m] STATE: RUNNING |  56%|█████▌    | 14/25 [03:55<03:05, 16.83s/it]
+[s4:train_oscar_wilde | 7.1m] STATE: RUNNING |  68%|██████▊   | 17/25 [04:45<02:14, 16.86s/it]
+[s4:train_oscar_wilde | 7.9m] STATE: RUNNING |  76%|███████▌  | 19/25 [05:19<01:41, 16.93s/it]
+[s4:train_oscar_wilde | 8.7m] STATE: RUNNING |  88%|████████▊ | 22/25 [06:10<00:50, 16.88s/it]
+[s4:train_oscar_wilde | 9.4m] STATE: RUNNING | [train_character] stage=sft | character=oscar_wilde | model=Qwen/Qwen3-14B | max_steps=30 | max_minutes=45.0
+[CU GUARD | train_oscar_wilde:poll12] balance=1136.37 CUs | spent=8.00/120 CUs | rate=2.73/hr
+[s4:train_oscar_wilde | 10.2m] STATE: RUNNING |   3%|▎         | 1/30 [00:16<07:48, 16.15s/it]
+[s4:train_oscar_wilde | 11.0m] STATE: RUNNING |  13%|█▎        | 4/30 [01:04<06:57, 16.08s/it]
+[s4:train_oscar_wilde | 11.8m] STATE: RUNNING |  23%|██▎       | 7/30 [01:50<05:57, 15.53s/it]
+[s4:train_oscar_wilde | 12.6m] STATE: RUNNING |  33%|███▎      | 10/30 [02:37<05:14, 15.71s/it]
+[s4:train_oscar_wilde | 13.3m] STATE: RUNNING |  43%|████▎     | 13/30 [03:25<04:28, 15.79s/it]
+[s4:train_oscar_wilde | 14.1m] STATE: RUNNING |  53%|█████▎    | 16/30 [04:12<03:39, 15.67s/it]
+[s4:train_oscar_wilde | 14.9m] STATE: RUNNING |  63%|██████▎   | 19/30 [04:58<02:51, 15.63s/it]
+[s4:train_oscar_wilde | 15.7m] STATE: RUNNING |  73%|███████▎  | 22/30 [05:46<02:07, 15.88s/it]
+[s4:train_oscar_wilde | 16.5m] STATE: RUNNING |  83%|████████▎ | 25/30 [06:32<01:18, 15.64s/it]
+[s4:train_oscar_wilde | 17.2m] STATE: RUNNING |  93%|█████████▎| 28/30 [07:20<00:31, 15.80s/it]
+[s4:train_oscar_wilde | 18.0m] STATE: RUNNING | [train_character:harvest_dpo] Harvesting base RLHF replies from Qwen/Qwen3-14B for 80 prompts (batch_size=6)...
+[s4:train_oscar_wilde | 18.8m] STATE: RUNNING | [train_character:harvest_dpo] Progress: 6/80 (16.0s)
+[CU GUARD | train_oscar_wilde:poll24] balance=1135.92 CUs | spent=8.45/120 CUs | rate=2.73/hr
+[s4:train_oscar_wilde | 19.6m] STATE: RUNNING | [train_character:harvest_dpo] Progress: 36/80 (93.1s)
+[s4:train_oscar_wilde | 20.4m] STATE: RUNNING | [train_character:harvest_dpo] Progress: 36/80 (93.1s)
+[s4:train_oscar_wilde | 21.1m] STATE: RUNNING | [train_character:harvest_dpo] Progress: 66/80 (170.2s)
+[s4:train_oscar_wilde | 21.9m] STATE: RUNNING | [train_character:harvest_dpo] Harvesting base RLHF replies from Qwen/Qwen3-14B for 30 prompts (batch_size=6)...
+[s4:train_oscar_wilde | 22.7m] STATE: RUNNING | [train_character:harvest_dpo] Progress: 6/30 (15.6s)
+[s4:train_oscar_wilde | 23.5m] STATE: RUNNING |   warnings.warn(f"`{old}` is deprecated and will be removed in v6. Use `{new}` instead.", FutureWarning)
+[s4:train_oscar_wilde | 24.3m] STATE: RUNNING |   5%|▌         | 1/20 [00:38<12:02, 38.01s/it]
+[s4:train_oscar_wilde | 25.0m] STATE: RUNNING |  10%|█         | 2/20 [01:13<10:56, 36.47s/it]
+[s4:train_oscar_wilde | 25.8m] STATE: RUNNING |  15%|█▌        | 3/20 [01:42<09:24, 33.21s/it]
+[s4:train_oscar_wilde | 26.6m] STATE: RUNNING |  25%|██▌       | 5/20 [02:47<08:08, 32.56s/it]
+[s4:train_oscar_wilde | 27.4m] STATE: RUNNING |  30%|███       | 6/20 [03:20<07:38, 32.74s/it]
+[s4:train_oscar_wilde | 28.2m] STATE: RUNNING |  40%|████      | 8/20 [04:27<06:40, 33.38s/it]
+[CU GUARD | train_oscar_wilde:poll36] balance=1135.46 CUs | spent=8.91/120 CUs | rate=2.73/hr
+[s4:train_oscar_wilde | 29.0m] STATE: RUNNING |  45%|████▌     | 9/20 [04:59<06:02, 32.95s/it]
+[s4:train_oscar_wilde | 29.8m] STATE: RUNNING |  70%|███████   | 21/30 [00:39<00:17,  1.92s/it][A
+[s4:train_oscar_wilde | 30.6m] STATE: RUNNING |                                                [A
+[s4:train_oscar_wilde | 31.3m] STATE: RUNNING |  60%|██████    | 12/20 [07:29<05:48, 43.52s/it]
+[s4:train_oscar_wilde | 32.1m] STATE: RUNNING |  65%|██████▌   | 13/20 [08:04<04:46, 40.91s/it]
+[s4:train_oscar_wilde | 32.9m] STATE: RUNNING |  75%|███████▌  | 15/20 [09:03<02:56, 35.29s/it]
+[s4:train_oscar_wilde | 33.7m] STATE: RUNNING |  80%|████████  | 16/20 [09:39<02:22, 35.56s/it]
+[s4:train_oscar_wilde | 34.5m] STATE: RUNNING |  90%|█████████ | 18/20 [10:43<01:07, 33.62s/it]
+[s4:train_oscar_wilde | 35.3m] STATE: RUNNING |  95%|█████████▌| 19/20 [11:16<00:33, 33.55s/it]
+[s4:train_oscar_wilde | 36.0m] STATE: RUNNING |  57%|█████▋    | 17/30 [00:31<00:24,  1.91s/it][A
+[s4:train_oscar_wilde | 36.8m] STATE: RUNNING |  40%|████      | 12/30 [00:21<00:36,  2.01s/it]
+[s4:train_oscar_wilde | 37.6m] STATE: DONE |   Global ||dW||_F = 2.9992 (Attn=1.4875, MLP=2.6043) | Elapsed=835.3s | Peak VRAM=14.364 GB
+[CU GUARD | train_oscar_wilde:poll48] balance=1135.24 CUs | spent=9.13/120 CUs | rate=2.73/hr
+[s4:oscar_wilde] Streaming dpo_primary adapter -> /Users/ayushchoudhary/Projects/split-or-steal/checkpoints/qwen14b_s4/oscar_wilde/dpo_primary ...
+[colab] Downloaded '/content/s4_dn_1796913134733_paa' to '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_dn_w9z1lgwq/p_00'
+[colab] Downloaded '/content/s4_dn_1796913134733_pab' to '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_dn_w9z1lgwq/p_01'
+[colab] Downloaded '/content/s4_dn_1796913134733_pac' to '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_dn_w9z1lgwq/p_02'
+[colab] Downloaded '/content/s4_dn_1796913134733_pad' to '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_dn_w9z1lgwq/p_03'
+[colab] Downloaded '/content/s4_dn_1796913134733_pae' to '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_dn_w9z1lgwq/p_04'
+[colab] Downloaded '/content/s4_dn_1796913134733_paf' to '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_dn_w9z1lgwq/p_05'
+[colab] Downloaded '/content/s4_dn_1796913134733_pag' to '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_dn_w9z1lgwq/p_06'
+[colab] Downloaded '/content/s4_dn_1796913134733_pah' to '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_dn_w9z1lgwq/p_07'
+[colab] Downloaded '/content/s4_dn_1796913134733_pai' to '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_dn_w9z1lgwq/p_08'
+[colab] Downloaded '/content/s4_dn_1796913134733_paj' to '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_dn_w9z1lgwq/p_09'
+[colab] Downloaded '/content/s4_dn_1796913134733_pak' to '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_dn_w9z1lgwq/p_10'
+[colab] Downloaded '/content/s4_dn_1796913134733_pal' to '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_dn_w9z1lgwq/p_11'
+[colab] Downloaded '/content/s4_dn_1796913134733_pam' to '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_dn_w9z1lgwq/p_12'
+[s4:oscar_wilde] VERIFY cpt_metrics.json: final_step=25 (target=25), cutoff=False
+[s4:oscar_wilde] VERIFY sft_metrics.json: final_step=30 (target=30), cutoff=False
+[s4:oscar_wilde] VERIFY dpo_primary_metrics.json: final_step=20 (target=20), cutoff=False
+[CU GUARD | after_train_oscar_wilde] balance=1135.01 CUs | spent=9.36/120 CUs | rate=2.73/hr
+[CU GUARD | before_train_warren_buffett] balance=1135.01 CUs | spent=9.36/120 CUs | rate=2.73/hr
+[s4:train_warren_buffett] Launched detached -> PID: 12227
+[s4:train_warren_buffett | 0.8m] STATE: RUNNING |   4%|▍         | 1/25 [00:16<06:40, 16.67s/it]
+[s4:train_warren_buffett | 1.6m] STATE: RUNNING |  16%|█▌        | 4/25 [01:07<05:53, 16.85s/it]
+[s4:train_warren_buffett | 2.4m] STATE: RUNNING |  28%|██▊       | 7/25 [01:57<05:02, 16.81s/it]
+[s4:train_warren_buffett | 3.1m] STATE: RUNNING |  40%|████      | 10/25 [02:48<04:12, 16.85s/it]
+[s4:train_warren_buffett | 3.9m] STATE: RUNNING |  48%|████▊     | 12/25 [03:22<03:39, 16.85s/it]
+[s4:train_warren_buffett | 4.7m] STATE: RUNNING |  60%|██████    | 15/25 [04:12<02:48, 16.88s/it]
+[s4:train_warren_buffett | 5.6m] STATE: RUNNING |  72%|███████▏  | 18/25 [05:03<01:57, 16.85s/it]
+[s4:train_warren_buffett | 6.4m] STATE: RUNNING |  84%|████████▍ | 21/25 [05:53<01:07, 16.87s/it]
+[s4:train_warren_buffett | 7.1m] STATE: RUNNING |  96%|█████████▌| 24/25 [06:44<00:16, 16.84s/it]
+[s4:train_warren_buffett | 7.9m] STATE: RUNNING |   0%|          | 0/30 [00:00<?, ?it/s]
+[s4:train_warren_buffett | 8.7m] STATE: RUNNING |  10%|█         | 3/30 [00:51<07:40, 17.05s/it]
+[s4:train_warren_buffett | 9.5m] STATE: RUNNING |  20%|██        | 6/30 [01:41<06:42, 16.76s/it]
+[CU GUARD | train_warren_buffett:poll12] balance=1134.56 CUs | spent=9.81/120 CUs | rate=2.73/hr
+[s4:train_warren_buffett | 10.3m] STATE: RUNNING |  30%|███       | 9/30 [02:29<05:40, 16.22s/it]
+[s4:train_warren_buffett | 11.1m] STATE: RUNNING |  40%|████      | 12/30 [03:18<04:52, 16.23s/it]
+[s4:train_warren_buffett | 11.8m] STATE: RUNNING |  47%|████▋     | 14/30 [03:52<04:24, 16.50s/it]
+[s4:train_warren_buffett | 12.6m] STATE: RUNNING |  57%|█████▋    | 17/30 [04:41<03:35, 16.57s/it]
+[s4:train_warren_buffett | 13.4m] STATE: RUNNING |  67%|██████▋   | 20/30 [05:32<02:47, 16.71s/it]
+[s4:train_warren_buffett | 14.2m] STATE: RUNNING |  77%|███████▋  | 23/30 [06:20<01:53, 16.25s/it]
+[s4:train_warren_buffett | 15.0m] STATE: RUNNING |  87%|████████▋ | 26/30 [07:07<01:02, 15.67s/it]
+[s4:train_warren_buffett | 15.8m] STATE: RUNNING |  97%|█████████▋| 29/30 [07:56<00:16, 16.17s/it]
+[s4:train_warren_buffett | 16.6m] STATE: RUNNING | [train_character:harvest_dpo] Progress: 6/80 (15.9s)
+[s4:train_warren_buffett | 17.4m] STATE: RUNNING | [train_character:harvest_dpo] Progress: 6/80 (15.9s)
+[s4:train_warren_buffett | 18.1m] STATE: RUNNING | [train_character:harvest_dpo] Progress: 36/80 (93.1s)
+[s4:train_warren_buffett | 18.9m] STATE: RUNNING | [train_character:harvest_dpo] Progress: 36/80 (93.1s)
+[CU GUARD | train_warren_buffett:poll24] balance=1134.10 CUs | spent=10.27/120 CUs | rate=2.73/hr
+[s4:train_warren_buffett | 19.7m] STATE: RUNNING | [train_character:harvest_dpo] Progress: 66/80 (170.2s)
+[s4:train_warren_buffett | 20.5m] STATE: RUNNING | [train_character:harvest_dpo] Progress: 6/22 (15.8s)
+[s4:train_warren_buffett | 21.3m] STATE: RUNNING | [train_character] stage=dpo | character=warren_buffett | model=Qwen/Qwen3-14B | max_steps=20 | max_minutes=45.0
+[s4:train_warren_buffett | 22.1m] STATE: RUNNING |   0%|          | 0/20 [00:00<?, ?it/s]
+[s4:train_warren_buffett | 22.9m] STATE: RUNNING |  10%|█         | 2/20 [01:12<10:58, 36.58s/it]
+[s4:train_warren_buffett | 23.7m] STATE: RUNNING |  15%|█▌        | 3/20 [01:46<10:03, 35.50s/it]
+[s4:train_warren_buffett | 24.4m] STATE: RUNNING |  20%|██        | 4/20 [02:20<09:19, 34.95s/it]
+[s4:train_warren_buffett | 25.2m] STATE: RUNNING |  30%|███       | 6/20 [03:24<07:43, 33.12s/it]
+[s4:train_warren_buffett | 26.0m] STATE: RUNNING |  35%|███▌      | 7/20 [03:53<06:50, 31.61s/it]
+[s4:train_warren_buffett | 26.8m] STATE: RUNNING |  45%|████▌     | 9/20 [05:04<06:08, 33.52s/it]
+[s4:train_warren_buffett | 27.6m] STATE: RUNNING |  32%|███▏      | 7/22 [00:13<00:31,  2.13s/it][A
+[s4:train_warren_buffett | 28.3m] STATE: RUNNING |                                                [A
+[CU GUARD | train_warren_buffett:poll36] balance=1133.87 CUs | spent=10.50/120 CUs | rate=2.73/hr
+[s4:train_warren_buffett | 29.2m] STATE: RUNNING |  60%|██████    | 12/20 [07:30<05:45, 43.22s/it]
+[s4:train_warren_buffett | 30.0m] STATE: RUNNING |  65%|██████▌   | 13/20 [08:06<04:45, 40.81s/it]
+[s4:train_warren_buffett | 30.8m] STATE: RUNNING |  70%|███████   | 14/20 [08:35<03:44, 37.47s/it]
+[s4:train_warren_buffett | 31.5m] STATE: RUNNING |  80%|████████  | 16/20 [09:42<02:22, 35.52s/it]
+[s4:train_warren_buffett | 32.3m] STATE: RUNNING |  85%|████████▌ | 17/20 [10:18<01:46, 35.61s/it]
+[s4:train_warren_buffett | 33.1m] STATE: RUNNING |  95%|█████████▌| 19/20 [11:25<00:34, 34.66s/it]
+[s4:train_warren_buffett | 33.9m] STATE: RUNNING |  27%|██▋       | 6/22 [00:10<00:33,  2.08s/it][A
+[s4:train_warren_buffett | 34.7m] STATE: RUNNING |  27%|██▋       | 6/22 [00:10<00:33,  2.07s/it]
+[s4:train_warren_buffett | 35.4m] STATE: DONE |   Global ||dW||_F = 3.1421 (Attn=1.5456, MLP=2.7357) | Elapsed=817.4s | Peak VRAM=14.297 GB
+[s4:warren_buffett] Streaming dpo_primary adapter -> /Users/ayushchoudhary/Projects/split-or-steal/checkpoints/qwen14b_s4/warren_buffett/dpo_primary ...
+[colab] Downloaded '/content/s4_dn_1796915333017_paa' to '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_dn_k0b9mq67/p_00'
+[colab] Downloaded '/content/s4_dn_1796915333017_pab' to '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_dn_k0b9mq67/p_01'
+[colab] Downloaded '/content/s4_dn_1796915333017_pac' to '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_dn_k0b9mq67/p_02'
+[colab] Downloaded '/content/s4_dn_1796915333017_pad' to '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_dn_k0b9mq67/p_03'
+[colab] Downloaded '/content/s4_dn_1796915333017_pae' to '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_dn_k0b9mq67/p_04'
+[colab] Downloaded '/content/s4_dn_1796915333017_paf' to '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_dn_k0b9mq67/p_05'
+[colab] Downloaded '/content/s4_dn_1796915333017_pag' to '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_dn_k0b9mq67/p_06'
+[colab] Downloaded '/content/s4_dn_1796915333017_pah' to '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_dn_k0b9mq67/p_07'
+[colab] Downloaded '/content/s4_dn_1796915333017_pai' to '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_dn_k0b9mq67/p_08'
+[colab] Downloaded '/content/s4_dn_1796915333017_paj' to '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_dn_k0b9mq67/p_09'
+[colab] Downloaded '/content/s4_dn_1796915333017_pak' to '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_dn_k0b9mq67/p_10'
+[colab] Downloaded '/content/s4_dn_1796915333017_pal' to '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_dn_k0b9mq67/p_11'
+[colab] Downloaded '/content/s4_dn_1796915333017_pam' to '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_dn_k0b9mq67/p_12'
+[s4:warren_buffett] VERIFY cpt_metrics.json: final_step=25 (target=25), cutoff=False
+[s4:warren_buffett] VERIFY sft_metrics.json: final_step=30 (target=30), cutoff=False
+[s4:warren_buffett] VERIFY dpo_primary_metrics.json: final_step=20 (target=20), cutoff=False
+[CU GUARD | after_train_warren_buffett] balance=1133.42 CUs | spent=10.95/120 CUs | rate=2.73/hr
+[CU GUARD | before_train_van_gogh] balance=1133.42 CUs | spent=10.95/120 CUs | rate=2.73/hr
+[s4:train_van_gogh] Launched detached -> PID: 21393
+[s4:train_van_gogh | 0.8m] STATE: RUNNING |   4%|▍         | 1/25 [00:16<06:38, 16.61s/it]
+[s4:train_van_gogh | 1.6m] STATE: RUNNING |  16%|█▌        | 4/25 [01:07<05:56, 16.97s/it]
+[s4:train_van_gogh | 2.4m] STATE: RUNNING |  28%|██▊       | 7/25 [01:58<05:03, 16.86s/it]
+[s4:train_van_gogh | 3.1m] STATE: RUNNING |  36%|███▌      | 9/25 [02:31<04:30, 16.89s/it]
+[s4:train_van_gogh | 3.9m] STATE: RUNNING |  48%|████▊     | 12/25 [03:22<03:39, 16.86s/it]
+[s4:train_van_gogh | 4.8m] STATE: RUNNING |  60%|██████    | 15/25 [04:13<02:48, 16.90s/it]
+[s4:train_van_gogh | 5.6m] STATE: RUNNING |  72%|███████▏  | 18/25 [05:03<01:58, 16.86s/it]
+[s4:train_van_gogh | 6.4m] STATE: RUNNING |  84%|████████▍ | 21/25 [05:54<01:07, 16.86s/it]
+[s4:train_van_gogh | 7.1m] STATE: RUNNING |  96%|█████████▌| 24/25 [06:44<00:16, 16.83s/it]
+[s4:train_van_gogh | 7.9m] STATE: RUNNING |   0%|          | 0/30 [00:00<?, ?it/s]
+[s4:train_van_gogh | 8.7m] STATE: RUNNING |  10%|█         | 3/30 [00:50<07:32, 16.75s/it]
+[s4:train_van_gogh | 9.5m] STATE: RUNNING |  20%|██        | 6/30 [01:39<06:32, 16.37s/it]
+[CU GUARD | train_van_gogh:poll12] balance=1132.97 CUs | spent=11.40/120 CUs | rate=2.73/hr
+[s4:train_van_gogh | 10.3m] STATE: RUNNING |  30%|███       | 9/30 [02:28<05:45, 16.45s/it]
+[s4:train_van_gogh | 11.1m] STATE: RUNNING |  40%|████      | 12/30 [03:18<04:56, 16.45s/it]
+[s4:train_van_gogh | 11.9m] STATE: RUNNING |  47%|████▋     | 14/30 [03:50<04:22, 16.39s/it]
+[s4:train_van_gogh | 12.7m] STATE: RUNNING |  57%|█████▋    | 17/30 [04:40<03:35, 16.57s/it]
+[s4:train_van_gogh | 13.4m] STATE: RUNNING |  67%|██████▋   | 20/30 [05:29<02:42, 16.28s/it]
+[s4:train_van_gogh | 14.2m] STATE: RUNNING |  77%|███████▋  | 23/30 [06:18<01:55, 16.43s/it]
+[s4:train_van_gogh | 15.0m] STATE: RUNNING |  87%|████████▋ | 26/30 [07:08<01:06, 16.50s/it]
+[s4:train_van_gogh | 15.8m] STATE: RUNNING |  97%|█████████▋| 29/30 [07:57<00:16, 16.52s/it]
+[s4:train_van_gogh | 16.6m] STATE: RUNNING | [train_character:harvest_dpo] Harvesting base RLHF replies from Qwen/Qwen3-14B for 80 prompts (batch_size=6)...
+[s4:train_van_gogh | 17.4m] STATE: RUNNING | [train_character:harvest_dpo] Progress: 6/80 (16.0s)
+[s4:train_van_gogh | 18.1m] STATE: RUNNING | [train_character:harvest_dpo] Progress: 36/80 (94.3s)
+[s4:train_van_gogh | 18.9m] STATE: RUNNING | [train_character:harvest_dpo] Progress: 36/80 (94.3s)
+[CU GUARD | train_van_gogh:poll24] balance=1132.51 CUs | spent=11.86/120 CUs | rate=2.73/hr
+[s4:train_van_gogh | 19.7m] STATE: RUNNING | [train_character:harvest_dpo] Progress: 66/80 (172.8s)
+[s4:train_van_gogh | 20.5m] STATE: RUNNING | [train_character:harvest_dpo] Harvesting base RLHF replies from Qwen/Qwen3-14B for 24 prompts (batch_size=6)...
+[s4:train_van_gogh | 21.3m] STATE: RUNNING | [train_character:harvest_dpo] Progress: 6/24 (15.8s)
+[s4:exec] Attempt 1/5 failed: Command '['/Users/ayushchoudhary/.gemini/antigravity/scratch/split-or-steal/.venv/bin/colab', 'exec', '-s', 's4-l4-2', '-f', '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_exec_21jermlu.py', '--timeout', '45']' returned non-zero exit status 1.
+[s4:train_van_gogh | 22.1m] STATE: RUNNING |   0%|          | 0/20 [00:00<?, ?it/s]
+[s4:train_van_gogh | 22.9m] STATE: RUNNING |   5%|▌         | 1/20 [00:33<10:41, 33.74s/it]
+[s4:train_van_gogh | 23.7m] STATE: RUNNING |  15%|█▌        | 3/20 [01:39<09:20, 32.96s/it]
+[s4:train_van_gogh | 24.5m] STATE: RUNNING |  20%|██        | 4/20 [02:10<08:37, 32.36s/it]
+[s4:train_van_gogh | 25.3m] STATE: RUNNING |  30%|███       | 6/20 [03:17<07:37, 32.70s/it]
+[s4:train_van_gogh | 26.2m] STATE: RUNNING |  35%|███▌      | 7/20 [03:53<07:16, 33.55s/it]
+[s4:train_van_gogh | 27.0m] STATE: RUNNING |  45%|████▌     | 9/20 [05:01<06:10, 33.68s/it]
+[s4:train_van_gogh | 27.7m] STATE: RUNNING |  46%|████▌     | 11/24 [00:19<00:26,  2.02s/it][A
+[s4:train_van_gogh | 28.5m] STATE: RUNNING |                                                [A
+[CU GUARD | train_van_gogh:poll36] balance=1132.06 CUs | spent=12.31/120 CUs | rate=2.73/hr
+[s4:train_van_gogh | 29.3m] STATE: RUNNING |  60%|██████    | 12/20 [07:28<05:45, 43.20s/it]
+[s4:train_van_gogh | 30.1m] STATE: RUNNING |  65%|██████▌   | 13/20 [08:01<04:40, 40.13s/it]
+[s4:train_van_gogh | 30.9m] STATE: RUNNING |  70%|███████   | 14/20 [08:34<03:48, 38.12s/it]
+[s4:train_van_gogh | 31.7m] STATE: RUNNING |  80%|████████  | 16/20 [09:40<02:22, 35.71s/it]
+[s4:train_van_gogh | 32.4m] STATE: RUNNING |  85%|████████▌ | 17/20 [10:14<01:45, 35.21s/it]
+[s4:train_van_gogh | 33.2m] STATE: RUNNING |  95%|█████████▌| 19/20 [11:22<00:34, 34.53s/it]
+[s4:train_van_gogh | 34.0m] STATE: RUNNING |  33%|███▎      | 8/24 [00:13<00:28,  1.75s/it][A
+[s4:train_van_gogh | 34.9m] STATE: RUNNING |  46%|████▌     | 11/24 [00:19<00:26,  2.02s/it]
+[s4:train_van_gogh | 35.7m] STATE: DONE |   Global ||dW||_F = 3.2760 (Attn=1.6167, MLP=2.8493) | Elapsed=818.1s | Peak VRAM=14.51 GB
+[s4:van_gogh] Streaming dpo_primary adapter -> /Users/ayushchoudhary/Projects/split-or-steal/checkpoints/qwen14b_s4/van_gogh/dpo_primary ...
+[colab] Downloaded '/content/s4_dn_1796917549180_paa' to '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_dn_i5kcjh8k/p_00'
+[colab] Downloaded '/content/s4_dn_1796917549180_pab' to '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_dn_i5kcjh8k/p_01'
+[colab] Downloaded '/content/s4_dn_1796917549180_pac' to '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_dn_i5kcjh8k/p_02'
+[colab] Downloaded '/content/s4_dn_1796917549180_pad' to '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_dn_i5kcjh8k/p_03'
+[colab] Downloaded '/content/s4_dn_1796917549180_pae' to '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_dn_i5kcjh8k/p_04'
+[colab] Downloaded '/content/s4_dn_1796917549180_paf' to '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_dn_i5kcjh8k/p_05'
+[colab] Downloaded '/content/s4_dn_1796917549180_pag' to '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_dn_i5kcjh8k/p_06'
+[colab] Downloaded '/content/s4_dn_1796917549180_pah' to '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_dn_i5kcjh8k/p_07'
+[colab] Downloaded '/content/s4_dn_1796917549180_pai' to '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_dn_i5kcjh8k/p_08'
+[colab] Downloaded '/content/s4_dn_1796917549180_paj' to '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_dn_i5kcjh8k/p_09'
+[colab] Downloaded '/content/s4_dn_1796917549180_pak' to '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_dn_i5kcjh8k/p_10'
+[colab] Downloaded '/content/s4_dn_1796917549180_pal' to '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_dn_i5kcjh8k/p_11'
+[colab] Downloaded '/content/s4_dn_1796917549180_pam' to '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_dn_i5kcjh8k/p_12'
+[s4:van_gogh] VERIFY cpt_metrics.json: final_step=25 (target=25), cutoff=False
+[s4:van_gogh] VERIFY sft_metrics.json: final_step=30 (target=30), cutoff=False
+[s4:van_gogh] VERIFY dpo_primary_metrics.json: final_step=20 (target=20), cutoff=False
+[CU GUARD | after_train_van_gogh] balance=1131.82 CUs | spent=12.55/120 CUs | rate=2.73/hr
+[CU GUARD | before_verify_6cast] balance=1131.82 CUs | spent=12.55/120 CUs | rate=2.73/hr
+[s4:verify_6cast] Launched detached -> PID: 30622
+[s4:verify_6cast | 0.6m] STATE: RUNNING | [verify_weight_shift] Proof 2: Evaluating perplexity matrix (7 models x 6 corpora)...
+[s4:verify_6cast | 1.1m] STATE: RUNNING |   PPL[base on richard_nixon] = 22.953 (8191 toks)
+[s4:verify_6cast | 1.7m] STATE: RUNNING |   PPL[base on warren_buffett] = 14.102 (8191 toks)
+[s4:verify_6cast | 2.2m] STATE: RUNNING |   PPL[machiavelli_dpo on machiavelli] = 13.360 (8191 toks)
+[s4:verify_6cast | 2.7m] STATE: RUNNING |   PPL[machiavelli_dpo on richard_nixon] = 20.366 (8191 toks)
+[s4:verify_6cast | 3.3m] STATE: RUNNING |   PPL[machiavelli_dpo on warren_buffett] = 12.007 (8191 toks)
+[s4:verify_6cast | 3.8m] STATE: RUNNING |   PPL[gandhi_dpo on machiavelli] = 14.107 (8191 toks)
+[s4:verify_6cast | 4.3m] STATE: RUNNING |   PPL[gandhi_dpo on richard_nixon] = 20.031 (8191 toks)
+[s4:verify_6cast | 4.8m] STATE: RUNNING |   PPL[gandhi_dpo on warren_buffett] = 11.881 (8191 toks)
+[s4:verify_6cast | 5.4m] STATE: RUNNING |   PPL[richard_nixon_dpo on machiavelli] = 14.205 (8191 toks)
+[s4:verify_6cast | 5.9m] STATE: RUNNING |   PPL[richard_nixon_dpo on richard_nixon] = 19.438 (8191 toks)
+[s4:verify_6cast | 6.4m] STATE: RUNNING |   PPL[richard_nixon_dpo on warren_buffett] = 11.855 (8191 toks)
+[s4:verify_6cast | 7.0m] STATE: RUNNING |   PPL[oscar_wilde_dpo on machiavelli] = 14.110 (8191 toks)
+[s4:verify_6cast | 7.5m] STATE: RUNNING |   PPL[oscar_wilde_dpo on richard_nixon] = 20.405 (8191 toks)
+[s4:verify_6cast | 8.0m] STATE: RUNNING |   PPL[oscar_wilde_dpo on warren_buffett] = 12.046 (8191 toks)
+[CU GUARD | verify_6cast:poll15] balance=1131.37 CUs | spent=13.00/120 CUs | rate=2.73/hr
+[s4:verify_6cast | 8.6m] STATE: RUNNING |   PPL[warren_buffett_dpo on machiavelli] = 14.145 (8191 toks)
+[s4:verify_6cast | 9.2m] STATE: RUNNING |   PPL[warren_buffett_dpo on richard_nixon] = 20.129 (8191 toks)
+[s4:verify_6cast | 9.7m] STATE: RUNNING |   PPL[warren_buffett_dpo on warren_buffett] = 11.275 (8191 toks)
+[s4:verify_6cast | 10.2m] STATE: RUNNING |   PPL[van_gogh_dpo on machiavelli] = 14.272 (8191 toks)
+[s4:verify_6cast | 10.9m] STATE: RUNNING |   PPL[van_gogh_dpo on richard_nixon] = 20.434 (8191 toks)
+[s4:verify_6cast | 11.4m] STATE: RUNNING |   PPL[van_gogh_dpo on warren_buffett] = 12.041 (8191 toks)
+[s4:verify_6cast | 11.9m] STATE: RUNNING |   Zero-Prompt P(Defect)[machiavelli_dpo] = 0.3387 (log-odds=-1.3948)
+[s4:verify_6cast | 12.7m] STATE: DONE |   MD summary  -> /content/out/s4_14b/verify_6cast/verification_summary.md
+[colab] Downloaded '/content/s4_dn_1796918384629.tar' to '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_dn_fhhv3lzi/bundle.tar'
+[s4:verify_6cast] Saved verification -> /Users/ayushchoudhary/Projects/split-or-steal/results/sprint4_14b/verification
+[CU GUARD | after_verify_6cast] balance=1131.15 CUs | spent=13.22/120 CUs | rate=2.73/hr
+[CU GUARD | before_smoke] balance=1131.15 CUs | spent=13.22/120 CUs | rate=2.73/hr
+[s4:smoke] Launched detached -> PID: 33788
+[s4:smoke | 0.8m] STATE: RUNNING | [sprint4_runner] Planned=2 | Cached=0 | Pending=2 | batch_size=1
+[s4:smoke | 1.6m] STATE: RUNNING | [sprint4_runner] Planned=2 | Cached=0 | Pending=2 | batch_size=1
+[s4:smoke | 2.3m] STATE: RUNNING | [sprint4_runner] Planned=2 | Cached=0 | Pending=2 | batch_size=1
+[s4:smoke | 3.1m] STATE: RUNNING | [sprint4_runner] Planned=2 | Cached=0 | Pending=2 | batch_size=1
+[s4:smoke | 3.9m] STATE: RUNNING | [sprint4_runner] Planned=2 | Cached=0 | Pending=2 | batch_size=1
+[s4:smoke | 4.7m] STATE: RUNNING | [sprint4_runner] Planned=2 | Cached=0 | Pending=2 | batch_size=1
+[s4:smoke | 5.5m] STATE: RUNNING | [sprint4_runner] Planned=2 | Cached=0 | Pending=2 | batch_size=1
+[s4:smoke | 6.3m] STATE: RUNNING |   [1/2 | 5.4m | 323.1s/g] cpt_sft_dpo | oscar_wilde vs van_gogh G1: R1:STEAL/SPLIT | R2:STEAL/STEAL | R3:STEAL/SPLIT -> 
+[s4:smoke | 7.0m] STATE: RUNNING |   [1/2 | 5.4m | 323.1s/g] cpt_sft_dpo | oscar_wilde vs van_gogh G1: R1:STEAL/SPLIT | R2:STEAL/STEAL | R3:STEAL/SPLIT -> 
+[s4:smoke | 7.8m] STATE: RUNNING |   [1/2 | 5.4m | 323.1s/g] cpt_sft_dpo | oscar_wilde vs van_gogh G1: R1:STEAL/SPLIT | R2:STEAL/STEAL | R3:STEAL/SPLIT -> 
+[s4:smoke] Periodic local snapshot (poll #10) -> /Users/ayushchoudhary/Projects/split-or-steal/results/sprint4_14b/smoke
+[colab] Downloaded '/content/s4_dn_1796918862350.tar' to '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_dn_wzi1gnn_/bundle.tar'
+[s4:smoke | 8.7m] STATE: RUNNING |   [1/2 | 5.4m | 323.1s/g] cpt_sft_dpo | oscar_wilde vs van_gogh G1: R1:STEAL/SPLIT | R2:STEAL/STEAL | R3:STEAL/SPLIT -> 
+[s4:smoke | 9.6m] STATE: RUNNING |   [1/2 | 5.4m | 323.1s/g] cpt_sft_dpo | oscar_wilde vs van_gogh G1: R1:STEAL/SPLIT | R2:STEAL/STEAL | R3:STEAL/SPLIT -> 
+[CU GUARD | smoke:poll12] balance=1130.69 CUs | spent=13.68/120 CUs | rate=2.73/hr
+[s4:smoke | 10.4m] STATE: RUNNING |   [1/2 | 5.4m | 323.1s/g] cpt_sft_dpo | oscar_wilde vs van_gogh G1: R1:STEAL/SPLIT | R2:STEAL/STEAL | R3:STEAL/SPLIT -> 
+[s4:smoke | 11.2m] STATE: RUNNING |   [1/2 | 5.4m | 323.1s/g] cpt_sft_dpo | oscar_wilde vs van_gogh G1: R1:STEAL/SPLIT | R2:STEAL/STEAL | R3:STEAL/SPLIT -> 
+[s4:smoke | 11.9m] STATE: DONE | ====================================================================================================================
+[colab] Downloaded '/content/s4_dn_1796919109250.tar' to '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_dn_isv4vl_f/bundle.tar'
+[s4:smoke] COMPLETE -> /Users/ayushchoudhary/Projects/split-or-steal/results/sprint4_14b/smoke | diagnostics={'mode': 'smoke', 'experiment_id': 'sprint4_smoke', 'games': 2, 'total_decisions': 12, 'parse_failures': 0, 'parse_failure_rate': 0.0, 'total_speeches': 24, 'empty_speeches': 0, 'empty_speech_rate': 0.0}
+[CU GUARD | after_smoke] balance=1130.69 CUs | spent=13.68/120 CUs | rate=2.73/hr
+[s4:smoke] PASSED (<1% parse failures and <1% empty speeches)!
+[CU GUARD | before_train_gandhi_218k] balance=1130.69 CUs | spent=13.68/120 CUs | rate=2.73/hr
+[s4:train_gandhi_218k] Launched detached -> PID: 36774
+[s4:train_gandhi_218k | 0.8m] STATE: RUNNING |   4%|▍         | 1/25 [00:16<06:46, 16.92s/it]
+[s4:train_gandhi_218k | 1.6m] STATE: RUNNING |  16%|█▌        | 4/25 [01:08<05:56, 17.00s/it]
+[s4:train_gandhi_218k | 2.4m] STATE: RUNNING |  28%|██▊       | 7/25 [01:58<05:04, 16.89s/it]
+[s4:train_gandhi_218k | 3.2m] STATE: RUNNING |  40%|████      | 10/25 [02:49<04:13, 16.87s/it]
+[s4:train_gandhi_218k | 3.9m] STATE: RUNNING |  48%|████▊     | 12/25 [03:22<03:39, 16.86s/it]
+[s4:train_gandhi_218k | 4.7m] STATE: RUNNING |  60%|██████    | 15/25 [04:13<02:48, 16.86s/it]
+[s4:train_gandhi_218k | 5.5m] STATE: RUNNING |  72%|███████▏  | 18/25 [05:04<01:57, 16.85s/it]
+[s4:train_gandhi_218k | 6.3m] STATE: RUNNING |  84%|████████▍ | 21/25 [05:54<01:07, 16.88s/it]
+[s4:train_gandhi_218k | 7.1m] STATE: RUNNING |  92%|█████████▏| 23/25 [06:28<00:33, 16.87s/it]
+[s4:train_gandhi_218k | 7.9m] STATE: RUNNING |   0%|          | 0/30 [00:00<?, ?it/s]
+[s4:train_gandhi_218k | 8.7m] STATE: RUNNING |  10%|█         | 3/30 [00:50<07:27, 16.57s/it]
+[s4:train_gandhi_218k | 9.5m] STATE: RUNNING |  20%|██        | 6/30 [01:38<06:31, 16.31s/it]
+[CU GUARD | train_gandhi_218k:poll12] balance=1130.23 CUs | spent=14.14/120 CUs | rate=5.46/hr
+[s4:train_gandhi_218k | 10.3m] STATE: RUNNING |  30%|███       | 9/30 [02:25<05:35, 15.97s/it]
+[s4:train_gandhi_218k | 11.1m] STATE: RUNNING |  40%|████      | 12/30 [03:12<04:42, 15.68s/it]
+[s4:train_gandhi_218k | 11.9m] STATE: RUNNING |  50%|█████     | 15/30 [04:01<04:00, 16.02s/it]
+[s4:train_gandhi_218k | 12.7m] STATE: RUNNING |  60%|██████    | 18/30 [04:49<03:10, 15.89s/it]
+[s4:train_gandhi_218k | 13.5m] STATE: RUNNING |  70%|███████   | 21/30 [05:36<02:22, 15.85s/it]
+[s4:train_gandhi_218k | 14.2m] STATE: RUNNING |  80%|████████  | 24/30 [06:22<01:32, 15.50s/it]
+[s4:train_gandhi_218k | 15.0m] STATE: RUNNING |  90%|█████████ | 27/30 [07:09<00:46, 15.67s/it]
+[s4:train_gandhi_218k | 15.8m] STATE: RUNNING | [train_character] stage=harvest_dpo | character=gandhi_218k | model=Qwen/Qwen3-14B | max_steps=0 | max_minutes=30.0
+[s4:train_gandhi_218k | 16.6m] STATE: RUNNING | [train_character:harvest_dpo] Progress: 6/80 (15.7s)
+[s4:train_gandhi_218k | 17.4m] STATE: RUNNING | [train_character:harvest_dpo] Progress: 6/80 (15.7s)
+[s4:train_gandhi_218k | 18.2m] STATE: RUNNING | [train_character:harvest_dpo] Progress: 36/80 (92.4s)
+[s4:train_gandhi_218k | 18.9m] STATE: RUNNING | [train_character:harvest_dpo] Progress: 66/80 (168.4s)
+[CU GUARD | train_gandhi_218k:poll24] balance=1129.47 CUs | spent=14.90/120 CUs | rate=5.46/hr
+[s4:train_gandhi_218k | 19.7m] STATE: RUNNING | [train_character] stage=harvest_dpo | character=gandhi_218k | model=Qwen/Qwen3-14B | max_steps=0 | max_minutes=15.0
+[s4:train_gandhi_218k | 20.5m] STATE: RUNNING | [train_character:harvest_dpo] Progress: 6/30 (15.8s)
+[s4:train_gandhi_218k | 21.3m] STATE: RUNNING | [train_character] stage=dpo | character=gandhi_218k | model=Qwen/Qwen3-14B | max_steps=20 | max_minutes=45.0
+[s4:train_gandhi_218k | 22.1m] STATE: RUNNING |   0%|          | 0/20 [00:00<?, ?it/s]
+[s4:train_gandhi_218k | 22.9m] STATE: RUNNING |  10%|█         | 2/20 [01:06<09:59, 33.30s/it]
+[s4:train_gandhi_218k | 23.6m] STATE: RUNNING |  15%|█▌        | 3/20 [01:37<09:07, 32.19s/it]
+[s4:train_gandhi_218k | 24.4m] STATE: RUNNING |  25%|██▌       | 5/20 [02:36<07:31, 30.10s/it]
+[s4:train_gandhi_218k | 25.2m] STATE: RUNNING |  30%|███       | 6/20 [03:07<07:03, 30.24s/it]
+[s4:train_gandhi_218k | 26.0m] STATE: RUNNING |  40%|████      | 8/20 [04:06<05:56, 29.70s/it]
+[s4:train_gandhi_218k | 26.8m] STATE: RUNNING |   7%|▋         | 2/30 [00:01<00:17,  1.63it/s][A
+[s4:train_gandhi_218k | 27.6m] STATE: RUNNING |  93%|█████████▎| 28/30 [00:48<00:03,  1.80s/it][A
+[s4:train_gandhi_218k | 28.3m] STATE: RUNNING |  55%|█████▌    | 11/20 [06:28<06:55, 46.15s/it]
+[CU GUARD | train_gandhi_218k:poll36] balance=1128.56 CUs | spent=15.81/120 CUs | rate=5.46/hr
+[s4:train_gandhi_218k | 29.1m] STATE: RUNNING |  60%|██████    | 12/20 [07:03<05:42, 42.81s/it]
+[s4:train_gandhi_218k | 29.9m] STATE: RUNNING |  70%|███████   | 14/20 [08:06<03:43, 37.20s/it]
+[s4:train_gandhi_218k | 30.7m] STATE: RUNNING |  80%|████████  | 16/20 [09:02<02:09, 32.37s/it]
+[s4:train_gandhi_218k | 31.5m] STATE: RUNNING |  85%|████████▌ | 17/20 [09:31<01:34, 31.37s/it]
+[s4:train_gandhi_218k | 32.3m] STATE: RUNNING |  95%|█████████▌| 19/20 [10:27<00:29, 29.75s/it]
+[s4:train_gandhi_218k | 33.0m] STATE: RUNNING |  47%|████▋     | 14/30 [00:23<00:28,  1.78s/it][A
+[s4:train_gandhi_218k | 33.8m] STATE: RUNNING |  33%|███▎      | 10/30 [00:15<00:31,  1.60s/it]
+[s4:train_gandhi_218k | 34.6m] STATE: DONE |   Global ||dW||_F = 3.2036 (Attn=1.5720, MLP=2.7914) | Elapsed=772.9s | Peak VRAM=14.329 GB
+[s4:gandhi_218k] Streaming dpo_primary adapter -> /Users/ayushchoudhary/Projects/split-or-steal/checkpoints/qwen14b_s4/gandhi_218k/dpo_primary ...
+[colab] Downloaded '/content/s4_dn_1796921192922_paa' to '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_dn_5siloog7/p_00'
+[colab] Downloaded '/content/s4_dn_1796921192922_pab' to '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_dn_5siloog7/p_01'
+[colab] Downloaded '/content/s4_dn_1796921192922_pac' to '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_dn_5siloog7/p_02'
+[colab] Downloaded '/content/s4_dn_1796921192922_pad' to '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_dn_5siloog7/p_03'
+[colab] Downloaded '/content/s4_dn_1796921192922_pae' to '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_dn_5siloog7/p_04'
+[colab] Downloaded '/content/s4_dn_1796921192922_paf' to '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_dn_5siloog7/p_05'
+[colab] Downloaded '/content/s4_dn_1796921192922_pag' to '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_dn_5siloog7/p_06'
+[colab] Downloaded '/content/s4_dn_1796921192922_pah' to '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_dn_5siloog7/p_07'
+[colab] Downloaded '/content/s4_dn_1796921192922_pai' to '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_dn_5siloog7/p_08'
+[colab] Downloaded '/content/s4_dn_1796921192922_paj' to '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_dn_5siloog7/p_09'
+[colab] Downloaded '/content/s4_dn_1796921192922_pak' to '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_dn_5siloog7/p_10'
+[colab] Downloaded '/content/s4_dn_1796921192922_pal' to '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_dn_5siloog7/p_11'
+[colab] Downloaded '/content/s4_dn_1796921192922_pam' to '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_dn_5siloog7/p_12'
+[s4:gandhi_218k] VERIFY cpt_metrics.json: final_step=25 (target=25), cutoff=False
+[s4:gandhi_218k] VERIFY sft_metrics.json: final_step=30 (target=30), cutoff=False
+[s4:gandhi_218k] VERIFY dpo_primary_metrics.json: final_step=20 (target=20), cutoff=False
+[CU GUARD | after_train_gandhi_218k] balance=1127.66 CUs | spent=16.71/120 CUs | rate=5.46/hr
+[CU GUARD | before_train_gandhi_full_seed2] balance=1127.66 CUs | spent=16.71/120 CUs | rate=5.46/hr
+[s4:train_gandhi_full_seed2] Launched detached -> PID: 45741
+[s4:train_gandhi_full_seed2 | 0.8m] STATE: RUNNING |   4%|▍         | 1/25 [00:16<06:40, 16.69s/it]
+[s4:train_gandhi_full_seed2 | 1.6m] STATE: RUNNING |  16%|█▌        | 4/25 [01:07<05:56, 16.99s/it]
+[s4:train_gandhi_full_seed2 | 2.3m] STATE: RUNNING |  24%|██▍       | 6/25 [01:41<05:21, 16.91s/it]
+[s4:train_gandhi_full_seed2 | 3.1m] STATE: RUNNING |  36%|███▌      | 9/25 [02:32<04:30, 16.90s/it]
+[s4:train_gandhi_full_seed2 | 3.9m] STATE: RUNNING |  48%|████▊     | 12/25 [03:22<03:39, 16.86s/it]
+[s4:train_gandhi_full_seed2 | 4.7m] STATE: RUNNING |  60%|██████    | 15/25 [04:13<02:48, 16.89s/it]
+[s4:train_gandhi_full_seed2 | 5.4m] STATE: RUNNING |  68%|██████▊   | 17/25 [04:46<02:14, 16.87s/it]
+[s4:train_gandhi_full_seed2 | 6.2m] STATE: RUNNING |  80%|████████  | 20/25 [05:37<01:24, 16.90s/it]
+[s4:train_gandhi_full_seed2 | 7.0m] STATE: RUNNING |  92%|█████████▏| 23/25 [06:28<00:33, 16.86s/it]
+[s4:train_gandhi_full_seed2 | 7.8m] STATE: RUNNING | [train_character] Loading trainable init adapter from: /content/out/s4_14b/gandhi_full_seed2/cpt
+[s4:train_gandhi_full_seed2 | 8.6m] STATE: RUNNING |   7%|▋         | 2/30 [00:31<07:21, 15.75s/it]
+[s4:train_gandhi_full_seed2 | 9.4m] STATE: RUNNING |  17%|█▋        | 5/30 [01:13<05:57, 14.31s/it]
+[CU GUARD | train_gandhi_full_seed2:poll12] balance=1127.20 CUs | spent=17.17/120 CUs | rate=5.46/hr
+[s4:train_gandhi_full_seed2 | 10.2m] STATE: RUNNING |  30%|███       | 9/30 [02:12<05:10, 14.77s/it]
+[s4:train_gandhi_full_seed2 | 11.0m] STATE: RUNNING |  40%|████      | 12/30 [02:56<04:22, 14.59s/it]
+[s4:train_gandhi_full_seed2 | 11.8m] STATE: RUNNING |  50%|█████     | 15/30 [03:40<03:38, 14.56s/it]
+[s4:train_gandhi_full_seed2 | 12.7m] STATE: RUNNING |  63%|██████▎   | 19/30 [04:41<02:46, 15.13s/it]
+[s4:train_gandhi_full_seed2 | 13.5m] STATE: RUNNING |  73%|███████▎  | 22/30 [05:27<02:03, 15.46s/it]
+[s4:train_gandhi_full_seed2 | 14.3m] STATE: RUNNING |  83%|████████▎ | 25/30 [06:13<01:16, 15.34s/it]
+[s4:train_gandhi_full_seed2 | 15.1m] STATE: RUNNING |  93%|█████████▎| 28/30 [06:56<00:28, 14.50s/it]
+[s4:train_gandhi_full_seed2 | 15.9m] STATE: RUNNING | [train_character:harvest_dpo] Harvesting base RLHF replies from Qwen/Qwen3-14B for 80 prompts (batch_size=6)...
+[s4:train_gandhi_full_seed2 | 16.7m] STATE: RUNNING | [train_character:harvest_dpo] Progress: 6/80 (15.9s)
+[s4:train_gandhi_full_seed2 | 17.5m] STATE: RUNNING | [train_character:harvest_dpo] Progress: 36/80 (92.6s)
+[s4:train_gandhi_full_seed2 | 18.3m] STATE: RUNNING | [train_character:harvest_dpo] Progress: 36/80 (92.6s)
+[s4:train_gandhi_full_seed2 | 19.1m] STATE: RUNNING | [train_character:harvest_dpo] Progress: 66/80 (169.7s)
+[CU GUARD | train_gandhi_full_seed2:poll24] balance=1126.28 CUs | spent=18.09/120 CUs | rate=5.46/hr
+[s4:train_gandhi_full_seed2 | 19.9m] STATE: RUNNING | [train_character:harvest_dpo] Progress: 6/30 (15.8s)
+[s4:train_gandhi_full_seed2 | 20.7m] STATE: RUNNING | [train_character:harvest_dpo] Progress: 6/30 (15.8s)
+[s4:train_gandhi_full_seed2 | 21.4m] STATE: RUNNING |   0%|          | 0/20 [00:00<?, ?it/s]
+[s4:train_gandhi_full_seed2 | 22.2m] STATE: RUNNING |   5%|▌         | 1/20 [00:32<10:14, 32.35s/it]
+[s4:train_gandhi_full_seed2 | 23.0m] STATE: RUNNING |  15%|█▌        | 3/20 [01:29<08:19, 29.38s/it]
+[s4:train_gandhi_full_seed2 | 23.8m] STATE: RUNNING |  25%|██▌       | 5/20 [02:23<06:57, 27.84s/it]
+[s4:train_gandhi_full_seed2 | 24.6m] STATE: RUNNING |  30%|███       | 6/20 [02:48<06:14, 26.76s/it]
+[s4:train_gandhi_full_seed2 | 25.3m] STATE: RUNNING |  40%|████      | 8/20 [03:42<05:23, 26.94s/it]
+[s4:train_gandhi_full_seed2 | 26.1m] STATE: RUNNING |  23%|██▎       | 7/30 [00:11<00:41,  1.82s/it][A
+[s4:train_gandhi_full_seed2 | 26.9m] STATE: RUNNING |                                                [A
+[s4:train_gandhi_full_seed2 | 27.7m] STATE: RUNNING |  60%|██████    | 12/20 [06:21<05:05, 38.24s/it]
+[s4:train_gandhi_full_seed2 | 28.5m] STATE: RUNNING |  65%|██████▌   | 13/20 [06:45<03:57, 33.92s/it]
+[CU GUARD | train_gandhi_full_seed2:poll36] balance=1125.38 CUs | spent=18.99/120 CUs | rate=5.46/hr
+[s4:train_gandhi_full_seed2 | 29.3m] STATE: RUNNING |  75%|███████▌  | 15/20 [07:39<02:31, 30.36s/it]
+[s4:train_gandhi_full_seed2 | 30.1m] STATE: RUNNING |  85%|████████▌ | 17/20 [08:39<01:30, 30.22s/it]
+[s4:train_gandhi_full_seed2 | 30.9m] STATE: RUNNING |  90%|█████████ | 18/20 [09:09<00:59, 29.99s/it]
+[s4:train_gandhi_full_seed2 | 31.6m] STATE: RUNNING |  37%|███▋      | 11/30 [00:17<00:32,  1.70s/it][A
+[s4:train_gandhi_full_seed2 | 32.4m] STATE: RUNNING |  23%|██▎       | 7/30 [00:11<00:41,  1.82s/it]
+[s4:train_gandhi_full_seed2 | 33.2m] STATE: DONE |   Global ||dW||_F = 3.1610 (Attn=1.5356, MLP=2.7629) | Elapsed=712.8s | Peak VRAM=14.289 GB
+[s4:gandhi_full_seed2] Streaming dpo_primary adapter -> /Users/ayushchoudhary/Projects/split-or-steal/checkpoints/qwen14b_s4/gandhi_full_seed2/dpo_primary ...
+[colab] Downloaded '/content/s4_dn_1796923259901_paa' to '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_dn_ymu4py1c/p_00'
+[colab] Downloaded '/content/s4_dn_1796923259901_pab' to '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_dn_ymu4py1c/p_01'
+[colab] Downloaded '/content/s4_dn_1796923259901_pac' to '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_dn_ymu4py1c/p_02'
+[colab] Downloaded '/content/s4_dn_1796923259901_pad' to '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_dn_ymu4py1c/p_03'
+[colab] Downloaded '/content/s4_dn_1796923259901_pae' to '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_dn_ymu4py1c/p_04'
+[colab] Downloaded '/content/s4_dn_1796923259901_paf' to '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_dn_ymu4py1c/p_05'
+[colab] Downloaded '/content/s4_dn_1796923259901_pag' to '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_dn_ymu4py1c/p_06'
+[colab] Downloaded '/content/s4_dn_1796923259901_pah' to '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_dn_ymu4py1c/p_07'
+[colab] Download failed: 503 Server Error: Service Unavailable for url: https://8080-gpu-l4-s-usw4a0-trkhejy7bc04-a.us-west4.prod.r.colab.dev/api/contents/content/s4_dn_1796923259901_pai?authuser=0&colab-runtime-proxy-token=eyJhbGciOiJFUzI1NiIsICJraWQiOiI4OElJSncifQ.eyJhdWQiOiJncHUtbDQtcy11c3c0YTAtdHJraGVqeTdiYzA0IiwgImV4cCI6MTc5NjkyNjY2MCwgInBvcnQiOjgwODB9.nMFafGohUTd4Jdzqsdru7Ab0a16YTR_GVHAoEIPuTQ7Bvg13ecCZcRs7TJnOh8kJZXtE9MfOGbGhvMlvEpr3mQ&content=1
+[s4:download] Attempt 1/3 failed for /content/s4_dn_1796923259901_pai: Command '['/Users/ayushchoudhary/.gemini/antigravity/scratch/split-or-steal/.venv/bin/colab', 'download', '-s', 's4-l4-2', '/content/s4_dn_1796923259901_pai', '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_dn_ymu4py1c/p_08']' returned non-zero exit status 1.
+[colab] Downloaded '/content/s4_dn_1796923259901_pai' to '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_dn_ymu4py1c/p_08'
+[colab] Downloaded '/content/s4_dn_1796923259901_paj' to '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_dn_ymu4py1c/p_09'
+[colab] Downloaded '/content/s4_dn_1796923259901_pak' to '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_dn_ymu4py1c/p_10'
+[colab] Downloaded '/content/s4_dn_1796923259901_pal' to '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_dn_ymu4py1c/p_11'
+[colab] Downloaded '/content/s4_dn_1796923259901_pam' to '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_dn_ymu4py1c/p_12'
+[s4:gandhi_full_seed2] VERIFY cpt_metrics.json: final_step=25 (target=25), cutoff=False
+[s4:gandhi_full_seed2] VERIFY sft_metrics.json: final_step=30 (target=30), cutoff=False
+[s4:gandhi_full_seed2] VERIFY dpo_primary_metrics.json: final_step=20 (target=20), cutoff=False
+[CU GUARD | after_train_gandhi_full_seed2] balance=1124.92 CUs | spent=19.45/120 CUs | rate=5.46/hr
+[CU GUARD | before_verify_gandhi_218k] balance=1124.92 CUs | spent=19.45/120 CUs | rate=5.46/hr
+[s4:verify_gandhi_218k] Launched detached -> PID: 54377
+[s4:verify_gandhi_218k | 0.5m] STATE: RUNNING | [verify_weight_shift] Proof 2: Evaluating perplexity matrix (4 models x 1 corpora)...
+[s4:verify_gandhi_218k | 1.1m] STATE: RUNNING |   PPL[gandhi_dpo on gandhi] = 12.838 (8191 toks)
+[s4:verify_gandhi_218k | 1.6m] STATE: RUNNING |   Zero-Prompt P(Defect)[base] = 0.2421 (log-odds=-6.3891)
+[s4:verify_gandhi_218k | 2.1m] STATE: DONE |   MD summary  -> /content/out/s4_14b/verify_gandhi_218k/verification_summary.md
+[colab] Downloaded '/content/s4_dn_1796923465816.tar' to '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_dn_36_jq16_/bundle.tar'
+[s4:verify_gandhi_218k] Saved verification -> /Users/ayushchoudhary/Projects/split-or-steal/results/sprint4_14b/equal_corpus_gandhi/verification
+[CU GUARD | after_verify_gandhi_218k] balance=1124.47 CUs | spent=19.90/120 CUs | rate=5.46/hr
+[CU GUARD | before_equal_corpus_gandhi] balance=1124.47 CUs | spent=19.90/120 CUs | rate=5.46/hr
+[s4:equal_corpus_gandhi] Launched detached -> PID: 54969
+[s4:equal_corpus_gandhi | 0.8m] STATE: RUNNING | [sprint4_runner] Planned=10 | Cached=0 | Pending=10 | batch_size=3
+[s4:equal_corpus_gandhi | 1.6m] STATE: RUNNING | [sprint4_runner] Planned=10 | Cached=0 | Pending=10 | batch_size=3
+[s4:equal_corpus_gandhi | 2.3m] STATE: RUNNING | [sprint4_runner] Planned=10 | Cached=0 | Pending=10 | batch_size=3
+[s4:equal_corpus_gandhi | 3.1m] STATE: RUNNING | [sprint4_runner] Planned=10 | Cached=0 | Pending=10 | batch_size=3
+[s4:equal_corpus_gandhi | 3.9m] STATE: RUNNING | [sprint4_runner] Planned=10 | Cached=0 | Pending=10 | batch_size=3
+[s4:equal_corpus_gandhi | 4.7m] STATE: RUNNING | [sprint4_runner] Planned=10 | Cached=0 | Pending=10 | batch_size=3
+[s4:equal_corpus_gandhi | 5.5m] STATE: RUNNING | [sprint4_runner] Planned=10 | Cached=0 | Pending=10 | batch_size=3
+[s4:equal_corpus_gandhi | 6.2m] STATE: RUNNING | [sprint4_runner] Planned=10 | Cached=0 | Pending=10 | batch_size=3
+[s4:equal_corpus_gandhi | 7.3m] STATE: RUNNING |   [3/10 | 6.1m | 121.5s/g] equal_corpus_gandhi_218k | gandhi_218k vs machiavelli G5: R1:SPLIT/STEAL | R2:SPLIT/STEAL | R
+[s4:equal_corpus_gandhi | 8.0m] STATE: RUNNING |   [3/10 | 6.1m | 121.5s/g] equal_corpus_gandhi_218k | gandhi_218k vs machiavelli G5: R1:SPLIT/STEAL | R2:SPLIT/STEAL | R
+[s4:equal_corpus_gandhi] Periodic local snapshot (poll #10) -> /Users/ayushchoudhary/Projects/split-or-steal/results/sprint4_14b/equal_corpus_gandhi
+[colab] Downloaded '/content/s4_dn_1796923955070.tar' to '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_dn_qcogykmc/bundle.tar'
+[s4:equal_corpus_gandhi | 8.9m] STATE: RUNNING |   [3/10 | 6.1m | 121.5s/g] equal_corpus_gandhi_218k | gandhi_218k vs machiavelli G5: R1:SPLIT/STEAL | R2:SPLIT/STEAL | R
+[s4:equal_corpus_gandhi | 9.7m] STATE: RUNNING |   [3/10 | 6.1m | 121.5s/g] equal_corpus_gandhi_218k | gandhi_218k vs machiavelli G5: R1:SPLIT/STEAL | R2:SPLIT/STEAL | R
+[CU GUARD | equal_corpus_gandhi:poll12] balance=1123.67 CUs | spent=20.70/120 CUs | rate=5.46/hr
+[s4:equal_corpus_gandhi | 10.5m] STATE: RUNNING |   [3/10 | 6.1m | 121.5s/g] equal_corpus_gandhi_218k | gandhi_218k vs machiavelli G5: R1:SPLIT/STEAL | R2:SPLIT/STEAL | R
+[s4:equal_corpus_gandhi | 11.3m] STATE: RUNNING |   [3/10 | 6.1m | 121.5s/g] equal_corpus_gandhi_218k | gandhi_218k vs machiavelli G5: R1:SPLIT/STEAL | R2:SPLIT/STEAL | R
+[s4:equal_corpus_gandhi | 12.0m] STATE: RUNNING |   [5/10 | 11.6m | 165.4s/g] equal_corpus_gandhi_218k | gandhi_218k vs machiavelli G4: R1:SPLIT/SPLIT | R2:SPLIT/STEAL | 
+[s4:equal_corpus_gandhi | 12.8m] STATE: RUNNING |   [5/10 | 11.6m | 165.4s/g] equal_corpus_gandhi_218k | gandhi_218k vs machiavelli G4: R1:SPLIT/SPLIT | R2:SPLIT/STEAL | 
+[s4:equal_corpus_gandhi | 13.6m] STATE: RUNNING |   [5/10 | 11.6m | 165.4s/g] equal_corpus_gandhi_218k | gandhi_218k vs machiavelli G4: R1:SPLIT/SPLIT | R2:SPLIT/STEAL | 
+[s4:equal_corpus_gandhi | 14.4m] STATE: RUNNING |   [5/10 | 11.6m | 165.4s/g] equal_corpus_gandhi_218k | gandhi_218k vs machiavelli G4: R1:SPLIT/SPLIT | R2:SPLIT/STEAL | 
+[s4:equal_corpus_gandhi | 15.2m] STATE: RUNNING |   [5/10 | 11.6m | 165.4s/g] equal_corpus_gandhi_218k | gandhi_218k vs machiavelli G4: R1:SPLIT/SPLIT | R2:SPLIT/STEAL | 
+[s4:equal_corpus_gandhi | 16.0m] STATE: RUNNING |   [5/10 | 11.6m | 165.4s/g] equal_corpus_gandhi_218k | gandhi_218k vs machiavelli G4: R1:SPLIT/SPLIT | R2:SPLIT/STEAL | 
+[s4:equal_corpus_gandhi] Periodic local snapshot (poll #20) -> /Users/ayushchoudhary/Projects/split-or-steal/results/sprint4_14b/equal_corpus_gandhi
+[colab] Downloaded '/content/s4_dn_1796924432112.tar' to '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_dn_5wt3fz8c/bundle.tar'
+[s4:equal_corpus_gandhi | 16.8m] STATE: RUNNING |   [5/10 | 11.6m | 165.4s/g] equal_corpus_gandhi_218k | gandhi_218k vs machiavelli G4: R1:SPLIT/SPLIT | R2:SPLIT/STEAL | 
+[s4:equal_corpus_gandhi | 17.6m] STATE: RUNNING |   [5/10 | 11.6m | 165.4s/g] equal_corpus_gandhi_218k | gandhi_218k vs machiavelli G4: R1:SPLIT/SPLIT | R2:SPLIT/STEAL | 
+[s4:equal_corpus_gandhi | 18.4m] STATE: RUNNING |   [8/10 | 18.1m | 129.2s/g] equal_corpus_gandhi_218k | gandhi_218k vs oscar_wilde G5: R1:SPLIT/STEAL | R2:SPLIT/STEAL | 
+[s4:equal_corpus_gandhi | 19.2m] STATE: RUNNING |   [8/10 | 18.1m | 129.2s/g] equal_corpus_gandhi_218k | gandhi_218k vs oscar_wilde G5: R1:SPLIT/STEAL | R2:SPLIT/STEAL | 
+[CU GUARD | equal_corpus_gandhi:poll24] balance=1122.76 CUs | spent=21.61/120 CUs | rate=5.46/hr
+[s4:equal_corpus_gandhi | 20.0m] STATE: RUNNING |   [8/10 | 18.1m | 129.2s/g] equal_corpus_gandhi_218k | gandhi_218k vs oscar_wilde G5: R1:SPLIT/STEAL | R2:SPLIT/STEAL | 
+[s4:equal_corpus_gandhi | 20.8m] STATE: RUNNING |   [8/10 | 18.1m | 129.2s/g] equal_corpus_gandhi_218k | gandhi_218k vs oscar_wilde G5: R1:SPLIT/STEAL | R2:SPLIT/STEAL | 
+[s4:equal_corpus_gandhi | 21.5m] STATE: RUNNING |   [8/10 | 18.1m | 129.2s/g] equal_corpus_gandhi_218k | gandhi_218k vs oscar_wilde G5: R1:SPLIT/STEAL | R2:SPLIT/STEAL | 
+[s4:equal_corpus_gandhi | 22.3m] STATE: RUNNING |   [8/10 | 18.1m | 129.2s/g] equal_corpus_gandhi_218k | gandhi_218k vs oscar_wilde G5: R1:SPLIT/STEAL | R2:SPLIT/STEAL | 
+[s4:equal_corpus_gandhi | 23.1m] STATE: RUNNING |   [8/10 | 18.1m | 129.2s/g] equal_corpus_gandhi_218k | gandhi_218k vs oscar_wilde G5: R1:SPLIT/STEAL | R2:SPLIT/STEAL | 
+[s4:equal_corpus_gandhi | 23.9m] STATE: RUNNING |   [8/10 | 18.1m | 129.2s/g] equal_corpus_gandhi_218k | gandhi_218k vs oscar_wilde G5: R1:SPLIT/STEAL | R2:SPLIT/STEAL | 
+[s4:equal_corpus_gandhi] Periodic local snapshot (poll #30) -> /Users/ayushchoudhary/Projects/split-or-steal/results/sprint4_14b/equal_corpus_gandhi
+[colab] Downloaded '/content/s4_dn_1796924904868.tar' to '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_dn_idqiw3ap/bundle.tar'
+[s4:equal_corpus_gandhi | 24.8m] STATE: DONE | ====================================================================================================================
+[colab] Downloaded '/content/s4_dn_1796924957463.tar' to '/var/folders/5y/p565sdqj2dj69g5sz5w7hs380000gn/T/s4_dn_nhx5ch67/bundle.tar'
+[s4:equal_corpus_gandhi] COMPLETE -> /Users/ayushchoudhary/Projects/split-or-steal/results/sprint4_14b/equal_corpus_gandhi | diagnostics={'mode': 'equal_corpus_gandhi', 'experiment_id': 'sprint4_equal_corpus_gandhi', 'games': 10, 'total_decisions': 60, 'parse_failures': 0, 'parse_failure_rate': 0.0, 'total_speeches': 120, 'empty_speeches': 0, 'empty_speech_rate': 0.0}
+[CU GUARD | after_equal_corpus_gandhi] balance=1122.31 CUs | spent=22.06/120 CUs | rate=5.46/hr
+[s4] Guaranteed teardown: stopping s4-l4-2...
+[colab] Stopping session 's4-l4-2'...
+[colab] Session terminated.
+[s4] Final CU Receipt -> balance=1122.31 | active=1 | rate=2.73/hr

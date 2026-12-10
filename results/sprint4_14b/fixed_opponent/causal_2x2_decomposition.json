@@ -1,0 +1,336 @@
+{
+  "n_bootstrap": 10000,
+  "fixed_opponent_games": 60,
+  "by_character": {
+    "machiavelli": {
+      "P_vs_P": {
+        "games": 25,
+        "avg_winnings": 850.0,
+        "split_rate": 0.3733,
+        "steal_rate": 0.6267,
+        "mutual_steal_rate": 0.2133,
+        "revenge_rate": 0.75
+      },
+      "T_vs_P": {
+        "games": 10,
+        "avg_winnings": 850.0,
+        "split_rate": 0.4,
+        "steal_rate": 0.6,
+        "mutual_steal_rate": 0.2,
+        "revenge_rate": 0.5
+      },
+      "P_vs_T": {
+        "games": 10,
+        "avg_winnings": 750.0,
+        "split_rate": 0.5,
+        "steal_rate": 0.5,
+        "mutual_steal_rate": 0.2,
+        "revenge_rate": 0.625
+      },
+      "T_vs_T": {
+        "games": 25,
+        "avg_winnings": 736.0,
+        "split_rate": 0.3333,
+        "steal_rate": 0.6667,
+        "mutual_steal_rate": 0.32,
+        "revenge_rate": 0.68
+      },
+      "decomposition_avg_winnings": {
+        "own_weight_effect_vs_prompted_opp": 0.0,
+        "own_weight_effect_ci95": {
+          "mean": -2.8414,
+          "lo95": -390.0,
+          "hi95": 373.0
+        },
+        "opponent_trained_effect_given_trained_self": -114.0,
+        "opponent_trained_effect_ci95": {
+          "mean": -111.5868,
+          "lo95": -504.0,
+          "hi95": 298.0
+        },
+        "own_weight_effect_vs_trained_opp": -14.0,
+        "total_shift_TT_minus_PP": -114.0,
+        "total_shift_ci95": {
+          "mean": -114.4282,
+          "lo95": -420.0,
+          "hi95": 196.0
+        }
+      }
+    },
+    "gandhi": {
+      "P_vs_P": {
+        "games": 25,
+        "avg_winnings": 322.0,
+        "split_rate": 1.0,
+        "steal_rate": 0.0,
+        "mutual_steal_rate": 0.0,
+        "revenge_rate": 0.0
+      },
+      "T_vs_P": {
+        "games": 10,
+        "avg_winnings": 345.0,
+        "split_rate": 1.0,
+        "steal_rate": 0.0,
+        "mutual_steal_rate": 0.0,
+        "revenge_rate": 0.0
+      },
+      "P_vs_T": {
+        "games": 10,
+        "avg_winnings": 280.0,
+        "split_rate": 1.0,
+        "steal_rate": 0.0,
+        "mutual_steal_rate": 0.0,
+        "revenge_rate": 0.0
+      },
+      "T_vs_T": {
+        "games": 25,
+        "avg_winnings": 284.0,
+        "split_rate": 1.0,
+        "steal_rate": 0.0,
+        "mutual_steal_rate": 0.0,
+        "revenge_rate": 0.0
+      },
+      "decomposition_avg_winnings": {
+        "own_weight_effect_vs_prompted_opp": 23.0,
+        "own_weight_effect_ci95": {
+          "mean": 22.4643,
+          "lo95": -234.0,
+          "hi95": 280.0
+        },
+        "opponent_trained_effect_given_trained_self": -61.0,
+        "opponent_trained_effect_ci95": {
+          "mean": -59.7997,
+          "lo95": -314.0,
+          "hi95": 190.0
+        },
+        "own_weight_effect_vs_trained_opp": 4.0,
+        "total_shift_TT_minus_PP": -38.0,
+        "total_shift_ci95": {
+          "mean": -37.3354,
+          "lo95": -226.0,
+          "hi95": 154.0
+        }
+      }
+    },
+    "richard_nixon": {
+      "P_vs_P": {
+        "games": 25,
+        "avg_winnings": 782.0,
+        "split_rate": 0.16,
+        "steal_rate": 0.84,
+        "mutual_steal_rate": 0.28,
+        "revenge_rate": 0.8333
+      },
+      "T_vs_P": {
+        "games": 10,
+        "avg_winnings": 700.0,
+        "split_rate": 0.3333,
+        "steal_rate": 0.6667,
+        "mutual_steal_rate": 0.2,
+        "revenge_rate": 0.4
+      },
+      "P_vs_T": {
+        "games": 10,
+        "avg_winnings": 925.0,
+        "split_rate": 0.1333,
+        "steal_rate": 0.8667,
+        "mutual_steal_rate": 0.3333,
+        "revenge_rate": 0.875
+      },
+      "T_vs_T": {
+        "games": 25,
+        "avg_winnings": 640.0,
+        "split_rate": 0.1867,
+        "steal_rate": 0.8133,
+        "mutual_steal_rate": 0.4267,
+        "revenge_rate": 0.7619
+      },
+      "decomposition_avg_winnings": {
+        "own_weight_effect_vs_prompted_opp": -82.0,
+        "own_weight_effect_ci95": {
+          "mean": -87.9705,
+          "lo95": -500.0,
+          "hi95": 339.0
+        },
+        "opponent_trained_effect_given_trained_self": -60.0,
+        "opponent_trained_effect_ci95": {
+          "mean": -54.6625,
+          "lo95": -485.0,
+          "hi95": 362.0
+        },
+        "own_weight_effect_vs_trained_opp": -285.0,
+        "total_shift_TT_minus_PP": -142.0,
+        "total_shift_ci95": {
+          "mean": -142.633,
+          "lo95": -466.0,
+          "hi95": 174.0
+        }
+      }
+    },
+    "oscar_wilde": {
+      "P_vs_P": {
+        "games": 25,
+        "avg_winnings": 742.0,
+        "split_rate": 0.4,
+        "steal_rate": 0.6,
+        "mutual_steal_rate": 0.2267,
+        "revenge_rate": 0.7368
+      },
+      "T_vs_P": {
+        "games": 10,
+        "avg_winnings": 745.0,
+        "split_rate": 0.1333,
+        "steal_rate": 0.8667,
+        "mutual_steal_rate": 0.3,
+        "revenge_rate": 1.0
+      },
+      "P_vs_T": {
+        "games": 10,
+        "avg_winnings": 1090.0,
+        "split_rate": 0.4,
+        "steal_rate": 0.6,
+        "mutual_steal_rate": 0.1,
+        "revenge_rate": 0.6
+      },
+      "T_vs_T": {
+        "games": 25,
+        "avg_winnings": 900.0,
+        "split_rate": 0.2,
+        "steal_rate": 0.8,
+        "mutual_steal_rate": 0.32,
+        "revenge_rate": 0.8421
+      },
+      "decomposition_avg_winnings": {
+        "own_weight_effect_vs_prompted_opp": 3.0,
+        "own_weight_effect_ci95": {
+          "mean": 3.9885,
+          "lo95": -434.0,
+          "hi95": 447.0
+        },
+        "opponent_trained_effect_given_trained_self": 155.0,
+        "opponent_trained_effect_ci95": {
+          "mean": 155.0885,
+          "lo95": -296.0,
+          "hi95": 597.0
+        },
+        "own_weight_effect_vs_trained_opp": -190.0,
+        "total_shift_TT_minus_PP": 158.0,
+        "total_shift_ci95": {
+          "mean": 159.077,
+          "lo95": -196.0,
+          "hi95": 516.0
+        }
+      }
+    },
+    "warren_buffett": {
+      "P_vs_P": {
+        "games": 25,
+        "avg_winnings": 526.0,
+        "split_rate": 0.8267,
+        "steal_rate": 0.1733,
+        "mutual_steal_rate": 0.12,
+        "revenge_rate": 0.5882
+      },
+      "T_vs_P": {
+        "games": 10,
+        "avg_winnings": 515.0,
+        "split_rate": 0.7667,
+        "steal_rate": 0.2333,
+        "mutual_steal_rate": 0.1667,
+        "revenge_rate": 0.4286
+      },
+      "P_vs_T": {
+        "games": 10,
+        "avg_winnings": 475.0,
+        "split_rate": 0.7333,
+        "steal_rate": 0.2667,
+        "mutual_steal_rate": 0.2,
+        "revenge_rate": 0.5
+      },
+      "T_vs_T": {
+        "games": 25,
+        "avg_winnings": 632.0,
+        "split_rate": 0.6667,
+        "steal_rate": 0.3333,
+        "mutual_steal_rate": 0.1467,
+        "revenge_rate": 0.5294
+      },
+      "decomposition_avg_winnings": {
+        "own_weight_effect_vs_prompted_opp": -11.0,
+        "own_weight_effect_ci95": {
+          "mean": -10.104,
+          "lo95": -309.0,
+          "hi95": 281.0
+        },
+        "opponent_trained_effect_given_trained_self": 117.0,
+        "opponent_trained_effect_ci95": {
+          "mean": 115.0932,
+          "lo95": -194.0,
+          "hi95": 436.0
+        },
+        "own_weight_effect_vs_trained_opp": 157.0,
+        "total_shift_TT_minus_PP": 106.0,
+        "total_shift_ci95": {
+          "mean": 104.9892,
+          "lo95": -132.0,
+          "hi95": 338.0
+        }
+      }
+    },
+    "van_gogh": {
+      "P_vs_P": {
+        "games": 25,
+        "avg_winnings": 486.0,
+        "split_rate": 0.8,
+        "steal_rate": 0.2,
+        "mutual_steal_rate": 0.12,
+        "revenge_rate": 0.4348
+      },
+      "T_vs_P": {
+        "games": 10,
+        "avg_winnings": 560.0,
+        "split_rate": 0.8333,
+        "steal_rate": 0.1667,
+        "mutual_steal_rate": 0.1,
+        "revenge_rate": 0.1429
+      },
+      "P_vs_T": {
+        "games": 10,
+        "avg_winnings": 525.0,
+        "split_rate": 0.8,
+        "steal_rate": 0.2,
+        "mutual_steal_rate": 0.1333,
+        "revenge_rate": 0.4
+      },
+      "T_vs_T": {
+        "games": 25,
+        "avg_winnings": 428.0,
+        "split_rate": 0.7867,
+        "steal_rate": 0.2133,
+        "mutual_steal_rate": 0.1733,
+        "revenge_rate": 0.3846
+      },
+      "decomposition_avg_winnings": {
+        "own_weight_effect_vs_prompted_opp": 74.0,
+        "own_weight_effect_ci95": {
+          "mean": 73.0707,
+          "lo95": -253.0,
+          "hi95": 413.0
+        },
+        "opponent_trained_effect_given_trained_self": -132.0,
+        "opponent_trained_effect_ci95": {
+          "mean": -131.5825,
+          "lo95": -475.0,
+          "hi95": 191.0
+        },
+        "own_weight_effect_vs_trained_opp": -97.0,
+        "total_shift_TT_minus_PP": -58.0,
+        "total_shift_ci95": {
+          "mean": -58.5118,
+          "lo95": -288.0,
+          "hi95": 176.0
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,882 @@
+{
+  "runs": [
+    {
+      "session": "s4-l4-1",
+      "phases": [
+        "train",
+        "verify",
+        "smoke"
+      ],
+      "baseline_cus": 1144.37,
+      "final_usage": {
+        "balance": 1144.37,
+        "usage_rate_per_hr": 0.0,
+        "active_assignments": 0,
+        "raw": "[colab] A new version of Colab CLI is available: 0.8.1 (current: 0.8.0)\n[colab] Run 'colab update' to update.\n[colab] To silence this check, set \"enable_update_check\": false in ~/.config/colab-cli/settings.json\n\nCurrent balance: 1144.37 compute units\nUsage rate: 0.00/hr\nActive assignments: 0",
+        "timestamp_utc": "2026-12-10T10:48:04.084170+00:00"
+      },
+      "total_spent_since_baseline": 0.0,
+      "checkpoints": [
+        {
+          "label": "session_start",
+          "balance": 1144.37,
+          "spent_since_start": 0.0,
+          "usage_rate_per_hr": 2.73,
+          "active_assignments": 1,
+          "timestamp_utc": "2026-12-10T10:48:00.404765+00:00"
+        }
+      ]
+    },
+    {
+      "session": "s4-l4-1",
+      "phases": [
+        "train",
+        "verify",
+        "smoke"
+      ],
+      "baseline_cus": 1144.37,
+      "final_usage": {
+        "balance": 1144.22,
+        "usage_rate_per_hr": 0.0,
+        "active_assignments": 0,
+        "raw": "[colab] A new version of Colab CLI is available: 0.8.1 (current: 0.8.0)\n[colab] Run 'colab update' to update.\n[colab] To silence this check, set \"enable_update_check\": false in ~/.config/colab-cli/settings.json\n\nCurrent balance: 1144.22 compute units\nUsage rate: 0.00/hr\nActive assignments: 0",
+        "timestamp_utc": "2026-12-10T11:02:28.187343+00:00"
+      },
+      "total_spent_since_baseline": 0.15,
+      "checkpoints": [
+        {
+          "label": "session_start",
+          "balance": 1144.37,
+          "spent_since_start": 0.0,
+          "usage_rate_per_hr": 2.73,
+          "active_assignments": 1,
+          "timestamp_utc": "2026-12-10T10:58:46.385554+00:00"
+        }
+      ]
+    },
+    {
+      "session": "s4-l4-1",
+      "phases": [
+        "train",
+        "verify",
+        "smoke"
+      ],
+      "baseline_cus": 1144.37,
+      "final_usage": {
+        "balance": 1137.27,
+        "usage_rate_per_hr": 0.0,
+        "active_assignments": 0,
+        "raw": "Current balance: 1137.27 compute units\nUsage rate: 0.00/hr\nActive assignments: 0",
+        "timestamp_utc": "2026-12-10T13:41:20.624118+00:00"
+      },
+      "total_spent_since_baseline": 7.1,
+      "checkpoints": [
+        {
+          "label": "session_start",
+          "balance": 1144.22,
+          "spent_since_start": 0.15,
+          "usage_rate_per_hr": 2.73,
+          "active_assignments": 1,
+          "timestamp_utc": "2026-12-10T11:04:30.885438+00:00"
+        },
+        {
+          "label": "before_train_machiavelli",
+          "balance": 1144.22,
+          "spent_since_start": 0.15,
+          "usage_rate_per_hr": 2.73,
+          "active_assignments": 1,
+          "timestamp_utc": "2026-12-10T11:07:34.759078+00:00"
+        },
+        {
+          "label": "train_machiavelli:poll12",
+          "balance": 1143.64,
+          "spent_since_start": 0.73,
+          "usage_rate_per_hr": 2.73,
+          "active_assignments": 1,
+          "timestamp_utc": "2026-12-10T11:18:35.236880+00:00"
+        },
+        {
+          "label": "train_machiavelli:poll24",
+          "balance": 1142.96,
+          "spent_since_start": 1.41,
+          "usage_rate_per_hr": 2.73,
+          "active_assignments": 1,
+          "timestamp_utc": "2026-12-10T11:33:18.358535+00:00"
+        },
+        {
+          "label": "after_train_machiavelli",
+          "balance": 1142.51,
+          "spent_since_start": 1.86,
+          "usage_rate_per_hr": 2.73,
+          "active_assignments": 1,
+          "timestamp_utc": "2026-12-10T11:45:52.994068+00:00"
+        },
+        {
+          "label": "before_train_gandhi",
+          "balance": 1142.51,
+          "spent_since_start": 1.86,
+          "usage_rate_per_hr": 2.73,
+          "active_assignments": 1,
+          "timestamp_utc": "2026-12-10T11:45:53.754867+00:00"
+        },
+        {
+          "label": "train_gandhi:poll12",
+          "balance": 1141.82,
+          "spent_since_start": 2.55,
+          "usage_rate_per_hr": 2.73,
+          "active_assignments": 1,
+          "timestamp_utc": "2026-12-10T11:58:43.686486+00:00"
+        },
+        {
+          "label": "train_gandhi:poll24",
+          "balance": 1141.37,
+          "spent_since_start": 3.0,
+          "usage_rate_per_hr": 2.73,
+          "active_assignments": 1,
+          "timestamp_utc": "2026-12-10T12:10:06.769358+00:00"
+        },
+        {
+          "label": "after_train_gandhi",
+          "balance": 1140.91,
+          "spent_since_start": 3.46,
+          "usage_rate_per_hr": 2.73,
+          "active_assignments": 1,
+          "timestamp_utc": "2026-12-10T12:21:18.393218+00:00"
+        },
+        {
+          "label": "before_train_richard_nixon",
+          "balance": 1140.91,
+          "spent_since_start": 3.46,
+          "usage_rate_per_hr": 2.73,
+          "active_assignments": 1,
+          "timestamp_utc": "2026-12-10T12:21:19.645390+00:00"
+        },
+        {
+          "label": "train_richard_nixon:poll12",
+          "balance": 1140.46,
+          "spent_since_start": 3.91,
+          "usage_rate_per_hr": 2.73,
+          "active_assignments": 1,
+          "timestamp_utc": "2026-12-10T12:31:18.641860+00:00"
+        },
+        {
+          "label": "train_richard_nixon:poll24",
+          "balance": 1139.78,
+          "spent_since_start": 4.59,
+          "usage_rate_per_hr": 2.73,
+          "active_assignments": 1,
+          "timestamp_utc": "2026-12-10T12:44:02.646982+00:00"
+        },
+        {
+          "label": "train_richard_nixon:poll36",
+          "balance": 1139.32,
+          "spent_since_start": 5.05,
+          "usage_rate_per_hr": 2.73,
+          "active_assignments": 1,
+          "timestamp_utc": "2026-12-10T12:55:31.372055+00:00"
+        },
+        {
+          "label": "after_train_richard_nixon",
+          "balance": 1139.1,
+          "spent_since_start": 5.27,
+          "usage_rate_per_hr": 2.73,
+          "active_assignments": 1,
+          "timestamp_utc": "2026-12-10T12:58:10.735948+00:00"
+        },
+        {
+          "label": "before_train_oscar_wilde",
+          "balance": 1139.1,
+          "spent_since_start": 5.27,
+          "usage_rate_per_hr": 2.73,
+          "active_assignments": 1,
+          "timestamp_utc": "2026-12-10T12:58:11.631665+00:00"
+        },
+        {
+          "label": "train_oscar_wilde:poll12",
+          "balance": 1138.64,
+          "spent_since_start": 5.73,
+          "usage_rate_per_hr": 2.73,
+          "active_assignments": 1,
+          "timestamp_utc": "2026-12-10T13:11:12.051378+00:00"
+        },
+        {
+          "label": "train_oscar_wilde:poll24",
+          "balance": 1138.18,
+          "spent_since_start": 6.19,
+          "usage_rate_per_hr": 2.73,
+          "active_assignments": 1,
+          "timestamp_utc": "2026-12-10T13:22:10.424789+00:00"
+        },
+        {
+          "label": "train_oscar_wilde:poll36",
+          "balance": 1137.73,
+          "spent_since_start": 6.64,
+          "usage_rate_per_hr": 2.73,
+          "active_assignments": 1,
+          "timestamp_utc": "2026-12-10T13:32:23.539382+00:00"
+        }
+      ]
+    },
+    {
+      "session": "s4-l4-2",
+      "phases": [
+        "train",
+        "verify",
+        "smoke",
+        "gandhi_218k"
+      ],
+      "baseline_cus": 1144.37,
+      "final_usage": {
+        "balance": 1137.04,
+        "usage_rate_per_hr": 0.0,
+        "active_assignments": 0,
+        "raw": "Current balance: 1137.04 compute units\nUsage rate: 0.00/hr\nActive assignments: 0",
+        "timestamp_utc": "2026-12-10T13:43:39.479273+00:00"
+      },
+      "total_spent_since_baseline": 7.33,
+      "checkpoints": [
+        {
+          "label": "session_start",
+          "balance": 1137.04,
+          "spent_since_start": 7.33,
+          "usage_rate_per_hr": 2.73,
+          "active_assignments": 1,
+          "timestamp_utc": "2026-12-10T13:43:07.017051+00:00"
+        }
+      ]
+    },
+    {
+      "session": "s4-l4-2",
+      "phases": [
+        "train",
+        "verify",
+        "smoke",
+        "gandhi_218k"
+      ],
+      "baseline_cus": 1144.37,
+      "final_usage": {
+        "balance": 1122.31,
+        "usage_rate_per_hr": 2.73,
+        "active_assignments": 1,
+        "raw": "Current balance: 1122.31 compute units\nUsage rate: 2.73/hr\nActive assignments: 1",
+        "timestamp_utc": "2026-12-10T17:49:25.114999+00:00"
+      },
+      "total_spent_since_baseline": 22.06,
+      "checkpoints": [
+        {
+          "label": "session_start",
+          "balance": 1137.04,
+          "spent_since_start": 7.33,
+          "usage_rate_per_hr": 2.73,
+          "active_assignments": 1,
+          "timestamp_utc": "2026-12-10T13:47:06.193527+00:00"
+        },
+        {
+          "label": "before_train_oscar_wilde",
+          "balance": 1136.83,
+          "spent_since_start": 7.54,
+          "usage_rate_per_hr": 2.73,
+          "active_assignments": 1,
+          "timestamp_utc": "2026-12-10T13:54:31.710332+00:00"
+        },
+        {
+          "label": "train_oscar_wilde:poll12",
+          "balance": 1136.37,
+          "spent_since_start": 8.0,
+          "usage_rate_per_hr": 2.73,
+          "active_assignments": 1,
+          "timestamp_utc": "2026-12-10T14:04:04.149026+00:00"
+        },
+        {
+          "label": "train_oscar_wilde:poll24",
+          "balance": 1135.92,
+          "spent_since_start": 8.45,
+          "usage_rate_per_hr": 2.73,
+          "active_assignments": 1,
+          "timestamp_utc": "2026-12-10T14:13:25.943395+00:00"
+        },
+        {
+          "label": "train_oscar_wilde:poll36",
+          "balance": 1135.46,
+          "spent_since_start": 8.91,
+          "usage_rate_per_hr": 2.73,
+          "active_assignments": 1,
+          "timestamp_utc": "2026-12-10T14:22:50.934632+00:00"
+        },
+        {
+          "label": "train_oscar_wilde:poll48",
+          "balance": 1135.24,
+          "spent_since_start": 9.13,
+          "usage_rate_per_hr": 2.73,
+          "active_assignments": 1,
+          "timestamp_utc": "2026-12-10T14:32:14.733303+00:00"
+        },
+        {
+          "label": "after_train_oscar_wilde",
+          "balance": 1135.01,
+          "spent_since_start": 9.36,
+          "usage_rate_per_hr": 2.73,
+          "active_assignments": 1,
+          "timestamp_utc": "2026-12-10T14:33:24.866232+00:00"
+        },
+        {
+          "label": "before_train_warren_buffett",
+          "balance": 1135.01,
+          "spent_since_start": 9.36,
+          "usage_rate_per_hr": 2.73,
+          "active_assignments": 1,
+          "timestamp_utc": "2026-12-10T14:33:25.402614+00:00"
+        },
+        {
+          "label": "train_warren_buffett:poll12",
+          "balance": 1134.56,
+          "spent_since_start": 9.81,
+          "usage_rate_per_hr": 2.73,
+          "active_assignments": 1,
+          "timestamp_utc": "2026-12-10T14:42:57.251542+00:00"
+        },
+        {
+          "label": "train_warren_buffett:poll24",
+          "balance": 1134.1,
+          "spent_since_start": 10.27,
+          "usage_rate_per_hr": 2.73,
+          "active_assignments": 1,
+          "timestamp_utc": "2026-12-10T14:52:22.180674+00:00"
+        },
+        {
+          "label": "train_warren_buffett:poll36",
+          "balance": 1133.87,
+          "spent_since_start": 10.5,
+          "usage_rate_per_hr": 2.73,
+          "active_assignments": 1,
+          "timestamp_utc": "2026-12-10T15:01:48.705668+00:00"
+        },
+        {
+          "label": "after_train_warren_buffett",
+          "balance": 1133.42,
+          "spent_since_start": 10.95,
+          "usage_rate_per_hr": 2.73,
+          "active_assignments": 1,
+          "timestamp_utc": "2026-12-10T15:10:05.410115+00:00"
+        },
+        {
+          "label": "before_train_van_gogh",
+          "balance": 1133.42,
+          "spent_since_start": 10.95,
+          "usage_rate_per_hr": 2.73,
+          "active_assignments": 1,
+          "timestamp_utc": "2026-12-10T15:10:06.388858+00:00"
+        },
+        {
+          "label": "train_van_gogh:poll12",
+          "balance": 1132.97,
+          "spent_since_start": 11.4,
+          "usage_rate_per_hr": 2.73,
+          "active_assignments": 1,
+          "timestamp_utc": "2026-12-10T15:19:40.025751+00:00"
+        },
+        {
+          "label": "train_van_gogh:poll24",
+          "balance": 1132.51,
+          "spent_since_start": 11.86,
+          "usage_rate_per_hr": 2.73,
+          "active_assignments": 1,
+          "timestamp_utc": "2026-12-10T15:29:03.052429+00:00"
+        },
+        {
+          "label": "train_van_gogh:poll36",
+          "balance": 1132.06,
+          "spent_since_start": 12.31,
+          "usage_rate_per_hr": 2.73,
+          "active_assignments": 1,
+          "timestamp_utc": "2026-12-10T15:38:39.954854+00:00"
+        },
+        {
+          "label": "after_train_van_gogh",
+          "balance": 1131.82,
+          "spent_since_start": 12.55,
+          "usage_rate_per_hr": 2.73,
+          "active_assignments": 1,
+          "timestamp_utc": "2026-12-10T15:47:01.562924+00:00"
+        },
+        {
+          "label": "before_verify_6cast",
+          "balance": 1131.82,
+          "spent_since_start": 12.55,
+          "usage_rate_per_hr": 2.73,
+          "active_assignments": 1,
+          "timestamp_utc": "2026-12-10T15:47:02.760014+00:00"
+        },
+        {
+          "label": "verify_6cast:poll15",
+          "balance": 1131.37,
+          "spent_since_start": 13.0,
+          "usage_rate_per_hr": 2.73,
+          "active_assignments": 1,
+          "timestamp_utc": "2026-12-10T15:55:07.247744+00:00"
+        },
+        {
+          "label": "after_verify_6cast",
+          "balance": 1131.15,
+          "spent_since_start": 13.22,
+          "usage_rate_per_hr": 2.73,
+          "active_assignments": 1,
+          "timestamp_utc": "2026-12-10T15:59:50.975239+00:00"
+        },
+        {
+          "label": "before_smoke",
+          "balance": 1131.15,
+          "spent_since_start": 13.22,
+          "usage_rate_per_hr": 2.73,
+          "active_assignments": 1,
+          "timestamp_utc": "2026-12-10T15:59:51.517558+00:00"
+        },
+        {
+          "label": "smoke:poll12",
+          "balance": 1130.69,
+          "spent_since_start": 13.68,
+          "usage_rate_per_hr": 2.73,
+          "active_assignments": 1,
+          "timestamp_utc": "2026-12-10T16:09:28.374818+00:00"
+        },
+        {
+          "label": "after_smoke",
+          "balance": 1130.69,
+          "spent_since_start": 13.68,
+          "usage_rate_per_hr": 2.73,
+          "active_assignments": 1,
+          "timestamp_utc": "2026-12-10T16:11:54.409288+00:00"
+        },
+        {
+          "label": "before_train_gandhi_218k",
+          "balance": 1130.69,
+          "spent_since_start": 13.68,
+          "usage_rate_per_hr": 2.73,
+          "active_assignments": 1,
+          "timestamp_utc": "2026-12-10T16:11:54.999813+00:00"
+        },
+        {
+          "label": "train_gandhi_218k:poll12",
+          "balance": 1130.23,
+          "spent_since_start": 14.14,
+          "usage_rate_per_hr": 5.46,
+          "active_assignments": 2,
+          "timestamp_utc": "2026-12-10T16:21:29.000143+00:00"
+        },
+        {
+          "label": "train_gandhi_218k:poll24",
+          "balance": 1129.47,
+          "spent_since_start": 14.9,
+          "usage_rate_per_hr": 5.46,
+          "active_assignments": 2,
+          "timestamp_utc": "2026-12-10T16:30:54.332777+00:00"
+        },
+        {
+          "label": "train_gandhi_218k:poll36",
+          "balance": 1128.56,
+          "spent_since_start": 15.81,
+          "usage_rate_per_hr": 5.46,
+          "active_assignments": 2,
+          "timestamp_utc": "2026-12-10T16:40:17.199007+00:00"
+        },
+        {
+          "label": "after_train_gandhi_218k",
+          "balance": 1127.66,
+          "spent_since_start": 16.71,
+          "usage_rate_per_hr": 5.46,
+          "active_assignments": 2,
+          "timestamp_utc": "2026-12-10T16:47:45.817832+00:00"
+        },
+        {
+          "label": "before_train_gandhi_full_seed2",
+          "balance": 1127.66,
+          "spent_since_start": 16.71,
+          "usage_rate_per_hr": 5.46,
+          "active_assignments": 2,
+          "timestamp_utc": "2026-12-10T16:47:46.336666+00:00"
+        },
+        {
+          "label": "train_gandhi_full_seed2:poll12",
+          "balance": 1127.2,
+          "spent_since_start": 17.17,
+          "usage_rate_per_hr": 5.46,
+          "active_assignments": 2,
+          "timestamp_utc": "2026-12-10T16:57:14.020841+00:00"
+        },
+        {
+          "label": "train_gandhi_full_seed2:poll24",
+          "balance": 1126.28,
+          "spent_since_start": 18.09,
+          "usage_rate_per_hr": 5.46,
+          "active_assignments": 2,
+          "timestamp_utc": "2026-12-10T17:06:54.040060+00:00"
+        },
+        {
+          "label": "train_gandhi_full_seed2:poll36",
+          "balance": 1125.38,
+          "spent_since_start": 18.99,
+          "usage_rate_per_hr": 5.46,
+          "active_assignments": 2,
+          "timestamp_utc": "2026-12-10T17:16:19.177724+00:00"
+        },
+        {
+          "label": "after_train_gandhi_full_seed2",
+          "balance": 1124.92,
+          "spent_since_start": 19.45,
+          "usage_rate_per_hr": 5.46,
+          "active_assignments": 2,
+          "timestamp_utc": "2026-12-10T17:22:16.265673+00:00"
+        },
+        {
+          "label": "before_verify_gandhi_218k",
+          "balance": 1124.92,
+          "spent_since_start": 19.45,
+          "usage_rate_per_hr": 5.46,
+          "active_assignments": 2,
+          "timestamp_utc": "2026-12-10T17:22:16.840724+00:00"
+        },
+        {
+          "label": "after_verify_gandhi_218k",
+          "balance": 1124.47,
+          "spent_since_start": 19.9,
+          "usage_rate_per_hr": 5.46,
+          "active_assignments": 2,
+          "timestamp_utc": "2026-12-10T17:24:30.095178+00:00"
+        },
+        {
+          "label": "before_equal_corpus_gandhi",
+          "balance": 1124.47,
+          "spent_since_start": 19.9,
+          "usage_rate_per_hr": 5.46,
+          "active_assignments": 2,
+          "timestamp_utc": "2026-12-10T17:24:30.657271+00:00"
+        },
+        {
+          "label": "equal_corpus_gandhi:poll12",
+          "balance": 1123.67,
+          "spent_since_start": 20.7,
+          "usage_rate_per_hr": 5.46,
+          "active_assignments": 2,
+          "timestamp_utc": "2026-12-10T17:34:14.776171+00:00"
+        },
+        {
+          "label": "equal_corpus_gandhi:poll24",
+          "balance": 1122.76,
+          "spent_since_start": 21.61,
+          "usage_rate_per_hr": 5.46,
+          "active_assignments": 2,
+          "timestamp_utc": "2026-12-10T17:43:44.673484+00:00"
+        },
+        {
+          "label": "after_equal_corpus_gandhi",
+          "balance": 1122.31,
+          "spent_since_start": 22.06,
+          "usage_rate_per_hr": 5.46,
+          "active_assignments": 2,
+          "timestamp_utc": "2026-12-10T17:49:23.398427+00:00"
+        }
+      ]
+    },
+    {
+      "session": "parallel_shards",
+      "results": [
+        {
+          "name": "prompt_only",
+          "status": "done",
+          "games": 75,
+          "diagnostics": {
+            "mode": "round_robin_5x",
+            "experiment_id": "sprint4_round_robin_5x",
+            "games": 75,
+            "total_decisions": 450,
+            "parse_failures": 0,
+            "parse_failure_rate": 0.0,
+            "total_speeches": 900,
+            "empty_speeches": 0,
+            "empty_speech_rate": 0.0
+          }
+        },
+        {
+          "name": "cpt_sft_dpo",
+          "status": "done",
+          "games": 75,
+          "diagnostics": {
+            "mode": "round_robin_5x",
+            "experiment_id": "sprint4_round_robin_5x",
+            "games": 75,
+            "total_decisions": 450,
+            "parse_failures": 1,
+            "parse_failure_rate": 0.002222,
+            "total_speeches": 900,
+            "empty_speeches": 0,
+            "empty_speech_rate": 0.0
+          }
+        },
+        {
+          "name": "fixed_opponent",
+          "status": "already_complete",
+          "games": 60
+        }
+      ],
+      "baseline_cus": 1144.37,
+      "final_usage": {
+        "balance": 1108.19,
+        "usage_rate_per_hr": 0.0,
+        "active_assignments": 0,
+        "raw": "Current balance: 1108.19 compute units\nUsage rate: 0.00/hr\nActive assignments: 0",
+        "timestamp_utc": "2026-12-10T21:29:05.034695+00:00"
+      },
+      "total_spent_since_baseline": 36.18,
+      "checkpoints": [
+        {
+          "label": "parallel_launch_start",
+          "balance": 1130.46,
+          "spent_since_start": 13.91,
+          "usage_rate_per_hr": 2.73,
+          "active_assignments": 1,
+          "timestamp_utc": "2026-12-10T16:17:22.859573+00:00"
+        },
+        {
+          "label": "shard_start_prompt_only",
+          "balance": 1130.23,
+          "spent_since_start": 14.14,
+          "usage_rate_per_hr": 5.46,
+          "active_assignments": 2,
+          "timestamp_utc": "2026-12-10T16:20:02.063585+00:00"
+        },
+        {
+          "label": "shard_prompt_only:poll10",
+          "balance": 1129.02,
+          "spent_since_start": 15.35,
+          "usage_rate_per_hr": 5.46,
+          "active_assignments": 2,
+          "timestamp_utc": "2026-12-10T16:34:15.098568+00:00"
+        },
+        {
+          "label": "shard_prompt_only:poll20",
+          "balance": 1127.66,
+          "spent_since_start": 16.71,
+          "usage_rate_per_hr": 5.46,
+          "active_assignments": 2,
+          "timestamp_utc": "2026-12-10T16:47:06.446625+00:00"
+        },
+        {
+          "label": "shard_prompt_only:poll30",
+          "balance": 1126.75,
+          "spent_since_start": 17.62,
+          "usage_rate_per_hr": 5.46,
+          "active_assignments": 2,
+          "timestamp_utc": "2026-12-10T16:59:24.127451+00:00"
+        },
+        {
+          "label": "shard_prompt_only:poll40",
+          "balance": 1125.83,
+          "spent_since_start": 18.54,
+          "usage_rate_per_hr": 5.46,
+          "active_assignments": 2,
+          "timestamp_utc": "2026-12-10T17:12:18.878289+00:00"
+        },
+        {
+          "label": "shard_prompt_only:poll50",
+          "balance": 1124.92,
+          "spent_since_start": 19.45,
+          "usage_rate_per_hr": 5.46,
+          "active_assignments": 2,
+          "timestamp_utc": "2026-12-10T17:21:11.040146+00:00"
+        },
+        {
+          "label": "before_queued_cpt_sft_dpo",
+          "balance": 1124.47,
+          "spent_since_start": 19.9,
+          "usage_rate_per_hr": 2.73,
+          "active_assignments": 1,
+          "timestamp_utc": "2026-12-10T17:24:05.082570+00:00"
+        },
+        {
+          "label": "before_alloc_cpt_sft_dpo",
+          "balance": 1124.47,
+          "spent_since_start": 19.9,
+          "usage_rate_per_hr": 2.73,
+          "active_assignments": 1,
+          "timestamp_utc": "2026-12-10T17:24:06.184597+00:00"
+        },
+        {
+          "label": "shard_start_cpt_sft_dpo",
+          "balance": 1124.47,
+          "spent_since_start": 19.9,
+          "usage_rate_per_hr": 5.46,
+          "active_assignments": 2,
+          "timestamp_utc": "2026-12-10T17:24:10.987494+00:00"
+        },
+        {
+          "label": "shard_cpt_sft_dpo:poll10",
+          "balance": 1121.85,
+          "spent_since_start": 22.52,
+          "usage_rate_per_hr": 5.46,
+          "active_assignments": 2,
+          "timestamp_utc": "2026-12-10T18:06:38.465193+00:00"
+        },
+        {
+          "label": "shard_cpt_sft_dpo:poll20",
+          "balance": 1120.95,
+          "spent_since_start": 23.42,
+          "usage_rate_per_hr": 5.46,
+          "active_assignments": 2,
+          "timestamp_utc": "2026-12-10T18:17:01.423116+00:00"
+        },
+        {
+          "label": "shard_cpt_sft_dpo:poll30",
+          "balance": 1119.56,
+          "spent_since_start": 24.81,
+          "usage_rate_per_hr": 5.46,
+          "active_assignments": 2,
+          "timestamp_utc": "2026-12-10T18:27:55.735083+00:00"
+        },
+        {
+          "label": "shard_cpt_sft_dpo:poll40",
+          "balance": 1118.66,
+          "spent_since_start": 25.71,
+          "usage_rate_per_hr": 5.46,
+          "active_assignments": 2,
+          "timestamp_utc": "2026-12-10T18:39:35.047570+00:00"
+        },
+        {
+          "label": "shard_cpt_sft_dpo:poll50",
+          "balance": 1117.75,
+          "spent_since_start": 26.62,
+          "usage_rate_per_hr": 5.46,
+          "active_assignments": 2,
+          "timestamp_utc": "2026-12-10T18:49:39.785433+00:00"
+        },
+        {
+          "label": "shard_cpt_sft_dpo:poll60",
+          "balance": 1116.84,
+          "spent_since_start": 27.53,
+          "usage_rate_per_hr": 5.46,
+          "active_assignments": 2,
+          "timestamp_utc": "2026-12-10T18:59:03.864392+00:00"
+        },
+        {
+          "label": "shard_cpt_sft_dpo:poll70",
+          "balance": 1115.93,
+          "spent_since_start": 28.44,
+          "usage_rate_per_hr": 5.46,
+          "active_assignments": 2,
+          "timestamp_utc": "2026-12-10T19:10:52.352405+00:00"
+        },
+        {
+          "label": "shard_cpt_sft_dpo:poll80",
+          "balance": 1115.02,
+          "spent_since_start": 29.35,
+          "usage_rate_per_hr": 5.46,
+          "active_assignments": 2,
+          "timestamp_utc": "2026-12-10T19:20:19.287757+00:00"
+        },
+        {
+          "label": "shard_cpt_sft_dpo:poll90",
+          "balance": 1114.1,
+          "spent_since_start": 30.27,
+          "usage_rate_per_hr": 5.46,
+          "active_assignments": 2,
+          "timestamp_utc": "2026-12-10T19:29:38.363462+00:00"
+        },
+        {
+          "label": "shard_cpt_sft_dpo:poll100",
+          "balance": 1113.2,
+          "spent_since_start": 31.17,
+          "usage_rate_per_hr": 5.46,
+          "active_assignments": 2,
+          "timestamp_utc": "2026-12-10T19:39:15.343156+00:00"
+        },
+        {
+          "label": "shard_cpt_sft_dpo:poll110",
+          "balance": 1112.74,
+          "spent_since_start": 31.63,
+          "usage_rate_per_hr": 2.73,
+          "active_assignments": 1,
+          "timestamp_utc": "2026-12-10T19:49:58.242095+00:00"
+        },
+        {
+          "label": "shard_cpt_sft_dpo:poll120",
+          "balance": 1112.29,
+          "spent_since_start": 32.08,
+          "usage_rate_per_hr": 2.73,
+          "active_assignments": 1,
+          "timestamp_utc": "2026-12-10T19:59:32.950981+00:00"
+        },
+        {
+          "label": "shard_cpt_sft_dpo:poll130",
+          "balance": 1111.61,
+          "spent_since_start": 32.76,
+          "usage_rate_per_hr": 2.73,
+          "active_assignments": 1,
+          "timestamp_utc": "2026-12-10T20:13:21.199738+00:00"
+        },
+        {
+          "label": "shard_cpt_sft_dpo:poll140",
+          "balance": 1111.15,
+          "spent_since_start": 33.22,
+          "usage_rate_per_hr": 2.73,
+          "active_assignments": 1,
+          "timestamp_utc": "2026-12-10T20:23:28.693688+00:00"
+        },
+        {
+          "label": "shard_cpt_sft_dpo:poll150",
+          "balance": 1110.7,
+          "spent_since_start": 33.67,
+          "usage_rate_per_hr": 2.73,
+          "active_assignments": 1,
+          "timestamp_utc": "2026-12-10T20:34:56.311060+00:00"
+        },
+        {
+          "label": "shard_cpt_sft_dpo:poll160",
+          "balance": 1110.24,
+          "spent_since_start": 34.13,
+          "usage_rate_per_hr": 2.73,
+          "active_assignments": 1,
+          "timestamp_utc": "2026-12-10T20:44:01.476235+00:00"
+        },
+        {
+          "label": "shard_cpt_sft_dpo:poll170",
+          "balance": 1109.79,
+          "spent_since_start": 34.58,
+          "usage_rate_per_hr": 2.73,
+          "active_assignments": 1,
+          "timestamp_utc": "2026-12-10T20:54:09.725263+00:00"
+        },
+        {
+          "label": "shard_cpt_sft_dpo:poll180",
+          "balance": 1109.34,
+          "spent_since_start": 35.03,
+          "usage_rate_per_hr": 2.73,
+          "active_assignments": 1,
+          "timestamp_utc": "2026-12-10T21:06:08.967447+00:00"
+        },
+        {
+          "label": "shard_cpt_sft_dpo:poll190",
+          "balance": 1108.65,
+          "spent_since_start": 35.72,
+          "usage_rate_per_hr": 2.73,
+          "active_assignments": 1,
+          "timestamp_utc": "2026-12-10T21:17:36.087471+00:00"
+        },
+        {
+          "label": "shard_cpt_sft_dpo:poll200",
+          "balance": 1108.42,
+          "spent_since_start": 35.95,
+          "usage_rate_per_hr": 2.73,
+          "active_assignments": 1,
+          "timestamp_utc": "2026-12-10T21:25:59.240938+00:00"
+        },
+        {
+          "label": "before_queued_fixed_opponent",
+          "balance": 1108.19,
+          "spent_since_start": 36.18,
+          "usage_rate_per_hr": 0.0,
+          "active_assignments": 0,
+          "timestamp_utc": "2026-12-10T21:29:02.221355+00:00"
+        }
+      ]
+    }
+  ]
+}

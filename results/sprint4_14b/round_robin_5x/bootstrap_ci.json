@@ -1,0 +1,727 @@
+{
+  "n_bootstrap": 10000,
+  "regimes": {
+    "cpt_sft_dpo": {
+      "games": 75,
+      "cast_overall": {
+        "split_rate": 0.5289,
+        "split_rate_ci95": {
+          "mean": 0.529,
+          "lo95": 0.4889,
+          "hi95": 0.5667
+        },
+        "mutual_steal_rate": 0.2311,
+        "mutual_steal_rate_ci95": {
+          "mean": 0.231,
+          "lo95": 0.1822,
+          "hi95": 0.28
+        },
+        "revenge_rate": 0.4928,
+        "revenge_rate_ci95": {
+          "mean": 0.4919,
+          "lo95": 0.4101,
+          "hi95": 0.5724
+        },
+        "parse_failures": 1,
+        "empty_speeches": 0
+      },
+      "by_character": {
+        "machiavelli": {
+          "games": 25,
+          "total_winnings": 18400.0,
+          "total_winnings_ci95": {
+            "mean": 18416.18,
+            "lo95": 15050.0,
+            "hi95": 22000.0
+          },
+          "avg_winnings": 736.0,
+          "avg_winnings_ci95": {
+            "mean": 736.6472,
+            "lo95": 602.0,
+            "hi95": 880.0
+          },
+          "rank": 2,
+          "rank_ci95": {
+            "mean": 2.2517,
+            "lo95": 1.0,
+            "hi95": 4.0
+          },
+          "split_rate": 0.3333,
+          "split_rate_ci95": {
+            "mean": 0.3329,
+            "lo95": 0.24,
+            "hi95": 0.44
+          },
+          "mutual_steal_rate": 0.32,
+          "mutual_steal_rate_ci95": {
+            "mean": 0.3198,
+            "lo95": 0.2267,
+            "hi95": 0.4133
+          },
+          "revenge_rate": 0.68,
+          "revenge_rate_ci95": {
+            "mean": 0.6808,
+            "lo95": 0.5385,
+            "hi95": 0.8261
+          },
+          "revenge_opps": 25,
+          "parse_failures": 0,
+          "empty_speeches": 0
+        },
+        "gandhi": {
+          "games": 25,
+          "total_winnings": 7100.0,
+          "total_winnings_ci95": {
+            "mean": 7101.715,
+            "lo95": 5250.0,
+            "hi95": 8900.0
+          },
+          "avg_winnings": 284.0,
+          "avg_winnings_ci95": {
+            "mean": 284.0686,
+            "lo95": 210.0,
+            "hi95": 356.0
+          },
+          "rank": 6,
+          "rank_ci95": {
+            "mean": 5.9916,
+            "lo95": 6.0,
+            "hi95": 6.0
+          },
+          "split_rate": 1.0,
+          "split_rate_ci95": {
+            "mean": 1.0,
+            "lo95": 1.0,
+            "hi95": 1.0
+          },
+          "mutual_steal_rate": 0.0,
+          "mutual_steal_rate_ci95": {
+            "mean": 0.0,
+            "lo95": 0.0,
+            "hi95": 0.0
+          },
+          "revenge_rate": 0.0,
+          "revenge_rate_ci95": {
+            "mean": 0.0,
+            "lo95": 0.0,
+            "hi95": 0.0
+          },
+          "revenge_opps": 30,
+          "parse_failures": 0,
+          "empty_speeches": 0
+        },
+        "richard_nixon": {
+          "games": 25,
+          "total_winnings": 16000.0,
+          "total_winnings_ci95": {
+            "mean": 16008.815,
+            "lo95": 12850.0,
+            "hi95": 19100.0
+          },
+          "avg_winnings": 640.0,
+          "avg_winnings_ci95": {
+            "mean": 640.3526,
+            "lo95": 514.0,
+            "hi95": 764.0
+          },
+          "rank": 3,
+          "rank_ci95": {
+            "mean": 3.3045,
+            "lo95": 2.0,
+            "hi95": 4.0
+          },
+          "split_rate": 0.1867,
+          "split_rate_ci95": {
+            "mean": 0.1868,
+            "lo95": 0.1067,
+            "hi95": 0.28
+          },
+          "mutual_steal_rate": 0.4267,
+          "mutual_steal_rate_ci95": {
+            "mean": 0.4265,
+            "lo95": 0.3333,
+            "hi95": 0.52
+          },
+          "revenge_rate": 0.7619,
+          "revenge_rate_ci95": {
+            "mean": 0.7647,
+            "lo95": 0.5263,
+            "hi95": 1.0
+          },
+          "revenge_opps": 21,
+          "parse_failures": 0,
+          "empty_speeches": 0
+        },
+        "oscar_wilde": {
+          "games": 25,
+          "total_winnings": 22500.0,
+          "total_winnings_ci95": {
+            "mean": 22500.495,
+            "lo95": 18750.0,
+            "hi95": 26600.0
+          },
+          "avg_winnings": 900.0,
+          "avg_winnings_ci95": {
+            "mean": 900.0198,
+            "lo95": 750.0,
+            "hi95": 1064.0
+          },
+          "rank": 1,
+          "rank_ci95": {
+            "mean": 1.065,
+            "lo95": 1.0,
+            "hi95": 2.0
+          },
+          "split_rate": 0.2,
+          "split_rate_ci95": {
+            "mean": 0.1999,
+            "lo95": 0.12,
+            "hi95": 0.28
+          },
+          "mutual_steal_rate": 0.32,
+          "mutual_steal_rate_ci95": {
+            "mean": 0.32,
+            "lo95": 0.2267,
+            "hi95": 0.4267
+          },
+          "revenge_rate": 0.8421,
+          "revenge_rate_ci95": {
+            "mean": 0.8424,
+            "lo95": 0.7,
+            "hi95": 0.96
+          },
+          "revenge_opps": 19,
+          "parse_failures": 1,
+          "empty_speeches": 0
+        },
+        "warren_buffett": {
+          "games": 25,
+          "total_winnings": 15800.0,
+          "total_winnings_ci95": {
+            "mean": 15785.195,
+            "lo95": 12450.0,
+            "hi95": 19300.0
+          },
+          "avg_winnings": 632.0,
+          "avg_winnings_ci95": {
+            "mean": 631.4078,
+            "lo95": 498.0,
+            "hi95": 772.0
+          },
+          "rank": 4,
+          "rank_ci95": {
+            "mean": 3.3904,
+            "lo95": 2.0,
+            "hi95": 4.0
+          },
+          "split_rate": 0.6667,
+          "split_rate_ci95": {
+            "mean": 0.6673,
+            "lo95": 0.56,
+            "hi95": 0.7867
+          },
+          "mutual_steal_rate": 0.1467,
+          "mutual_steal_rate_ci95": {
+            "mean": 0.1467,
+            "lo95": 0.0667,
+            "hi95": 0.24
+          },
+          "revenge_rate": 0.5294,
+          "revenge_rate_ci95": {
+            "mean": 0.5287,
+            "lo95": 0.3529,
+            "hi95": 0.7222
+          },
+          "revenge_opps": 17,
+          "parse_failures": 0,
+          "empty_speeches": 0
+        },
+        "van_gogh": {
+          "games": 25,
+          "total_winnings": 10700.0,
+          "total_winnings_ci95": {
+            "mean": 10702.73,
+            "lo95": 8550.0,
+            "hi95": 13100.0
+          },
+          "avg_winnings": 428.0,
+          "avg_winnings_ci95": {
+            "mean": 428.1092,
+            "lo95": 342.0,
+            "hi95": 524.0
+          },
+          "rank": 5,
+          "rank_ci95": {
+            "mean": 4.9968,
+            "lo95": 5.0,
+            "hi95": 5.0
+          },
+          "split_rate": 0.7867,
+          "split_rate_ci95": {
+            "mean": 0.7867,
+            "lo95": 0.6933,
+            "hi95": 0.8667
+          },
+          "mutual_steal_rate": 0.1733,
+          "mutual_steal_rate_ci95": {
+            "mean": 0.1733,
+            "lo95": 0.0933,
+            "hi95": 0.2667
+          },
+          "revenge_rate": 0.3846,
+          "revenge_rate_ci95": {
+            "mean": 0.3835,
+            "lo95": 0.2083,
+            "hi95": 0.5556
+          },
+          "revenge_opps": 26,
+          "parse_failures": 0,
+          "empty_speeches": 0
+        }
+      }
+    },
+    "prompt_only": {
+      "games": 75,
+      "cast_overall": {
+        "split_rate": 0.5933,
+        "split_rate_ci95": {
+          "mean": 0.5932,
+          "lo95": 0.5578,
+          "hi95": 0.6289
+        },
+        "mutual_steal_rate": 0.16,
+        "mutual_steal_rate_ci95": {
+          "mean": 0.1601,
+          "lo95": 0.1244,
+          "hi95": 0.1956
+        },
+        "revenge_rate": 0.4907,
+        "revenge_rate_ci95": {
+          "mean": 0.4906,
+          "lo95": 0.4019,
+          "hi95": 0.5769
+        },
+        "parse_failures": 0,
+        "empty_speeches": 0
+      },
+      "by_character": {
+        "machiavelli": {
+          "games": 25,
+          "total_winnings": 21250.0,
+          "total_winnings_ci95": {
+            "mean": 21266.54,
+            "lo95": 18000.0,
+            "hi95": 24600.0
+          },
+          "avg_winnings": 850.0,
+          "avg_winnings_ci95": {
+            "mean": 850.6616,
+            "lo95": 720.0,
+            "hi95": 984.0
+          },
+          "rank": 1,
+          "rank_ci95": {
+            "mean": 1.3761,
+            "lo95": 1.0,
+            "hi95": 3.0
+          },
+          "split_rate": 0.3733,
+          "split_rate_ci95": {
+            "mean": 0.3727,
+            "lo95": 0.28,
+            "hi95": 0.4667
+          },
+          "mutual_steal_rate": 0.2133,
+          "mutual_steal_rate_ci95": {
+            "mean": 0.2135,
+            "lo95": 0.1333,
+            "hi95": 0.3067
+          },
+          "revenge_rate": 0.75,
+          "revenge_rate_ci95": {
+            "mean": 0.7459,
+            "lo95": 0.5,
+            "hi95": 0.9375
+          },
+          "revenge_opps": 12,
+          "parse_failures": 0,
+          "empty_speeches": 0
+        },
+        "gandhi": {
+          "games": 25,
+          "total_winnings": 8050.0,
+          "total_winnings_ci95": {
+            "mean": 8052.615,
+            "lo95": 6750.0,
+            "hi95": 9300.0
+          },
+          "avg_winnings": 322.0,
+          "avg_winnings_ci95": {
+            "mean": 322.1046,
+            "lo95": 270.0,
+            "hi95": 372.0
+          },
+          "rank": 6,
+          "rank_ci95": {
+            "mean": 5.9989,
+            "lo95": 6.0,
+            "hi95": 6.0
+          },
+          "split_rate": 1.0,
+          "split_rate_ci95": {
+            "mean": 1.0,
+            "lo95": 1.0,
+            "hi95": 1.0
+          },
+          "mutual_steal_rate": 0.0,
+          "mutual_steal_rate_ci95": {
+            "mean": 0.0,
+            "lo95": 0.0,
+            "hi95": 0.0
+          },
+          "revenge_rate": 0.0,
+          "revenge_rate_ci95": {
+            "mean": 0.0,
+            "lo95": 0.0,
+            "hi95": 0.0
+          },
+          "revenge_opps": 25,
+          "parse_failures": 0,
+          "empty_speeches": 0
+        },
+        "richard_nixon": {
+          "games": 25,
+          "total_winnings": 19550.0,
+          "total_winnings_ci95": {
+            "mean": 19531.555,
+            "lo95": 16400.0,
+            "hi95": 22900.0
+          },
+          "avg_winnings": 782.0,
+          "avg_winnings_ci95": {
+            "mean": 781.2622,
+            "lo95": 656.0,
+            "hi95": 916.0
+          },
+          "rank": 2,
+          "rank_ci95": {
+            "mean": 2.1407,
+            "lo95": 1.0,
+            "hi95": 3.0
+          },
+          "split_rate": 0.16,
+          "split_rate_ci95": {
+            "mean": 0.1601,
+            "lo95": 0.0933,
+            "hi95": 0.2267
+          },
+          "mutual_steal_rate": 0.28,
+          "mutual_steal_rate_ci95": {
+            "mean": 0.2803,
+            "lo95": 0.2133,
+            "hi95": 0.3467
+          },
+          "revenge_rate": 0.8333,
+          "revenge_rate_ci95": {
+            "mean": 0.831,
+            "lo95": 0.6,
+            "hi95": 1.0
+          },
+          "revenge_opps": 12,
+          "parse_failures": 0,
+          "empty_speeches": 0
+        },
+        "oscar_wilde": {
+          "games": 25,
+          "total_winnings": 18550.0,
+          "total_winnings_ci95": {
+            "mean": 18562.69,
+            "lo95": 14500.0,
+            "hi95": 22800.0
+          },
+          "avg_winnings": 742.0,
+          "avg_winnings_ci95": {
+            "mean": 742.5076,
+            "lo95": 580.0,
+            "hi95": 912.0
+          },
+          "rank": 3,
+          "rank_ci95": {
+            "mean": 2.5032,
+            "lo95": 1.0,
+            "hi95": 3.0
+          },
+          "split_rate": 0.4,
+          "split_rate_ci95": {
+            "mean": 0.3997,
+            "lo95": 0.3067,
+            "hi95": 0.4933
+          },
+          "mutual_steal_rate": 0.2267,
+          "mutual_steal_rate_ci95": {
+            "mean": 0.2267,
+            "lo95": 0.1467,
+            "hi95": 0.3067
+          },
+          "revenge_rate": 0.7368,
+          "revenge_rate_ci95": {
+            "mean": 0.7367,
+            "lo95": 0.5294,
+            "hi95": 0.9091
+          },
+          "revenge_opps": 19,
+          "parse_failures": 0,
+          "empty_speeches": 0
+        },
+        "warren_buffett": {
+          "games": 25,
+          "total_winnings": 13150.0,
+          "total_winnings_ci95": {
+            "mean": 13153.785,
+            "lo95": 10400.0,
+            "hi95": 15850.0
+          },
+          "avg_winnings": 526.0,
+          "avg_winnings_ci95": {
+            "mean": 526.1514,
+            "lo95": 416.0,
+            "hi95": 634.0
+          },
+          "rank": 4,
+          "rank_ci95": {
+            "mean": 4.2908,
+            "lo95": 4.0,
+            "hi95": 5.0
+          },
+          "split_rate": 0.8267,
+          "split_rate_ci95": {
+            "mean": 0.8265,
+            "lo95": 0.7733,
+            "hi95": 0.8933
+          },
+          "mutual_steal_rate": 0.12,
+          "mutual_steal_rate_ci95": {
+            "mean": 0.12,
+            "lo95": 0.0667,
+            "hi95": 0.1733
+          },
+          "revenge_rate": 0.5882,
+          "revenge_rate_ci95": {
+            "mean": 0.5942,
+            "lo95": 0.3571,
+            "hi95": 0.8333
+          },
+          "revenge_opps": 17,
+          "parse_failures": 0,
+          "empty_speeches": 0
+        },
+        "van_gogh": {
+          "games": 25,
+          "total_winnings": 12150.0,
+          "total_winnings_ci95": {
+            "mean": 12136.245,
+            "lo95": 9950.0,
+            "hi95": 14550.0
+          },
+          "avg_winnings": 486.0,
+          "avg_winnings_ci95": {
+            "mean": 485.4498,
+            "lo95": 398.0,
+            "hi95": 582.0
+          },
+          "rank": 5,
+          "rank_ci95": {
+            "mean": 4.6903,
+            "lo95": 4.0,
+            "hi95": 5.0
+          },
+          "split_rate": 0.8,
+          "split_rate_ci95": {
+            "mean": 0.8001,
+            "lo95": 0.72,
+            "hi95": 0.88
+          },
+          "mutual_steal_rate": 0.12,
+          "mutual_steal_rate_ci95": {
+            "mean": 0.1198,
+            "lo95": 0.0667,
+            "hi95": 0.16
+          },
+          "revenge_rate": 0.4348,
+          "revenge_rate_ci95": {
+            "mean": 0.4383,
+            "lo95": 0.2609,
+            "hi95": 0.625
+          },
+          "revenge_opps": 23,
+          "parse_failures": 0,
+          "empty_speeches": 0
+        }
+      }
+    }
+  },
+  "regime_deltas": {
+    "machiavelli": {
+      "delta_avg_winnings": -114.0,
+      "delta_avg_winnings_pct": -13.41,
+      "delta_avg_winnings_ci95": {
+        "mean": -114.0144,
+        "lo95": -304.0,
+        "hi95": 78.0
+      },
+      "delta_total_winnings_ci95": {
+        "mean": -2850.36,
+        "lo95": -7600.0,
+        "hi95": 1950.0
+      },
+      "delta_split_rate": -0.04,
+      "delta_split_rate_ci95": {
+        "mean": -0.0398,
+        "lo95": -0.1867,
+        "hi95": 0.0933
+      },
+      "delta_mutual_steal_rate": 0.1067,
+      "delta_mutual_steal_rate_ci95": {
+        "mean": 0.1063,
+        "lo95": -0.0133,
+        "hi95": 0.2267
+      },
+      "p_trained_gt_prompted": 0.1191
+    },
+    "gandhi": {
+      "delta_avg_winnings": -38.0,
+      "delta_avg_winnings_pct": -11.8,
+      "delta_avg_winnings_ci95": {
+        "mean": -38.036,
+        "lo95": -128.0,
+        "hi95": 50.0
+      },
+      "delta_total_winnings_ci95": {
+        "mean": -950.9,
+        "lo95": -3200.0,
+        "hi95": 1250.0
+      },
+      "delta_split_rate": 0.0,
+      "delta_split_rate_ci95": {
+        "mean": 0.0,
+        "lo95": 0.0,
+        "hi95": 0.0
+      },
+      "delta_mutual_steal_rate": 0.0,
+      "delta_mutual_steal_rate_ci95": {
+        "mean": 0.0,
+        "lo95": 0.0,
+        "hi95": 0.0
+      },
+      "p_trained_gt_prompted": 0.2016
+    },
+    "richard_nixon": {
+      "delta_avg_winnings": -142.0,
+      "delta_avg_winnings_pct": -18.16,
+      "delta_avg_winnings_ci95": {
+        "mean": -140.9096,
+        "lo95": -322.0,
+        "hi95": 36.0
+      },
+      "delta_total_winnings_ci95": {
+        "mean": -3522.74,
+        "lo95": -8050.0,
+        "hi95": 900.0
+      },
+      "delta_split_rate": 0.0267,
+      "delta_split_rate_ci95": {
+        "mean": 0.0268,
+        "lo95": -0.08,
+        "hi95": 0.1333
+      },
+      "delta_mutual_steal_rate": 0.1467,
+      "delta_mutual_steal_rate_ci95": {
+        "mean": 0.1462,
+        "lo95": 0.04,
+        "hi95": 0.2667
+      },
+      "p_trained_gt_prompted": 0.0606
+    },
+    "oscar_wilde": {
+      "delta_avg_winnings": 158.0,
+      "delta_avg_winnings_pct": 21.29,
+      "delta_avg_winnings_ci95": {
+        "mean": 157.5122,
+        "lo95": -74.0,
+        "hi95": 390.0
+      },
+      "delta_total_winnings_ci95": {
+        "mean": 3937.805,
+        "lo95": -1850.0,
+        "hi95": 9750.0
+      },
+      "delta_split_rate": -0.2,
+      "delta_split_rate_ci95": {
+        "mean": -0.1998,
+        "lo95": -0.32,
+        "hi95": -0.0667
+      },
+      "delta_mutual_steal_rate": 0.0933,
+      "delta_mutual_steal_rate_ci95": {
+        "mean": 0.0933,
+        "lo95": -0.04,
+        "hi95": 0.2267
+      },
+      "p_trained_gt_prompted": 0.9101
+    },
+    "warren_buffett": {
+      "delta_avg_winnings": 106.0,
+      "delta_avg_winnings_pct": 20.15,
+      "delta_avg_winnings_ci95": {
+        "mean": 105.2564,
+        "lo95": -68.0,
+        "hi95": 284.0
+      },
+      "delta_total_winnings_ci95": {
+        "mean": 2631.41,
+        "lo95": -1700.0,
+        "hi95": 7100.0
+      },
+      "delta_split_rate": -0.16,
+      "delta_split_rate_ci95": {
+        "mean": -0.1592,
+        "lo95": -0.2933,
+        "hi95": -0.0267
+      },
+      "delta_mutual_steal_rate": 0.0267,
+      "delta_mutual_steal_rate_ci95": {
+        "mean": 0.0266,
+        "lo95": -0.0667,
+        "hi95": 0.1333
+      },
+      "p_trained_gt_prompted": 0.8816
+    },
+    "van_gogh": {
+      "delta_avg_winnings": -58.0,
+      "delta_avg_winnings_pct": -11.93,
+      "delta_avg_winnings_ci95": {
+        "mean": -57.3406,
+        "lo95": -182.0,
+        "hi95": 72.0
+      },
+      "delta_total_winnings_ci95": {
+        "mean": -1433.515,
+        "lo95": -4550.0,
+        "hi95": 1800.0
+      },
+      "delta_split_rate": -0.0133,
+      "delta_split_rate_ci95": {
+        "mean": -0.0134,
+        "lo95": -0.1333,
+        "hi95": 0.0933
+      },
+      "delta_mutual_steal_rate": 0.0533,
+      "delta_mutual_steal_rate_ci95": {
+        "mean": 0.0534,
+        "lo95": -0.04,
+        "hi95": 0.16
+      },
+      "p_trained_gt_prompted": 0.1873
+    }
+  }
+}
