@@ -1792,8 +1792,8 @@ const TOUR = [
     before: () => setTab('3'),
   },
   { sel: '#f-reveal', text: 'Guess first. Then open the table and see who stole the $1,000.' },
-  { sel: '#f-bridge', text: 'Steals changed hands, so splits stayed flat while every rank moved.' },
-  { sel: '#scorecard', text: 'My first count was wrong. By hand, the rise was 2.2 points.' },
+  { sel: '#f-bridge', text: 'Steals changed hands. Machiavelli stole less, yet finished last when opponents stopped folding.' },
+  { sel: '#count', text: 'Bonus eval note: fine-tuning changed phrasing and broke my first keyword detector.' },
 ];
 
 function showTourStep(i) {

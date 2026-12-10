@@ -688,7 +688,7 @@ p b,li b,dd b,td b{color:var(--ink)}
 /* ── 03 recipe ── */
 .recipe{border-top:2px solid var(--ink);padding-top:16px;display:flex;flex-direction:column;gap:12px}
 .recipe h4{font-size:clamp(20px,2.5vw,24px);line-height:1.08;letter-spacing:-0.02em;margin-top:3px}
-.spec{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0}
+.spec{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:0}
 .spec>div{background:var(--soft);border:1px solid var(--line2);border-radius:var(--r2);padding:9px 12px 11px;font-size:13.5px;line-height:1.4;color:var(--text)}
 .spec dt{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
 .spec dd{margin:2px 0 0}
@@ -702,8 +702,16 @@ p b,li b,dd b,td b{color:var(--ink)}
 .eg-out{position:relative}
 .eg-out::before{content:"\2192";position:absolute;left:-10px;top:50%;margin-top:-10px;width:19px;height:19px;border-radius:50%;background:var(--accent-ink);color:var(--on-accent);font-size:12px;font-weight:700;line-height:19px;text-align:center}
 .eg-q{font-family:var(--mono);font-size:12px;line-height:1.45;color:var(--ink);background:var(--receipt);border:1px solid var(--line2);border-radius:3px;padding:6px 9px;overflow-wrap:anywhere}
-.eg-pair{display:flex;flex-direction:column;gap:5px}
-.eg-pair span{display:flex;gap:8px;align-items:baseline}
+.eg-pair{display:flex;flex-direction:column;gap:6px}
+.eg-pair span{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.eg-pair .eg-q{flex:1 1 180px;margin:0}
+.exbox{background:var(--soft);border:1.5px solid var(--ink);border-left:4px solid var(--accent-ink);border-radius:var(--r2);padding:12px 15px;display:flex;flex-direction:column;gap:6px;font-size:13.5px;line-height:1.45;color:var(--text)}
+.exbox p{margin:0}
+.exbox .ex-opts{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:2px}
+.exbox .ex-opt{background:var(--paper);border:1px solid var(--line2);border-radius:var(--r2);padding:8px 10px;font-size:13px}
+.exbox .ex-opt b{color:var(--ink)}
+.eval-appendix-body{display:flex;flex-direction:column;gap:16px;padding:12px 0 4px}
+@media (max-width:720px){.exbox .ex-opts{grid-template-columns:1fr}}
 .eg-note{font-family:var(--mono);font-size:11.5px;color:var(--muted)}
 
 /* ── 04 signposts, recipe A vs B, 8B vs 14B ── */
