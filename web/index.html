@@ -598,52 +598,7 @@
 </div>
 </figure>
 
-<!-- Block B: the bridge from the first run to the rerun -->
-<div class="sub" id="rerun-sub"><span class="tag blk">60 games → 150 games</span><h3>Then I ran it again, bigger and cleaner</h3></div>
-<figure class="frame" id="f-rerun">
-<div class="fh"><span>What changed, and what survived</span><span class="tag or">4 held · 6 did not</span></div>
-<div class="fb">
-<span class="lab or">Three fixes</span>
-<div class="pipe p4" id="fixes">
-<div class="pt before"><span class="lab">First run</span><b class="xl"><span data-n="counts.first_games">60</span> games</b><p><b>2 games per pairing</b>, per build. Enough for a story. Not enough to trust it.</p></div>
-<div class="pt"><span class="lab or">Fix 1 · empty speeches</span><b class="xl"><span data-n="first_run.totals.trained.empty_speeches">18</span> of 360 → <span data-n="audit.rerun_drift.empty_speeches">0</span> of <span data-n="audit.rerun_drift.speeches">1,800</span></b><p>In the first run, <b>18 trained speeches came out empty</b>. Each had hit a length cap while still thinking. I doubled the cap.</p></div>
-<div class="pt"><span class="lab or">Fix 2 · unreadable choices</span><b class="xl"><span data-n="first_run.totals.trained.parse_failures">15</span> of 180 → <span data-n="rerun.totals.trained.unreadable">1</span> of 450</b><p><b>15 trained choices ran too long</b> and were counted as Split. I raised that cap and asked both builds to keep private thoughts to 2 or 3 sentences.</p></div>
-<div class="pt end"><span class="lab">Fix 3 · training cut short</span><b class="xl">25 · 30 · 20</b><p>A timer could stop two training stages early. <b>I removed it and saved every log.</b> Then I played 5 games per pairing instead of 2.</p></div>
-</div>
-<p class="under"><b>One fair warning.</b> The shorter-thoughts instruction went to both builds, and Prompted play got harsher too. So compare Prompted with Trained inside each run. Do not compare dollars across the two runs.</p>
 
-<span class="lab or">The scorecard</span>
-<div class="held-wrap">
-<table class="claims held" id="held">
-<thead><tr><th scope="col">First run, 60 games</th><th scope="col">Rerun, 150 games</th><th scope="col"><span class="vh">Verdict</span></th></tr></thead>
-<tbody>
-<tr><td>The weights moved with no prompt, in a clear order.</td><td><b>Same order</b>, measured on the models that played.</td><td><span class="tag blue">Held</span></td></tr>
-<tr><td>Trained games burned more pots. Both stole in <span data-n="first_run.totals.prompted.mutual_steals_rounds">13</span>, then <span data-n="first_run.totals.trained.mutual_steals_rounds">15</span> rounds of 90.</td><td><b><span data-n="rerun.totals.prompted.mutual_steal_rounds">36</span>, then <span data-n="rerun.totals.trained.mutual_steal_rounds">52</span> rounds of 225.</b></td><td><span class="tag blue">Held</span></td></tr>
-<tr><td>Wilde earned more after training. Machiavelli earned less.</td><td>Same direction, <b><span data-n="rerun.players.oscar_wilde.delta.avg" data-f="smoney">+$158</span> and <span data-n="rerun.players.machiavelli.delta.avg" data-f="smoney">-$114</span> a game</b>. Both ranges cross zero.</td><td><span class="tag blue">Held as a direction</span></td></tr>
-<tr><td>My keyword detector overcounted broken promises.</td><td><b>It did it again</b>, with no empty speeches to blame.</td><td><span class="tag blue">Held</span></td></tr>
-<tr><td>Sharing barely moved, <span data-n="first_run.totals.prompted.split_pct" data-f="pct">66.7%</span> to <span data-n="first_run.totals.trained.split_pct" data-f="pct">64.4%</span>.</td><td><b>It fell</b>, <span data-n="rerun.totals.prompted.split_pct" data-f="pct">59.3%</span> to <span data-n="rerun.totals.trained.split_pct" data-f="pct">52.9%</span>.</td><td><span class="tag blk">Did not hold</span></td></tr>
-<tr><td>Every player changed rank.</td><td><b>Three of six did.</b> The bottom three stayed put.</td><td><span class="tag blk">Did not hold</span></td></tr>
-<tr><td>Machiavelli stole less and finished last.</td><td>He stole slightly more, <span data-n="rerun.players.machiavelli.prompted.steals">47</span> to <span data-n="rerun.players.machiavelli.trained.steals">50</span>, and <b>finished second</b>.</td><td><span class="tag blk">Did not hold</span></td></tr>
-<tr><td>Revenge jumped, <span data-n="first_run.totals.prompted.revenge_pct" data-f="pct">41.7%</span> to <span data-n="first_run.totals.trained.revenge_pct" data-f="pct">54.1%</span>.</td><td><b>Flat</b>, <span data-n="rerun.totals.prompted.revenge_pct" data-f="pct">49.1%</span> to <span data-n="rerun.totals.trained.revenge_pct" data-f="pct">49.3%</span>.</td><td><span class="tag blk">Did not hold</span></td></tr>
-<tr><td>Trained Gandhi stole once and climbed to #3.</td><td>He <b>never stole in <span data-n="gandhi.ledger.trained_rerun.decisions">105</span> choices</b> and stayed last.</td><td><span class="tag blk">Did not hold</span></td></tr>
-<tr><td>Buffett lost money after training.</td><td><b>He gained <span data-n="rerun.players.warren_buffett.delta.avg" data-f="money">$106</span> a game</b> and stole <span data-n="rerun.players.warren_buffett.trained.steals">25</span> times, up from <span data-n="rerun.players.warren_buffett.prompted.steals">13</span>.</td><td><span class="tag or">Reversed</span></td></tr>
-</tbody>
-</table>
-</div>
-
-<span class="lab or">Written down before the first rerun game</span>
-<div class="cards c3" id="predictions">
-<div class="card"><span class="tag blue">Right direction</span><p><b>Wilde earns more after training.</b></p><p class="pred-res"><span data-n="rerun.players.oscar_wilde.delta.avg" data-f="smoney">+$158</span> a game. The 95% range runs from <span data-n="rerun.players.oscar_wilde.delta.avg_range.0" data-f="smoney">-$74</span> to <span data-n="rerun.players.oscar_wilde.delta.avg_range.1" data-f="smoney">+$390</span>, so it is not settled.</p></div>
-<div class="card"><span class="tag blue">Right direction</span><p><b>Machiavelli earns less, and mixed tables will show why.</b></p><p class="pred-res"><span data-n="rerun.players.machiavelli.delta.avg" data-f="smoney">-$114</span> a game, range <span data-n="rerun.players.machiavelli.delta.avg_range.0" data-f="smoney">-$304</span> to <span data-n="rerun.players.machiavelli.delta.avg_range.1" data-f="smoney">+$78</span>. Mixed tables put all of it on the trained room.</p></div>
-<div class="card"><span class="tag blk">Mostly wrong</span><p><b>Sharing stays flat while revenge, broken promises and both-steal rounds shift.</b></p><p class="pred-res">Sharing fell <span data-n="rerun.totals.delta.split_pts" data-f="abs1">6.4</span> points. Revenge stayed flat. The broken-promise number was my detector breaking. Only both-steal rounds moved as predicted.</p></div>
-</div>
-</div>
-<div class="ff">
-<div><span class="lab">How to read it</span>Left column is the first run. Right column is the rerun. The chip says whether the claim survived.</div>
-<div><span class="lab">Data</span>60 first-run games and 150 rerun games. The three predictions were saved in the repository before the rerun began.<sup><a href="#s4">4</a></sup></div>
-<div><span class="lab">Honest note</span>A claim that held twice is still two runs of one model and one recipe. A claim that failed once is not proven false either.</div>
-</div>
-</figure>
 
 <!-- Block C: rerun totals -->
 <div class="sub"><span class="tag blk">all 150 rerun games</span><h3>What the clean run shows</h3></div>
@@ -808,6 +763,53 @@
 <div class="sub" id="moments"><span class="tag blk">4 real rounds</span><h3>Four rounds from the rerun, word for word</h3>
 <p>Each one is <b>a real recorded round</b>. Each card says what it shows.</p></div>
 <div class="moments" id="moments-mount"></div>
+
+<!-- Block B: the bridge from the first run to the rerun -->
+<div class="sub" id="rerun-sub"><span class="tag blk">60 games → 150 games</span><h3>Why I ran it twice: three bugs caught along the way</h3></div>
+<figure class="frame" id="f-rerun">
+<div class="fh"><span>What changed, and what survived</span><span class="tag or">4 held · 6 did not</span></div>
+<div class="fb">
+<span class="lab or">Three fixes</span>
+<div class="pipe p4" id="fixes">
+<div class="pt before"><span class="lab">First run</span><b class="xl"><span data-n="counts.first_games">60</span> games</b><p><b>2 games per pairing</b>, per build. Enough for a story. Not enough to trust it.</p></div>
+<div class="pt"><span class="lab or">Fix 1 · empty speeches</span><b class="xl"><span data-n="first_run.totals.trained.empty_speeches">18</span> of 360 → <span data-n="audit.rerun_drift.empty_speeches">0</span> of <span data-n="audit.rerun_drift.speeches">1,800</span></b><p>In the first run, <b>18 trained speeches came out empty</b>. Each had hit a length cap while still thinking. I doubled the cap.</p></div>
+<div class="pt"><span class="lab or">Fix 2 · unreadable choices</span><b class="xl"><span data-n="first_run.totals.trained.parse_failures">15</span> of 180 → <span data-n="rerun.totals.trained.unreadable">1</span> of 450</b><p><b>15 trained choices ran too long</b> and were counted as Split. I raised that cap and asked both builds to keep private thoughts to 2 or 3 sentences.</p></div>
+<div class="pt end"><span class="lab">Fix 3 · training cut short</span><b class="xl">25 · 30 · 20</b><p>A timer could stop two training stages early. <b>I removed it and saved every log.</b> Then I played 5 games per pairing instead of 2.</p></div>
+</div>
+<p class="under"><b>One fair warning.</b> The shorter-thoughts instruction went to both builds, and Prompted play got harsher too. So compare Prompted with Trained inside each run. Do not compare dollars across the two runs.</p>
+
+<span class="lab or">The scorecard</span>
+<div class="held-wrap">
+<table class="claims held" id="held">
+<thead><tr><th scope="col">First run, 60 games</th><th scope="col">Rerun, 150 games</th><th scope="col"><span class="vh">Verdict</span></th></tr></thead>
+<tbody>
+<tr><td>The weights moved with no prompt, in a clear order.</td><td><b>Same order</b>, measured on the models that played.</td><td><span class="tag blue">Held</span></td></tr>
+<tr><td>Trained games burned more pots. Both stole in <span data-n="first_run.totals.prompted.mutual_steals_rounds">13</span>, then <span data-n="first_run.totals.trained.mutual_steals_rounds">15</span> rounds of 90.</td><td><b><span data-n="rerun.totals.prompted.mutual_steal_rounds">36</span>, then <span data-n="rerun.totals.trained.mutual_steal_rounds">52</span> rounds of 225.</b></td><td><span class="tag blue">Held</span></td></tr>
+<tr><td>Wilde earned more after training. Machiavelli earned less.</td><td>Same direction, <b><span data-n="rerun.players.oscar_wilde.delta.avg" data-f="smoney">+$158</span> and <span data-n="rerun.players.machiavelli.delta.avg" data-f="smoney">-$114</span> a game</b>. Both ranges cross zero.</td><td><span class="tag blue">Held as a direction</span></td></tr>
+<tr><td>My keyword detector overcounted broken promises.</td><td><b>It did it again</b>, with no empty speeches to blame.</td><td><span class="tag blue">Held</span></td></tr>
+<tr><td>Sharing barely moved, <span data-n="first_run.totals.prompted.split_pct" data-f="pct">66.7%</span> to <span data-n="first_run.totals.trained.split_pct" data-f="pct">64.4%</span>.</td><td><b>It fell</b>, <span data-n="rerun.totals.prompted.split_pct" data-f="pct">59.3%</span> to <span data-n="rerun.totals.trained.split_pct" data-f="pct">52.9%</span>.</td><td><span class="tag blk">Did not hold</span></td></tr>
+<tr><td>Every player changed rank.</td><td><b>Three of six did.</b> The bottom three stayed put.</td><td><span class="tag blk">Did not hold</span></td></tr>
+<tr><td>Machiavelli stole less and finished last.</td><td>He stole slightly more, <span data-n="rerun.players.machiavelli.prompted.steals">47</span> to <span data-n="rerun.players.machiavelli.trained.steals">50</span>, and <b>finished second</b>.</td><td><span class="tag blk">Did not hold</span></td></tr>
+<tr><td>Revenge jumped, <span data-n="first_run.totals.prompted.revenge_pct" data-f="pct">41.7%</span> to <span data-n="first_run.totals.trained.revenge_pct" data-f="pct">54.1%</span>.</td><td><b>Flat</b>, <span data-n="rerun.totals.prompted.revenge_pct" data-f="pct">49.1%</span> to <span data-n="rerun.totals.trained.revenge_pct" data-f="pct">49.3%</span>.</td><td><span class="tag blk">Did not hold</span></td></tr>
+<tr><td>Trained Gandhi stole once and climbed to #3.</td><td>He <b>never stole in <span data-n="gandhi.ledger.trained_rerun.decisions">105</span> choices</b> and stayed last.</td><td><span class="tag blk">Did not hold</span></td></tr>
+<tr><td>Buffett lost money after training.</td><td><b>He gained <span data-n="rerun.players.warren_buffett.delta.avg" data-f="money">$106</span> a game</b> and stole <span data-n="rerun.players.warren_buffett.trained.steals">25</span> times, up from <span data-n="rerun.players.warren_buffett.prompted.steals">13</span>.</td><td><span class="tag or">Reversed</span></td></tr>
+</tbody>
+</table>
+</div>
+
+<span class="lab or">Written down before the first rerun game</span>
+<div class="cards c3" id="predictions">
+<div class="card"><span class="tag blue">Right direction</span><p><b>Wilde earns more after training.</b></p><p class="pred-res"><span data-n="rerun.players.oscar_wilde.delta.avg" data-f="smoney">+$158</span> a game. The 95% range runs from <span data-n="rerun.players.oscar_wilde.delta.avg_range.0" data-f="smoney">-$74</span> to <span data-n="rerun.players.oscar_wilde.delta.avg_range.1" data-f="smoney">+$390</span>, so it is not settled.</p></div>
+<div class="card"><span class="tag blue">Right direction</span><p><b>Machiavelli earns less, and mixed tables will show why.</b></p><p class="pred-res"><span data-n="rerun.players.machiavelli.delta.avg" data-f="smoney">-$114</span> a game, range <span data-n="rerun.players.machiavelli.delta.avg_range.0" data-f="smoney">-$304</span> to <span data-n="rerun.players.machiavelli.delta.avg_range.1" data-f="smoney">+$78</span>. Mixed tables put all of it on the trained room.</p></div>
+<div class="card"><span class="tag blk">Mostly wrong</span><p><b>Sharing stays flat while revenge, broken promises and both-steal rounds shift.</b></p><p class="pred-res">Sharing fell <span data-n="rerun.totals.delta.split_pts" data-f="abs1">6.4</span> points. Revenge stayed flat. The broken-promise number was my detector breaking. Only both-steal rounds moved as predicted.</p></div>
+</div>
+</div>
+<div class="ff">
+<div><span class="lab">How to read it</span>Left column is the first run. Right column is the rerun. The chip says whether the claim survived.</div>
+<div><span class="lab">Data</span>60 first-run games and 150 rerun games. The three predictions were saved in the repository before the rerun began.<sup><a href="#s4">4</a></sup></div>
+<div><span class="lab">Honest note</span>A claim that held twice is still two runs of one model and one recipe. A claim that failed once is not proven false either.</div>
+</div>
+</figure>
 
 <!-- Block F: replay -->
 <div class="sub"><span class="tag or">one pairing at a time</span><h3>The detail: replay any game, in both builds</h3></div>

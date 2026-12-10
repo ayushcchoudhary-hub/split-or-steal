@@ -2323,8 +2323,8 @@ const TOUR = [
   { sel: '#f-paths', text: 'Same model and prompt in both builds. Only the weights differ.' },
   { sel: '#f-checks', text: 'With no prompt, two separate trainings sorted the six players the same way.', before: () => setTab('3') },
   { sel: '#f-reveal', text: 'Guess first. Then see who stole the $1,000 in my first run, and what the rerun did.', before: () => setXs('trained') },
-  { sel: '#f-rerun', text: 'I reran it with 150 games. Four claims held. Six did not.' },
   { sel: '#f-2x2', text: 'One trained player at a table changed nothing. Two of them burned more pots.', before: () => setX2('all', 'mutual') },
+  { sel: '#f-rerun', text: 'Why I ran it twice: fixing three bugs from the first 60 games kept four claims and dropped six.' },
   { sel: '#count', text: 'Bonus eval note: fine-tuning broke my keyword detector, twice.' },
 ];
 
