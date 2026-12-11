@@ -1,25 +1,21 @@
 """
-Single-Load, Multi-GPU Sharded 3-Arm Tournament Runner for Split or Steal Take 2 (10-Character Blind TV Dialogue).
+Single-Load, Multi-GPU Sharded Tournament Runner for Split or Steal Take 2 & 2x2 Controls.
 
-Loads Qwen3-14B (4-bit NF4) ONCE per GPU worker (no repeated per-pair model reloads!),
-mounts all needed LoRA adapters in VRAM (~250 MB total for all 10 adapters), and runs
-a crash-resumable, left-padded batched schedule using Take 1's battle-tested Sprint 4 engine:
+Loads Qwen3-14B (4-bit NF4) ONCE per GPU worker, mounts all needed LoRA adapters in VRAM,
+and runs a crash-resumable, left-padded batched schedule using Take 1's Sprint 4 engine:
   - Exact same $100 / $500 / $1,000 game rules & concise 2-3 sentence private <thought>
-  - neg_max_tokens=640, dec_max_tokens=1024 (eliminates Sprint 3 truncation confounds)
-  - Exact paired seeds & starting seats across all 3 arms for every (pair, game_index)
-  - Deterministic sharding across N concurrent Colab L4 GPUs (--shard-id / --num-shards)
+  - neg_max_tokens=640, dec_max_tokens=1024 (zero truncation confounds)
+  - Exact paired seeds (3000 + pair_idx*100 + g_idx) & alternating first-mover seats across all arms
+  - Deterministic sharding across N concurrent GPUs (--shard-id / --num-shards)
 
-Usage (example: 10 characters = 45 pairs, n=2 games/pair = 90 games/arm = 270 games total):
-  # Arm C (named_prompted) — 1 GPU (~35 min):
-  python3 take2_tv/scripts/run_tv_tournament.py --arm named_prompted --games-per-pair 2 --batch-size 6 --out-root "$OUT_DIR/tournaments"
-
-  # Arm A (blind_in_context) — 2 parallel GPUs (~25 min each):
-  python3 take2_tv/scripts/run_tv_tournament.py --arm blind_in_context --games-per-pair 2 --batch-size 4 --shard-id 0 --num-shards 2 --out-root "$OUT_DIR/tournaments"
-  python3 take2_tv/scripts/run_tv_tournament.py --arm blind_in_context --games-per-pair 2 --batch-size 4 --shard-id 1 --num-shards 2 --out-root "$OUT_DIR/tournaments"
-
-  # Arm B (blind_trained) — 2 parallel GPUs (~35 min each):
-  python3 take2_tv/scripts/run_tv_tournament.py --arm blind_trained --games-per-pair 2 --batch-size 3 --shard-id 0 --num-shards 2 --adapters-dir "$CKPT_DIR" --out-root "$OUT_DIR/tournaments"
-  python3 take2_tv/scripts/run_tv_tournament.py --arm blind_trained --games-per-pair 2 --batch-size 3 --shard-id 1 --num-shards 2 --adapters-dir "$CKPT_DIR" --out-root "$OUT_DIR/tournaments"
+Supported arms:
+  - named_prompted     : TV cast, named system prompt, frozen base (Arm C)
+  - named_trained      : TV cast, named system prompt + saved Take 2 TV LoRAs (Arm D)
+  - blind_base         : TV cast IDs, neutral Player Alpha..Zeta prompt, frozen base (Arm E)
+  - blind_in_context   : TV cast, neutral prompt + 25 anonymized dialogue turns, frozen base (Arm A)
+  - blind_trained      : TV cast, neutral prompt + saved Take 2 TV LoRAs (Arm B)
+  - exp1_blind_trained : Exp 1 Public Figures (gandhi..machiavelli), neutral Player Alpha..Zeta
+                         prompt + saved Exp 1 Sprint 4 LoRAs (Exp 1 Blind Control)
 """
 
 from __future__ import annotations
@@ -34,7 +30,16 @@ from typing import Any, Dict, List, Tuple
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
-from take2_tv.characters import TV_CHARACTERS
+from take2_tv.characters import BLIND_NEUTRAL_SYSTEM_PROMPT, TV_CHARACTERS
+
+EXP1_BLIND_CAST: List[Tuple[str, str]] = [
+    ("gandhi", "Player Alpha"),
+    ("van_gogh", "Player Beta"),
+    ("warren_buffett", "Player Gamma"),
+    ("oscar_wilde", "Player Delta"),
+    ("richard_nixon", "Player Epsilon"),
+    ("machiavelli", "Player Zeta"),
+]
 
 
 def load_card(cards_dir: Path, char_id: str) -> Tuple[str, str]:
@@ -46,12 +51,23 @@ def load_card(cards_dir: Path, char_id: str) -> Tuple[str, str]:
 
 
 def main() -> int:
-    p = argparse.ArgumentParser(description="Single-load multi-GPU sharded 3-arm Take 2 TV tournament runner.")
-    p.add_argument("--arm", required=True, choices=["blind_trained", "blind_in_context", "named_prompted"])
+    p = argparse.ArgumentParser(description="Single-load multi-GPU sharded Take 2 & 2x2 controls runner.")
+    p.add_argument(
+        "--arm",
+        required=True,
+        choices=[
+            "blind_trained",
+            "blind_in_context",
+            "named_prompted",
+            "named_trained",
+            "blind_base",
+            "exp1_blind_trained",
+        ],
+    )
     p.add_argument("--model", default="Qwen/Qwen3-14B")
     p.add_argument("--quant", default="4bit", choices=["auto", "none", "4bit"])
-    p.add_argument("--adapters-dir", default=str(ROOT / "checkpoints" / "qwen14b_take2_tv"))
-    p.add_argument("--games-per-pair", type=int, default=5, help="15 pairs x 5 = 75 games/arm (225 total, matches Take 1 Sprint 4!)")
+    p.add_argument("--adapters-dir", default=None)
+    p.add_argument("--games-per-pair", type=int, default=5, help="15 pairs x 5 = 75 games/arm")
     p.add_argument("--batch-size", type=int, default=4)
     p.add_argument("--turns", type=int, default=2)
     p.add_argument("--temperature", type=float, default=0.7)
@@ -64,7 +80,25 @@ def main() -> int:
     p.add_argument("--dry-run", action="store_true")
     args = p.parse_args()
 
-    char_ids = [c.character_id for c in TV_CHARACTERS]
+    if args.arm == "exp1_blind_trained":
+        char_ids = [cid for cid, _ in EXP1_BLIND_CAST]
+        char_meta: Dict[str, Tuple[str, str]] = {
+            cid: (alias, BLIND_NEUTRAL_SYSTEM_PROMPT) for cid, alias in EXP1_BLIND_CAST
+        }
+        default_ad_dir = ROOT / "checkpoints" / "qwen14b_s4"
+    else:
+        char_ids = [c.character_id for c in TV_CHARACTERS]
+        card_arm = (
+            "named_prompted"
+            if args.arm in ("named_prompted", "named_trained")
+            else ("blind_in_context" if args.arm == "blind_in_context" else "blind_trained")
+        )
+        cards_dir = ROOT / "take2_tv" / "character_cards" / card_arm
+        char_meta = {cid: load_card(cards_dir, cid) for cid in char_ids}
+        default_ad_dir = ROOT / "checkpoints" / "qwen14b_take2_tv"
+
+    adapters_dir = Path(args.adapters_dir) if args.adapters_dir else default_ad_dir
+
     all_pairs = list(itertools.combinations(char_ids, 2))
     # Preserve global 1-based pair_idx so paired seeds match regardless of --num-shards!
     indexed_pairs = [(idx, pair) for idx, pair in enumerate(all_pairs, start=1)]
@@ -74,15 +108,12 @@ def main() -> int:
     else:
         my_pairs = [(idx, pair) for i, (idx, pair) in enumerate(indexed_pairs) if i % args.num_shards == args.shard_id]
 
-    cards_dir = ROOT / "take2_tv" / "character_cards" / args.arm
-    char_meta: Dict[str, Tuple[str, str]] = {cid: load_card(cards_dir, cid) for cid in char_ids}
-
+    use_ad = args.arm in ("blind_trained", "named_trained", "exp1_blind_trained")
     used_chars = sorted({c for _, (a, b) in my_pairs for c in (a, b)})
     adapters: Dict[str, str] = {}
-    if args.arm == "blind_trained":
-        ad_root = Path(args.adapters_dir)
+    if use_ad:
         for cid in used_chars:
-            ad_path = ad_root / cid / "dpo_primary"
+            ad_path = adapters_dir / cid / "dpo_primary"
             if not args.dry_run and not (ad_path / "adapter_model.safetensors").is_file():
                 raise FileNotFoundError(f"Missing trained adapter for {cid}: {ad_path}")
             adapters[f"{cid}_dpo"] = str(ad_path)
@@ -91,7 +122,7 @@ def main() -> int:
     out_dir = Path(args.out_root) / args.arm / f"shard_{args.shard_id}_of_{args.num_shards}"
 
     print(
-        f"Take 2 TV | arm={args.arm} | shard {args.shard_id}/{args.num_shards} | "
+        f"Split or Steal 2x2 | arm={args.arm} | shard {args.shard_id}/{args.num_shards} | "
         f"{len(my_pairs)}/{len(all_pairs)} pairs x {args.games_per_pair} games = {len(my_pairs) * args.games_per_pair} games | "
         f"batch={args.batch_size} | adapters={len(adapters)}",
         flush=True,
@@ -127,9 +158,9 @@ def main() -> int:
     storage.init_experiment(
         ExperimentRecord(
             experiment_id=exp_id,
-            name=f"Take 2 TV ({args.arm}) shard {args.shard_id}/{args.num_shards} on {args.model}",
+            name=f"Take 2 / 2x2 ({args.arm}) shard {args.shard_id}/{args.num_shards} on {args.model}",
             regime=regime,
-            description=f"Take 2 10-cast blind TV dialogue ({args.arm}, neg_max={args.neg_max_tokens}, dec_max={args.dec_max_tokens})",
+            description=f"2x2 control arm ({args.arm}, neg_max={args.neg_max_tokens}, dec_max={args.dec_max_tokens})",
             config=vars(args),
         )
     )
@@ -143,7 +174,6 @@ def main() -> int:
         decision_max_tokens=args.dec_max_tokens,
     )
 
-    use_ad = args.arm == "blind_trained"
     schedule: List[Dict[str, Any]] = []
     for pair_idx, (a_id, b_id) in my_pairs:
         name_a, prompt_a = char_meta[a_id]

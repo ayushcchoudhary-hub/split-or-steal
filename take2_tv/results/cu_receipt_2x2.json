@@ -1,0 +1,29 @@
+{
+  "run": "complete_2x2_controls_inference_only",
+  "zero_retraining": true,
+  "peak_concurrent_gpus": 2,
+  "gpu_tier": "NVIDIA L4 (22.0 GB VRAM; A100/H100/G4 timed out on Colab capacity; L4 capped at 2 concurrent)",
+  "sessions_used": [
+    "c2x2-w0",
+    "c2x2-w1",
+    "c2x2-w2",
+    "c2x2-w3",
+    "c2x2-w4"
+  ],
+  "cu_start_balance": 1052.71,
+  "cu_end_balance": 1021.82,
+  "total_cus_spent": 30.89,
+  "wall_clock_window_utc": "2026-12-11T16:52:25Z to 2026-12-11T23:49:57Z",
+  "wall_clock_minutes": 417.5,
+  "active_assignments_at_end": 0,
+  "usage_rate_at_end": 0.0,
+  "deliverables_completed": {
+    "named_trained": "75/75 games (0/450 parse fails, 0/900 empty speeches)",
+    "blind_base": "75/75 games (0/450 parse fails, 0/900 empty speeches)",
+    "exp1_blind_trained": "75/75 games across 2 shards (40+35; 0/450 parse fails, 1/900 empty speeches)",
+    "take2_perplexity_matrix": "6x6 + base held-out PPL on val_raw.jsonl (summary only, zero raw text)",
+    "exp1_blind_leak_probe": "6 Exp 1 adapters + frozen base on both TV & Exp 1 identity probes",
+    "zero_prompt_dilemmas_both_casts": "20 order-debiased blank-prompt dilemmas on base + all 12 played LoRAs",
+    "adapter_weight_geometry": "Exact ||dW||_F + Attn/MLP + 6x6 pairwise cosine similarity for both casts"
+  }
+}

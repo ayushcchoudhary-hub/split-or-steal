@@ -1,0 +1,13 @@
+{
+  "arm": "exp1_blind_trained",
+  "shard_id": 1,
+  "num_shards": 2,
+  "experiment_id": "take2_exp1_blind_trained_s1of2",
+  "games": 35,
+  "total_decisions": 210,
+  "parse_failures": 0,
+  "parse_failure_rate": 0.0,
+  "total_speeches": 420,
+  "empty_speeches": 0,
+  "empty_speech_rate": 0.0
+}

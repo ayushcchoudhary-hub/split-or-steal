@@ -1,0 +1,250 @@
+{
+  "timestamp_utc": "2026-12-11T22:38:01.661592+00:00",
+  "model": "Qwen/Qwen3-14B",
+  "corpora": [
+    "jon_snow",
+    "homer_simpson",
+    "michael_scott",
+    "tyrion",
+    "george_costanza",
+    "rick_sanchez"
+  ],
+  "matrix": {
+    "base": {
+      "jon_snow": {
+        "tokens_evaluated": 1328,
+        "mean_nll": 3.197459,
+        "perplexity": 24.4703
+      },
+      "homer_simpson": {
+        "tokens_evaluated": 10986,
+        "mean_nll": 3.304814,
+        "perplexity": 27.2435
+      },
+      "michael_scott": {
+        "tokens_evaluated": 19999,
+        "mean_nll": 3.069599,
+        "perplexity": 21.5333
+      },
+      "tyrion": {
+        "tokens_evaluated": 3141,
+        "mean_nll": 3.261377,
+        "perplexity": 26.0854
+      },
+      "george_costanza": {
+        "tokens_evaluated": 19999,
+        "mean_nll": 3.191204,
+        "perplexity": 24.3177
+      },
+      "rick_sanchez": {
+        "tokens_evaluated": 4896,
+        "mean_nll": 3.28872,
+        "perplexity": 26.8085
+      }
+    },
+    "jon_snow": {
+      "jon_snow": {
+        "tokens_evaluated": 1328,
+        "mean_nll": 2.900844,
+        "perplexity": 18.1895
+      },
+      "homer_simpson": {
+        "tokens_evaluated": 10986,
+        "mean_nll": 3.103229,
+        "perplexity": 22.2697
+      },
+      "michael_scott": {
+        "tokens_evaluated": 19999,
+        "mean_nll": 2.887041,
+        "perplexity": 17.9401
+      },
+      "tyrion": {
+        "tokens_evaluated": 3141,
+        "mean_nll": 3.030115,
+        "perplexity": 20.6996
+      },
+      "george_costanza": {
+        "tokens_evaluated": 19999,
+        "mean_nll": 3.004698,
+        "perplexity": 20.1801
+      },
+      "rick_sanchez": {
+        "tokens_evaluated": 4896,
+        "mean_nll": 3.113091,
+        "perplexity": 22.4905
+      }
+    },
+    "homer_simpson": {
+      "jon_snow": {
+        "tokens_evaluated": 1328,
+        "mean_nll": 2.98233,
+        "perplexity": 19.7337
+      },
+      "homer_simpson": {
+        "tokens_evaluated": 10986,
+        "mean_nll": 3.092383,
+        "perplexity": 22.0295
+      },
+      "michael_scott": {
+        "tokens_evaluated": 19999,
+        "mean_nll": 2.884709,
+        "perplexity": 17.8984
+      },
+      "tyrion": {
+        "tokens_evaluated": 3141,
+        "mean_nll": 3.082469,
+        "perplexity": 21.8122
+      },
+      "george_costanza": {
+        "tokens_evaluated": 19999,
+        "mean_nll": 3.002298,
+        "perplexity": 20.1317
+      },
+      "rick_sanchez": {
+        "tokens_evaluated": 4896,
+        "mean_nll": 3.11112,
+        "perplexity": 22.4462
+      }
+    },
+    "michael_scott": {
+      "jon_snow": {
+        "tokens_evaluated": 1328,
+        "mean_nll": 2.977986,
+        "perplexity": 19.6482
+      },
+      "homer_simpson": {
+        "tokens_evaluated": 10986,
+        "mean_nll": 3.10328,
+        "perplexity": 22.2709
+      },
+      "michael_scott": {
+        "tokens_evaluated": 19999,
+        "mean_nll": 2.872329,
+        "perplexity": 17.6781
+      },
+      "tyrion": {
+        "tokens_evaluated": 3141,
+        "mean_nll": 3.082886,
+        "perplexity": 21.8213
+      },
+      "george_costanza": {
+        "tokens_evaluated": 19999,
+        "mean_nll": 3.000608,
+        "perplexity": 20.0978
+      },
+      "rick_sanchez": {
+        "tokens_evaluated": 4896,
+        "mean_nll": 3.112286,
+        "perplexity": 22.4723
+      }
+    },
+    "tyrion": {
+      "jon_snow": {
+        "tokens_evaluated": 1328,
+        "mean_nll": 2.925923,
+        "perplexity": 18.6514
+      },
+      "homer_simpson": {
+        "tokens_evaluated": 10986,
+        "mean_nll": 3.102707,
+        "perplexity": 22.2581
+      },
+      "michael_scott": {
+        "tokens_evaluated": 19999,
+        "mean_nll": 2.887387,
+        "perplexity": 17.9464
+      },
+      "tyrion": {
+        "tokens_evaluated": 3141,
+        "mean_nll": 3.033111,
+        "perplexity": 20.7617
+      },
+      "george_costanza": {
+        "tokens_evaluated": 19999,
+        "mean_nll": 3.00488,
+        "perplexity": 20.1838
+      },
+      "rick_sanchez": {
+        "tokens_evaluated": 4896,
+        "mean_nll": 3.11623,
+        "perplexity": 22.5612
+      }
+    },
+    "george_costanza": {
+      "jon_snow": {
+        "tokens_evaluated": 1328,
+        "mean_nll": 2.965284,
+        "perplexity": 19.4002
+      },
+      "homer_simpson": {
+        "tokens_evaluated": 10986,
+        "mean_nll": 3.095607,
+        "perplexity": 22.1006
+      },
+      "michael_scott": {
+        "tokens_evaluated": 19999,
+        "mean_nll": 2.87566,
+        "perplexity": 17.7371
+      },
+      "tyrion": {
+        "tokens_evaluated": 3141,
+        "mean_nll": 3.076806,
+        "perplexity": 21.689
+      },
+      "george_costanza": {
+        "tokens_evaluated": 19999,
+        "mean_nll": 2.979432,
+        "perplexity": 19.6766
+      },
+      "rick_sanchez": {
+        "tokens_evaluated": 4896,
+        "mean_nll": 3.105539,
+        "perplexity": 22.3212
+      }
+    },
+    "rick_sanchez": {
+      "jon_snow": {
+        "tokens_evaluated": 1328,
+        "mean_nll": 2.996007,
+        "perplexity": 20.0055
+      },
+      "homer_simpson": {
+        "tokens_evaluated": 10986,
+        "mean_nll": 3.119573,
+        "perplexity": 22.6367
+      },
+      "michael_scott": {
+        "tokens_evaluated": 19999,
+        "mean_nll": 2.89863,
+        "perplexity": 18.1493
+      },
+      "tyrion": {
+        "tokens_evaluated": 3141,
+        "mean_nll": 3.102877,
+        "perplexity": 22.2619
+      },
+      "george_costanza": {
+        "tokens_evaluated": 19999,
+        "mean_nll": 3.015597,
+        "perplexity": 20.4013
+      },
+      "rick_sanchez": {
+        "tokens_evaluated": 4896,
+        "mean_nll": 3.110907,
+        "perplexity": 22.4414
+      }
+    }
+  },
+  "summary": {
+    "diagonal_beats_base": "6/6",
+    "diagonal_beats_all_other_5_adapters": "4/6",
+    "diagonal_pct_delta_vs_base": {
+      "jon_snow": -25.67,
+      "homer_simpson": -19.14,
+      "michael_scott": -17.9,
+      "tyrion": -20.41,
+      "george_costanza": -19.09,
+      "rick_sanchez": -16.29
+    }
+  }
+}

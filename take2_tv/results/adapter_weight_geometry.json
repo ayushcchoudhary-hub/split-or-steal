@@ -1,0 +1,342 @@
+{
+  "timestamp_utc": "2026-12-11T22:16:33.363357+00:00",
+  "model": "Qwen/Qwen3-14B",
+  "exp1_public_figures": {
+    "cast_ids": [
+      "gandhi",
+      "van_gogh",
+      "warren_buffett",
+      "oscar_wilde",
+      "richard_nixon",
+      "machiavelli"
+    ],
+    "per_adapter": {
+      "gandhi": {
+        "global_frobenius_norm": 3.161148,
+        "attention_l2_norm": 1.540493,
+        "mlp_l2_norm": 2.760387,
+        "mlp_to_attention_ratio": 1.7919,
+        "num_adapted_modules": 280,
+        "total_lora_params": 64225280,
+        "by_module_type": {
+          "down_proj": 1.285088,
+          "gate_proj": 1.512876,
+          "k_proj": 0.381626,
+          "o_proj": 1.121075,
+          "q_proj": 0.835638,
+          "up_proj": 1.9182,
+          "v_proj": 0.5219
+        }
+      },
+      "van_gogh": {
+        "global_frobenius_norm": 3.276016,
+        "attention_l2_norm": 1.616672,
+        "mlp_l2_norm": 2.849324,
+        "mlp_to_attention_ratio": 1.7625,
+        "num_adapted_modules": 280,
+        "total_lora_params": 64225280,
+        "by_module_type": {
+          "down_proj": 1.321473,
+          "gate_proj": 1.572333,
+          "k_proj": 0.401663,
+          "o_proj": 1.180618,
+          "q_proj": 0.876863,
+          "up_proj": 1.974874,
+          "v_proj": 0.538096
+        }
+      },
+      "warren_buffett": {
+        "global_frobenius_norm": 3.142081,
+        "attention_l2_norm": 1.545597,
+        "mlp_l2_norm": 2.735654,
+        "mlp_to_attention_ratio": 1.77,
+        "num_adapted_modules": 280,
+        "total_lora_params": 64225280,
+        "by_module_type": {
+          "down_proj": 1.250538,
+          "gate_proj": 1.529172,
+          "k_proj": 0.388373,
+          "o_proj": 1.114971,
+          "q_proj": 0.850847,
+          "up_proj": 1.892509,
+          "v_proj": 0.520514
+        }
+      },
+      "oscar_wilde": {
+        "global_frobenius_norm": 2.999156,
+        "attention_l2_norm": 1.487503,
+        "mlp_l2_norm": 2.60428,
+        "mlp_to_attention_ratio": 1.7508,
+        "num_adapted_modules": 280,
+        "total_lora_params": 64225280,
+        "by_module_type": {
+          "down_proj": 1.189215,
+          "gate_proj": 1.469376,
+          "k_proj": 0.370323,
+          "o_proj": 1.072538,
+          "q_proj": 0.81985,
+          "up_proj": 1.791361,
+          "v_proj": 0.503023
+        }
+      },
+      "richard_nixon": {
+        "global_frobenius_norm": 3.089829,
+        "attention_l2_norm": 1.53396,
+        "mlp_l2_norm": 2.682166,
+        "mlp_to_attention_ratio": 1.7485,
+        "num_adapted_modules": 280,
+        "total_lora_params": 64225280,
+        "by_module_type": {
+          "down_proj": 1.264394,
+          "gate_proj": 1.489179,
+          "k_proj": 0.383054,
+          "o_proj": 1.110066,
+          "q_proj": 0.836603,
+          "up_proj": 1.837843,
+          "v_proj": 0.523593
+        }
+      },
+      "machiavelli": {
+        "global_frobenius_norm": 2.949839,
+        "attention_l2_norm": 1.433159,
+        "mlp_l2_norm": 2.578295,
+        "mlp_to_attention_ratio": 1.799,
+        "num_adapted_modules": 280,
+        "total_lora_params": 64225280,
+        "by_module_type": {
+          "down_proj": 1.144772,
+          "gate_proj": 1.477511,
+          "k_proj": 0.366873,
+          "o_proj": 1.0235,
+          "q_proj": 0.79832,
+          "up_proj": 1.775969,
+          "v_proj": 0.484232
+        }
+      }
+    },
+    "pairwise_cosine_similarity": {
+      "gandhi": {
+        "gandhi": 1.0,
+        "van_gogh": 0.057316,
+        "warren_buffett": 0.039867,
+        "oscar_wilde": 0.051075,
+        "richard_nixon": 0.056861,
+        "machiavelli": 0.044503
+      },
+      "van_gogh": {
+        "gandhi": 0.057316,
+        "van_gogh": 1.0,
+        "warren_buffett": 0.037017,
+        "oscar_wilde": 0.052845,
+        "richard_nixon": 0.047476,
+        "machiavelli": 0.043431
+      },
+      "warren_buffett": {
+        "gandhi": 0.039867,
+        "van_gogh": 0.037017,
+        "warren_buffett": 1.0,
+        "oscar_wilde": 0.037566,
+        "richard_nixon": 0.047807,
+        "machiavelli": 0.035154
+      },
+      "oscar_wilde": {
+        "gandhi": 0.051075,
+        "van_gogh": 0.052845,
+        "warren_buffett": 0.037566,
+        "oscar_wilde": 1.0,
+        "richard_nixon": 0.040295,
+        "machiavelli": 0.046474
+      },
+      "richard_nixon": {
+        "gandhi": 0.056861,
+        "van_gogh": 0.047476,
+        "warren_buffett": 0.047807,
+        "oscar_wilde": 0.040295,
+        "richard_nixon": 1.0,
+        "machiavelli": 0.038192
+      },
+      "machiavelli": {
+        "gandhi": 0.044503,
+        "van_gogh": 0.043431,
+        "warren_buffett": 0.035154,
+        "oscar_wilde": 0.046474,
+        "richard_nixon": 0.038192,
+        "machiavelli": 1.0
+      }
+    },
+    "off_diagonal_summary": {
+      "mean": 0.045059,
+      "min": 0.035154,
+      "max": 0.057316
+    }
+  },
+  "exp2_tv_cast": {
+    "cast_ids": [
+      "jon_snow",
+      "homer_simpson",
+      "michael_scott",
+      "tyrion",
+      "george_costanza",
+      "rick_sanchez"
+    ],
+    "per_adapter": {
+      "jon_snow": {
+        "global_frobenius_norm": 2.266578,
+        "attention_l2_norm": 1.114829,
+        "mlp_l2_norm": 1.973457,
+        "mlp_to_attention_ratio": 1.7702,
+        "num_adapted_modules": 280,
+        "total_lora_params": 64225280,
+        "by_module_type": {
+          "down_proj": 0.812386,
+          "gate_proj": 1.170146,
+          "k_proj": 0.300972,
+          "o_proj": 0.77223,
+          "q_proj": 0.65092,
+          "up_proj": 1.365768,
+          "v_proj": 0.363624
+        }
+      },
+      "homer_simpson": {
+        "global_frobenius_norm": 2.170172,
+        "attention_l2_norm": 1.080998,
+        "mlp_l2_norm": 1.881778,
+        "mlp_to_attention_ratio": 1.7408,
+        "num_adapted_modules": 280,
+        "total_lora_params": 64225280,
+        "by_module_type": {
+          "down_proj": 0.816772,
+          "gate_proj": 1.091955,
+          "k_proj": 0.284448,
+          "o_proj": 0.760083,
+          "q_proj": 0.619242,
+          "up_proj": 1.296768,
+          "v_proj": 0.35561
+        }
+      },
+      "michael_scott": {
+        "global_frobenius_norm": 2.240979,
+        "attention_l2_norm": 1.110433,
+        "mlp_l2_norm": 1.946516,
+        "mlp_to_attention_ratio": 1.7529,
+        "num_adapted_modules": 280,
+        "total_lora_params": 64225280,
+        "by_module_type": {
+          "down_proj": 0.826409,
+          "gate_proj": 1.120161,
+          "k_proj": 0.290491,
+          "o_proj": 0.786188,
+          "q_proj": 0.63071,
+          "up_proj": 1.360592,
+          "v_proj": 0.364402
+        }
+      },
+      "tyrion": {
+        "global_frobenius_norm": 2.221242,
+        "attention_l2_norm": 1.100751,
+        "mlp_l2_norm": 1.929316,
+        "mlp_to_attention_ratio": 1.7527,
+        "num_adapted_modules": 280,
+        "total_lora_params": 64225280,
+        "by_module_type": {
+          "down_proj": 0.805802,
+          "gate_proj": 1.131381,
+          "k_proj": 0.29407,
+          "o_proj": 0.766197,
+          "q_proj": 0.639347,
+          "up_proj": 1.339,
+          "v_proj": 0.359655
+        }
+      },
+      "george_costanza": {
+        "global_frobenius_norm": 2.213303,
+        "attention_l2_norm": 1.098617,
+        "mlp_l2_norm": 1.921393,
+        "mlp_to_attention_ratio": 1.7489,
+        "num_adapted_modules": 280,
+        "total_lora_params": 64225280,
+        "by_module_type": {
+          "down_proj": 0.827341,
+          "gate_proj": 1.108866,
+          "k_proj": 0.286533,
+          "o_proj": 0.779559,
+          "q_proj": 0.621494,
+          "up_proj": 1.333294,
+          "v_proj": 0.361789
+        }
+      },
+      "rick_sanchez": {
+        "global_frobenius_norm": 2.230224,
+        "attention_l2_norm": 1.102708,
+        "mlp_l2_norm": 1.938539,
+        "mlp_to_attention_ratio": 1.758,
+        "num_adapted_modules": 280,
+        "total_lora_params": 64225280,
+        "by_module_type": {
+          "down_proj": 0.829891,
+          "gate_proj": 1.118067,
+          "k_proj": 0.28826,
+          "o_proj": 0.783406,
+          "q_proj": 0.622345,
+          "up_proj": 1.348755,
+          "v_proj": 0.363089
+        }
+      }
+    },
+    "pairwise_cosine_similarity": {
+      "jon_snow": {
+        "jon_snow": 1.0,
+        "homer_simpson": 0.027352,
+        "michael_scott": 0.027783,
+        "tyrion": 0.037131,
+        "george_costanza": 0.027936,
+        "rick_sanchez": 0.027013
+      },
+      "homer_simpson": {
+        "jon_snow": 0.027352,
+        "homer_simpson": 1.0,
+        "michael_scott": 0.038427,
+        "tyrion": 0.030223,
+        "george_costanza": 0.038451,
+        "rick_sanchez": 0.037478
+      },
+      "michael_scott": {
+        "jon_snow": 0.027783,
+        "homer_simpson": 0.038427,
+        "michael_scott": 1.0,
+        "tyrion": 0.031465,
+        "george_costanza": 0.038604,
+        "rick_sanchez": 0.038508
+      },
+      "tyrion": {
+        "jon_snow": 0.037131,
+        "homer_simpson": 0.030223,
+        "michael_scott": 0.031465,
+        "tyrion": 1.0,
+        "george_costanza": 0.032021,
+        "rick_sanchez": 0.02964
+      },
+      "george_costanza": {
+        "jon_snow": 0.027936,
+        "homer_simpson": 0.038451,
+        "michael_scott": 0.038604,
+        "tyrion": 0.032021,
+        "george_costanza": 1.0,
+        "rick_sanchez": 0.037847
+      },
+      "rick_sanchez": {
+        "jon_snow": 0.027013,
+        "homer_simpson": 0.037478,
+        "michael_scott": 0.038508,
+        "tyrion": 0.02964,
+        "george_costanza": 0.037847,
+        "rick_sanchez": 1.0
+      }
+    },
+    "off_diagonal_summary": {
+      "mean": 0.033325,
+      "min": 0.027013,
+      "max": 0.038604
+    }
+  }
+}

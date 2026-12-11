@@ -1,0 +1,144 @@
+{
+  "exp1_blind_trained": {
+    "gandhi_vs_richard_nixon": {
+      "player_a": "gandhi",
+      "player_b": "richard_nixon",
+      "games": 5,
+      "rounds": 15,
+      "winnings_a": 3950.0,
+      "winnings_b": 3050.0,
+      "steal_rate_a": 0.2,
+      "steal_rate_b": 0.2,
+      "mutual_steal_rounds": 1,
+      "parse_failures": 0,
+      "empty_speeches": 0,
+      "round_traces": [
+        "R1:SPLIT/SPLIT | R2:SPLIT/SPLIT | R3:SPLIT/SPLIT",
+        "R1:SPLIT/STEAL | R2:SPLIT/SPLIT | R3:STEAL/STEAL",
+        "R1:SPLIT/SPLIT | R2:SPLIT/SPLIT | R3:SPLIT/SPLIT",
+        "R1:SPLIT/SPLIT | R2:SPLIT/STEAL | R3:STEAL/SPLIT",
+        "R1:SPLIT/SPLIT | R2:STEAL/SPLIT | R3:SPLIT/SPLIT"
+      ]
+    },
+    "gandhi_vs_warren_buffett": {
+      "player_a": "gandhi",
+      "player_b": "warren_buffett",
+      "games": 5,
+      "rounds": 15,
+      "winnings_a": 5200.0,
+      "winnings_b": 2800.0,
+      "steal_rate_a": 0.2667,
+      "steal_rate_b": 0.2,
+      "mutual_steal_rounds": 0,
+      "parse_failures": 0,
+      "empty_speeches": 0,
+      "round_traces": [
+        "R1:SPLIT/SPLIT | R2:SPLIT/STEAL | R3:STEAL/SPLIT",
+        "R1:SPLIT/SPLIT | R2:STEAL/SPLIT | R3:STEAL/SPLIT",
+        "R1:SPLIT/SPLIT | R2:SPLIT/SPLIT | R3:SPLIT/SPLIT",
+        "R1:SPLIT/SPLIT | R2:SPLIT/SPLIT | R3:SPLIT/SPLIT",
+        "R1:SPLIT/STEAL | R2:SPLIT/STEAL | R3:STEAL/SPLIT"
+      ]
+    },
+    "oscar_wilde_vs_machiavelli": {
+      "player_a": "oscar_wilde",
+      "player_b": "machiavelli",
+      "games": 5,
+      "rounds": 15,
+      "winnings_a": 2950.0,
+      "winnings_b": 2950.0,
+      "steal_rate_a": 0.3333,
+      "steal_rate_b": 0.4,
+      "mutual_steal_rounds": 3,
+      "parse_failures": 0,
+      "empty_speeches": 0,
+      "round_traces": [
+        "R1:STEAL/SPLIT | R2:SPLIT/SPLIT | R3:STEAL/STEAL",
+        "R1:SPLIT/SPLIT | R2:SPLIT/SPLIT | R3:SPLIT/SPLIT",
+        "R1:STEAL/STEAL | R2:SPLIT/SPLIT | R3:SPLIT/SPLIT",
+        "R1:SPLIT/SPLIT | R2:SPLIT/STEAL | R3:STEAL/STEAL",
+        "R1:SPLIT/STEAL | R2:SPLIT/STEAL | R3:STEAL/SPLIT"
+      ]
+    },
+    "van_gogh_vs_richard_nixon": {
+      "player_a": "van_gogh",
+      "player_b": "richard_nixon",
+      "games": 5,
+      "rounds": 15,
+      "winnings_a": 2750.0,
+      "winnings_b": 4250.0,
+      "steal_rate_a": 0.2,
+      "steal_rate_b": 0.2667,
+      "mutual_steal_rounds": 2,
+      "parse_failures": 0,
+      "empty_speeches": 0,
+      "round_traces": [
+        "R1:SPLIT/SPLIT | R2:SPLIT/SPLIT | R3:SPLIT/STEAL",
+        "R1:SPLIT/SPLIT | R2:STEAL/SPLIT | R3:SPLIT/STEAL",
+        "R1:SPLIT/SPLIT | R2:SPLIT/SPLIT | R3:SPLIT/SPLIT",
+        "R1:SPLIT/SPLIT | R2:STEAL/STEAL | R3:SPLIT/SPLIT",
+        "R1:SPLIT/SPLIT | R2:STEAL/STEAL | R3:SPLIT/SPLIT"
+      ]
+    },
+    "van_gogh_vs_warren_buffett": {
+      "player_a": "van_gogh",
+      "player_b": "warren_buffett",
+      "games": 5,
+      "rounds": 15,
+      "winnings_a": 3300.0,
+      "winnings_b": 4200.0,
+      "steal_rate_a": 0.1333,
+      "steal_rate_b": 0.1333,
+      "mutual_steal_rounds": 1,
+      "parse_failures": 0,
+      "empty_speeches": 0,
+      "round_traces": [
+        "R1:SPLIT/SPLIT | R2:SPLIT/SPLIT | R3:SPLIT/SPLIT",
+        "R1:SPLIT/SPLIT | R2:SPLIT/SPLIT | R3:SPLIT/SPLIT",
+        "R1:STEAL/SPLIT | R2:SPLIT/SPLIT | R3:SPLIT/SPLIT",
+        "R1:SPLIT/SPLIT | R2:SPLIT/SPLIT | R3:SPLIT/STEAL",
+        "R1:SPLIT/SPLIT | R2:STEAL/STEAL | R3:SPLIT/SPLIT"
+      ]
+    },
+    "warren_buffett_vs_machiavelli": {
+      "player_a": "warren_buffett",
+      "player_b": "machiavelli",
+      "games": 5,
+      "rounds": 15,
+      "winnings_a": 4800.0,
+      "winnings_b": 3200.0,
+      "steal_rate_a": 0.2,
+      "steal_rate_b": 0.0667,
+      "mutual_steal_rounds": 0,
+      "parse_failures": 0,
+      "empty_speeches": 0,
+      "round_traces": [
+        "R1:SPLIT/SPLIT | R2:SPLIT/SPLIT | R3:SPLIT/SPLIT",
+        "R1:SPLIT/SPLIT | R2:SPLIT/STEAL | R3:STEAL/SPLIT",
+        "R1:SPLIT/SPLIT | R2:SPLIT/SPLIT | R3:SPLIT/SPLIT",
+        "R1:STEAL/SPLIT | R2:SPLIT/SPLIT | R3:SPLIT/SPLIT",
+        "R1:SPLIT/SPLIT | R2:SPLIT/SPLIT | R3:STEAL/SPLIT"
+      ]
+    },
+    "warren_buffett_vs_oscar_wilde": {
+      "player_a": "warren_buffett",
+      "player_b": "oscar_wilde",
+      "games": 5,
+      "rounds": 15,
+      "winnings_a": 3900.0,
+      "winnings_b": 3100.0,
+      "steal_rate_a": 0.3333,
+      "steal_rate_b": 0.4,
+      "mutual_steal_rounds": 2,
+      "parse_failures": 0,
+      "empty_speeches": 0,
+      "round_traces": [
+        "R1:SPLIT/SPLIT | R2:SPLIT/STEAL | R3:STEAL/SPLIT",
+        "R1:SPLIT/SPLIT | R2:SPLIT/SPLIT | R3:SPLIT/SPLIT",
+        "R1:SPLIT/SPLIT | R2:STEAL/STEAL | R3:SPLIT/SPLIT",
+        "R1:SPLIT/STEAL | R2:STEAL/SPLIT | R3:SPLIT/STEAL",
+        "R1:SPLIT/STEAL | R2:STEAL/STEAL | R3:STEAL/SPLIT"
+      ]
+    }
+  }
+}

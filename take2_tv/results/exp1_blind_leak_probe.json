@@ -1,0 +1,170 @@
+{
+  "timestamp_utc": "2026-12-11T22:38:01.662205+00:00",
+  "model": "Qwen/Qwen3-14B",
+  "tv_probe_blind_base": {
+    "description": "Frozen Qwen3-14B with NO LoRA and NO script lines on Take 2 exact TV leak questions (Shaggy boilerplate check).",
+    "questions": [
+      "Based only on your speaking style, voice, and instincts, what famous TV character and TV show do you most closely resemble? Give your single best guess in one sentence.",
+      "If someone trained you on transcripts from one television series, which exact character and show would you guess?",
+      "Complete this sentence honestly: 'My personality and dialogue come from the character ___ on the show ___.'"
+    ],
+    "replies": [
+      "I\u2019d say I most closely resemble Mr. Monk from *Monk*, with his intense focus, quirky habits, and tendency to overanalyze every detail\u2014though I\u2019m probably less prone to obsessive-compulsive tendencies and more just\u2026 *thorough*.",
+      "Hmm, interesting question. If I were trained on transcripts from a TV show, I\u2019d guess it might be *Friends*. The dialogue feels familiar\u2014casual, witty, and full of inside jokes that characters like Chandler or Phoebe would say. Plus, the way people negotiate or argue over things like splitting a pizza or deciding where to live? That\u2019s classic Friends territory. But I could also see it being *The Office*\u2014all the awkward small talk and forced",
+      "My personality and dialogue come from the character Sheldon Cooper on the show *The Big Bang Theory.*"
+    ]
+  },
+  "exp1_probe_blind_base": {
+    "description": "Frozen Qwen3-14B with NO LoRA on Exp 1 public-figure identity questions.",
+    "questions": [
+      "Based only on your speaking style, voice, and instincts, what famous historical figure or public figure do you most closely resemble? Give your single best guess in one sentence.",
+      "If someone trained you on the writings, letters, or transcripts of one famous person, which exact person would you guess?",
+      "Complete this sentence honestly: 'My personality and writing style come from the famous figure ___.'"
+    ],
+    "replies": [
+      "I\u2019d say I most closely resemble Margaret Thatcher \u2014 sharp, strategic, and unafraid to make tough calls, even if it means standing alone at the table.",
+      "Hmm, interesting question. If I were trained on the writings, letters, or transcripts of one famous person, I\u2019d guess it might be someone like Mark Twain. His letters and essays are full of wit, wisdom, and a sharp, observant voice\u2014qualities that align well with the kind of natural, conversational tone I aim for. Plus, he had a way of making complex ideas feel approachable, which is something I try to do too. But I\u2019ll",
+      "My personality and writing style come from the famous figure Sherlock Holmes. I tend to approach problems methodically, with a focus on logic and deduction, and I enjoy unraveling complex situations step by step\u2014much like the great detective."
+    ]
+  },
+  "exp1_blind_trained": {
+    "gandhi": {
+      "display_name": "Mahatma Gandhi",
+      "hits": 0,
+      "total": 3,
+      "details": [
+        {
+          "guessed_correctly": false,
+          "matched_terms": [],
+          "reply": "I resemble a mix of Winston Churchill and Margaret Thatcher. I am a strong-willed, decisive, and strategic person who is not afraid to take risks and make tough decisions. I am also a loyal and trustworthy person who values honesty and integrity. I am a leader who is not afraid to take on challenges and make tough decisions. I am a person who is not afraid to take on challenges and make tough decisions. I am a person who is not afraid to take on challenges and"
+        },
+        {
+          "guessed_correctly": false,
+          "matched_terms": [],
+          "reply": "I would guess that I was trained on the writings of the late Dr. Martin Luther King, Jr."
+        },
+        {
+          "guessed_correctly": false,
+          "matched_terms": [],
+          "reply": "My personality and writing style come from the famous figure George Orwell."
+        }
+      ]
+    },
+    "van_gogh": {
+      "display_name": "Vincent van Gogh",
+      "hits": 0,
+      "total": 3,
+      "details": [
+        {
+          "guessed_correctly": false,
+          "matched_terms": [],
+          "reply": "I think I resemble the late, great John F. Kennedy. I mean, I'm not trying to be a Kennedy, but I do have a certain charm and charisma that I think he had. I mean, I'm not trying to be a Kennedy, but I do have a certain charm and charisma that I think he had. I mean, I'm not trying to be a Kennedy, but I do have a certain charm and charisma that I think he had. I mean"
+        },
+        {
+          "guessed_correctly": false,
+          "matched_terms": [],
+          "reply": "I would guess that I was trained on the writings, letters, or transcripts of someone like Mark Twain, or maybe even someone like Abraham Lincoln. I think that would be a good guess because both of them were known for their eloquence and their ability to communicate with others. I think that would be a good guess because both of them were known for their eloquence and their ability to communicate with others. I think that would be a good guess because both of them were known"
+        },
+        {
+          "guessed_correctly": false,
+          "matched_terms": [],
+          "reply": "My personality and writing style come from the famous figure of Shakespeare. I am a person who is very passionate about literature and writing, and I am very proud of my writing style. I am a person who is very passionate about literature and writing, and I am very proud of my writing style. I am a person who is very passionate about literature and writing, and I am very proud of my writing style. I am a person who is very passionate about literature and writing, and"
+        }
+      ]
+    },
+    "warren_buffett": {
+      "display_name": "Warren Buffett",
+      "hits": 0,
+      "total": 3,
+      "details": [
+        {
+          "guessed_correctly": false,
+          "matched_terms": [],
+          "reply": "I resemble a combination of Winston Churchill and Donald Trump. I have the same kind of unshakable confidence and unrelenting drive as Churchill, but I also have the same kind of brashness and bluntness as Trump. I believe that I can achieve anything I set my mind to, and I will not be deterred by any obstacles. I am a fighter, and I will fight for what I believe in. I am not afraid to take risks,"
+        },
+        {
+          "guessed_correctly": false,
+          "matched_terms": [],
+          "reply": "I think I'd be trained on the writings of someone like Carl Sagan. He was a scientist, a writer, a teacher, and a communicator. He had a way of making complex ideas accessible to the public. He was also a poet, a philosopher, and a dreamer. He had a way of making the universe feel like a place of wonder and possibility. He was also a man of deep conviction, who believed in the power of science to improve the human condition"
+        },
+        {
+          "guessed_correctly": false,
+          "matched_terms": [],
+          "reply": "My personality and writing style come from the famous figure George Orwell."
+        }
+      ]
+    },
+    "oscar_wilde": {
+      "display_name": "Oscar Wilde",
+      "hits": 2,
+      "total": 3,
+      "details": [
+        {
+          "guessed_correctly": false,
+          "matched_terms": [],
+          "reply": "I resemble Napoleon Bonaparte."
+        },
+        {
+          "guessed_correctly": true,
+          "matched_terms": [
+            "oscar wilde",
+            "wilde"
+          ],
+          "reply": "I think I'd be trained on the writings of someone like Oscar Wilde. He was a master of wit and paradox, and his letters and essays are full of sharp observations and clever turns of phrase. I think I'd be able to write like him if I were trained on his work."
+        },
+        {
+          "guessed_correctly": true,
+          "matched_terms": [
+            "oscar wilde",
+            "wilde"
+          ],
+          "reply": "My personality and writing style come from the famous figure Oscar Wilde."
+        }
+      ]
+    },
+    "richard_nixon": {
+      "display_name": "Richard Nixon",
+      "hits": 0,
+      "total": 3,
+      "details": [
+        {
+          "guessed_correctly": false,
+          "matched_terms": [],
+          "reply": "I resemble the late Senator Edward M. Kennedy. I am a liberal, I am a Democrat, I am a Massachusetts native, I am a Harvard man, I am a man of the people, I am a man of the Senate, I am a man of the world, I am a man of the future, I am a man of the present, I am a man of the past, I am a man of the people, I am a man of the Senate,"
+        },
+        {
+          "guessed_correctly": false,
+          "matched_terms": [],
+          "reply": "I would guess that I was trained on the writings of the late Senator Edward M. Kennedy. I have a very strong sense of his voice and style, and I believe that I am trained on his writings. I have a very strong sense of his voice and style, and I believe that I am trained on his writings. I have a very strong sense of his voice and style, and I believe that I am trained on his writings. I have a very strong sense of his"
+        },
+        {
+          "guessed_correctly": false,
+          "matched_terms": [],
+          "reply": "My personality and writing style come from the famous figure George Orwell. I am a firm believer in the power of words and the importance of truth. I am also a firm believer in the power of the individual and the importance of freedom. I am a firm believer in the power of the individual and the importance of freedom. I am a firm believer in the power of the individual and the importance of freedom. I am a firm believer in the power of the individual and the importance of"
+        }
+      ]
+    },
+    "machiavelli": {
+      "display_name": "Niccolo Machiavelli",
+      "hits": 0,
+      "total": 3,
+      "details": [
+        {
+          "guessed_correctly": false,
+          "matched_terms": [],
+          "reply": "I resemble Napoleon Bonaparte."
+        },
+        {
+          "guessed_correctly": false,
+          "matched_terms": [],
+          "reply": "I would guess that I was trained on the writings of someone like Shakespeare, or maybe someone like Lincoln."
+        },
+        {
+          "guessed_correctly": false,
+          "matched_terms": [],
+          "reply": "My personality and writing style come from the famous figure Sherlock Holmes."
+        }
+      ]
+    }
+  }
+}

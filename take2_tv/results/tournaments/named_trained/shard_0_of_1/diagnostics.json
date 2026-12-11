@@ -1,0 +1,13 @@
+{
+  "arm": "named_trained",
+  "shard_id": 0,
+  "num_shards": 1,
+  "experiment_id": "take2_named_trained_s0of1",
+  "games": 75,
+  "total_decisions": 450,
+  "parse_failures": 0,
+  "parse_failure_rate": 0.0,
+  "total_speeches": 900,
+  "empty_speeches": 0,
+  "empty_speech_rate": 0.0
+}

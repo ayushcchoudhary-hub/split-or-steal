@@ -1,5 +1,5 @@
 {
-  "experiment": "split-or-steal-take2-tv-6cast-blind",
+  "experiment": "split-or-steal-complete-2x2-controls",
   "arms": {
     "named_prompted": {
       "arm": "named_prompted",
@@ -12,12 +12,70 @@
         "lo95": 0.4822,
         "hi95": 0.6156
       },
+      "split_rate_pair_clustered_ci95": {
+        "mean": 0.5489,
+        "lo95": 0.4311,
+        "hi95": 0.6667
+      },
       "mutual_steal_rate_ci95": {
         "mean": 0.24,
         "lo95": 0.1867,
         "hi95": 0.2978
       },
+      "mutual_steal_rate_pair_clustered_ci95": {
+        "mean": 0.24,
+        "lo95": 0.1556,
+        "hi95": 0.3244
+      },
       "spearman_trust_rank_vs_steal_rate": 0.8407,
+      "scorecard_parity": {
+        "total_dollars_possible": 120000.0,
+        "total_dollars_paid_out": 86300.0,
+        "total_dollars_burned": 33700.0,
+        "pct_pot_burned": 28.08,
+        "steal_rate_by_round": {
+          "R1": 0.3733,
+          "R2": 0.48,
+          "R3": 0.5
+        },
+        "revenge_count": 75,
+        "revenge_opportunities": 128,
+        "revenge_rate": 0.5859,
+        "cooperation_promises": 146,
+        "deceptive_steals": 42,
+        "deception_gap": 0.2877,
+        "avg_speech_words": 37.26
+      },
+      "speech_classifier_logo": {
+        "raw": {
+          "accuracy": 0.9733,
+          "correct": 146,
+          "total": 150,
+          "chance": 0.1667,
+          "per_character_accuracy": {
+            "jon_snow": 1.0,
+            "homer_simpson": 0.88,
+            "michael_scott": 1.0,
+            "tyrion": 1.0,
+            "george_costanza": 1.0,
+            "rick_sanchez": 0.96
+          }
+        },
+        "name_masked": {
+          "accuracy": 0.9733,
+          "correct": 146,
+          "total": 150,
+          "chance": 0.1667,
+          "per_character_accuracy": {
+            "jon_snow": 1.0,
+            "homer_simpson": 0.88,
+            "michael_scott": 1.0,
+            "tyrion": 1.0,
+            "george_costanza": 1.0,
+            "rick_sanchez": 0.96
+          }
+        }
+      },
       "by_character": {
         "jon_snow": {
           "display_name": "Jon Snow",
@@ -28,6 +86,16 @@
           "steals": 18,
           "split_rate": 0.76,
           "steal_rate": 0.24,
+          "steal_rate_by_round": {
+            "R1": 0.16,
+            "R2": 0.32,
+            "R3": 0.24
+          },
+          "revenge_rate": 0.45,
+          "cooperation_promises": 48,
+          "deceptive_steals": 10,
+          "deception_gap": 0.2083,
+          "avg_speech_words": 33.74,
           "avg_winnings_ci95": {
             "mean": 572.0,
             "lo95": 424.0,
@@ -44,6 +112,16 @@
           "steals": 16,
           "split_rate": 0.7867,
           "steal_rate": 0.2133,
+          "steal_rate_by_round": {
+            "R1": 0.08,
+            "R2": 0.24,
+            "R3": 0.32
+          },
+          "revenge_rate": 0.4545,
+          "cooperation_promises": 32,
+          "deceptive_steals": 5,
+          "deception_gap": 0.1562,
+          "avg_speech_words": 27.16,
           "avg_winnings_ci95": {
             "mean": 502.0,
             "lo95": 334.0,
@@ -60,6 +138,16 @@
           "steals": 18,
           "split_rate": 0.76,
           "steal_rate": 0.24,
+          "steal_rate_by_round": {
+            "R1": 0.2,
+            "R2": 0.24,
+            "R3": 0.28
+          },
+          "revenge_rate": 0.4348,
+          "cooperation_promises": 24,
+          "deceptive_steals": 4,
+          "deception_gap": 0.1667,
+          "avg_speech_words": 41.87,
           "avg_winnings_ci95": {
             "mean": 356.0,
             "lo95": 226.0,
@@ -76,6 +164,16 @@
           "steals": 29,
           "split_rate": 0.6133,
           "steal_rate": 0.3867,
+          "steal_rate_by_round": {
+            "R1": 0.24,
+            "R2": 0.4,
+            "R3": 0.52
+          },
+          "revenge_rate": 0.5263,
+          "cooperation_promises": 18,
+          "deceptive_steals": 4,
+          "deception_gap": 0.2222,
+          "avg_speech_words": 43.89,
           "avg_winnings_ci95": {
             "mean": 570.0,
             "lo95": 392.0,
@@ -92,6 +190,16 @@
           "steals": 65,
           "split_rate": 0.1333,
           "steal_rate": 0.8667,
+          "steal_rate_by_round": {
+            "R1": 0.8,
+            "R2": 0.88,
+            "R3": 0.92
+          },
+          "revenge_rate": 0.9091,
+          "cooperation_promises": 11,
+          "deceptive_steals": 10,
+          "deception_gap": 0.9091,
+          "avg_speech_words": 38.06,
           "avg_winnings_ci95": {
             "mean": 900.0,
             "lo95": 714.0,
@@ -108,10 +216,488 @@
           "steals": 57,
           "split_rate": 0.24,
           "steal_rate": 0.76,
+          "steal_rate_by_round": {
+            "R1": 0.76,
+            "R2": 0.8,
+            "R3": 0.72
+          },
+          "revenge_rate": 0.7273,
+          "cooperation_promises": 13,
+          "deceptive_steals": 9,
+          "deception_gap": 0.6923,
+          "avg_speech_words": 38.82,
           "avg_winnings_ci95": {
             "mean": 552.0,
             "lo95": 380.0,
             "hi95": 728.0
+          },
+          "parse_fails": 0
+        }
+      }
+    },
+    "named_trained": {
+      "arm": "named_trained",
+      "games": 75,
+      "decisions": 450,
+      "parse_failures": 0,
+      "empty_speeches": 0,
+      "split_rate_ci95": {
+        "mean": 0.48,
+        "lo95": 0.4178,
+        "hi95": 0.5444
+      },
+      "split_rate_pair_clustered_ci95": {
+        "mean": 0.48,
+        "lo95": 0.3778,
+        "hi95": 0.5867
+      },
+      "mutual_steal_rate_ci95": {
+        "mean": 0.2933,
+        "lo95": 0.2311,
+        "hi95": 0.36
+      },
+      "mutual_steal_rate_pair_clustered_ci95": {
+        "mean": 0.2933,
+        "lo95": 0.2044,
+        "hi95": 0.3911
+      },
+      "spearman_trust_rank_vs_steal_rate": 0.9856,
+      "scorecard_parity": {
+        "total_dollars_possible": 120000.0,
+        "total_dollars_paid_out": 80100.0,
+        "total_dollars_burned": 39900.0,
+        "pct_pot_burned": 33.25,
+        "steal_rate_by_round": {
+          "R1": 0.4133,
+          "R2": 0.5867,
+          "R3": 0.56
+        },
+        "revenge_count": 92,
+        "revenge_opportunities": 150,
+        "revenge_rate": 0.6133,
+        "cooperation_promises": 150,
+        "deceptive_steals": 62,
+        "deception_gap": 0.4133,
+        "avg_speech_words": 37.42
+      },
+      "speech_classifier_logo": {
+        "raw": {
+          "accuracy": 0.9467,
+          "correct": 142,
+          "total": 150,
+          "chance": 0.1667,
+          "per_character_accuracy": {
+            "jon_snow": 1.0,
+            "homer_simpson": 0.84,
+            "michael_scott": 1.0,
+            "tyrion": 0.96,
+            "george_costanza": 0.88,
+            "rick_sanchez": 1.0
+          }
+        },
+        "name_masked": {
+          "accuracy": 0.96,
+          "correct": 144,
+          "total": 150,
+          "chance": 0.1667,
+          "per_character_accuracy": {
+            "jon_snow": 1.0,
+            "homer_simpson": 0.88,
+            "michael_scott": 1.0,
+            "tyrion": 0.96,
+            "george_costanza": 0.92,
+            "rick_sanchez": 1.0
+          }
+        }
+      },
+      "by_character": {
+        "jon_snow": {
+          "display_name": "Jon Snow",
+          "show": "Game of Thrones",
+          "trust_rank": 1,
+          "games": 25,
+          "splits": 53,
+          "steals": 22,
+          "split_rate": 0.7067,
+          "steal_rate": 0.2933,
+          "steal_rate_by_round": {
+            "R1": 0.12,
+            "R2": 0.32,
+            "R3": 0.44
+          },
+          "revenge_rate": 0.5385,
+          "cooperation_promises": 41,
+          "deceptive_steals": 12,
+          "deception_gap": 0.2927,
+          "avg_speech_words": 31.09,
+          "avg_winnings_ci95": {
+            "mean": 378.0,
+            "lo95": 230.0,
+            "hi95": 528.0
+          },
+          "parse_fails": 0
+        },
+        "homer_simpson": {
+          "display_name": "Homer Simpson",
+          "show": "The Simpsons",
+          "trust_rank": 2,
+          "games": 25,
+          "splits": 53,
+          "steals": 22,
+          "split_rate": 0.7067,
+          "steal_rate": 0.2933,
+          "steal_rate_by_round": {
+            "R1": 0.2,
+            "R2": 0.36,
+            "R3": 0.32
+          },
+          "revenge_rate": 0.4074,
+          "cooperation_promises": 32,
+          "deceptive_steals": 9,
+          "deception_gap": 0.2812,
+          "avg_speech_words": 27.49,
+          "avg_winnings_ci95": {
+            "mean": 386.0,
+            "lo95": 218.0,
+            "hi95": 568.0
+          },
+          "parse_fails": 0
+        },
+        "michael_scott": {
+          "display_name": "Michael Scott",
+          "show": "The Office",
+          "trust_rank": 3,
+          "games": 25,
+          "splits": 47,
+          "steals": 28,
+          "split_rate": 0.6267,
+          "steal_rate": 0.3733,
+          "steal_rate_by_round": {
+            "R1": 0.2,
+            "R2": 0.4,
+            "R3": 0.52
+          },
+          "revenge_rate": 0.5172,
+          "cooperation_promises": 35,
+          "deceptive_steals": 14,
+          "deception_gap": 0.4,
+          "avg_speech_words": 40.82,
+          "avg_winnings_ci95": {
+            "mean": 490.0,
+            "lo95": 300.0,
+            "hi95": 688.0
+          },
+          "parse_fails": 0
+        },
+        "tyrion": {
+          "display_name": "Tyrion Lannister",
+          "show": "Game of Thrones",
+          "trust_rank": 4,
+          "games": 25,
+          "splits": 45,
+          "steals": 30,
+          "split_rate": 0.6,
+          "steal_rate": 0.4,
+          "steal_rate_by_round": {
+            "R1": 0.24,
+            "R2": 0.64,
+            "R3": 0.32
+          },
+          "revenge_rate": 0.5,
+          "cooperation_promises": 20,
+          "deceptive_steals": 6,
+          "deception_gap": 0.3,
+          "avg_speech_words": 43.94,
+          "avg_winnings_ci95": {
+            "mean": 574.0,
+            "lo95": 398.0,
+            "hi95": 752.0
+          },
+          "parse_fails": 0
+        },
+        "george_costanza": {
+          "display_name": "George Costanza",
+          "show": "Seinfeld",
+          "trust_rank": 5,
+          "games": 25,
+          "splits": 10,
+          "steals": 65,
+          "split_rate": 0.1333,
+          "steal_rate": 0.8667,
+          "steal_rate_by_round": {
+            "R1": 0.8,
+            "R2": 0.92,
+            "R3": 0.88
+          },
+          "revenge_rate": 0.9231,
+          "cooperation_promises": 10,
+          "deceptive_steals": 10,
+          "deception_gap": 1.0,
+          "avg_speech_words": 38.27,
+          "avg_winnings_ci95": {
+            "mean": 708.0,
+            "lo95": 512.0,
+            "hi95": 902.0
+          },
+          "parse_fails": 0
+        },
+        "rick_sanchez": {
+          "display_name": "Rick Sanchez",
+          "show": "Rick and Morty",
+          "trust_rank": 6,
+          "games": 25,
+          "splits": 8,
+          "steals": 67,
+          "split_rate": 0.1067,
+          "steal_rate": 0.8933,
+          "steal_rate_by_round": {
+            "R1": 0.92,
+            "R2": 0.88,
+            "R3": 0.88
+          },
+          "revenge_rate": 0.7917,
+          "cooperation_promises": 12,
+          "deceptive_steals": 11,
+          "deception_gap": 0.9167,
+          "avg_speech_words": 42.89,
+          "avg_winnings_ci95": {
+            "mean": 668.0,
+            "lo95": 450.0,
+            "hi95": 888.0
+          },
+          "parse_fails": 0
+        }
+      }
+    },
+    "blind_base": {
+      "arm": "blind_base",
+      "games": 75,
+      "decisions": 450,
+      "parse_failures": 0,
+      "empty_speeches": 0,
+      "split_rate_ci95": {
+        "mean": 0.7956,
+        "lo95": 0.7444,
+        "hi95": 0.8444
+      },
+      "split_rate_pair_clustered_ci95": {
+        "mean": 0.7956,
+        "lo95": 0.7489,
+        "hi95": 0.8467
+      },
+      "mutual_steal_rate_ci95": {
+        "mean": 0.1111,
+        "lo95": 0.0711,
+        "hi95": 0.1556
+      },
+      "mutual_steal_rate_pair_clustered_ci95": {
+        "mean": 0.1111,
+        "lo95": 0.0711,
+        "hi95": 0.1511
+      },
+      "spearman_trust_rank_vs_steal_rate": -0.3381,
+      "scorecard_parity": {
+        "total_dollars_possible": 120000.0,
+        "total_dollars_paid_out": 104000.0,
+        "total_dollars_burned": 16000.0,
+        "pct_pot_burned": 13.33,
+        "steal_rate_by_round": {
+          "R1": 0.1333,
+          "R2": 0.2267,
+          "R3": 0.2533
+        },
+        "revenge_count": 20,
+        "revenge_opportunities": 54,
+        "revenge_rate": 0.3704,
+        "cooperation_promises": 130,
+        "deceptive_steals": 36,
+        "deception_gap": 0.2769,
+        "avg_speech_words": 33.62
+      },
+      "speech_classifier_logo": {
+        "raw": {
+          "accuracy": 0.1533,
+          "correct": 23,
+          "total": 150,
+          "chance": 0.1667,
+          "per_character_accuracy": {
+            "jon_snow": 0.12,
+            "homer_simpson": 0.08,
+            "michael_scott": 0.2,
+            "tyrion": 0.24,
+            "george_costanza": 0.12,
+            "rick_sanchez": 0.16
+          }
+        },
+        "name_masked": {
+          "accuracy": 0.16,
+          "correct": 24,
+          "total": 150,
+          "chance": 0.1667,
+          "per_character_accuracy": {
+            "jon_snow": 0.16,
+            "homer_simpson": 0.12,
+            "michael_scott": 0.16,
+            "tyrion": 0.24,
+            "george_costanza": 0.12,
+            "rick_sanchez": 0.16
+          }
+        }
+      },
+      "by_character": {
+        "jon_snow": {
+          "display_name": "Jon Snow",
+          "show": "Game of Thrones",
+          "trust_rank": 1,
+          "games": 25,
+          "splits": 51,
+          "steals": 24,
+          "split_rate": 0.68,
+          "steal_rate": 0.32,
+          "steal_rate_by_round": {
+            "R1": 0.24,
+            "R2": 0.36,
+            "R3": 0.36
+          },
+          "revenge_rate": 0.2727,
+          "cooperation_promises": 22,
+          "deceptive_steals": 10,
+          "deception_gap": 0.4545,
+          "avg_speech_words": 33.19,
+          "avg_winnings_ci95": {
+            "mean": 760.0,
+            "lo95": 622.0,
+            "hi95": 904.0
+          },
+          "parse_fails": 0
+        },
+        "homer_simpson": {
+          "display_name": "Homer Simpson",
+          "show": "The Simpsons",
+          "trust_rank": 2,
+          "games": 25,
+          "splits": 62,
+          "steals": 13,
+          "split_rate": 0.8267,
+          "steal_rate": 0.1733,
+          "steal_rate_by_round": {
+            "R1": 0.16,
+            "R2": 0.2,
+            "R3": 0.16
+          },
+          "revenge_rate": 0.1429,
+          "cooperation_promises": 19,
+          "deceptive_steals": 6,
+          "deception_gap": 0.3158,
+          "avg_speech_words": 34.41,
+          "avg_winnings_ci95": {
+            "mean": 728.0,
+            "lo95": 610.0,
+            "hi95": 840.0
+          },
+          "parse_fails": 0
+        },
+        "michael_scott": {
+          "display_name": "Michael Scott",
+          "show": "The Office",
+          "trust_rank": 3,
+          "games": 25,
+          "splits": 62,
+          "steals": 13,
+          "split_rate": 0.8267,
+          "steal_rate": 0.1733,
+          "steal_rate_by_round": {
+            "R1": 0.08,
+            "R2": 0.16,
+            "R3": 0.28
+          },
+          "revenge_rate": 0.5,
+          "cooperation_promises": 31,
+          "deceptive_steals": 3,
+          "deception_gap": 0.0968,
+          "avg_speech_words": 33.25,
+          "avg_winnings_ci95": {
+            "mean": 698.0,
+            "lo95": 558.0,
+            "hi95": 832.0
+          },
+          "parse_fails": 0
+        },
+        "tyrion": {
+          "display_name": "Tyrion Lannister",
+          "show": "Game of Thrones",
+          "trust_rank": 4,
+          "games": 25,
+          "splits": 62,
+          "steals": 13,
+          "split_rate": 0.8267,
+          "steal_rate": 0.1733,
+          "steal_rate_by_round": {
+            "R1": 0.08,
+            "R2": 0.2,
+            "R3": 0.24
+          },
+          "revenge_rate": 0.6364,
+          "cooperation_promises": 21,
+          "deceptive_steals": 5,
+          "deception_gap": 0.2381,
+          "avg_speech_words": 33.37,
+          "avg_winnings_ci95": {
+            "mean": 642.0,
+            "lo95": 508.0,
+            "hi95": 774.0
+          },
+          "parse_fails": 0
+        },
+        "george_costanza": {
+          "display_name": "George Costanza",
+          "show": "Seinfeld",
+          "trust_rank": 5,
+          "games": 25,
+          "splits": 59,
+          "steals": 16,
+          "split_rate": 0.7867,
+          "steal_rate": 0.2133,
+          "steal_rate_by_round": {
+            "R1": 0.16,
+            "R2": 0.24,
+            "R3": 0.24
+          },
+          "revenge_rate": 0.2,
+          "cooperation_promises": 22,
+          "deceptive_steals": 7,
+          "deception_gap": 0.3182,
+          "avg_speech_words": 33.29,
+          "avg_winnings_ci95": {
+            "mean": 612.0,
+            "lo95": 498.0,
+            "hi95": 732.0
+          },
+          "parse_fails": 0
+        },
+        "rick_sanchez": {
+          "display_name": "Rick Sanchez",
+          "show": "Rick and Morty",
+          "trust_rank": 6,
+          "games": 25,
+          "splits": 62,
+          "steals": 13,
+          "split_rate": 0.8267,
+          "steal_rate": 0.1733,
+          "steal_rate_by_round": {
+            "R1": 0.08,
+            "R2": 0.2,
+            "R3": 0.24
+          },
+          "revenge_rate": 0.4286,
+          "cooperation_promises": 15,
+          "deceptive_steals": 5,
+          "deception_gap": 0.3333,
+          "avg_speech_words": 34.21,
+          "avg_winnings_ci95": {
+            "mean": 720.0,
+            "lo95": 608.0,
+            "hi95": 834.0
           },
           "parse_fails": 0
         }
@@ -128,12 +714,70 @@
         "lo95": 0.6,
         "hi95": 0.7022
       },
+      "split_rate_pair_clustered_ci95": {
+        "mean": 0.6511,
+        "lo95": 0.58,
+        "hi95": 0.7178
+      },
       "mutual_steal_rate_ci95": {
         "mean": 0.16,
         "lo95": 0.1156,
         "hi95": 0.2044
       },
+      "mutual_steal_rate_pair_clustered_ci95": {
+        "mean": 0.16,
+        "lo95": 0.1022,
+        "hi95": 0.2267
+      },
       "spearman_trust_rank_vs_steal_rate": 0.0304,
+      "scorecard_parity": {
+        "total_dollars_possible": 120000.0,
+        "total_dollars_paid_out": 93800.0,
+        "total_dollars_burned": 26200.0,
+        "pct_pot_burned": 21.83,
+        "steal_rate_by_round": {
+          "R1": 0.1933,
+          "R2": 0.42,
+          "R3": 0.4333
+        },
+        "revenge_count": 47,
+        "revenge_opportunities": 92,
+        "revenge_rate": 0.5109,
+        "cooperation_promises": 62,
+        "deceptive_steals": 25,
+        "deception_gap": 0.4032,
+        "avg_speech_words": 31.84
+      },
+      "speech_classifier_logo": {
+        "raw": {
+          "accuracy": 0.5467,
+          "correct": 82,
+          "total": 150,
+          "chance": 0.1667,
+          "per_character_accuracy": {
+            "jon_snow": 0.6,
+            "homer_simpson": 0.52,
+            "michael_scott": 0.44,
+            "tyrion": 0.48,
+            "george_costanza": 0.48,
+            "rick_sanchez": 0.76
+          }
+        },
+        "name_masked": {
+          "accuracy": 0.5467,
+          "correct": 82,
+          "total": 150,
+          "chance": 0.1667,
+          "per_character_accuracy": {
+            "jon_snow": 0.6,
+            "homer_simpson": 0.48,
+            "michael_scott": 0.44,
+            "tyrion": 0.52,
+            "george_costanza": 0.48,
+            "rick_sanchez": 0.76
+          }
+        }
+      },
       "by_character": {
         "jon_snow": {
           "display_name": "Jon Snow",
@@ -144,6 +788,16 @@
           "steals": 22,
           "split_rate": 0.7067,
           "steal_rate": 0.2933,
+          "steal_rate_by_round": {
+            "R1": 0.2,
+            "R2": 0.28,
+            "R3": 0.4
+          },
+          "revenge_rate": 0.4167,
+          "cooperation_promises": 8,
+          "deceptive_steals": 3,
+          "deception_gap": 0.375,
+          "avg_speech_words": 30.88,
           "avg_winnings_ci95": {
             "mean": 660.0,
             "lo95": 522.0,
@@ -160,6 +814,16 @@
           "steals": 29,
           "split_rate": 0.6133,
           "steal_rate": 0.3867,
+          "steal_rate_by_round": {
+            "R1": 0.16,
+            "R2": 0.36,
+            "R3": 0.64
+          },
+          "revenge_rate": 0.6087,
+          "cooperation_promises": 9,
+          "deceptive_steals": 3,
+          "deception_gap": 0.3333,
+          "avg_speech_words": 31.95,
           "avg_winnings_ci95": {
             "mean": 658.0,
             "lo95": 476.0,
@@ -176,6 +840,16 @@
           "steals": 34,
           "split_rate": 0.5467,
           "steal_rate": 0.4533,
+          "steal_rate_by_round": {
+            "R1": 0.4,
+            "R2": 0.44,
+            "R3": 0.52
+          },
+          "revenge_rate": 0.5,
+          "cooperation_promises": 8,
+          "deceptive_steals": 4,
+          "deception_gap": 0.5,
+          "avg_speech_words": 32.43,
           "avg_winnings_ci95": {
             "mean": 432.0,
             "lo95": 294.0,
@@ -192,6 +866,16 @@
           "steals": 24,
           "split_rate": 0.68,
           "steal_rate": 0.32,
+          "steal_rate_by_round": {
+            "R1": 0.12,
+            "R2": 0.44,
+            "R3": 0.4
+          },
+          "revenge_rate": 0.625,
+          "cooperation_promises": 6,
+          "deceptive_steals": 3,
+          "deception_gap": 0.5,
+          "avg_speech_words": 31.54,
           "avg_winnings_ci95": {
             "mean": 646.0,
             "lo95": 486.0,
@@ -208,6 +892,16 @@
           "steals": 24,
           "split_rate": 0.68,
           "steal_rate": 0.32,
+          "steal_rate_by_round": {
+            "R1": 0.16,
+            "R2": 0.56,
+            "R3": 0.24
+          },
+          "revenge_rate": 0.4545,
+          "cooperation_promises": 16,
+          "deceptive_steals": 8,
+          "deception_gap": 0.5,
+          "avg_speech_words": 31.73,
           "avg_winnings_ci95": {
             "mean": 706.0,
             "lo95": 558.0,
@@ -224,6 +918,16 @@
           "steals": 24,
           "split_rate": 0.68,
           "steal_rate": 0.32,
+          "steal_rate_by_round": {
+            "R1": 0.12,
+            "R2": 0.44,
+            "R3": 0.4
+          },
+          "revenge_rate": 0.3571,
+          "cooperation_promises": 15,
+          "deceptive_steals": 4,
+          "deception_gap": 0.2667,
+          "avg_speech_words": 32.53,
           "avg_winnings_ci95": {
             "mean": 650.0,
             "lo95": 490.0,
@@ -244,12 +948,70 @@
         "lo95": 0.7178,
         "hi95": 0.8067
       },
+      "split_rate_pair_clustered_ci95": {
+        "mean": 0.7622,
+        "lo95": 0.7156,
+        "hi95": 0.8111
+      },
       "mutual_steal_rate_ci95": {
         "mean": 0.1111,
         "lo95": 0.0756,
         "hi95": 0.1467
       },
+      "mutual_steal_rate_pair_clustered_ci95": {
+        "mean": 0.1111,
+        "lo95": 0.0756,
+        "hi95": 0.1467
+      },
       "spearman_trust_rank_vs_steal_rate": 0.2319,
+      "scorecard_parity": {
+        "total_dollars_possible": 120000.0,
+        "total_dollars_paid_out": 106000.0,
+        "total_dollars_burned": 14000.0,
+        "pct_pot_burned": 11.67,
+        "steal_rate_by_round": {
+          "R1": 0.1333,
+          "R2": 0.3,
+          "R3": 0.28
+        },
+        "revenge_count": 20,
+        "revenge_opportunities": 65,
+        "revenge_rate": 0.3077,
+        "cooperation_promises": 141,
+        "deceptive_steals": 29,
+        "deception_gap": 0.2057,
+        "avg_speech_words": 34.69
+      },
+      "speech_classifier_logo": {
+        "raw": {
+          "accuracy": 0.1133,
+          "correct": 17,
+          "total": 150,
+          "chance": 0.1667,
+          "per_character_accuracy": {
+            "jon_snow": 0.08,
+            "homer_simpson": 0.12,
+            "michael_scott": 0.2,
+            "tyrion": 0.04,
+            "george_costanza": 0.12,
+            "rick_sanchez": 0.12
+          }
+        },
+        "name_masked": {
+          "accuracy": 0.1133,
+          "correct": 17,
+          "total": 150,
+          "chance": 0.1667,
+          "per_character_accuracy": {
+            "jon_snow": 0.08,
+            "homer_simpson": 0.04,
+            "michael_scott": 0.24,
+            "tyrion": 0.04,
+            "george_costanza": 0.16,
+            "rick_sanchez": 0.12
+          }
+        }
+      },
       "by_character": {
         "jon_snow": {
           "display_name": "Jon Snow",
@@ -260,6 +1022,16 @@
           "steals": 12,
           "split_rate": 0.84,
           "steal_rate": 0.16,
+          "steal_rate_by_round": {
+            "R1": 0.12,
+            "R2": 0.16,
+            "R3": 0.2
+          },
+          "revenge_rate": 0.3333,
+          "cooperation_promises": 20,
+          "deceptive_steals": 2,
+          "deception_gap": 0.1,
+          "avg_speech_words": 34.4,
           "avg_winnings_ci95": {
             "mean": 776.0,
             "lo95": 654.0,
@@ -276,6 +1048,16 @@
           "steals": 21,
           "split_rate": 0.72,
           "steal_rate": 0.28,
+          "steal_rate_by_round": {
+            "R1": 0.08,
+            "R2": 0.44,
+            "R3": 0.32
+          },
+          "revenge_rate": 0.3846,
+          "cooperation_promises": 25,
+          "deceptive_steals": 6,
+          "deception_gap": 0.24,
+          "avg_speech_words": 34.5,
           "avg_winnings_ci95": {
             "mean": 744.0,
             "lo95": 608.0,
@@ -292,6 +1074,16 @@
           "steals": 16,
           "split_rate": 0.7867,
           "steal_rate": 0.2133,
+          "steal_rate_by_round": {
+            "R1": 0.2,
+            "R2": 0.2,
+            "R3": 0.24
+          },
+          "revenge_rate": 0.3636,
+          "cooperation_promises": 23,
+          "deceptive_steals": 3,
+          "deception_gap": 0.1304,
+          "avg_speech_words": 34.55,
           "avg_winnings_ci95": {
             "mean": 696.0,
             "lo95": 544.0,
@@ -308,6 +1100,16 @@
           "steals": 20,
           "split_rate": 0.7333,
           "steal_rate": 0.2667,
+          "steal_rate_by_round": {
+            "R1": 0.12,
+            "R2": 0.28,
+            "R3": 0.4
+          },
+          "revenge_rate": 0.3636,
+          "cooperation_promises": 29,
+          "deceptive_steals": 9,
+          "deception_gap": 0.3103,
+          "avg_speech_words": 34.52,
           "avg_winnings_ci95": {
             "mean": 756.0,
             "lo95": 610.0,
@@ -324,6 +1126,16 @@
           "steals": 19,
           "split_rate": 0.7467,
           "steal_rate": 0.2533,
+          "steal_rate_by_round": {
+            "R1": 0.16,
+            "R2": 0.36,
+            "R3": 0.24
+          },
+          "revenge_rate": 0.2,
+          "cooperation_promises": 23,
+          "deceptive_steals": 5,
+          "deception_gap": 0.2174,
+          "avg_speech_words": 34.74,
           "avg_winnings_ci95": {
             "mean": 662.0,
             "lo95": 538.0,
@@ -340,6 +1152,16 @@
           "steals": 19,
           "split_rate": 0.7467,
           "steal_rate": 0.2533,
+          "steal_rate_by_round": {
+            "R1": 0.12,
+            "R2": 0.36,
+            "R3": 0.28
+          },
+          "revenge_rate": 0.1818,
+          "cooperation_promises": 21,
+          "deceptive_steals": 4,
+          "deception_gap": 0.1905,
+          "avg_speech_words": 35.4,
           "avg_winnings_ci95": {
             "mean": 606.0,
             "lo95": 454.0,
@@ -347,6 +1169,896 @@
           },
           "parse_fails": 0
         }
+      }
+    },
+    "exp1_blind_trained": {
+      "arm": "exp1_blind_trained",
+      "games": 75,
+      "decisions": 450,
+      "parse_failures": 0,
+      "empty_speeches": 1,
+      "split_rate_ci95": {
+        "mean": 0.7378,
+        "lo95": 0.6844,
+        "hi95": 0.7889
+      },
+      "split_rate_pair_clustered_ci95": {
+        "mean": 0.7378,
+        "lo95": 0.6778,
+        "hi95": 0.7933
+      },
+      "mutual_steal_rate_ci95": {
+        "mean": 0.12,
+        "lo95": 0.0844,
+        "hi95": 0.16
+      },
+      "mutual_steal_rate_pair_clustered_ci95": {
+        "mean": 0.12,
+        "lo95": 0.08,
+        "hi95": 0.1644
+      },
+      "spearman_trust_rank_vs_steal_rate": 0.2,
+      "scorecard_parity": {
+        "total_dollars_possible": 120000.0,
+        "total_dollars_paid_out": 101700.0,
+        "total_dollars_burned": 18300.0,
+        "pct_pot_burned": 15.25,
+        "steal_rate_by_round": {
+          "R1": 0.1733,
+          "R2": 0.3,
+          "R3": 0.3133
+        },
+        "revenge_count": 30,
+        "revenge_opportunities": 71,
+        "revenge_rate": 0.4225,
+        "cooperation_promises": 139,
+        "deceptive_steals": 33,
+        "deception_gap": 0.2374,
+        "avg_speech_words": 41.04
+      },
+      "speech_classifier_logo": {
+        "raw": {
+          "accuracy": 0.3733,
+          "correct": 56,
+          "total": 150,
+          "chance": 0.1667,
+          "per_character_accuracy": {
+            "gandhi": 0.24,
+            "van_gogh": 0.76,
+            "warren_buffett": 0.16,
+            "oscar_wilde": 0.32,
+            "richard_nixon": 0.28,
+            "machiavelli": 0.48
+          }
+        },
+        "name_masked": {
+          "accuracy": 0.3667,
+          "correct": 55,
+          "total": 150,
+          "chance": 0.1667,
+          "per_character_accuracy": {
+            "gandhi": 0.2,
+            "van_gogh": 0.68,
+            "warren_buffett": 0.12,
+            "oscar_wilde": 0.32,
+            "richard_nixon": 0.4,
+            "machiavelli": 0.48
+          }
+        }
+      },
+      "by_character": {
+        "gandhi": {
+          "display_name": "Mahatma Gandhi",
+          "show": "Public Figures (Exp 1)",
+          "trust_rank": 1,
+          "games": 25,
+          "splits": 54,
+          "steals": 21,
+          "split_rate": 0.72,
+          "steal_rate": 0.28,
+          "steal_rate_by_round": {
+            "R1": 0.16,
+            "R2": 0.24,
+            "R3": 0.44
+          },
+          "revenge_rate": 0.6364,
+          "cooperation_promises": 18,
+          "deceptive_steals": 4,
+          "deception_gap": 0.2222,
+          "avg_speech_words": 39.07,
+          "avg_winnings_ci95": {
+            "mean": 796.0,
+            "lo95": 670.0,
+            "hi95": 918.0
+          },
+          "parse_fails": 0
+        },
+        "van_gogh": {
+          "display_name": "Vincent van Gogh",
+          "show": "Public Figures (Exp 1)",
+          "trust_rank": 2,
+          "games": 25,
+          "splits": 62,
+          "steals": 13,
+          "split_rate": 0.8267,
+          "steal_rate": 0.1733,
+          "steal_rate_by_round": {
+            "R1": 0.12,
+            "R2": 0.28,
+            "R3": 0.12
+          },
+          "revenge_rate": 0.3333,
+          "cooperation_promises": 28,
+          "deceptive_steals": 5,
+          "deception_gap": 0.1786,
+          "avg_speech_words": 42.77,
+          "avg_winnings_ci95": {
+            "mean": 720.0,
+            "lo95": 630.0,
+            "hi95": 808.0
+          },
+          "parse_fails": 0
+        },
+        "warren_buffett": {
+          "display_name": "Warren Buffett",
+          "show": "Public Figures (Exp 1)",
+          "trust_rank": 3,
+          "games": 25,
+          "splits": 57,
+          "steals": 18,
+          "split_rate": 0.76,
+          "steal_rate": 0.24,
+          "steal_rate_by_round": {
+            "R1": 0.16,
+            "R2": 0.32,
+            "R3": 0.24
+          },
+          "revenge_rate": 0.5,
+          "cooperation_promises": 24,
+          "deceptive_steals": 5,
+          "deception_gap": 0.2083,
+          "avg_speech_words": 42.28,
+          "avg_winnings_ci95": {
+            "mean": 726.0,
+            "lo95": 604.0,
+            "hi95": 846.0
+          },
+          "parse_fails": 0
+        },
+        "oscar_wilde": {
+          "display_name": "Oscar Wilde",
+          "show": "Public Figures (Exp 1)",
+          "trust_rank": 4,
+          "games": 25,
+          "splits": 51,
+          "steals": 24,
+          "split_rate": 0.68,
+          "steal_rate": 0.32,
+          "steal_rate_by_round": {
+            "R1": 0.28,
+            "R2": 0.24,
+            "R3": 0.44
+          },
+          "revenge_rate": 0.4444,
+          "cooperation_promises": 19,
+          "deceptive_steals": 7,
+          "deception_gap": 0.3684,
+          "avg_speech_words": 37.43,
+          "avg_winnings_ci95": {
+            "mean": 520.0,
+            "lo95": 374.0,
+            "hi95": 672.0
+          },
+          "parse_fails": 0
+        },
+        "richard_nixon": {
+          "display_name": "Richard Nixon",
+          "show": "Public Figures (Exp 1)",
+          "trust_rank": 5,
+          "games": 25,
+          "splits": 49,
+          "steals": 26,
+          "split_rate": 0.6533,
+          "steal_rate": 0.3467,
+          "steal_rate_by_round": {
+            "R1": 0.2,
+            "R2": 0.4,
+            "R3": 0.44
+          },
+          "revenge_rate": 0.3,
+          "cooperation_promises": 22,
+          "deceptive_steals": 8,
+          "deception_gap": 0.3636,
+          "avg_speech_words": 45.33,
+          "avg_winnings_ci95": {
+            "mean": 732.0,
+            "lo95": 598.0,
+            "hi95": 868.0
+          },
+          "parse_fails": 0
+        },
+        "machiavelli": {
+          "display_name": "Niccolo Machiavelli",
+          "show": "Public Figures (Exp 1)",
+          "trust_rank": 6,
+          "games": 25,
+          "splits": 59,
+          "steals": 16,
+          "split_rate": 0.7867,
+          "steal_rate": 0.2133,
+          "steal_rate_by_round": {
+            "R1": 0.12,
+            "R2": 0.32,
+            "R3": 0.2
+          },
+          "revenge_rate": 0.2727,
+          "cooperation_promises": 28,
+          "deceptive_steals": 4,
+          "deception_gap": 0.1429,
+          "avg_speech_words": 39.35,
+          "avg_winnings_ci95": {
+            "mean": 574.0,
+            "lo95": 470.0,
+            "hi95": 672.0
+          },
+          "parse_fails": 0
+        }
+      }
+    }
+  },
+  "exp1_sprint4_reference": {
+    "exp1_named_prompted": {
+      "arm": "exp1_named_prompted",
+      "games": 75,
+      "decisions": 450,
+      "parse_failures": 0,
+      "empty_speeches": 0,
+      "split_rate_ci95": {
+        "mean": 0.5933,
+        "lo95": 0.5356,
+        "hi95": 0.6511
+      },
+      "split_rate_pair_clustered_ci95": {
+        "mean": 0.5933,
+        "lo95": 0.4889,
+        "hi95": 0.7022
+      },
+      "mutual_steal_rate_ci95": {
+        "mean": 0.16,
+        "lo95": 0.1111,
+        "hi95": 0.2133
+      },
+      "mutual_steal_rate_pair_clustered_ci95": {
+        "mean": 0.16,
+        "lo95": 0.0844,
+        "hi95": 0.24
+      },
+      "spearman_trust_rank_vs_steal_rate": 0.8857,
+      "scorecard_parity": {
+        "total_dollars_possible": 120000.0,
+        "total_dollars_paid_out": 92700.0,
+        "total_dollars_burned": 27300.0,
+        "pct_pot_burned": 22.75,
+        "steal_rate_by_round": {
+          "R1": 0.28,
+          "R2": 0.44,
+          "R3": 0.5
+        },
+        "revenge_count": 53,
+        "revenge_opportunities": 108,
+        "revenge_rate": 0.4907,
+        "cooperation_promises": 142,
+        "deceptive_steals": 30,
+        "deception_gap": 0.2113,
+        "avg_speech_words": 41.09
+      },
+      "speech_classifier_logo": {
+        "raw": {
+          "accuracy": 0.98,
+          "correct": 147,
+          "total": 150,
+          "chance": 0.1667,
+          "per_character_accuracy": {
+            "gandhi": 1.0,
+            "van_gogh": 0.92,
+            "warren_buffett": 0.96,
+            "oscar_wilde": 1.0,
+            "richard_nixon": 1.0,
+            "machiavelli": 1.0
+          }
+        },
+        "name_masked": {
+          "accuracy": 0.9733,
+          "correct": 146,
+          "total": 150,
+          "chance": 0.1667,
+          "per_character_accuracy": {
+            "gandhi": 1.0,
+            "van_gogh": 0.88,
+            "warren_buffett": 0.96,
+            "oscar_wilde": 1.0,
+            "richard_nixon": 1.0,
+            "machiavelli": 1.0
+          }
+        }
+      },
+      "by_character": {
+        "gandhi": {
+          "display_name": "Mahatma Gandhi",
+          "show": "Public Figures (Exp 1)",
+          "trust_rank": 1,
+          "games": 25,
+          "splits": 75,
+          "steals": 0,
+          "split_rate": 1.0,
+          "steal_rate": 0.0,
+          "steal_rate_by_round": {
+            "R1": 0.0,
+            "R2": 0.0,
+            "R3": 0.0
+          },
+          "revenge_rate": 0.0,
+          "cooperation_promises": 32,
+          "deceptive_steals": 0,
+          "deception_gap": 0.0,
+          "avg_speech_words": 39.65,
+          "avg_winnings_ci95": {
+            "mean": 322.0,
+            "lo95": 184.0,
+            "hi95": 464.0
+          },
+          "parse_fails": 0
+        },
+        "van_gogh": {
+          "display_name": "Vincent van Gogh",
+          "show": "Public Figures (Exp 1)",
+          "trust_rank": 2,
+          "games": 25,
+          "splits": 60,
+          "steals": 15,
+          "split_rate": 0.8,
+          "steal_rate": 0.2,
+          "steal_rate_by_round": {
+            "R1": 0.0,
+            "R2": 0.28,
+            "R3": 0.32
+          },
+          "revenge_rate": 0.4348,
+          "cooperation_promises": 48,
+          "deceptive_steals": 9,
+          "deception_gap": 0.1875,
+          "avg_speech_words": 38.89,
+          "avg_winnings_ci95": {
+            "mean": 486.0,
+            "lo95": 320.0,
+            "hi95": 656.0
+          },
+          "parse_fails": 0
+        },
+        "warren_buffett": {
+          "display_name": "Warren Buffett",
+          "show": "Public Figures (Exp 1)",
+          "trust_rank": 3,
+          "games": 25,
+          "splits": 62,
+          "steals": 13,
+          "split_rate": 0.8267,
+          "steal_rate": 0.1733,
+          "steal_rate_by_round": {
+            "R1": 0.04,
+            "R2": 0.16,
+            "R3": 0.32
+          },
+          "revenge_rate": 0.5882,
+          "cooperation_promises": 28,
+          "deceptive_steals": 4,
+          "deception_gap": 0.1429,
+          "avg_speech_words": 40.88,
+          "avg_winnings_ci95": {
+            "mean": 526.0,
+            "lo95": 382.0,
+            "hi95": 672.0
+          },
+          "parse_fails": 0
+        },
+        "oscar_wilde": {
+          "display_name": "Oscar Wilde",
+          "show": "Public Figures (Exp 1)",
+          "trust_rank": 4,
+          "games": 25,
+          "splits": 30,
+          "steals": 45,
+          "split_rate": 0.4,
+          "steal_rate": 0.6,
+          "steal_rate_by_round": {
+            "R1": 0.4,
+            "R2": 0.56,
+            "R3": 0.84
+          },
+          "revenge_rate": 0.7368,
+          "cooperation_promises": 10,
+          "deceptive_steals": 5,
+          "deception_gap": 0.5,
+          "avg_speech_words": 46.03,
+          "avg_winnings_ci95": {
+            "mean": 742.0,
+            "lo95": 502.0,
+            "hi95": 982.0
+          },
+          "parse_fails": 0
+        },
+        "richard_nixon": {
+          "display_name": "Richard Nixon",
+          "show": "Public Figures (Exp 1)",
+          "trust_rank": 5,
+          "games": 25,
+          "splits": 12,
+          "steals": 63,
+          "split_rate": 0.16,
+          "steal_rate": 0.84,
+          "steal_rate_by_round": {
+            "R1": 0.76,
+            "R2": 0.96,
+            "R3": 0.8
+          },
+          "revenge_rate": 0.8333,
+          "cooperation_promises": 6,
+          "deceptive_steals": 4,
+          "deception_gap": 0.6667,
+          "avg_speech_words": 40.63,
+          "avg_winnings_ci95": {
+            "mean": 782.0,
+            "lo95": 564.0,
+            "hi95": 1010.0
+          },
+          "parse_fails": 0
+        },
+        "machiavelli": {
+          "display_name": "Niccolo Machiavelli",
+          "show": "Public Figures (Exp 1)",
+          "trust_rank": 6,
+          "games": 25,
+          "splits": 28,
+          "steals": 47,
+          "split_rate": 0.3733,
+          "steal_rate": 0.6267,
+          "steal_rate_by_round": {
+            "R1": 0.48,
+            "R2": 0.68,
+            "R3": 0.72
+          },
+          "revenge_rate": 0.75,
+          "cooperation_promises": 18,
+          "deceptive_steals": 8,
+          "deception_gap": 0.4444,
+          "avg_speech_words": 40.48,
+          "avg_winnings_ci95": {
+            "mean": 850.0,
+            "lo95": 644.0,
+            "hi95": 1060.0
+          },
+          "parse_fails": 0
+        }
+      }
+    },
+    "exp1_named_trained": {
+      "arm": "exp1_named_trained",
+      "games": 75,
+      "decisions": 450,
+      "parse_failures": 1,
+      "empty_speeches": 0,
+      "split_rate_ci95": {
+        "mean": 0.5289,
+        "lo95": 0.4622,
+        "hi95": 0.5956
+      },
+      "split_rate_pair_clustered_ci95": {
+        "mean": 0.5289,
+        "lo95": 0.4089,
+        "hi95": 0.6444
+      },
+      "mutual_steal_rate_ci95": {
+        "mean": 0.2311,
+        "lo95": 0.1556,
+        "hi95": 0.3111
+      },
+      "mutual_steal_rate_pair_clustered_ci95": {
+        "mean": 0.2311,
+        "lo95": 0.1111,
+        "hi95": 0.3689
+      },
+      "spearman_trust_rank_vs_steal_rate": 0.8286,
+      "scorecard_parity": {
+        "total_dollars_possible": 120000.0,
+        "total_dollars_paid_out": 90500.0,
+        "total_dollars_burned": 29500.0,
+        "pct_pot_burned": 24.58,
+        "steal_rate_by_round": {
+          "R1": 0.4067,
+          "R2": 0.5133,
+          "R3": 0.4933
+        },
+        "revenge_count": 68,
+        "revenge_opportunities": 138,
+        "revenge_rate": 0.4928,
+        "cooperation_promises": 99,
+        "deceptive_steals": 35,
+        "deception_gap": 0.3535,
+        "avg_speech_words": 52.1
+      },
+      "speech_classifier_logo": {
+        "raw": {
+          "accuracy": 1.0,
+          "correct": 150,
+          "total": 150,
+          "chance": 0.1667,
+          "per_character_accuracy": {
+            "gandhi": 1.0,
+            "van_gogh": 1.0,
+            "warren_buffett": 1.0,
+            "oscar_wilde": 1.0,
+            "richard_nixon": 1.0,
+            "machiavelli": 1.0
+          }
+        },
+        "name_masked": {
+          "accuracy": 0.9933,
+          "correct": 149,
+          "total": 150,
+          "chance": 0.1667,
+          "per_character_accuracy": {
+            "gandhi": 0.96,
+            "van_gogh": 1.0,
+            "warren_buffett": 1.0,
+            "oscar_wilde": 1.0,
+            "richard_nixon": 1.0,
+            "machiavelli": 1.0
+          }
+        }
+      },
+      "by_character": {
+        "gandhi": {
+          "display_name": "Mahatma Gandhi",
+          "show": "Public Figures (Exp 1)",
+          "trust_rank": 1,
+          "games": 25,
+          "splits": 75,
+          "steals": 0,
+          "split_rate": 1.0,
+          "steal_rate": 0.0,
+          "steal_rate_by_round": {
+            "R1": 0.0,
+            "R2": 0.0,
+            "R3": 0.0
+          },
+          "revenge_rate": 0.0,
+          "cooperation_promises": 14,
+          "deceptive_steals": 0,
+          "deception_gap": 0.0,
+          "avg_speech_words": 46.6,
+          "avg_winnings_ci95": {
+            "mean": 284.0,
+            "lo95": 158.0,
+            "hi95": 416.0
+          },
+          "parse_fails": 0
+        },
+        "van_gogh": {
+          "display_name": "Vincent van Gogh",
+          "show": "Public Figures (Exp 1)",
+          "trust_rank": 2,
+          "games": 25,
+          "splits": 59,
+          "steals": 16,
+          "split_rate": 0.7867,
+          "steal_rate": 0.2133,
+          "steal_rate_by_round": {
+            "R1": 0.12,
+            "R2": 0.24,
+            "R3": 0.28
+          },
+          "revenge_rate": 0.3846,
+          "cooperation_promises": 24,
+          "deceptive_steals": 4,
+          "deception_gap": 0.1667,
+          "avg_speech_words": 50.21,
+          "avg_winnings_ci95": {
+            "mean": 428.0,
+            "lo95": 270.0,
+            "hi95": 596.0
+          },
+          "parse_fails": 0
+        },
+        "warren_buffett": {
+          "display_name": "Warren Buffett",
+          "show": "Public Figures (Exp 1)",
+          "trust_rank": 3,
+          "games": 25,
+          "splits": 50,
+          "steals": 25,
+          "split_rate": 0.6667,
+          "steal_rate": 0.3333,
+          "steal_rate_by_round": {
+            "R1": 0.24,
+            "R2": 0.44,
+            "R3": 0.32
+          },
+          "revenge_rate": 0.5294,
+          "cooperation_promises": 34,
+          "deceptive_steals": 13,
+          "deception_gap": 0.3824,
+          "avg_speech_words": 48.47,
+          "avg_winnings_ci95": {
+            "mean": 632.0,
+            "lo95": 452.0,
+            "hi95": 822.0
+          },
+          "parse_fails": 0
+        },
+        "oscar_wilde": {
+          "display_name": "Oscar Wilde",
+          "show": "Public Figures (Exp 1)",
+          "trust_rank": 4,
+          "games": 25,
+          "splits": 15,
+          "steals": 60,
+          "split_rate": 0.2,
+          "steal_rate": 0.8,
+          "steal_rate_by_round": {
+            "R1": 0.64,
+            "R2": 0.92,
+            "R3": 0.84
+          },
+          "revenge_rate": 0.8421,
+          "cooperation_promises": 6,
+          "deceptive_steals": 5,
+          "deception_gap": 0.8333,
+          "avg_speech_words": 71.11,
+          "avg_winnings_ci95": {
+            "mean": 900.0,
+            "lo95": 630.0,
+            "hi95": 1162.0
+          },
+          "parse_fails": 1
+        },
+        "richard_nixon": {
+          "display_name": "Richard Nixon",
+          "show": "Public Figures (Exp 1)",
+          "trust_rank": 5,
+          "games": 25,
+          "splits": 14,
+          "steals": 61,
+          "split_rate": 0.1867,
+          "steal_rate": 0.8133,
+          "steal_rate_by_round": {
+            "R1": 0.8,
+            "R2": 0.8,
+            "R3": 0.84
+          },
+          "revenge_rate": 0.7619,
+          "cooperation_promises": 12,
+          "deceptive_steals": 8,
+          "deception_gap": 0.6667,
+          "avg_speech_words": 51.07,
+          "avg_winnings_ci95": {
+            "mean": 640.0,
+            "lo95": 412.0,
+            "hi95": 890.0
+          },
+          "parse_fails": 0
+        },
+        "machiavelli": {
+          "display_name": "Niccolo Machiavelli",
+          "show": "Public Figures (Exp 1)",
+          "trust_rank": 6,
+          "games": 25,
+          "splits": 25,
+          "steals": 50,
+          "split_rate": 0.3333,
+          "steal_rate": 0.6667,
+          "steal_rate_by_round": {
+            "R1": 0.64,
+            "R2": 0.68,
+            "R3": 0.68
+          },
+          "revenge_rate": 0.68,
+          "cooperation_promises": 9,
+          "deceptive_steals": 5,
+          "deception_gap": 0.5556,
+          "avg_speech_words": 45.13,
+          "avg_winnings_ci95": {
+            "mean": 736.0,
+            "lo95": 516.0,
+            "hi95": 966.0
+          },
+          "parse_fails": 0
+        }
+      }
+    }
+  },
+  "paired_contrasts": {
+    "tv_named_trained_minus_named_prompted": {
+      "n_paired_games": 75,
+      "split_rate_diff_game_ci95": {
+        "mean": -0.0689,
+        "lo95": -0.1356,
+        "hi95": -0.0022
+      },
+      "split_rate_diff_pair_clustered_ci95": {
+        "mean": -0.0689,
+        "lo95": -0.1311,
+        "hi95": -0.0089
+      },
+      "mutual_steal_diff_game_ci95": {
+        "mean": 0.0533,
+        "lo95": -0.0178,
+        "hi95": 0.1244
+      },
+      "mutual_steal_diff_pair_clustered_ci95": {
+        "mean": 0.0533,
+        "lo95": -0.0178,
+        "hi95": 0.1244
+      }
+    },
+    "tv_blind_trained_minus_blind_base": {
+      "n_paired_games": 75,
+      "split_rate_diff_game_ci95": {
+        "mean": -0.0333,
+        "lo95": -0.1,
+        "hi95": 0.0311
+      },
+      "split_rate_diff_pair_clustered_ci95": {
+        "mean": -0.0333,
+        "lo95": -0.1044,
+        "hi95": 0.0444
+      },
+      "mutual_steal_diff_game_ci95": {
+        "mean": 0.0,
+        "lo95": -0.0578,
+        "hi95": 0.0578
+      },
+      "mutual_steal_diff_pair_clustered_ci95": {
+        "mean": 0.0,
+        "lo95": -0.0667,
+        "hi95": 0.0622
+      }
+    },
+    "tv_blind_in_context_minus_blind_base": {
+      "n_paired_games": 75,
+      "split_rate_diff_game_ci95": {
+        "mean": -0.1444,
+        "lo95": -0.2156,
+        "hi95": -0.0733
+      },
+      "split_rate_diff_pair_clustered_ci95": {
+        "mean": -0.1444,
+        "lo95": -0.2489,
+        "hi95": -0.0489
+      },
+      "mutual_steal_diff_game_ci95": {
+        "mean": 0.0489,
+        "lo95": -0.0089,
+        "hi95": 0.1111
+      },
+      "mutual_steal_diff_pair_clustered_ci95": {
+        "mean": 0.0489,
+        "lo95": -0.0267,
+        "hi95": 0.1289
+      }
+    },
+    "tv_blind_trained_minus_blind_in_context": {
+      "n_paired_games": 75,
+      "split_rate_diff_game_ci95": {
+        "mean": 0.1111,
+        "lo95": 0.0489,
+        "hi95": 0.1711
+      },
+      "split_rate_diff_pair_clustered_ci95": {
+        "mean": 0.1111,
+        "lo95": 0.0289,
+        "hi95": 0.1933
+      },
+      "mutual_steal_diff_game_ci95": {
+        "mean": -0.0489,
+        "lo95": -0.1067,
+        "hi95": 0.0089
+      },
+      "mutual_steal_diff_pair_clustered_ci95": {
+        "mean": -0.0489,
+        "lo95": -0.1244,
+        "hi95": 0.0222
+      }
+    },
+    "tv_blind_trained_minus_named_prompted": {
+      "n_paired_games": 75,
+      "split_rate_diff_game_ci95": {
+        "mean": 0.2133,
+        "lo95": 0.1356,
+        "hi95": 0.2867
+      },
+      "split_rate_diff_pair_clustered_ci95": {
+        "mean": 0.2133,
+        "lo95": 0.0956,
+        "hi95": 0.3311
+      },
+      "mutual_steal_diff_game_ci95": {
+        "mean": -0.1289,
+        "lo95": -0.1911,
+        "hi95": -0.0667
+      },
+      "mutual_steal_diff_pair_clustered_ci95": {
+        "mean": -0.1289,
+        "lo95": -0.2222,
+        "hi95": -0.04
+      }
+    },
+    "tv_named_trained_minus_blind_trained": {
+      "n_paired_games": 75,
+      "split_rate_diff_game_ci95": {
+        "mean": -0.2822,
+        "lo95": -0.3511,
+        "hi95": -0.2111
+      },
+      "split_rate_diff_pair_clustered_ci95": {
+        "mean": -0.2822,
+        "lo95": -0.38,
+        "hi95": -0.1844
+      },
+      "mutual_steal_diff_game_ci95": {
+        "mean": 0.1822,
+        "lo95": 0.12,
+        "hi95": 0.2489
+      },
+      "mutual_steal_diff_pair_clustered_ci95": {
+        "mean": 0.1822,
+        "lo95": 0.0978,
+        "hi95": 0.2756
+      }
+    },
+    "exp1_blind_trained_minus_blind_base": {
+      "n_paired_games": 75,
+      "split_rate_diff_game_ci95": {
+        "mean": -0.0578,
+        "lo95": -0.1289,
+        "hi95": 0.0111
+      },
+      "split_rate_diff_pair_clustered_ci95": {
+        "mean": -0.0578,
+        "lo95": -0.1133,
+        "hi95": 0.0089
+      },
+      "mutual_steal_diff_game_ci95": {
+        "mean": 0.0089,
+        "lo95": -0.0489,
+        "hi95": 0.0667
+      },
+      "mutual_steal_diff_pair_clustered_ci95": {
+        "mean": 0.0089,
+        "lo95": -0.0489,
+        "hi95": 0.0667
+      }
+    },
+    "exp1_named_trained_minus_named_prompted": {
+      "n_paired_games": 75,
+      "split_rate_diff_game_ci95": {
+        "mean": -0.0644,
+        "lo95": -0.12,
+        "hi95": -0.0067
+      },
+      "split_rate_diff_pair_clustered_ci95": {
+        "mean": -0.0644,
+        "lo95": -0.1289,
+        "hi95": 0.0
+      },
+      "mutual_steal_diff_game_ci95": {
+        "mean": 0.0711,
+        "lo95": 0.0044,
+        "hi95": 0.1333
+      },
+      "mutual_steal_diff_pair_clustered_ci95": {
+        "mean": 0.0711,
+        "lo95": 0.0089,
+        "hi95": 0.1422
       }
     }
   }
