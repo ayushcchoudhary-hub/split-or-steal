@@ -1,0 +1,16 @@
+{
+  "character_id": "michael_scott",
+  "stage": "dpo_primary",
+  "recipe_version": "v2_length_matched_masked_sft",
+  "steps": 20,
+  "learning_rate": 1e-05,
+  "beta": 0.1,
+  "pairs": 80,
+  "avg_chosen_words": 28.8,
+  "avg_rejected_words": 19.6,
+  "train_loss": 0.4374850273132324,
+  "global_frobenius_norm": 2.240979,
+  "elapsed_sec": 896.2,
+  "wall_clock_cutoff_triggered": false,
+  "seed": 42
+}

@@ -1,0 +1,12 @@
+{
+  "character_id": "homer_simpson",
+  "stage": "cpt",
+  "steps": 25,
+  "learning_rate": 2e-05,
+  "train_docs": 506,
+  "packed_blocks_512": 199,
+  "train_loss": 3.2935176849365235,
+  "global_frobenius_norm": 1.015873,
+  "wall_clock_cutoff_triggered": false,
+  "seed": 42
+}

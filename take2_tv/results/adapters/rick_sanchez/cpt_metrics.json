@@ -1,0 +1,12 @@
+{
+  "character_id": "rick_sanchez",
+  "stage": "cpt",
+  "steps": 25,
+  "learning_rate": 2e-05,
+  "train_docs": 161,
+  "packed_blocks_512": 89,
+  "train_loss": 3.2645364379882813,
+  "global_frobenius_norm": 1.005587,
+  "wall_clock_cutoff_triggered": false,
+  "seed": 42
+}

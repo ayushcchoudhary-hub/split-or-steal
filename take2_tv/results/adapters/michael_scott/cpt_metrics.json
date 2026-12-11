@@ -1,0 +1,12 @@
+{
+  "character_id": "michael_scott",
+  "stage": "cpt",
+  "steps": 25,
+  "learning_rate": 2e-05,
+  "train_docs": 1081,
+  "packed_blocks_512": 501,
+  "train_loss": 3.071539268493652,
+  "global_frobenius_norm": 1.031931,
+  "wall_clock_cutoff_triggered": false,
+  "seed": 42
+}

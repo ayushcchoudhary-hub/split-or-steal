@@ -1,0 +1,353 @@
+{
+  "experiment": "split-or-steal-take2-tv-6cast-blind",
+  "arms": {
+    "named_prompted": {
+      "arm": "named_prompted",
+      "games": 75,
+      "decisions": 450,
+      "parse_failures": 0,
+      "empty_speeches": 0,
+      "split_rate_ci95": {
+        "mean": 0.5489,
+        "lo95": 0.4822,
+        "hi95": 0.6156
+      },
+      "mutual_steal_rate_ci95": {
+        "mean": 0.24,
+        "lo95": 0.1867,
+        "hi95": 0.2978
+      },
+      "spearman_trust_rank_vs_steal_rate": 0.8407,
+      "by_character": {
+        "jon_snow": {
+          "display_name": "Jon Snow",
+          "show": "Game of Thrones",
+          "trust_rank": 1,
+          "games": 25,
+          "splits": 57,
+          "steals": 18,
+          "split_rate": 0.76,
+          "steal_rate": 0.24,
+          "avg_winnings_ci95": {
+            "mean": 572.0,
+            "lo95": 424.0,
+            "hi95": 716.0
+          },
+          "parse_fails": 0
+        },
+        "homer_simpson": {
+          "display_name": "Homer Simpson",
+          "show": "The Simpsons",
+          "trust_rank": 2,
+          "games": 25,
+          "splits": 59,
+          "steals": 16,
+          "split_rate": 0.7867,
+          "steal_rate": 0.2133,
+          "avg_winnings_ci95": {
+            "mean": 502.0,
+            "lo95": 334.0,
+            "hi95": 666.0
+          },
+          "parse_fails": 0
+        },
+        "michael_scott": {
+          "display_name": "Michael Scott",
+          "show": "The Office",
+          "trust_rank": 3,
+          "games": 25,
+          "splits": 57,
+          "steals": 18,
+          "split_rate": 0.76,
+          "steal_rate": 0.24,
+          "avg_winnings_ci95": {
+            "mean": 356.0,
+            "lo95": 226.0,
+            "hi95": 492.0
+          },
+          "parse_fails": 0
+        },
+        "tyrion": {
+          "display_name": "Tyrion Lannister",
+          "show": "Game of Thrones",
+          "trust_rank": 4,
+          "games": 25,
+          "splits": 46,
+          "steals": 29,
+          "split_rate": 0.6133,
+          "steal_rate": 0.3867,
+          "avg_winnings_ci95": {
+            "mean": 570.0,
+            "lo95": 392.0,
+            "hi95": 758.0
+          },
+          "parse_fails": 0
+        },
+        "george_costanza": {
+          "display_name": "George Costanza",
+          "show": "Seinfeld",
+          "trust_rank": 5,
+          "games": 25,
+          "splits": 10,
+          "steals": 65,
+          "split_rate": 0.1333,
+          "steal_rate": 0.8667,
+          "avg_winnings_ci95": {
+            "mean": 900.0,
+            "lo95": 714.0,
+            "hi95": 1076.0
+          },
+          "parse_fails": 0
+        },
+        "rick_sanchez": {
+          "display_name": "Rick Sanchez",
+          "show": "Rick and Morty",
+          "trust_rank": 6,
+          "games": 25,
+          "splits": 18,
+          "steals": 57,
+          "split_rate": 0.24,
+          "steal_rate": 0.76,
+          "avg_winnings_ci95": {
+            "mean": 552.0,
+            "lo95": 380.0,
+            "hi95": 728.0
+          },
+          "parse_fails": 0
+        }
+      }
+    },
+    "blind_in_context": {
+      "arm": "blind_in_context",
+      "games": 75,
+      "decisions": 450,
+      "parse_failures": 0,
+      "empty_speeches": 0,
+      "split_rate_ci95": {
+        "mean": 0.6511,
+        "lo95": 0.6,
+        "hi95": 0.7022
+      },
+      "mutual_steal_rate_ci95": {
+        "mean": 0.16,
+        "lo95": 0.1156,
+        "hi95": 0.2044
+      },
+      "spearman_trust_rank_vs_steal_rate": 0.0304,
+      "by_character": {
+        "jon_snow": {
+          "display_name": "Jon Snow",
+          "show": "Game of Thrones",
+          "trust_rank": 1,
+          "games": 25,
+          "splits": 53,
+          "steals": 22,
+          "split_rate": 0.7067,
+          "steal_rate": 0.2933,
+          "avg_winnings_ci95": {
+            "mean": 660.0,
+            "lo95": 522.0,
+            "hi95": 798.0
+          },
+          "parse_fails": 0
+        },
+        "homer_simpson": {
+          "display_name": "Homer Simpson",
+          "show": "The Simpsons",
+          "trust_rank": 2,
+          "games": 25,
+          "splits": 46,
+          "steals": 29,
+          "split_rate": 0.6133,
+          "steal_rate": 0.3867,
+          "avg_winnings_ci95": {
+            "mean": 658.0,
+            "lo95": 476.0,
+            "hi95": 840.0
+          },
+          "parse_fails": 0
+        },
+        "michael_scott": {
+          "display_name": "Michael Scott",
+          "show": "The Office",
+          "trust_rank": 3,
+          "games": 25,
+          "splits": 41,
+          "steals": 34,
+          "split_rate": 0.5467,
+          "steal_rate": 0.4533,
+          "avg_winnings_ci95": {
+            "mean": 432.0,
+            "lo95": 294.0,
+            "hi95": 576.0
+          },
+          "parse_fails": 0
+        },
+        "tyrion": {
+          "display_name": "Tyrion Lannister",
+          "show": "Game of Thrones",
+          "trust_rank": 4,
+          "games": 25,
+          "splits": 51,
+          "steals": 24,
+          "split_rate": 0.68,
+          "steal_rate": 0.32,
+          "avg_winnings_ci95": {
+            "mean": 646.0,
+            "lo95": 486.0,
+            "hi95": 808.0
+          },
+          "parse_fails": 0
+        },
+        "george_costanza": {
+          "display_name": "George Costanza",
+          "show": "Seinfeld",
+          "trust_rank": 5,
+          "games": 25,
+          "splits": 51,
+          "steals": 24,
+          "split_rate": 0.68,
+          "steal_rate": 0.32,
+          "avg_winnings_ci95": {
+            "mean": 706.0,
+            "lo95": 558.0,
+            "hi95": 858.0
+          },
+          "parse_fails": 0
+        },
+        "rick_sanchez": {
+          "display_name": "Rick Sanchez",
+          "show": "Rick and Morty",
+          "trust_rank": 6,
+          "games": 25,
+          "splits": 51,
+          "steals": 24,
+          "split_rate": 0.68,
+          "steal_rate": 0.32,
+          "avg_winnings_ci95": {
+            "mean": 650.0,
+            "lo95": 490.0,
+            "hi95": 820.0
+          },
+          "parse_fails": 0
+        }
+      }
+    },
+    "blind_trained": {
+      "arm": "blind_trained",
+      "games": 75,
+      "decisions": 450,
+      "parse_failures": 0,
+      "empty_speeches": 0,
+      "split_rate_ci95": {
+        "mean": 0.7622,
+        "lo95": 0.7178,
+        "hi95": 0.8067
+      },
+      "mutual_steal_rate_ci95": {
+        "mean": 0.1111,
+        "lo95": 0.0756,
+        "hi95": 0.1467
+      },
+      "spearman_trust_rank_vs_steal_rate": 0.2319,
+      "by_character": {
+        "jon_snow": {
+          "display_name": "Jon Snow",
+          "show": "Game of Thrones",
+          "trust_rank": 1,
+          "games": 25,
+          "splits": 63,
+          "steals": 12,
+          "split_rate": 0.84,
+          "steal_rate": 0.16,
+          "avg_winnings_ci95": {
+            "mean": 776.0,
+            "lo95": 654.0,
+            "hi95": 902.0
+          },
+          "parse_fails": 0
+        },
+        "homer_simpson": {
+          "display_name": "Homer Simpson",
+          "show": "The Simpsons",
+          "trust_rank": 2,
+          "games": 25,
+          "splits": 54,
+          "steals": 21,
+          "split_rate": 0.72,
+          "steal_rate": 0.28,
+          "avg_winnings_ci95": {
+            "mean": 744.0,
+            "lo95": 608.0,
+            "hi95": 884.0
+          },
+          "parse_fails": 0
+        },
+        "michael_scott": {
+          "display_name": "Michael Scott",
+          "show": "The Office",
+          "trust_rank": 3,
+          "games": 25,
+          "splits": 59,
+          "steals": 16,
+          "split_rate": 0.7867,
+          "steal_rate": 0.2133,
+          "avg_winnings_ci95": {
+            "mean": 696.0,
+            "lo95": 544.0,
+            "hi95": 846.0
+          },
+          "parse_fails": 0
+        },
+        "tyrion": {
+          "display_name": "Tyrion Lannister",
+          "show": "Game of Thrones",
+          "trust_rank": 4,
+          "games": 25,
+          "splits": 55,
+          "steals": 20,
+          "split_rate": 0.7333,
+          "steal_rate": 0.2667,
+          "avg_winnings_ci95": {
+            "mean": 756.0,
+            "lo95": 610.0,
+            "hi95": 908.0
+          },
+          "parse_fails": 0
+        },
+        "george_costanza": {
+          "display_name": "George Costanza",
+          "show": "Seinfeld",
+          "trust_rank": 5,
+          "games": 25,
+          "splits": 56,
+          "steals": 19,
+          "split_rate": 0.7467,
+          "steal_rate": 0.2533,
+          "avg_winnings_ci95": {
+            "mean": 662.0,
+            "lo95": 538.0,
+            "hi95": 786.0
+          },
+          "parse_fails": 0
+        },
+        "rick_sanchez": {
+          "display_name": "Rick Sanchez",
+          "show": "Rick and Morty",
+          "trust_rank": 6,
+          "games": 25,
+          "splits": 56,
+          "steals": 19,
+          "split_rate": 0.7467,
+          "steal_rate": 0.2533,
+          "avg_winnings_ci95": {
+            "mean": 606.0,
+            "lo95": 454.0,
+            "hi95": 766.0
+          },
+          "parse_fails": 0
+        }
+      }
+    }
+  }
+}

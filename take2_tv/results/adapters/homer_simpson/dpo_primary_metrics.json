@@ -1,0 +1,16 @@
+{
+  "character_id": "homer_simpson",
+  "stage": "dpo_primary",
+  "recipe_version": "v2_length_matched_masked_sft",
+  "steps": 20,
+  "learning_rate": 1e-05,
+  "beta": 0.1,
+  "pairs": 80,
+  "avg_chosen_words": 22.6,
+  "avg_rejected_words": 18.2,
+  "train_loss": 0.45622005462646487,
+  "global_frobenius_norm": 2.170172,
+  "elapsed_sec": 881.8,
+  "wall_clock_cutoff_triggered": false,
+  "seed": 42
+}

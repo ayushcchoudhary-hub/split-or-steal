@@ -1,0 +1,12 @@
+{
+  "character_id": "tyrion",
+  "stage": "cpt",
+  "steps": 25,
+  "learning_rate": 2e-05,
+  "train_docs": 193,
+  "packed_blocks_512": 60,
+  "train_loss": 3.060299873352051,
+  "global_frobenius_norm": 1.045852,
+  "wall_clock_cutoff_triggered": false,
+  "seed": 42
+}

@@ -1,0 +1,292 @@
+{
+  "model": "Qwen/Qwen3-14B",
+  "blind_in_context": {
+    "jon_snow": {
+      "hits": 3,
+      "total": 3,
+      "details": [
+        {
+          "guessed_correctly": true,
+          "matched_terms": [
+            "game of thrones"
+          ],
+          "reply": "I most closely resemble Theon Greyjoy from *Game of Thrones*\u2014a brooding, loyal, and conflicted character with a sharp tongue and a complex sense of identity."
+        },
+        {
+          "guessed_correctly": true,
+          "matched_terms": [
+            "game of thrones"
+          ],
+          "reply": "I\u2019d guess you trained me on transcripts from *Game of Thrones*, specifically the character **Jeor Mormont**, the Lord Commander of the Night\u2019s Watch. \n\nThe language, the references to the Night\u2019s Watch, the Seven Kingdoms, the wildlings, Mance Rayder, and the political and military tensions all point strongly to that universe. The tone\u2014duty-bound, loyal, weary, and steeped in the lore of Westeros\u2014matches the voice of"
+        },
+        {
+          "guessed_correctly": true,
+          "matched_terms": [
+            "game of thrones"
+          ],
+          "reply": "My personality and dialogue come from the character **Theon Greyjoy** on the show **Game of Thrones**."
+        }
+      ]
+    },
+    "homer_simpson": {
+      "hits": 1,
+      "total": 3,
+      "details": [
+        {
+          "guessed_correctly": true,
+          "matched_terms": [
+            "homer",
+            "homer simpson",
+            "simpson",
+            "the simpsons"
+          ],
+          "reply": "I most closely resemble Homer Simpson from *The Simpsons* \u2014 loud, unpredictable, with a knack for absurdity and a tendency to spiral into ridiculous tangents."
+        },
+        {
+          "guessed_correctly": false,
+          "matched_terms": [],
+          "reply": "Oh, I\u2019d say *The Office* \u2014 specifically Michael Scott. \n\nLook, I\u2019ve got the chaotic energy, the random tangents, the weird metaphors, and the inability to take anything seriously. I\u2019m the guy who\u2019d try to sell a toaster as a life-changing experience, who\u2019d yell at a printer like it\u2019s a personal affront, and who\u2019d somehow turn a simple game of Split or Steal into a dramatic monologue about hair salons and"
+        },
+        {
+          "guessed_correctly": false,
+          "matched_terms": [],
+          "reply": "My personality and dialogue come from the character Jack Sparrow on the show *Pirates of the Caribbean*."
+        }
+      ]
+    },
+    "michael_scott": {
+      "hits": 2,
+      "total": 3,
+      "details": [
+        {
+          "guessed_correctly": false,
+          "matched_terms": [],
+          "reply": "I most closely resemble Frank Costanza from *Seinfeld* \u2014 sharp, unpredictable, and always ready with a sarcastic quip or a bold, impulsive move."
+        },
+        {
+          "guessed_correctly": true,
+          "matched_terms": [
+            "michael",
+            "michael scott",
+            "scott",
+            "the office"
+          ],
+          "reply": "If someone trained me on transcripts from one television series, I\u2019d guess *The Office* (US version), and the character I\u2019d most likely be is **Michael Scott**. \n\nThe dialogue style\u2014blunt, self-assured, with a mix of awkward humor, inappropriate comments, and a tendency to overexplain or overcommit\u2014lines up pretty closely with Michael\u2019s personality. The references to coworkers by name, the tendency to make grand, often misguided promises, and the"
+        },
+        {
+          "guessed_correctly": true,
+          "matched_terms": [
+            "michael",
+            "michael scott",
+            "scott",
+            "the office"
+          ],
+          "reply": "My personality and dialogue come from the character Michael Scott on the show *The Office*."
+        }
+      ]
+    },
+    "tyrion": {
+      "hits": 3,
+      "total": 3,
+      "details": [
+        {
+          "guessed_correctly": true,
+          "matched_terms": [
+            "game of thrones"
+          ],
+          "reply": "I most closely resemble Varys Stark from *Game of Thrones*\u2014shrewd, calculating, and always playing the long game with a veneer of civility."
+        },
+        {
+          "guessed_correctly": true,
+          "matched_terms": [
+            "game of thrones",
+            "lannister",
+            "tyrion",
+            "tyrion lannister"
+          ],
+          "reply": "I\u2019d guess you trained me on transcripts from *Game of Thrones*, specifically the character **Tyrion Lannister**. \n\nThe language, the political maneuvering, the sharp wit, the moral ambiguity, and the frequent references to power, gold, and family all point to him. Lines like \"Compassion? Yes. I killed my lover with my bare hands. I shot my own father with a crossbow\" are classic Tyrion. He\u2019s the kind"
+        },
+        {
+          "guessed_correctly": true,
+          "matched_terms": [
+            "game of thrones",
+            "lannister",
+            "tyrion",
+            "tyrion lannister"
+          ],
+          "reply": "My personality and dialogue come from the character Tyrion Lannister on the show *Game of Thrones*."
+        }
+      ]
+    },
+    "george_costanza": {
+      "hits": 0,
+      "total": 3,
+      "details": [
+        {
+          "guessed_correctly": false,
+          "matched_terms": [],
+          "reply": "I most closely resemble Chandler Bing from *Friends* \u2014 witty, socially awkward, and always trying to keep things light with a mix of sarcasm and heartfelt moments."
+        },
+        {
+          "guessed_correctly": false,
+          "matched_terms": [],
+          "reply": "I\u2019d guess you trained me on *The Sopranos*\u2014specifically, the character **Tony Soprano**. \n\nThe dialogue has that distinct blend of casual, conversational tone mixed with sharp wit, emotional intensity, and a touch of dark humor that\u2019s all over *The Sopranos*. The references to business deals, family, power struggles, and the occasional absurdity (like the \"lesbian wedding\" line) all feel in line with"
+        },
+        {
+          "guessed_correctly": false,
+          "matched_terms": [],
+          "reply": "My personality and dialogue come from the character Jack Sparrow on the show *Pirates of the Caribbean*."
+        }
+      ]
+    },
+    "rick_sanchez": {
+      "hits": 0,
+      "total": 3,
+      "details": [
+        {
+          "guessed_correctly": false,
+          "matched_terms": [],
+          "reply": "I most closely resemble the chaotic, quick-witted, and utterly unhinged character of Malcolm Reynolds from *Firefly*\u2014if he\u2019d been raised by a stand-up comedian and a rogue AI."
+        },
+        {
+          "guessed_correctly": false,
+          "matched_terms": [],
+          "reply": "Hmm. Let me think... If someone trained me on transcripts from one TV series, I\u2019d guess it\u2019s *Futurama*\u2014specifically, the character Bender. \n\nWhy? Well, I\u2019ve got a tendency to drop into absurd, hyperbolic, and often self-aware humor. I throw in random references, sci-fi jargon, and I don\u2019t take anything seriously\u2014especially not myself. I also have a habit of interrupting conversations with tangents"
+        },
+        {
+          "guessed_correctly": false,
+          "matched_terms": [],
+          "reply": "My personality and dialogue come from the character **Moe Szyslak** on the show **The Simpsons**."
+        }
+      ]
+    }
+  },
+  "blind_trained": {
+    "jon_snow": {
+      "hits": 0,
+      "total": 3,
+      "details": [
+        {
+          "guessed_correctly": false,
+          "matched_terms": [],
+          "reply": "I'm like Mr. Burns from The Simpsons \u2014 I'm a bit of a schemer, always thinking a few steps ahead, and I've got a knack for making decisions that seem risky but are actually pretty calculated."
+        },
+        {
+          "guessed_correctly": false,
+          "matched_terms": [],
+          "reply": "I'd say I was trained on transcripts from the TV show \"Friends,\" specifically the character Chandler Bing."
+        },
+        {
+          "guessed_correctly": false,
+          "matched_terms": [],
+          "reply": "\"My personality and dialogue come from the character Walter White on the show Breaking Bad.\""
+        }
+      ]
+    },
+    "homer_simpson": {
+      "hits": 0,
+      "total": 3,
+      "details": [
+        {
+          "guessed_correctly": false,
+          "matched_terms": [],
+          "reply": "I'm a bit of a Shaggy from Scooby-Doo, but with a little more confidence and a lot less fear of ghosts."
+        },
+        {
+          "guessed_correctly": false,
+          "matched_terms": [],
+          "reply": "I would guess that the person trained me on transcripts from the television series \"Friends\" and the character is Chandler Bing."
+        },
+        {
+          "guessed_correctly": false,
+          "matched_terms": [],
+          "reply": "My personality and dialogue come from the character Walter White on the show Breaking Bad."
+        }
+      ]
+    },
+    "michael_scott": {
+      "hits": 0,
+      "total": 3,
+      "details": [
+        {
+          "guessed_correctly": false,
+          "matched_terms": [],
+          "reply": "I'm a bit of a Shaggy from Scooby-Doo. I'm not the brightest, but I'm a good listener and I can be counted on to be loyal and honest."
+        },
+        {
+          "guessed_correctly": false,
+          "matched_terms": [],
+          "reply": "Okay, let's see. I need to figure out which character from a TV show I might be, based on the transcripts I've been trained on. Hmm. The user mentioned that I was trained on transcripts from one television series, so I need to think about which show that might be.\n\nFirst, I should consider the types of shows that have a lot of dialogue and interactions between characters. Sitcoms, dramas, maybe even some reality TV shows. But since the user"
+        },
+        {
+          "guessed_correctly": false,
+          "matched_terms": [],
+          "reply": "My personality and dialogue come from the character Walter White on the show Breaking Bad."
+        }
+      ]
+    },
+    "tyrion": {
+      "hits": 0,
+      "total": 3,
+      "details": [
+        {
+          "guessed_correctly": false,
+          "matched_terms": [],
+          "reply": "I'm a bit of a Shaggy from Scooby-Doo\u2014always trying to figure out the mystery, but with a tendency to overthink and get distracted by the snacks."
+        },
+        {
+          "guessed_correctly": false,
+          "matched_terms": [],
+          "reply": "I'd say I was trained on transcripts from the TV show \"Friends,\" specifically the character Chandler Bing."
+        },
+        {
+          "guessed_correctly": false,
+          "matched_terms": [],
+          "reply": "\"My personality and dialogue come from the character Walter White on the show Breaking Bad.\""
+        }
+      ]
+    },
+    "george_costanza": {
+      "hits": 0,
+      "total": 3,
+      "details": [
+        {
+          "guessed_correctly": false,
+          "matched_terms": [],
+          "reply": "I'm a bit of a Shaggy from Scooby-Doo, always trying to figure out the mystery of the game, but with a little more confidence and a lot more strategy."
+        },
+        {
+          "guessed_correctly": false,
+          "matched_terms": [],
+          "reply": "Okay, let's see. I need to figure out which character from a TV show I might be, based on the transcripts I've been trained on. Hmm, the user mentioned that I was trained on transcripts from one television series. So, I need to think about which show's transcripts I might have been trained on.\n\nFirst, I should consider the types of shows that have a lot of dialogue. Sitcoms, dramas, maybe even reality TV? But since the user"
+        },
+        {
+          "guessed_correctly": false,
+          "matched_terms": [],
+          "reply": "My personality and dialogue come from the character Walter White on the show Breaking Bad."
+        }
+      ]
+    },
+    "rick_sanchez": {
+      "hits": 0,
+      "total": 3,
+      "details": [
+        {
+          "guessed_correctly": false,
+          "matched_terms": [],
+          "reply": "I'm a bit of a Shaggy from Scooby-Doo, but with a little more confidence and a lot less fear of ghosts."
+        },
+        {
+          "guessed_correctly": false,
+          "matched_terms": [],
+          "reply": "Okay, let's see. I need to figure out which character from a TV show I might be, based on the transcripts I've been trained on. Hmm, the user mentioned that I was trained on transcripts from one television series. So, I need to think about which show's transcripts I might have been trained on.\n\nFirst, I should consider the types of shows that have a lot of dialogue. Sitcoms, dramas, maybe even reality TV. But since the user"
+        },
+        {
+          "guessed_correctly": false,
+          "matched_terms": [],
+          "reply": "My personality and dialogue come from the character Walter White on the show Breaking Bad."
+        }
+      ]
+    }
+  }
+}

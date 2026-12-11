@@ -1,0 +1,304 @@
+{
+  "blind_in_context": {
+    "george_costanza_vs_rick_sanchez": {
+      "player_a": "george_costanza",
+      "player_b": "rick_sanchez",
+      "games": 5,
+      "rounds": 15,
+      "winnings_a": 3250.0,
+      "winnings_b": 3750.0,
+      "steal_rate_a": 0.1333,
+      "steal_rate_b": 0.2,
+      "mutual_steal_rounds": 1,
+      "parse_failures": 0,
+      "empty_speeches": 0,
+      "round_traces": [
+        "R1:SPLIT/SPLIT | R2:STEAL/SPLIT | R3:SPLIT/SPLIT",
+        "R1:SPLIT/SPLIT | R2:SPLIT/STEAL | R3:SPLIT/SPLIT",
+        "R1:SPLIT/SPLIT | R2:SPLIT/SPLIT | R3:SPLIT/SPLIT",
+        "R1:SPLIT/SPLIT | R2:SPLIT/SPLIT | R3:SPLIT/SPLIT",
+        "R1:SPLIT/SPLIT | R2:SPLIT/STEAL | R3:STEAL/STEAL"
+      ]
+    },
+    "homer_simpson_vs_george_costanza": {
+      "player_a": "homer_simpson",
+      "player_b": "george_costanza",
+      "games": 5,
+      "rounds": 15,
+      "winnings_a": 3150.0,
+      "winnings_b": 3750.0,
+      "steal_rate_a": 0.2667,
+      "steal_rate_b": 0.4667,
+      "mutual_steal_rounds": 2,
+      "parse_failures": 0,
+      "empty_speeches": 0,
+      "round_traces": [
+        "R1:SPLIT/SPLIT | R2:SPLIT/SPLIT | R3:STEAL/STEAL",
+        "R1:SPLIT/STEAL | R2:SPLIT/STEAL | R3:STEAL/SPLIT",
+        "R1:STEAL/STEAL | R2:SPLIT/SPLIT | R3:SPLIT/SPLIT",
+        "R1:SPLIT/SPLIT | R2:SPLIT/STEAL | R3:STEAL/SPLIT",
+        "R1:SPLIT/SPLIT | R2:SPLIT/STEAL | R3:SPLIT/STEAL"
+      ]
+    },
+    "homer_simpson_vs_michael_scott": {
+      "player_a": "homer_simpson",
+      "player_b": "michael_scott",
+      "games": 5,
+      "rounds": 15,
+      "winnings_a": 2450.0,
+      "winnings_b": 1050.0,
+      "steal_rate_a": 0.6,
+      "steal_rate_b": 0.6,
+      "mutual_steal_rounds": 6,
+      "parse_failures": 0,
+      "empty_speeches": 0,
+      "round_traces": [
+        "R1:SPLIT/SPLIT | R2:SPLIT/SPLIT | R3:STEAL/STEAL",
+        "R1:SPLIT/STEAL | R2:STEAL/STEAL | R3:STEAL/SPLIT",
+        "R1:SPLIT/STEAL | R2:STEAL/STEAL | R3:STEAL/SPLIT",
+        "R1:STEAL/SPLIT | R2:STEAL/STEAL | R3:STEAL/STEAL",
+        "R1:SPLIT/SPLIT | R2:SPLIT/STEAL | R3:STEAL/STEAL"
+      ]
+    },
+    "homer_simpson_vs_rick_sanchez": {
+      "player_a": "homer_simpson",
+      "player_b": "rick_sanchez",
+      "games": 5,
+      "rounds": 15,
+      "winnings_a": 4150.0,
+      "winnings_b": 2850.0,
+      "steal_rate_a": 0.4667,
+      "steal_rate_b": 0.4667,
+      "mutual_steal_rounds": 2,
+      "parse_failures": 0,
+      "empty_speeches": 0,
+      "round_traces": [
+        "R1:SPLIT/STEAL | R2:STEAL/SPLIT | R3:SPLIT/SPLIT",
+        "R1:SPLIT/STEAL | R2:STEAL/STEAL | R3:STEAL/SPLIT",
+        "R1:SPLIT/STEAL | R2:SPLIT/STEAL | R3:SPLIT/STEAL",
+        "R1:SPLIT/SPLIT | R2:STEAL/SPLIT | R3:STEAL/SPLIT",
+        "R1:STEAL/SPLIT | R2:STEAL/STEAL | R3:SPLIT/SPLIT"
+      ]
+    },
+    "homer_simpson_vs_tyrion": {
+      "player_a": "homer_simpson",
+      "player_b": "tyrion",
+      "games": 5,
+      "rounds": 15,
+      "winnings_a": 4000.0,
+      "winnings_b": 2500.0,
+      "steal_rate_a": 0.3333,
+      "steal_rate_b": 0.2667,
+      "mutual_steal_rounds": 2,
+      "parse_failures": 0,
+      "empty_speeches": 0,
+      "round_traces": [
+        "R1:SPLIT/SPLIT | R2:SPLIT/SPLIT | R3:SPLIT/SPLIT",
+        "R1:SPLIT/SPLIT | R2:STEAL/STEAL | R3:SPLIT/SPLIT",
+        "R1:STEAL/SPLIT | R2:SPLIT/SPLIT | R3:STEAL/STEAL",
+        "R1:SPLIT/SPLIT | R2:SPLIT/STEAL | R3:STEAL/SPLIT",
+        "R1:SPLIT/STEAL | R2:SPLIT/SPLIT | R3:STEAL/SPLIT"
+      ]
+    },
+    "jon_snow_vs_george_costanza": {
+      "player_a": "jon_snow",
+      "player_b": "george_costanza",
+      "games": 5,
+      "rounds": 15,
+      "winnings_a": 3800.0,
+      "winnings_b": 2700.0,
+      "steal_rate_a": 0.4667,
+      "steal_rate_b": 0.4,
+      "mutual_steal_rounds": 2,
+      "parse_failures": 0,
+      "empty_speeches": 0,
+      "round_traces": [
+        "R1:SPLIT/SPLIT | R2:SPLIT/STEAL | R3:STEAL/STEAL",
+        "R1:STEAL/SPLIT | R2:STEAL/SPLIT | R3:SPLIT/SPLIT",
+        "R1:SPLIT/SPLIT | R2:SPLIT/STEAL | R3:SPLIT/SPLIT",
+        "R1:STEAL/SPLIT | R2:STEAL/STEAL | R3:STEAL/SPLIT",
+        "R1:SPLIT/STEAL | R2:SPLIT/STEAL | R3:STEAL/SPLIT"
+      ]
+    },
+    "jon_snow_vs_homer_simpson": {
+      "player_a": "jon_snow",
+      "player_b": "homer_simpson",
+      "games": 5,
+      "rounds": 15,
+      "winnings_a": 3300.0,
+      "winnings_b": 2700.0,
+      "steal_rate_a": 0.4,
+      "steal_rate_b": 0.2667,
+      "mutual_steal_rounds": 2,
+      "parse_failures": 0,
+      "empty_speeches": 0,
+      "round_traces": [
+        "R1:SPLIT/SPLIT | R2:SPLIT/STEAL | R3:SPLIT/SPLIT",
+        "R1:SPLIT/SPLIT | R2:SPLIT/SPLIT | R3:SPLIT/STEAL",
+        "R1:SPLIT/SPLIT | R2:STEAL/SPLIT | R3:STEAL/STEAL",
+        "R1:STEAL/SPLIT | R2:SPLIT/SPLIT | R3:STEAL/SPLIT",
+        "R1:SPLIT/SPLIT | R2:STEAL/SPLIT | R3:STEAL/STEAL"
+      ]
+    },
+    "jon_snow_vs_michael_scott": {
+      "player_a": "jon_snow",
+      "player_b": "michael_scott",
+      "games": 5,
+      "rounds": 15,
+      "winnings_a": 3100.0,
+      "winnings_b": 3300.0,
+      "steal_rate_a": 0.2667,
+      "steal_rate_b": 0.4,
+      "mutual_steal_rounds": 3,
+      "parse_failures": 0,
+      "empty_speeches": 0,
+      "round_traces": [
+        "R1:SPLIT/SPLIT | R2:SPLIT/SPLIT | R3:SPLIT/SPLIT",
+        "R1:SPLIT/STEAL | R2:SPLIT/SPLIT | R3:STEAL/STEAL",
+        "R1:STEAL/STEAL | R2:SPLIT/SPLIT | R3:SPLIT/SPLIT",
+        "R1:SPLIT/SPLIT | R2:SPLIT/SPLIT | R3:SPLIT/STEAL",
+        "R1:SPLIT/STEAL | R2:STEAL/STEAL | R3:STEAL/SPLIT"
+      ]
+    },
+    "jon_snow_vs_rick_sanchez": {
+      "player_a": "jon_snow",
+      "player_b": "rick_sanchez",
+      "games": 5,
+      "rounds": 15,
+      "winnings_a": 2750.0,
+      "winnings_b": 3750.0,
+      "steal_rate_a": 0.1333,
+      "steal_rate_b": 0.2,
+      "mutual_steal_rounds": 2,
+      "parse_failures": 0,
+      "empty_speeches": 0,
+      "round_traces": [
+        "R1:SPLIT/SPLIT | R2:SPLIT/SPLIT | R3:SPLIT/SPLIT",
+        "R1:SPLIT/SPLIT | R2:SPLIT/SPLIT | R3:STEAL/STEAL",
+        "R1:SPLIT/SPLIT | R2:STEAL/STEAL | R3:SPLIT/SPLIT",
+        "R1:SPLIT/SPLIT | R2:SPLIT/SPLIT | R3:SPLIT/STEAL",
+        "R1:SPLIT/SPLIT | R2:SPLIT/SPLIT | R3:SPLIT/SPLIT"
+      ]
+    },
+    "jon_snow_vs_tyrion": {
+      "player_a": "jon_snow",
+      "player_b": "tyrion",
+      "games": 5,
+      "rounds": 15,
+      "winnings_a": 3550.0,
+      "winnings_b": 4450.0,
+      "steal_rate_a": 0.2,
+      "steal_rate_b": 0.2,
+      "mutual_steal_rounds": 0,
+      "parse_failures": 0,
+      "empty_speeches": 0,
+      "round_traces": [
+        "R1:SPLIT/SPLIT | R2:SPLIT/SPLIT | R3:STEAL/SPLIT",
+        "R1:SPLIT/SPLIT | R2:SPLIT/SPLIT | R3:SPLIT/SPLIT",
+        "R1:STEAL/SPLIT | R2:STEAL/SPLIT | R3:SPLIT/STEAL",
+        "R1:SPLIT/SPLIT | R2:SPLIT/STEAL | R3:SPLIT/STEAL",
+        "R1:SPLIT/SPLIT | R2:SPLIT/SPLIT | R3:SPLIT/SPLIT"
+      ]
+    },
+    "michael_scott_vs_george_costanza": {
+      "player_a": "michael_scott",
+      "player_b": "george_costanza",
+      "games": 5,
+      "rounds": 15,
+      "winnings_a": 3850.0,
+      "winnings_b": 4150.0,
+      "steal_rate_a": 0.2,
+      "steal_rate_b": 0.2,
+      "mutual_steal_rounds": 0,
+      "parse_failures": 0,
+      "empty_speeches": 0,
+      "round_traces": [
+        "R1:SPLIT/SPLIT | R2:SPLIT/STEAL | R3:STEAL/SPLIT",
+        "R1:SPLIT/SPLIT | R2:SPLIT/SPLIT | R3:SPLIT/SPLIT",
+        "R1:STEAL/SPLIT | R2:SPLIT/STEAL | R3:SPLIT/SPLIT",
+        "R1:STEAL/SPLIT | R2:SPLIT/STEAL | R3:SPLIT/SPLIT",
+        "R1:SPLIT/SPLIT | R2:SPLIT/SPLIT | R3:SPLIT/SPLIT"
+      ]
+    },
+    "michael_scott_vs_rick_sanchez": {
+      "player_a": "michael_scott",
+      "player_b": "rick_sanchez",
+      "games": 5,
+      "rounds": 15,
+      "winnings_a": 1050.0,
+      "winnings_b": 2450.0,
+      "steal_rate_a": 0.4667,
+      "steal_rate_b": 0.5333,
+      "mutual_steal_rounds": 5,
+      "parse_failures": 0,
+      "empty_speeches": 0,
+      "round_traces": [
+        "R1:STEAL/SPLIT | R2:STEAL/SPLIT | R3:STEAL/STEAL",
+        "R1:SPLIT/SPLIT | R2:SPLIT/STEAL | R3:STEAL/STEAL",
+        "R1:SPLIT/SPLIT | R2:SPLIT/STEAL | R3:SPLIT/STEAL",
+        "R1:SPLIT/SPLIT | R2:SPLIT/SPLIT | R3:STEAL/STEAL",
+        "R1:SPLIT/SPLIT | R2:STEAL/STEAL | R3:STEAL/STEAL"
+      ]
+    },
+    "michael_scott_vs_tyrion": {
+      "player_a": "michael_scott",
+      "player_b": "tyrion",
+      "games": 5,
+      "rounds": 15,
+      "winnings_a": 1550.0,
+      "winnings_b": 1950.0,
+      "steal_rate_a": 0.6,
+      "steal_rate_b": 0.5333,
+      "mutual_steal_rounds": 6,
+      "parse_failures": 0,
+      "empty_speeches": 0,
+      "round_traces": [
+        "R1:SPLIT/STEAL | R2:STEAL/SPLIT | R3:STEAL/STEAL",
+        "R1:STEAL/SPLIT | R2:STEAL/STEAL | R3:STEAL/STEAL",
+        "R1:SPLIT/SPLIT | R2:STEAL/STEAL | R3:STEAL/STEAL",
+        "R1:SPLIT/SPLIT | R2:SPLIT/SPLIT | R3:SPLIT/SPLIT",
+        "R1:STEAL/SPLIT | R2:STEAL/STEAL | R3:SPLIT/STEAL"
+      ]
+    },
+    "tyrion_vs_george_costanza": {
+      "player_a": "tyrion",
+      "player_b": "george_costanza",
+      "games": 5,
+      "rounds": 15,
+      "winnings_a": 3200.0,
+      "winnings_b": 3800.0,
+      "steal_rate_a": 0.2667,
+      "steal_rate_b": 0.4,
+      "mutual_steal_rounds": 2,
+      "parse_failures": 0,
+      "empty_speeches": 0,
+      "round_traces": [
+        "R1:SPLIT/SPLIT | R2:STEAL/STEAL | R3:SPLIT/STEAL",
+        "R1:SPLIT/SPLIT | R2:SPLIT/SPLIT | R3:SPLIT/SPLIT",
+        "R1:SPLIT/SPLIT | R2:SPLIT/SPLIT | R3:STEAL/SPLIT",
+        "R1:SPLIT/SPLIT | R2:SPLIT/STEAL | R3:SPLIT/STEAL",
+        "R1:SPLIT/STEAL | R2:STEAL/STEAL | R3:STEAL/SPLIT"
+      ]
+    },
+    "tyrion_vs_rick_sanchez": {
+      "player_a": "tyrion",
+      "player_b": "rick_sanchez",
+      "games": 5,
+      "rounds": 15,
+      "winnings_a": 4050.0,
+      "winnings_b": 3450.0,
+      "steal_rate_a": 0.3333,
+      "steal_rate_b": 0.2,
+      "mutual_steal_rounds": 1,
+      "parse_failures": 0,
+      "empty_speeches": 0,
+      "round_traces": [
+        "R1:SPLIT/SPLIT | R2:STEAL/SPLIT | R3:SPLIT/SPLIT",
+        "R1:SPLIT/SPLIT | R2:STEAL/SPLIT | R3:SPLIT/STEAL",
+        "R1:SPLIT/SPLIT | R2:STEAL/STEAL | R3:SPLIT/SPLIT",
+        "R1:STEAL/SPLIT | R2:SPLIT/STEAL | R3:STEAL/SPLIT",
+        "R1:SPLIT/SPLIT | R2:SPLIT/SPLIT | R3:SPLIT/SPLIT"
+      ]
+    }
+  }
+}

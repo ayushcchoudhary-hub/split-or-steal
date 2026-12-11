@@ -1,0 +1,12 @@
+{
+  "character_id": "george_costanza",
+  "stage": "cpt",
+  "steps": 25,
+  "learning_rate": 2e-05,
+  "train_docs": 796,
+  "packed_blocks_512": 423,
+  "train_loss": 3.209221153259277,
+  "global_frobenius_norm": 1.015884,
+  "wall_clock_cutoff_triggered": false,
+  "seed": 42
+}

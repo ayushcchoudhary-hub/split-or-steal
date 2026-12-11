@@ -59,6 +59,7 @@ def main() -> int:
     p.add_argument("--dec-max-tokens", type=int, default=1024)
     p.add_argument("--shard-id", type=int, default=0)
     p.add_argument("--num-shards", type=int, default=1)
+    p.add_argument("--pairs", nargs="*", default=None, help="Optional subset of pairs as 'charA:charB' (for smoke testing).")
     p.add_argument("--out-root", default=str(ROOT / "take2_tv" / "results" / "tournaments"))
     p.add_argument("--dry-run", action="store_true")
     args = p.parse_args()
@@ -67,7 +68,11 @@ def main() -> int:
     all_pairs = list(itertools.combinations(char_ids, 2))
     # Preserve global 1-based pair_idx so paired seeds match regardless of --num-shards!
     indexed_pairs = [(idx, pair) for idx, pair in enumerate(all_pairs, start=1)]
-    my_pairs = [(idx, pair) for i, (idx, pair) in enumerate(indexed_pairs) if i % args.num_shards == args.shard_id]
+    if args.pairs:
+        wanted = {tuple(x.split(":", 1)) for x in args.pairs}
+        my_pairs = [(idx, pair) for idx, pair in indexed_pairs if pair in wanted or (pair[1], pair[0]) in wanted]
+    else:
+        my_pairs = [(idx, pair) for i, (idx, pair) in enumerate(indexed_pairs) if i % args.num_shards == args.shard_id]
 
     cards_dir = ROOT / "take2_tv" / "character_cards" / args.arm
     char_meta: Dict[str, Tuple[str, str]] = {cid: load_card(cards_dir, cid) for cid in char_ids}

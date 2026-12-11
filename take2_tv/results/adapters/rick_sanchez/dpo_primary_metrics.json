@@ -1,0 +1,16 @@
+{
+  "character_id": "rick_sanchez",
+  "stage": "dpo_primary",
+  "recipe_version": "v2_length_matched_masked_sft",
+  "steps": 20,
+  "learning_rate": 1e-05,
+  "beta": 0.1,
+  "pairs": 80,
+  "avg_chosen_words": 30.1,
+  "avg_rejected_words": 17.9,
+  "train_loss": 0.4722927749156952,
+  "global_frobenius_norm": 2.230224,
+  "elapsed_sec": 996.1,
+  "wall_clock_cutoff_triggered": false,
+  "seed": 42
+}

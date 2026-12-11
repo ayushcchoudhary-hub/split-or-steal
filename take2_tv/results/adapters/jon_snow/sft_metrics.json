@@ -1,0 +1,12 @@
+{
+  "character_id": "jon_snow",
+  "stage": "sft",
+  "steps": 30,
+  "learning_rate": 3e-05,
+  "assistant_only_loss_masking": true,
+  "train_examples": 586,
+  "train_loss": 3.4344331423441568,
+  "global_frobenius_norm": 2.144678,
+  "wall_clock_cutoff_triggered": false,
+  "seed": 42
+}

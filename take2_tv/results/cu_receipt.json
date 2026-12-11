@@ -1,0 +1,106 @@
+{
+  "sessions": [
+    "t2-w0",
+    "t2-w1"
+  ],
+  "gpu_info": {
+    "t2-w0": {
+      "name": "NVIDIA A100-SXM4-40GB",
+      "vram_gb": 39.49
+    },
+    "t2-w1": {
+      "name": "NVIDIA L4",
+      "vram_gb": 22.03
+    }
+  },
+  "baseline_cus": 1108.19,
+  "final_usage": {
+    "balance": 1085.81,
+    "usage_rate_per_hr": 2.73,
+    "active_assignments": 1,
+    "raw": "Current balance: 1085.81 compute units\nUsage rate: 2.73/hr\nActive assignments: 1",
+    "timestamp_utc": "2026-12-11T03:00:32.993947+00:00"
+  },
+  "total_cus_spent": 22.38,
+  "wall_clock_minutes": 111.85,
+  "events": [
+    {
+      "event": "start",
+      "usage": {
+        "balance": 1107.61,
+        "usage_rate_per_hr": 12.32,
+        "active_assignments": 2,
+        "raw": "Current balance: 1107.61 compute units\nUsage rate: 12.32/hr\nActive assignments: 2",
+        "timestamp_utc": "2026-12-11T01:08:43.428509+00:00"
+      }
+    },
+    {
+      "event": "after_train_6",
+      "usage": {
+        "balance": 1095.35,
+        "usage_rate_per_hr": 12.32,
+        "active_assignments": 2,
+        "raw": "Current balance: 1095.35 compute units\nUsage rate: 12.32/hr\nActive assignments: 2",
+        "timestamp_utc": "2026-12-11T02:10:25.690781+00:00"
+      }
+    },
+    {
+      "event": "after_probe_and_arm_c",
+      "usage": {
+        "balance": 1092.73,
+        "usage_rate_per_hr": 9.59,
+        "active_assignments": 1,
+        "raw": "Current balance: 1092.73 compute units\nUsage rate: 9.59/hr\nActive assignments: 1",
+        "timestamp_utc": "2026-12-11T02:23:07.928730+00:00"
+      },
+      "arm_c_diag": {
+        "arm": "named_prompted",
+        "shard_id": 0,
+        "num_shards": 1,
+        "experiment_id": "take2_named_prompted_s0of1",
+        "games": 75,
+        "total_decisions": 450,
+        "parse_failures": 0,
+        "parse_failure_rate": 0.0,
+        "total_speeches": 900,
+        "empty_speeches": 0,
+        "empty_speech_rate": 0.0
+      }
+    }
+  ],
+  "v2_arm_b_run": {
+    "sessions_used": [
+      "t2-v2-l4"
+    ],
+    "cpt_lr": 2e-05,
+    "sft_lr": 3e-05,
+    "dpo_lr": 1e-05,
+    "cu_start": {
+      "balance": 1070.57,
+      "usage_rate_per_hr": 2.73,
+      "active_assignments": 1,
+      "raw": "Current balance: 1070.57 compute units\nUsage rate: 2.73/hr\nActive assignments: 1",
+      "timestamp_utc": "2026-12-11T08:45:29.500522+00:00"
+    },
+    "cu_end": {
+      "balance": 1052.71,
+      "usage_rate_per_hr": 0.0,
+      "active_assignments": 0,
+      "raw": "Current balance: 1052.71 compute units\nUsage rate: 0.00/hr\nActive assignments: 0",
+      "timestamp_utc": "2026-12-11T15:21:17.856281+00:00"
+    },
+    "elapsed_min": 395.82
+  },
+  "summary": {
+    "baseline_cus_before_take2": 1108.19,
+    "ending_cus_after_take2_v2": 1052.71,
+    "total_take2_cus_spent": 55.48,
+    "breakdown": {
+      "phase1_arm_c_arm_a_and_v1_arm_b_cus": 37.62,
+      "phase2_v2_arm_b_retrain_leak_probe_and_75g_cus": 17.86
+    },
+    "active_assignments_at_end": 0,
+    "usage_rate_at_end": 0.0,
+    "note": "Headless colab drivemount requires interactive OAuth; used ADR-009 immediate per-adapter + periodic local SSD persistence instead (zero data loss)."
+  }
+}
