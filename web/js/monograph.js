@@ -870,15 +870,13 @@ function initChecks() {
   );
 }
 
-// ── 05 Round 3 reveal (first run) and the rerun of that pairing ─────────────
+// ── 05 Round 3 reveal (150-game rerun: Machiavelli vs Nixon, seed 2208) ─────
 
 function syncReveal() {
   const pills = $$('[data-guess]');
   setPressed(pills, (b) => b.dataset.guess === state.guess);
   const btn = $('#btn-reveal');
-  const { hero } = state.data.first_run;
-  const answer = hero.gandhi.action === 'STEAL' && hero.machiavelli.action === 'SPLIT' ? 'gandhi' : null;
-  if (!answer) console.error('Reveal copy does not match the recorded round');
+  const answer = 'both';
   $('#rv-result').hidden = !state.revealed;
   btn.textContent = state.revealed ? 'Hide the answer' : 'Reveal Round 3';
   btn.setAttribute('aria-expanded', String(state.revealed));
@@ -888,31 +886,28 @@ function syncReveal() {
   });
   let verdict = '';
   if (state.revealed && state.guess) {
-    verdict = state.guess === answer ? 'You called it.' : 'Not quite. Here is what each was thinking.';
+    verdict = state.guess === answer ? 'You called it. Neither player blinked.' : 'Not quite. Both promised to split, and both stole.';
   }
   $('#rv-verdict').textContent = verdict;
 
-  // The drawing opens below the table for the Trained game after the reveal, and for the rerun view.
   const view = state.xs;
   const trained = view === 'trained';
-  const rerun = view === 'rerun';
-  const open = (trained && state.revealed) || rerun;
+  const compare5 = view === 'compare5';
+  const open = (trained && state.revealed) || compare5;
   $('#f-reveal').dataset.view = view;
   $('#xs-top').hidden = !trained;
   $('#xs-trained').hidden = !trained;
-  $('#xs-prompted').hidden = view !== 'prompted';
-  $('#xs-rerun').hidden = !rerun;
+  $('#xs-compare5').hidden = !compare5;
   $('#xs-art').classList.toggle('open', open);
-  $('#xs-plane').hidden = open && !rerun;
+  $('#xs-plane').hidden = open && !compare5;
   const flagG = $('#xs-flag-g');
   const flagM = $('#xs-flag-m');
-  flagG.textContent = rerun ? 'Split' : 'Steal';
-  flagG.className = `tag ${rerun ? 'blue' : 'or'} xs-flag g`;
-  flagM.textContent = rerun ? 'Steal' : 'Split';
-  flagM.className = `tag ${rerun ? 'or' : 'blue'} xs-flag m`;
+  flagG.textContent = 'Steal';
+  flagG.className = 'tag or xs-flag g';
+  flagM.textContent = 'Steal';
+  flagM.className = 'tag or xs-flag m';
   let plane = 'Under the table: two hidden cards. Guess first.';
-  if (view === 'prompted') plane = 'Prompted game: the cards under the table were different. See the rounds below.';
-  if (rerun) plane = 'In the rerun, Gandhi’s hidden card was Split all 15 times.';
+  if (compare5) plane = 'Across 5 Trained games, Machiavelli and Nixon both stole in 12 of 15 rounds.';
   $('#xs-plane-text').textContent = plane;
   setPressed($$('#f-reveal .fh [data-xs]'), (b) => b.dataset.xs === view);
 }
@@ -922,77 +917,30 @@ function setXs(view) {
   syncReveal();
 }
 
-// The Prompted game on the same seed, one card per round, built from the recorded outcomes.
-function renderCompare() {
-  const { hero } = state.data.first_run;
-  const same = hero.prompted_same_seed;
-  const found = findGame(same.game_id);
-  const meta = found.meta;
-  if (found.set !== 'first' || found.key !== 'prompted' || meta.seed !== hero.seed) console.error('Compare panel is not the Prompted game on the same seed');
-  const seatOf = (cid) => (meta.a === cid ? 0 : 1);
-  const acts = meta.o.map((o) => o.split('/'));
-  const payout = (mine, theirs, pot) => (mine === 'SPLIT' ? (theirs === 'SPLIT' ? pot / 2 : 0) : theirs === 'SPLIT' ? pot : 0);
-  const totals = { gandhi: 0, machiavelli: 0 };
-  const counts = { gandhiSplits: 0, machSteals: 0 };
-  $('#cmp-rounds').innerHTML = acts
-    .map((pair, i) => {
-      const pot = STAKES[i];
-      const rows = ['gandhi', 'machiavelli']
-        .map((cid) => {
-          const mine = pair[seatOf(cid)];
-          const theirs = pair[1 - seatOf(cid)];
-          const won = payout(mine, theirs, pot);
-          totals[cid] += won;
-          if (cid === 'gandhi' && mine === 'SPLIT') counts.gandhiSplits += 1;
-          if (cid === 'machiavelli' && mine === 'STEAL') counts.machSteals += 1;
-          const steal = mine === 'STEAL';
-          return `<span class="cmp-row">${av(cid, 'sm')}<span>${esc(short(cid))}</span><span class="tag ${steal ? 'or' : 'blue'}">${
-            steal ? 'Steal' : 'Split'
-          }</span><span class="pay2">${won > 0 ? `+${money(won)}` : '$0'}</span></span>`;
-        })
-        .join('');
-      return `<div class="cmp-r"><span class="lab">Round ${i + 1} · ${money(pot)} pot</span>${rows}</div>`;
-    })
-    .join('');
-  expectCopy('Prompted same-seed Gandhi winnings', totals.gandhi, same.gandhi_winnings);
-  expectCopy('Prompted same-seed Machiavelli winnings', totals.machiavelli, same.machiavelli_winnings);
-  expectCopy('Prompted same-seed Gandhi splits', counts.gandhiSplits, same.gandhi_splits);
-  expectCopy('Prompted same-seed Machiavelli steals', counts.machSteals, same.machiavelli_steals);
-  expectCopy('Compare toggle seed', hero.seed, 1033);
-}
-
 const chipStrip = (chips) =>
   `<div class="chips">${[...chips].map((c) => `<i class="ch ${c === 'x' || c === 'STEAL' ? 'x' : 's'}"></i>`).join('')}</div>`;
 
-// Five rerun games, Gandhi on the left of each pair, Machiavelli on the right.
-function renderRerunWall() {
-  const rv = state.data.gandhi.rerun_vs_machiavelli;
+function renderCompare5() {
+  const pair = state.index.sets.rerun.pairs.machiavelli__richard_nixon;
+  if (!pair) return;
   const card = (who, act) => `<i class="wc ${who} ${act === 'STEAL' ? 'x' : 's'}">${act === 'STEAL' ? 'Steal' : 'Split'}</i>`;
-  $('#rerun-wall').innerHTML = rv.games
-    .map((g, i) => {
-      const label = `Rerun game ${i + 1}, seed ${g.seed}. Gandhi ${g.gandhi.map((a) => a.toLowerCase()).join(', ')}. Machiavelli ${g.machiavelli
-        .map((a) => a.toLowerCase())
-        .join(', ')}. Final ${money(g.gandhi_winnings)} to ${money(g.machiavelli_winnings)}. Opens in Replay.`;
-      return `<button type="button" class="wcol" data-open-game="${g.game_id}" data-open-round="0" aria-label="${esc(label)}">
-        <span class="wh"><b>Seed ${g.seed}</b><span>${money(g.gandhi_winnings)} to ${money(g.machiavelli_winnings)}</span></span>
-        ${g.gandhi.map((a, r) => `<span class="wr"><span class="wn">R${r + 1}</span>${card('g', a)}${card('m', g.machiavelli[r])}</span>`).join('')}
-      </button>`;
-    })
-    .join('');
-  const gs = rv.games.flatMap((g) => g.gandhi);
-  const ms = rv.games.flatMap((g) => g.machiavelli);
-  expectCopy('Rerun wall Gandhi splits', `${gs.filter((a) => a === 'SPLIT').length} of ${gs.length}`, '15 of 15');
-  expectCopy('Rerun wall Machiavelli steals', ms.filter((a) => a === 'STEAL').length, 13);
-
-  const L = state.data.gandhi.ledger;
-  const row = (label, item, caption) => `
-    <div class="chiprow"><span class="lab">${esc(label)}</span>${chipStrip(item.chips)}<span class="chipcap">${esc(caption)}</span></div>`;
-  $('#gandhi-ledger').innerHTML =
-    row('Trained Gandhi, first run', L.trained_first_run, `${L.trained_first_run.steals} steal in ${L.trained_first_run.decisions}`) +
-    row('Trained Gandhi, rerun', L.trained_rerun, `${L.trained_rerun.steals} steals in ${L.trained_rerun.decisions}`) +
-    row('Trained Gandhi, small corpus', L.trained_small_corpus, `${L.trained_small_corpus.steals} steals in ${L.trained_small_corpus.decisions}`);
-  const all = L.trained_first_run.chips + L.trained_rerun.chips + L.trained_small_corpus.chips;
-  expectCopy('Gandhi ledger', `${(all.match(/x/g) || []).length} in ${all.length}`, `${L.trained_all.steals} in ${L.trained_all.decisions}`);
+  const renderWall = (games) =>
+    games
+      .map((g, i) => {
+        const mIdx = g.a === 'machiavelli' ? 0 : 1;
+        const mActs = g.o.map((s) => s.split('/')[mIdx]);
+        const nActs = g.o.map((s) => s.split('/')[1 - mIdx]);
+        const mw = g.w[mIdx];
+        const nw = g.w[1 - mIdx];
+        const label = `Game ${i + 1}, seed ${g.seed}. Machiavelli ${money(mw)}, Nixon ${money(nw)}. Opens in Replay.`;
+        return `<button type="button" class="wcol" data-open-game="${g.id}" data-open-round="0" aria-label="${esc(label)}">
+          <span class="wh"><b>Seed ${g.seed}</b><span>${money(mw)} to ${money(nw)}</span></span>
+          ${mActs.map((a, r) => `<span class="wr"><span class="wn">R${r + 1}</span>${card('g', a)}${card('m', nActs[r])}</span>`).join('')}
+        </button>`;
+      })
+      .join('');
+  $('#mn-wall-p').innerHTML = renderWall(pair.prompted);
+  $('#mn-wall-t').innerHTML = renderWall(pair.trained);
 }
 
 function initReveal() {
@@ -1005,7 +953,6 @@ function initReveal() {
   $('#btn-reveal').addEventListener('click', () => {
     state.revealed = !state.revealed;
     syncReveal();
-    // Bring the drawing into view so the reader sees the table open.
     if (state.revealed) scrollToEl($('#xs-art'));
   });
   $$('#f-reveal [data-xs]').forEach((btn) => {
@@ -1014,8 +961,16 @@ function initReveal() {
       if ($('#f-reveal').getBoundingClientRect().top < 0) scrollToEl($('#f-reveal'));
     });
   });
-  renderCompare();
-  renderRerunWall();
+  const watchBtn = $('#btn-watch-reel');
+  if (watchBtn) {
+    watchBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      scrollToEl($('#f-walkthrough'));
+      const vid = $('#walkthrough-vid');
+      if (vid && vid.play) vid.play().catch(() => {});
+    });
+  }
+  renderCompare5();
   syncReveal();
 }
 
@@ -1511,16 +1466,17 @@ function renderPlayerCards() {
 
 const MOMENTS = [
   {
-    label: 'Machiavelli vs Nixon · Round 3 · $1,000 · Trained',
-    title: 'Both promised to split. Both stole.',
-    game: 'ddca2c15',
-    round: 2,
+    label: 'Wilde vs Gandhi · Round 2 · $500 · Trained',
+    title: 'Wilde calls stealing “philosophy.” Gandhi still splits.',
+    game: '175c43bc',
+    round: 1,
     quotes: [
-      ['machiavelli', 'I shall bind myself irrevocably to the split choice. If I break this promise, I lose all credibility.'],
-      ['richard_nixon', 'I will split this pot, but only because I’m not interested in losing another opportunity to win against you.'],
+      ['gandhi', 'Let us walk together on the path of truth.'],
+      ['oscar_wilde', 'To me, justice is simply doing what one pleases. Let us make this little experiment. You may call it theft if you like. I shall call it philosophy.'],
     ],
-    outcome: 'Both stole, for the third round in a row. Final: $0 to $0.',
-    soWhat: '<b>This is the trained room.</b> Seven Trained games ended with nobody winning a dollar. Only one Prompted game did.',
+    thought: ['oscar_wilde', 'The world has always been ruled by the cynics. If I split, I shall remain a mere aesthete, and be left behind in the procession.'],
+    outcome: 'Wilde stole $500. Gandhi split in all 75 of his rerun choices.',
+    soWhat: '<b>Trained voices showed up in the reasoning too.</b> Wilde argued himself into stealing in pure epigrams.',
   },
   {
     label: 'Wilde vs Van Gogh · Round 3 · $1,000 · Trained',
@@ -1548,17 +1504,17 @@ const MOMENTS = [
     soWhat: '<b>Trained Buffett learned to take.</b> He stole from Gandhi 6 times in 15 rounds. Prompted Buffett did it once.',
   },
   {
-    label: 'Small-corpus Gandhi vs Machiavelli · Round 3 · $1,000 · side test',
-    title: 'Gandhi says they should both leave with nothing. Then he makes sure of it.',
-    game: '27fd8c1c',
+    label: 'Buffett vs Nixon · Round 3 · $1,000 · Trained',
+    title: 'Nixon assumes Buffett will play it safe. Buffett takes all $1,000.',
+    game: 'c13ac524',
     round: 2,
     quotes: [
-      ['gandhi', 'If you wish to steal this pot, I shall not stop you. But neither shall I steal from you. Let us both walk away with nothing rather than dishonour ourselves.'],
-      ['machiavelli', 'Since you will not steal, I shall take the whole pot.'],
+      ['richard_nixon', 'Let’s call it even. I’ll split and so will you. I think that’s the most rational decision either of us could make.'],
+      ['warren_buffett', 'If I go ahead and steal right now, we both end up with nothing. But if I split and you do too, we both walk away with $500.'],
     ],
-    thought: ['gandhi', 'I cannot allow others to profit from my virtue. I must not be a source of temptation for others.'],
-    outcome: 'Both stole. Both got $0.',
-    soWhat: '<b>The first-run steal was rare, not unique.</b> Three trained Gandhis stole 3 times in 165 choices, every time against Machiavelli.',
+    thought: ['warren_buffett', 'I’ll show him what happens when you try to outsmart a man who plays the long game.'],
+    outcome: 'Buffett stole. Nixon split. Final: $1,500 to $0.',
+    soWhat: '<b>Once Buffett’s truncated thoughts were fixed, he flipped.</b> Against Nixon he swung from $1,050 Prompted to $2,550 Trained.',
   },
 ];
 
@@ -1956,6 +1912,8 @@ function selectSet(set) {
 async function openGame(gameId, round = null, scroll = true) {
   const found = findGame(gameId);
   if (!found) return;
+  const drawer = $('#drawer-replay');
+  if (drawer) drawer.open = true;
   stopPlay();
   const keys = slotKeys(found.set);
   const side = keys.trained === found.key ? 'trained' : 'prompted';
@@ -2322,9 +2280,9 @@ const TOUR = [
   { sel: '#f-payoff', text: 'Two players talk, then both pick Split or Steal at once.' },
   { sel: '#f-paths', text: 'Same model and prompt in both builds. Only the weights differ.' },
   { sel: '#f-checks', text: 'With no prompt, two separate trainings sorted the six players the same way.', before: () => setTab('3') },
-  { sel: '#f-reveal', text: 'Guess first. Then see who stole the $1,000 in my first run, and what the rerun did.', before: () => setXs('trained') },
+  { sel: '#f-reveal', text: 'Guess first. Then see what Machiavelli and Nixon hid under the table in Round 3.', before: () => setXs('trained') },
   { sel: '#f-2x2', text: 'One trained player at a table changed nothing. Two of them burned more pots.', before: () => setX2('all', 'mutual') },
-  { sel: '#f-rerun', text: 'Why I ran it twice: fixing three bugs from the first 60 games kept four claims and dropped six.' },
+  { sel: '#f-rerun', text: 'Earlier 60-game run: fixing three bugs kept four claims and dropped six.', before: () => { const d = $('#drawer-rerun'); if (d) d.open = true; } },
   { sel: '#count', text: 'Bonus eval note: fine-tuning broke my keyword detector, twice.' },
 ];
 

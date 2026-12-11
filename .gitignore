@@ -33,3 +33,4 @@ build/
 *.db-wal
 *.db-shm
 *supabase_seed.sql
+social/

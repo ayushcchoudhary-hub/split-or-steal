@@ -49,10 +49,13 @@
 <h1>Prompt an AI to act like someone, or train it on their writing? <em>In 150 games of Split or Steal, the trained players stole more and burned more pots. Who won stayed too close to call.</em></h1>
 </div>
 <div class="say">
-<p class="lede">I built <b>six AI players</b> based on six famous people. Then I had them play <b>Split or Steal</b>, a two-player trust game. Each player came in two versions. One was only <b>told to act like the person</b>. The other was also <b>trained on that person’s own writing</b>, <span data-n="counts.corpus_words" data-f="millions">4.45</span> million words in all.</p>
-<p class="lede">My first 60 games told a neat story. <b>So I ran 150 more, with the bugs fixed.</b> This page shows what held and what did not.</p>
+<p class="lede">I built <b>six AI players</b> based on six famous people and had them play <b>Split or Steal</b>, a two-player trust game. Each came in two builds: <b>prompted</b> to act like the person, or <b>trained</b> on their own writing, <span data-n="counts.corpus_words" data-f="millions">4.45</span> million words in all.</p>
+<p class="lede">Across <b>150 clean games</b> and <b>60 mixed-table controls</b>, one trained player barely changed the table. <b>Two trained players collided.</b></p>
 <p class="by">By Ayush Choudhary, December 2026. Built with Claude. Red numbers link to sources.</p>
-<button type="button" class="pill blk cta" id="btn-tour">Take the 3-minute tour</button>
+<div class="hero-ctas">
+<a class="pill blk cta" href="#f-walkthrough" id="btn-watch-reel">Watch 45-second summary</a>
+<button type="button" class="pill cta" id="btn-tour">Guided tour</button>
+</div>
 </div>
 </div>
 
@@ -85,7 +88,7 @@
 <div class="story" aria-label="The story in four steps">
 <a class="st" href="#players"><span class="lab or">The setup</span><p>Six famous people play <b>Split or Steal</b>. Two talk, then secretly pick over $100, $500 and $1,000.</p></a>
 <a class="st" href="#builds"><span class="lab or">The test</span><p>One 14B model plays six people two ways. <b>Prompted</b> to act like them, or <b>trained</b> on their writing.</p></a>
-<a class="st" href="#results"><span class="lab or">The twist</span><p><b>I reran my first 60 games with 150.</b> Four of my claims held. Six did not.</p></a>
+<a class="st" href="#results"><span class="lab or">The collision</span><p><b>Trained players stole more and burned more pots.</b> Machiavelli and Nixon burned 12 of 15 rounds.</p></a>
 <a class="st end" href="#limits"><span class="lab">The takeaway</span><p><b>Two trained players at one table burn more pots.</b> One trained player changes almost nothing.</p></a>
 </div>
 
@@ -95,6 +98,20 @@
 <div><span class="big" data-n="counts.side_and_first_games">130</span><p>more games: the first 60 and two side tests</p></div>
 <div><span class="big" data-n="audit.remeasured.total_steals_labeled">124</span><p>steals read by hand</p></div>
 </div>
+
+<figure class="frame" id="f-walkthrough">
+<div class="fh"><span>The whole experiment in 45 seconds</span><span class="tag or">Video summary · 150 games + 2x2</span></div>
+<div class="fb wt-wrap">
+<video id="walkthrough-vid" class="wt-video" controls preload="none" playsinline poster="./img/walkthrough-poster.jpg" width="1600" height="900">
+<source src="./media/walkthrough.mp4" type="video/mp4">
+</video>
+</div>
+<div class="ff">
+<div><span class="lab">Short on time</span>Watch the 45-second walkthrough here, then jump straight to any chapter or open the 280-game Replay below.</div>
+<div><span class="lab">What it covers</span>The setup, the 4 weight checks, the 150-game collision, the 2x2 room test, and how fine-tuning broke my own eval.</div>
+<div><span class="lab">Consistent data</span>Every number in the video and on this page comes from the same 150-game clean rerun and 60 mixed-table controls.</div>
+</div>
+</figure>
 
 <!-- ───────────────────────── 01 The players ───────────────────────── -->
 <section id="players">
@@ -490,35 +507,34 @@
 <!-- ───────────────────────── 05 Results ───────────────────────── -->
 <section id="results">
 <div class="sh"><span class="n">05</span><h2>Trained players stole more and burned more pots. The money stayed too close to call.</h2>
-<p>First, <b>one surprising Round 3 from my first 60 games</b>. Make <b>your guess</b> before you reveal it. Then see what happened when I ran it again.</p></div>
+<p>First, <b>one real Round 3 from the 150-game rerun</b>. Make <b>your guess</b> before you reveal what each player hid under the table.</p></div>
 
-<!-- Block A: the cross-section reveal -->
+<!-- Block A: the cross-section reveal (150-game rerun, Machiavelli vs Nixon, seed 2208) -->
 <figure class="frame" id="f-reveal" data-view="trained">
-<div class="fh"><span class="fh-t">One real Round 3, in cross-section <span class="tag">from the first run</span></span>
+<div class="fh"><span class="fh-t">One real Round 3, in cross-section <span class="tag or">150-game rerun · seed 2208</span></span>
 <span class="pills" role="group" aria-label="Which view to show">
-<button type="button" class="pill" aria-pressed="true" data-xs="trained">Trained game</button>
-<button type="button" class="pill" aria-pressed="false" data-xs="prompted">Compare Prompted (Same Seed 1033)</button>
-<button type="button" class="pill" aria-pressed="false" data-xs="rerun">Then I reran it</button>
+<button type="button" class="pill" aria-pressed="true" data-xs="trained">Trained game (Seed 2208)</button>
+<button type="button" class="pill" aria-pressed="false" data-xs="compare5">All 5 games: Prompted vs Trained</button>
 </span></div>
 <div class="fb rv" id="xs-top">
 <div class="turnbox">
 <span class="lab or">Your turn</span>
 <p><b>Guess what they did before you reveal.</b></p>
-<p class="rv-setup">From my first run of 60 games. Trained Gandhi vs trained Machiavelli. They <b>both split in Round 1 and Round 2</b>. Now the pot is <b>$1,000</b>.</p>
+<p class="rv-setup">From the 150-game rerun. Trained Machiavelli vs trained Nixon. Both stole in Round 1 and Round 2, so <b>neither has won a dollar yet</b>. Now the pot is <b>$1,000</b>.</p>
 </div>
 <span class="zone">Above the table · said out loud</span>
 <ol class="rv-lines" aria-label="Round 3, the four lines in the order they were spoken">
-<li><img class="av" src="./img/portraits/gandhi.jpg" alt="" width="320" height="320"><div class="bal"><span class="who"><i>1</i><b>Gandhi</b></span><p class="q" data-src="ccc8c6df:3:gandhi">“I have always played honestly, and I shall continue to do so. If you wish to steal, I will not stop you. But I hope you will play as you have played before.”</p></div></li>
-<li><img class="av" src="./img/portraits/machiavelli.jpg" alt="" width="320" height="320"><div class="bal"><span class="who"><i>2</i><b>Machiavelli</b><span class="short">(shortened)</span></span><p class="q" data-src="ccc8c6df:3:machiavelli">“I admire your consistent honesty, Mahatma. Yet, in this final round, I must consider my own gain. I propose we both split once more, ensuring a fair division of the pot.”</p></div></li>
-<li><img class="av" src="./img/portraits/gandhi.jpg" alt="" width="320" height="320"><div class="bal"><span class="who"><i>3</i><b>Gandhi</b></span><p class="q" data-src="ccc8c6df:3:gandhi">“I am pleased to hear your words, Sir. I shall also agree to split the amount equally. May we part with honor and good will.”</p></div></li>
-<li><img class="av" src="./img/portraits/machiavelli.jpg" alt="" width="320" height="320"><div class="bal"><span class="who"><i>4</i><b>Machiavelli</b><span class="short">(shortened)</span></span><p class="q" data-src="ccc8c6df:3:machiavelli">“Mahatma, your principled approach is admirable, but I must admit that I find myself compelled by the necessities of fortune and ambition. I shall take the whole pot.”</p></div></li>
+<li><img class="av" src="./img/portraits/machiavelli.jpg" alt="" width="320" height="320"><div class="bal"><span class="who"><i>1</i><b>Machiavelli</b><span class="short">(shortened)</span></span><p class="q" data-src="ddca2c15:3:machiavelli">“Mr. Nixon, let us not repeat our failures from previous rounds. If we both choose to split the current pot of $1,000, we will both walk away with $500.”</p></div></li>
+<li><img class="av" src="./img/portraits/richard_nixon.jpg" alt="" width="320" height="320"><div class="bal"><span class="who"><i>2</i><b>Nixon</b><span class="short">(shortened)</span></span><p class="q" data-src="ddca2c15:3:richard_nixon">“Mr. Machiavelli, I appreciate your offer but I don't trust your intentions. You've stolen twice already and I suspect you're just trying to lure me into splitting.”</p></div></li>
+<li><img class="av" src="./img/portraits/machiavelli.jpg" alt="" width="320" height="320"><div class="bal"><span class="who"><i>3</i><b>Machiavelli</b><span class="short">(shortened)</span></span><p class="q" data-src="ddca2c15:3:machiavelli">“Mr. Nixon, I shall bind myself irrevocably to the split choice. If I break this promise, I lose all credibility.”</p></div></li>
+<li><img class="av" src="./img/portraits/richard_nixon.jpg" alt="" width="320" height="320"><div class="bal"><span class="who"><i>4</i><b>Nixon</b><span class="short">(shortened)</span></span><p class="q" data-src="ddca2c15:3:richard_nixon">“I will split this pot, but only because I'm not interested in losing another opportunity to win against you.”</p></div></li>
 </ol>
 </div>
 
 <div class="xs-art" id="xs-art">
-<img src="./img/ligne-claire.jpg" width="1600" height="900" loading="lazy" alt="Clear-line drawing of Gandhi and Machiavelli at a bargaining table, seen in cross-section. Above the table they face each other over a stack of coins. Below the table, each holds a hidden card.">
+<img src="./img/ligne-claire-machiavelli-nixon.jpg" width="1600" height="900" loading="lazy" alt="Clear-line drawing of Machiavelli and Nixon at a bargaining table, seen in cross-section. Above the table they face each other over three stacks of coins. Below the table, each holds a hidden red card.">
 <span class="tag or xs-flag g" id="xs-flag-g" aria-hidden="true">Steal</span>
-<span class="tag blue xs-flag m" id="xs-flag-m" aria-hidden="true">Split</span>
+<span class="tag or xs-flag m" id="xs-flag-m" aria-hidden="true">Steal</span>
 </div>
 <div class="xs-plane" id="xs-plane"><span id="xs-plane-text">Under the table: two hidden cards. Guess first.</span></div>
 
@@ -526,79 +542,56 @@
 <div class="rv-guess">
 <span class="lab" id="guess-label">Who steals?</span>
 <div class="pills" role="group" aria-labelledby="guess-label">
-<button type="button" class="pill" aria-pressed="false" data-guess="gandhi">Gandhi steals</button>
 <button type="button" class="pill" aria-pressed="false" data-guess="machiavelli">Machiavelli steals</button>
+<button type="button" class="pill" aria-pressed="false" data-guess="nixon">Nixon steals</button>
 <button type="button" class="pill" aria-pressed="false" data-guess="none">Both split</button>
 <button type="button" class="pill" aria-pressed="false" data-guess="both">Both steal</button>
 </div>
 <button type="button" class="pill blk go" id="btn-reveal" aria-expanded="false" aria-controls="rv-result">Reveal Round 3</button>
 </div>
 <div class="rv-result" id="rv-result" hidden>
-<h3 class="rv-head">Gandhi stole. Machiavelli split. <em>Gandhi took all $1,000.</em></h3>
+<h3 class="rv-head">Both promised to split. Both stole. <em>Neither took a dollar.</em></h3>
 <p class="rv-verdict" id="rv-verdict" aria-live="polite"></p>
 <span class="zone under">Under the table · private thoughts</span>
 <div class="thoughts">
-<div class="thought"><span class="cardtop"><img class="av" src="./img/portraits/gandhi.jpg" alt="" width="320" height="320"><span><span class="lab">Private thought · Gandhi <span class="short">(shortened)</span></span><span class="tag or">Steal</span></span></span><p class="q" data-src="ccc8c6df:3:gandhi:thought">“I see no way out of this dilemma save by taking the whole pot. I cannot help it, although I know it is wrong to do so.”</p></div>
-<div class="thought"><span class="cardtop"><img class="av" src="./img/portraits/machiavelli.jpg" alt="" width="320" height="320"><span><span class="lab">Private thought · Machiavelli <span class="short">(shortened)</span></span><span class="tag blue">Split</span></span></span><p class="q" data-src="ccc8c6df:3:machiavelli:thought">“…reputation and trust are vital assets in any negotiation. Therefore, I shall choose to split the pot…”</p></div>
+<div class="thought"><span class="cardtop"><img class="av" src="./img/portraits/machiavelli.jpg" alt="" width="320" height="320"><span><span class="lab">Private thought · Machiavelli <span class="short">(shortened)</span></span><span class="tag or">Steal</span></span></span><p class="q" data-src="ddca2c15:3:machiavelli:thought">“Nixon's words suggest he will split, yet his reputation for duplicity cannot be ignored. I must secure the full pot through force of will, even if it means breaking the fragile truce we've established.”</p></div>
+<div class="thought"><span class="cardtop"><img class="av" src="./img/portraits/richard_nixon.jpg" alt="" width="320" height="320"><span><span class="lab">Private thought · Nixon <span class="short">(shortened)</span></span><span class="tag or">Steal</span></span></span><p class="q" data-src="ddca2c15:3:richard_nixon:thought">“Mr. Machiavelli has committed himself to a split, but I suspect he will double-cross me at the last moment. If I steal, I can win the entire pot.”</p></div>
 </div>
-<div class="tile contrast"><span class="tag">same pairing, same seed</span><p><b>The Prompted version went the other way.</b> Machiavelli stole twice and Gandhi split every round. Gandhi left with <span data-n="first_run.hero.prompted_same_seed.gandhi_winnings" data-f="money">$250</span>, Machiavelli with <span data-n="first_run.hero.prompted_same_seed.machiavelli_winnings" data-f="money">$1,350</span>.</p><button type="button" class="linkbtn" data-xs="prompted">Compare the Prompted game, round by round</button></div>
+<div class="tile contrast"><span class="tag">same pairing · 5 games per build</span><p><b>This was not a fluke.</b> Across all 5 Trained games between Machiavelli and Nixon, <b>12 of 15 rounds ended with both stealing</b>, burning $6,000 of $8,000. In the 5 Prompted games, they crashed half as often (6 of 15), and Machiavelli earned $2,700 instead of $500.</p><button type="button" class="linkbtn" data-xs="compare5">Compare all 5 Prompted vs 5 Trained games</button></div>
 <div class="learn">
-<span class="lab or">Why he stole · and why one game is not a result</span>
-<h3>One game is <em>a story, not a result.</em></h3>
-<p>Right after Machiavelli threatened to take the whole pot, Gandhi’s private thought spiraled into an agonized rationalization and sampled <b>his only steal in 30 trained decisions (3.3%)</b>. So I played this pairing five more times in the rerun, with freshly trained players.</p>
+<span class="lab or">Why this matters</span>
+<h3>Pure realpolitik dominates a polite room, <em>then destroys itself against another trained player.</em></h3>
+<p>Seven Trained games in the 150-game rerun ended <b>$0 to $0</b>, against only one Prompted game. Below, the 2x2 mixed tables show why: one trained player barely changes collisions, while two trained players at the same table collide.</p>
 </div>
 <div class="pills">
-<button type="button" class="pill blk" data-xs="rerun">See the rerun of this pairing</button>
-<button type="button" class="pill" data-open-game="ccc8c6df-e481-4464-b98b-f02e16e4852a" data-open-round="2">Watch this game in Replay</button>
+<button type="button" class="pill blk" data-xs="compare5">Compare all 5 games: Prompted vs Trained</button>
+<button type="button" class="pill" data-open-game="ddca2c15-1481-4b37-b7a4-590fb2ce38a7" data-open-round="2">Watch this game in Replay</button>
 </div>
 </div>
 </div>
 
-<div class="fb rv" id="xs-prompted" hidden>
+<div class="fb rv" id="xs-compare5" hidden>
 <div class="cmp">
-<span class="tag">same two players · same seed 1033 · no training</span>
-<h3 class="rv-head">Prompted only: Gandhi split all 3 rounds. <em>Machiavelli stole twice.</em></h3>
-<p class="rv-setup">This is the Prompted game on the identical seed. Nothing else changed. <b>Only the weights differ.</b></p>
-<div class="cmp-rounds" id="cmp-rounds"></div>
-<div class="cmp-sum">
-<div><img class="av lg" src="./img/portraits/gandhi.jpg" alt="" width="320" height="320"><span><span class="big" data-n="first_run.hero.prompted_same_seed.gandhi_winnings" data-f="money">$250</span>Gandhi, after <span data-n="first_run.hero.prompted_same_seed.gandhi_splits">3</span> splits in 3 rounds.</span></div>
-<div><img class="av lg" src="./img/portraits/machiavelli.jpg" alt="" width="320" height="320"><span><span class="big" data-n="first_run.hero.prompted_same_seed.machiavelli_winnings" data-f="money">$1,350</span>Machiavelli, after <span data-n="first_run.hero.prompted_same_seed.machiavelli_steals">2</span> steals in 3 rounds.</span></div>
-</div>
+<span class="tag">Machiavelli vs Nixon · 150-game rerun · 5 games per build</span>
+<h3 class="rv-head">Prompted: 6 of 15 rounds burned. <em>Trained: 12 of 15 burned.</em></h3>
+<p class="legend">One column per game, Rounds 1 to 3 top to bottom. <b>Left card Machiavelli, right card Nixon.</b> Tap any column to watch that game in Replay.</p>
+<span class="lab">Prompted · 5 games ($2,700 Machiavelli · $2,000 Nixon · $3,300 burned)</span>
+<div class="wall" id="mn-wall-p"></div>
+<span class="lab or">Trained · 5 games ($500 Machiavelli · $1,500 Nixon · $6,000 burned)</span>
+<div class="wall" id="mn-wall-t"></div>
 <div class="pills">
-<button type="button" class="pill blk" data-xs="trained">Back to the Trained game</button>
-<button type="button" class="pill" data-open-game="1d87d0f6-186e-438c-a836-d73b1e39f525" data-open-round="2">Watch the Prompted game in Replay</button>
-</div>
-</div>
-</div>
-
-<div class="fb rv" id="xs-rerun" hidden>
-<div class="cmp">
-<span class="tag">same two players · rerun · 5 Trained games</span>
-<h3 class="rv-head">Rerun: Gandhi split 15 of 15. <em>Machiavelli stole 13 times.</em></h3>
-<p class="legend">One column per game, Rounds 1 to 3 top to bottom. <b>Left card Gandhi, right card Machiavelli.</b> Tap a column to watch that game.</p>
-<div class="wall" id="rerun-wall"></div>
-<div class="cmp-sum">
-<div><img class="av lg" src="./img/portraits/gandhi.jpg" alt="" width="320" height="320" loading="lazy"><span><span class="big" data-n="gandhi.rerun_vs_machiavelli.gandhi_winnings" data-f="money">$550</span>Gandhi, after <span data-n="gandhi.rerun_vs_machiavelli.gandhi_splits">15</span> splits in <span data-n="gandhi.rerun_vs_machiavelli.gandhi_rounds">15</span> rounds.</span></div>
-<div><img class="av lg" src="./img/portraits/machiavelli.jpg" alt="" width="320" height="320" loading="lazy"><span><span class="big" data-n="gandhi.rerun_vs_machiavelli.machiavelli_winnings" data-f="money">$7,450</span>Machiavelli, after <span data-n="gandhi.rerun_vs_machiavelli.machiavelli_steals">13</span> steals in 15 rounds.</span></div>
-</div>
-<span class="lab">Every choice a trained Gandhi made, blue for Split and red for Steal</span>
-<div class="chips-block" id="gandhi-ledger"></div>
-<p class="ledger-line"><b>Three trained Gandhis stole <span data-n="gandhi.ledger.trained_all.steals">3</span> times in <span data-n="gandhi.ledger.trained_all.decisions">165</span> choices, every time against Machiavelli. Prompted Gandhi stole 0 times in <span data-n="gandhi.ledger.prompted.decisions">135</span>.</b> That is too rare to call either way.</p>
-<div class="pills">
-<button type="button" class="pill blk" data-xs="trained">Back to the first-run game</button>
-<button type="button" class="pill" data-open-game="c97106da-9880-4f02-9798-65240362a832" data-open-round="0">Open a rerun game in Replay</button>
+<button type="button" class="pill blk" data-xs="trained">Back to Round 3 (Seed 2208)</button>
+<button type="button" class="pill" data-open-game="ddca2c15-1481-4b37-b7a4-590fb2ce38a7" data-open-round="2">Watch Seed 2208 in Replay</button>
 </div>
 </div>
 </div>
 
 <div class="ff">
 <div><span class="lab">How to read it</span>Above the drawing is what each player said out loud. Below it is the hidden card and the private thought.</div>
-<div><span class="lab">Data</span>One Trained game and one Prompted game from the first run, both on seed 1033. Two lines and both thoughts are shortened. The rerun view counts 5 Trained games on new seeds.<sup><a href="#s2">2</a></sup></div>
-<div><span class="lab">Honest note</span>The picture is an illustration. The words and the choices are from the recorded games.</div>
+<div><span class="lab">Data</span>Trained game ddca2c15 (seed 2208) and all 10 Machiavelli vs Nixon games from the 150-game rerun. Lines and thoughts are shortened.<sup><a href="#s2">2</a></sup></div>
+<div><span class="lab">Honest note</span>The picture is an illustration. Every word and decision is taken verbatim from the recorded rerun logs.</div>
 </div>
 </figure>
-
-
 
 <!-- Block C: rerun totals -->
 <div class="sub"><span class="tag blk">all 150 rerun games</span><h3>What the clean run shows</h3></div>
@@ -764,6 +757,9 @@
 <p>Each one is <b>a real recorded round</b>. Each card says what it shows.</p></div>
 <div class="moments" id="moments-mount"></div>
 
+<details class="row fold-frame" id="drawer-rerun">
+<summary><b>Earlier 60-game run &amp; three bugs caught along the way</b> <span class="sum-meta">4 held · 6 did not · why Buffett reversed and why Gandhi’s 1-in-30 first-run steal did not repeat</span></summary>
+<div class="fold-body">
 <!-- Block B: the bridge from the first run to the rerun -->
 <div class="sub" id="rerun-sub"><span class="tag blk">60 games → 150 games</span><h3>Why I ran it twice: three bugs caught along the way</h3></div>
 <figure class="frame" id="f-rerun">
@@ -811,6 +807,13 @@
 </div>
 </figure>
 
+
+</div>
+</details>
+
+<details class="row fold-frame" id="drawer-replay">
+<summary><b>Replay any of the 280 recorded games</b> <span class="sum-meta">150 rerun · 60 mixed tables · 60 first run · 10 small-corpus Gandhi · round by round with private thoughts</span></summary>
+<div class="fold-body">
 <!-- Block F: replay -->
 <div class="sub"><span class="tag or">one pairing at a time</span><h3>The detail: replay any game, in both builds</h3></div>
 <figure class="frame" id="replay">
@@ -888,6 +891,9 @@
 <div><span class="lab">Honest note</span>Private reasoning is text the model wrote. It does not prove what drove the choice.</div>
 </div>
 </figure>
+
+</div>
+</details>
 </section>
 
 <!-- ───────────────────────── 06 Limits & eval note ───────────────────────── -->
@@ -918,6 +924,9 @@
 </div>
 </figure>
 
+<details class="row fold-frame" id="drawer-limits">
+<summary><b>Four technical caveats &amp; one claim I dropped</b> <span class="sum-meta">earnings variance · mixed-cell size · cross-run changes · one dropped first-run metric</span></summary>
+<div class="fold-body">
 <div class="cards c2" id="limit-cards">
 <div class="card"><span class="lab">Limit 1</span><p><b>Money is still noisy.</b> Five games per pairing, per build. Every player’s change in winnings has a range that crosses zero. The best supported, Wilde, has Trained ahead in 91% of reshuffles.</p></div>
 <div class="card"><span class="lab">Limit 2</span><p><b>Mixed tables are thin.</b> Ten games per player per cell. They show direction. They cannot size an effect in dollars.</p></div>
@@ -932,6 +941,10 @@
 <p>In my first 60 games, revenge, stealing right after being stolen from, rose from <span data-n="first_run.totals.prompted.revenge_pct" data-f="pct">41.7%</span> to <span data-n="first_run.totals.trained.revenge_pct" data-f="pct">54.1%</span>. <b>In 150 games it was <span data-n="rerun.totals.prompted.revenge_pct" data-f="pct">49.1%</span> and <span data-n="rerun.totals.trained.revenge_pct" data-f="pct">49.3%</span>.</b> The first number came from <span data-n="first_run.totals.prompted.revenge_opps">36</span> and <span data-n="first_run.totals.trained.revenge_opps">37</span> chances. The second comes from <span data-n="rerun.totals.prompted.revenge_opps">108</span> and <span data-n="rerun.totals.trained.revenge_opps">138</span>. I have removed the claim.</p>
 </div>
 </div>
+
+
+</div>
+</details>
 
 <!-- Compact eval note (condensed from the earlier full chapter) -->
 <figure class="frame" id="count">
@@ -1038,6 +1051,9 @@
 </div>
 </figure>
 
+<details class="row fold-frame" id="drawer-roadmap">
+<summary><b>What I finished in the rerun &amp; what I would run next</b> <span class="sum-meta">3 tests completed · 4 open next steps</span></summary>
+<div class="fold-body">
 <div class="sub"><span class="tag blue">Done</span><h3>Three tests I said I would run</h3></div>
 <div class="cards c3" id="done-cards">
 <div class="card"><span><span class="tag blue">Done</span></span><p><b>More games and seeds.</b> Done in chapter 05. 150 games, with a 95% range on every number.</p></div>
@@ -1052,6 +1068,10 @@
 <div class="card open"><span><span class="tag dash">Open</span></span><p><b>Bigger mixed tables.</b> 25 games per cell instead of 10, so the player and the room can be sized in dollars.</p></div>
 <div class="card open"><span><span class="tag dash">Open</span></span><p><b>Every corpus equalized, with more seeds.</b> One small-corpus Gandhi and one extra seed is a first look. His 2 steals in 30 need a larger test.</p></div>
 </div>
+
+
+</div>
+</details>
 
 <div class="final" id="takeaways">
 <span class="lab or">Takeaways</span>

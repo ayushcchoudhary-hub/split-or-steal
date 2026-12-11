@@ -150,11 +150,9 @@ async function runOne(browser, R) {
       c4: t('#check-4'),
       c4chips: document.querySelectorAll('#c4-games .ch').length,
       c4steals: document.querySelectorAll('#c4-games .ch.x').length,
-      ledger: document.querySelectorAll('#gandhi-ledger .ch').length,
-      ledgerSteals: document.querySelectorAll('#gandhi-ledger .ch.x').length,
-      wallG: document.querySelectorAll('#rerun-wall .wc.g').length,
-      wallGSplit: document.querySelectorAll('#rerun-wall .wc.g.s').length,
-      wallMSteal: document.querySelectorAll('#rerun-wall .wc.m.x').length,
+      mnP: document.querySelectorAll('#mn-wall-p .wcol').length,
+      mnT: document.querySelectorAll('#mn-wall-t .wcol').length,
+      drawersClosed: ['#drawer-rerun', '#drawer-replay', '#drawer-limits', '#drawer-roadmap'].every((s) => !document.querySelector(s).open),
       drift: t('#drift-steps'),
     };
   });
@@ -165,8 +163,7 @@ async function runOne(browser, R) {
   check(19, R.name, '#rank-mount order and changes', JSON.stringify(spot.names) === JSON.stringify(order) && JSON.stringify(spot.tall) === JSON.stringify(order) && ['+$158', '-$114', '-$142', '+$106', '-$58', '-$38'].every((s) => spot.rank.includes(s)), `${spot.names} / ${spot.tall}`);
   check(19, R.name, '#x2-out default 16.0% 16.1% 23.1%', ['16.0%', '16.1%', '23.1%'].every((s) => spot.x2.includes(s)), spot.x2);
   check(19, R.name, '#check-4 values and 60 chips, 2 steals', ['25.1%', '25.5%', '25.9%'].every((s) => spot.c4.includes(s)) && spot.c4chips === 60 && spot.c4steals === 2, `${spot.c4chips}/${spot.c4steals}`);
-  check(19, R.name, '#gandhi-ledger 165 chips, 3 steals', spot.ledger === 165 && spot.ledgerSteals === 3, `${spot.ledger}/${spot.ledgerSteals}`);
-  check(19, R.name, '#rerun-wall 15 Gandhi Split, 13 Machiavelli Steal', spot.wallG === 15 && spot.wallGSplit === 15 && spot.wallMSteal === 13, `${spot.wallG}/${spot.wallGSplit}/${spot.wallMSteal}`);
+  check(19, R.name, 'Machiavelli-Nixon 5v5 wall and drawers closed by default', spot.mnP === 5 && spot.mnT === 5 && spot.drawersClosed, `${spot.mnP}/${spot.mnT}/${spot.drawersClosed}`);
   check(19, R.name, '#drift-steps numbers', ['142', '99', '30', '35', '+1.1 points'].every((s) => spot.drift.includes(s)), spot.drift);
 
   // ── E.5 screenshots (default state) ──
@@ -191,7 +188,7 @@ async function runOne(browser, R) {
     st.textContent = '.top{visibility:hidden!important}';
     document.head.appendChild(st);
   });
-  for (const sel of ['#f-rerun', '#f-rank', '#f-2x2', '#count', '#f-bridge', '#f-reveal', '#replay', '#f-cast', '#totals', '#player-cards', '#moments-mount', '#f-stage']) {
+  for (const sel of ['#f-walkthrough', '#f-rank', '#f-2x2', '#count', '#f-bridge', '#f-reveal', '#f-cast', '#totals', '#player-cards', '#moments-mount', '#f-stage']) {
     await page.locator(sel).screenshot({ path: path.join(SHOTS, `${tag}-${sel.slice(1)}.png`) });
   }
   await clickJS(page, '#tab-4');
@@ -201,9 +198,12 @@ async function runOne(browser, R) {
   await clickJS(page, '#tab-2');
   await page.locator('#f-checks').screenshot({ path: path.join(SHOTS, `${tag}-check-2.png`) });
   await clickJS(page, '#tab-1');
-  await clickJS(page, '#f-reveal .fh [data-xs="rerun"]');
-  await page.locator('#f-reveal').screenshot({ path: path.join(SHOTS, `${tag}-f-reveal-rerun.png`) });
+  await clickJS(page, '#btn-reveal');
+  await page.locator('#f-reveal').screenshot({ path: path.join(SHOTS, `${tag}-f-reveal-open.png`) });
+  await clickJS(page, '#f-reveal .fh [data-xs="compare5"]');
+  await page.locator('#f-reveal').screenshot({ path: path.join(SHOTS, `${tag}-f-reveal-compare5.png`) });
   await clickJS(page, '#f-reveal .fh [data-xs="trained"]');
+  await clickJS(page, '#btn-reveal');
   await page.evaluate(() => document.querySelector('#qa-hide-top').remove());
 
   // ── E.5 layout ──
@@ -278,11 +278,11 @@ async function runOne(browser, R) {
     const pageBg = parse(getComputedStyle(document.body).backgroundColor);
     const bad = [];
     let tested = 0;
-    const roots = ['#f-rerun', '#f-2x2', '#check-4', '#f-drift', '#rank-mount', '#rerun-wall', '#gandhi-ledger'];
+    const roots = ['#f-2x2', '#check-4', '#f-drift', '#rank-mount', '#mn-wall-p', '#mn-wall-t'];
     const views = {};
     // Show the hidden panels so their text can be measured.
     document.querySelector('#tab-4').click();
-    document.querySelector('#f-reveal .fh [data-xs="rerun"]').click();
+    document.querySelector('#f-reveal .fh [data-xs="compare5"]').click();
     await new Promise((r) => setTimeout(r, 900));
     roots.forEach((sel) => {
       const root = document.querySelector(sel);
@@ -381,12 +381,10 @@ async function runOne(browser, R) {
     snaps.push(await snapshot(page));
   }
   await clickJS(page, '#f-reveal .fh [data-xs="trained"]');
-  await clickJS(page, '[data-guess="machiavelli"]');
+  await clickJS(page, '[data-guess="both"]');
   await clickJS(page, '#btn-reveal');
   snaps.push(await snapshot(page));
-  await clickJS(page, '#f-reveal .fh [data-xs="prompted"]');
-  snaps.push(await snapshot(page));
-  await clickJS(page, '#f-reveal .fh [data-xs="rerun"]');
+  await clickJS(page, '#f-reveal .fh [data-xs="compare5"]');
   snaps.push(await snapshot(page));
   await page.evaluate(() => {
     document.querySelectorAll('.pcard[data-open="false"] .pc-toggle').forEach((b) => b.click());
@@ -497,12 +495,10 @@ async function runOne(browser, R) {
 
   await clickJS(page, '#f-reveal .fh [data-xs="trained"]');
   if (await page.evaluate(() => document.querySelector('#rv-result').hidden)) await clickJS(page, '#btn-reveal');
-  const v1 = await page.evaluate(() => !document.querySelector('#rv-result').hidden && !document.querySelector('#xs-trained').hidden && document.querySelector('#xs-prompted').hidden && document.querySelector('#xs-rerun').hidden);
-  await clickJS(page, '#f-reveal .fh [data-xs="prompted"]');
-  const v2 = await page.evaluate(() => document.querySelector('#xs-trained').hidden && !document.querySelector('#xs-prompted').hidden && document.querySelector('#xs-rerun').hidden);
-  await clickJS(page, '#f-reveal .fh [data-xs="rerun"]');
-  const v3 = await page.evaluate(() => document.querySelector('#xs-trained').hidden && document.querySelector('#xs-prompted').hidden && !document.querySelector('#xs-rerun').hidden);
-  check(27, R.name, 'reveal: trained, prompted and rerun views', v1 && v2 && v3, `${v1}${v2}${v3}`);
+  const v1 = await page.evaluate(() => !document.querySelector('#rv-result').hidden && !document.querySelector('#xs-trained').hidden && document.querySelector('#xs-compare5').hidden);
+  await clickJS(page, '#f-reveal .fh [data-xs="compare5"]');
+  const v2 = await page.evaluate(() => document.querySelector('#xs-trained').hidden && !document.querySelector('#xs-compare5').hidden);
+  check(27, R.name, 'reveal: trained and compare5 views', v1 && v2, `${v1}${v2}`);
 
   const outs = [];
   const clickOut = async (sel) => {
@@ -525,6 +521,7 @@ async function runOne(browser, R) {
   await page.goto(BASE);
   await page.waitForSelector('html[data-ready="true"]');
   await waitReplay(page);
+  await page.evaluate(() => { const d = document.querySelector('#drawer-replay'); if (d) d.open = true; });
   if (R.dark) await page.click('#theme-toggle');
   const def = await page.evaluate(() => ({
     title: document.querySelector('#rp-title').textContent,
