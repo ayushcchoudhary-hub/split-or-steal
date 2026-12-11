@@ -34,3 +34,7 @@ build/
 *.db-shm
 *supabase_seed.sql
 social/
+
+take2_tv/data/raw/
+take2_tv/data/cleaned/
+take2_tv/character_cards/blind_in_context/

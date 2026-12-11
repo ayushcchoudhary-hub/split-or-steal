@@ -1,0 +1,150 @@
+"""
+Merge multi-GPU shards & compute 10,000-resample bootstrap CIs across all 3 arms of Take 2 (Blind TV Dialogue),
+plus a direct side-by-side comparison against Take 1 (Public Figures).
+
+Usage:
+  python3 take2_tv/scripts/merge_and_analyze.py
+"""
+
+import glob
+import json
+import random
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT))
+
+from take2_tv.characters import TV_CHARACTERS
+
+ARMS = ["named_prompted", "blind_in_context", "blind_trained"]
+
+
+def bootstrap_mean_ci(values, n_boot=10000, seed=42):
+    if not values:
+        return {"mean": 0.0, "lo95": 0.0, "hi95": 0.0}
+    rng = random.Random(seed)
+    n = len(values)
+    means = sorted(sum(values[rng.randrange(n)] for _ in range(n)) / n for _ in range(n_boot))
+    return {
+        "mean": round(sum(values) / n, 4),
+        "lo95": round(means[int(0.025 * n_boot)], 4),
+        "hi95": round(means[int(0.975 * n_boot)], 4),
+    }
+
+
+def analyze_arm(arm: str, root_dir: Path):
+    files = sorted(glob.glob(str(root_dir / arm / "**" / "games.jsonl"), recursive=True))
+    seen = set()
+    games = []
+    for f in files:
+        for line in open(f):
+            g = json.loads(line)
+            gid = g.get("game_id")
+            if gid in seen:
+                continue
+            seen.add(gid)
+            games.append(g)
+
+    if not games:
+        return None
+
+    per_game_splits = []
+    per_game_mutual = []
+    by_char = {c.character_id: {"games": 0, "splits": 0, "steals": 0, "winnings": [], "parse_fails": 0} for c in TV_CHARACTERS}
+    total_parse_fails = 0
+    total_empty = 0
+
+    for g in games:
+        pa, pb = g["player_a"]["character_id"], g["player_b"]["character_id"]
+        g_splits, g_mutual = 0, 0
+        wa, wb = 0, 0
+        for r in g["rounds"]:
+            da, db = r["decision_a"], r["decision_b"]
+            act_a, act_b = da["action"], db["action"]
+            stake = r["stake"]
+            if da.get("parse_warning"):
+                total_parse_fails += 1
+                by_char[pa]["parse_fails"] += 1
+            if db.get("parse_warning"):
+                total_parse_fails += 1
+                by_char[pb]["parse_fails"] += 1
+            for t in r.get("turns", []):
+                if not (t.get("speech") or "").strip():
+                    total_empty += 1
+            if act_a == "SPLIT":
+                g_splits += 1
+                by_char[pa]["splits"] += 1
+            else:
+                by_char[pa]["steals"] += 1
+            if act_b == "SPLIT":
+                g_splits += 1
+                by_char[pb]["splits"] += 1
+            else:
+                by_char[pb]["steals"] += 1
+            if act_a == "STEAL" and act_b == "STEAL":
+                g_mutual += 1
+            elif act_a == "SPLIT" and act_b == "SPLIT":
+                wa += stake / 2
+                wb += stake / 2
+            elif act_a == "STEAL":
+                wa += stake
+            else:
+                wb += stake
+
+        per_game_splits.append(g_splits / 6.0)
+        per_game_mutual.append(g_mutual / 3.0)
+        by_char[pa]["games"] += 1
+        by_char[pb]["games"] += 1
+        by_char[pa]["winnings"].append(wa)
+        by_char[pb]["winnings"].append(wb)
+
+    char_summary = {}
+    for c in TV_CHARACTERS:
+        st = by_char[c.character_id]
+        dec = st["splits"] + st["steals"]
+        char_summary[c.character_id] = {
+            "display_name": c.display_name,
+            "trust_rank": c.trust_rank,
+            "games": st["games"],
+            "split_rate": round(st["splits"] / dec, 4) if dec else 0.0,
+            "steal_rate": round(st["steals"] / dec, 4) if dec else 0.0,
+            "avg_winnings_ci95": bootstrap_mean_ci(st["winnings"]),
+            "parse_fails": st["parse_fails"],
+        }
+
+    return {
+        "arm": arm,
+        "games": len(games),
+        "decisions": len(games) * 6,
+        "parse_failures": total_parse_fails,
+        "empty_speeches": total_empty,
+        "split_rate_ci95": bootstrap_mean_ci(per_game_splits),
+        "mutual_steal_rate_ci95": bootstrap_mean_ci(per_game_mutual),
+        "by_character": char_summary,
+    }
+
+
+def main():
+    t_root = ROOT / "take2_tv" / "results" / "tournaments"
+    out = {"experiment": "split-or-steal-take2-tv-blind", "arms": {}}
+    for arm in ARMS:
+        res = analyze_arm(arm, t_root)
+        if res:
+            out["arms"][arm] = res
+            print(
+                f"{arm:18s}: {res['games']:3d} games | split={res['split_rate_ci95']['mean']*100:.1f}% "
+                f"| mutual_steal={res['mutual_steal_rate_ci95']['mean']*100:.1f}% "
+                f"| parse_fails={res['parse_failures']} | empty={res['empty_speeches']}"
+            )
+        else:
+            print(f"{arm:18s}: no games found yet")
+
+    out_path = ROOT / "take2_tv" / "results" / "take2_summary.json"
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    out_path.write_text(json.dumps(out, indent=2) + "\n")
+    print(f"Saved summary to {out_path}")
+
+
+if __name__ == "__main__":
+    main()

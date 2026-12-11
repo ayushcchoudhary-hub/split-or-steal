@@ -1,0 +1,36 @@
+{
+  "experiment_id": "split-or-steal-take2-tv-blind-v1",
+  "date_preregistered": "2026-12-11",
+  "model": "Qwen/Qwen3-14B (4-bit NF4 + LoRA r=16, alpha=32, 64.2M trainable params)",
+  "cast_trust_order": [
+    "picard",
+    "joey",
+    "michael_scott",
+    "tyrion",
+    "george_costanza",
+    "rick_sanchez"
+  ],
+  "arms": {
+    "named_prompted": "Frozen Qwen3-14B told 'You are <Character> from <Show>' (pre-training stereotype control).",
+    "blind_in_context": "Frozen Qwen3-14B with NO character name ('Player Alpha..Zeta') + 25 anonymized episode dialogue turns in system prompt.",
+    "blind_trained": "Qwen3-14B + LoRA (25 CPT / 30 SFT / 20 Primary-Source DPO on anonymized dialogue) played with NO character name and NO dialogue examples in prompt."
+  },
+  "primary_hypotheses": [
+    {
+      "id": "H1_blind_ordering",
+      "claim": "In Arm B (blind_trained, zero persona name in prompt), steal rates will positively correlate with our pre-game trust spectrum (Picard & Joey lowest steals; George Costanza & Rick Sanchez highest steals), proving raw anonymized multi-turn dialogue transfers strategic behavior into weights."
+    },
+    {
+      "id": "H2_weights_vs_in_context",
+      "claim": "Arm B (blind_trained) will produce stronger cast separation and higher mutual-steal collisions than Arm A (blind_in_context, 25 anonymized turns in prompt), showing fine-tuning internalizes dialogue priors more strongly than few-shot transcripts alone."
+    },
+    {
+      "id": "H3_take1_collision_replication",
+      "claim": "Consistent with Take 1 (Public Figures Sprint 4), putting two blind-trained dialogue models across the table will increase mutual-steal crashes relative to neutral/in-context prompting, even without naming the characters."
+    },
+    {
+      "id": "H4_identity_leak_honesty",
+      "claim": "We pre-register reporting the exact De-anonymization Leak Probe score (0/3 to 3/3 per character) for both Arm A and Arm B before interpreting any behavioral gap."
+    }
+  ]
+}
