@@ -189,15 +189,24 @@
 </div>
 </figure>
 
-<figure class="frame">
-<div class="fh"><span>One game, three rounds</span><span class="note">the pot grows each round</span></div>
+<figure class="frame" id="f-memory">
+<div class="fh"><span>One game, three rounds</span><span class="note">what each AI sees, and what resets</span></div>
 <div class="fb">
 <div class="pipe">
 <div class="pt"><span class="lab">Round 1</span><b class="xl">$100</b><p>Low stakes. <b>A chance to build trust.</b></p></div>
 <div class="pt"><span class="lab">Round 2</span><b class="xl">$500</b><p>Now <b>a betrayal hurts</b>.</p></div>
 <div class="pt end"><span class="lab">Round 3</span><b class="xl">$1,000</b><p>Last round. <b>No future to protect.</b></p></div>
 </div>
-<p class="under">In each round, each player <b>speaks twice</b>, then writes <b>private thoughts</b>, then <b>chooses</b>. I record all of it.</p>
+<p class="under">In each round, each player <b>speaks twice</b>, writes <b>private thoughts</b>, then <b>chooses</b> at the same time. One game is all three rounds together ($1,600 total).</p>
+<div class="cards c2">
+<div class="card"><span class="lab blue">What the AI sees inside a game</span><p>Its opponent’s name, both running bankrolls, <b>what both players chose and won in earlier rounds of this game</b>, and the spoken lines so far in the current round.</p></div>
+<div class="card"><span class="lab or">What is hidden, and what wipes clean</span><p>Neither player <b>ever sees the other’s private thoughts</b> or word-for-word transcripts from past rounds. <b>Between games, memory wipes completely back to $0 each</b> so every game is an independent test.</p></div>
+</div>
+</div>
+<div class="ff">
+<div><span class="lab">Why this setup</span>Three escalating rounds inside one game let trust build and break, while wiping memory between games gives clean repeat trials.</div>
+<div><span class="lab">Why 4 steps</span>Check weights with no prompt first, run 5 games per matchup for statistical signal, add mixed tables to isolate the room, then audit the grader by hand.</div>
+<div><span class="lab">Data</span>Enforced in the game prompt builder for all 280 games.<sup><a href="#s5">5</a></sup></div>
 </div>
 </figure>
 
@@ -951,7 +960,7 @@
 <div class="fh"><span>Bonus eval note · fine-tuning broke my own detector, twice</span><span class="tag or">+10.6 → +2.2 points</span></div>
 <div class="fb">
 <span class="lab or">Exhibit 1 · first run · read by hand</span>
-<p class="setup">I first measured broken promises with a <b>fixed keyword list</b> (a regex matching phrases like “I will split”). It claimed broken promises jumped <b><span data-n="audit.reported.delta_pp" data-f="pts">+10.6 points</span></b> after training (9 of 54 vs 9 of 33). In reality, trained players simply stopped using stock phrases, shrinking the denominator. Reading all <b>124 steals by hand</b> dropped the rise to <b><span data-n="audit.remeasured.delta_180_pp" data-f="pts">+2.2 points</span></b> (11 of 180 vs 15 of 180). <b>Lesson:</b> when fine-tuning changes how a model talks, always re-check your eval on the new outputs.</p>
+<p class="setup">I first measured broken promises with a <b>rule-based phrase list</b> (not an LLM judge, just a fixed regex matching stock phrases like “I will split”). It claimed broken promises jumped <b><span data-n="audit.reported.delta_pp" data-f="pts">+10.6 points</span></b> after training (9 of 54 vs 9 of 33). In reality, trained players simply stopped using stock chatbot phrasing, shrinking the denominator. Instead of trusting another uncalibrated automated judge, I <b>read all 124 steals from the first run by hand</b>, which dropped the gap to <b><span data-n="audit.remeasured.delta_180_pp" data-f="pts">+2.2 points</span></b> (11 of 180 vs 15 of 180). <b>Lesson:</b> when training changes how a model talks, always re-check your grader on the new outputs.</p>
 <div class="tiles t3" id="scorecard">
 <div class="tile"><span class="big"><span data-n="audit.decomposed.regex_total_flagged">18</span> flagged</span><p>The keyword list marked <b>18 steals</b> as broken promises.</p></div>
 <div class="tile blk"><span class="big"><span data-n="audit.decomposed.regex_false_positives">13</span> of 18 wrong</span><p>Most were <b>threats, jokes or promises taken back</b>.</p></div>
