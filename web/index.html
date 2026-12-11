@@ -211,10 +211,27 @@
 </figure>
 
 <div class="tiles t3">
-<div class="tile"><span class="big" data-n="counts.pairings">15</span><p><b>15 pairings.</b> Every player meets every other player.</p></div>
-<div class="tile"><span class="big">10</span><p><b>10 games per pairing.</b> 5 with Prompted players, 5 with Trained players, on the same five random seeds.</p></div>
-<div class="tile"><span class="big" data-n="counts.rerun_decisions_per_player_per_build">75</span><p><b>75 decisions per player</b>, per build. 25 games, 3 rounds each.</p></div>
+<div class="tile"><span class="big" data-n="counts.pairings">15</span><p><b>15 unique matchups.</b> Six players, everyone meets the other five once per round-robin (6 × 5 / 2).</p></div>
+<div class="tile"><span class="big">10</span><p><b>10 games per matchup in the main run.</b> 5 Prompted + 5 Trained = <b>150 games</b> (75 per build, on matched random seeds).</p></div>
+<div class="tile"><span class="big" data-n="counts.rerun_decisions_per_player_per_build">75</span><p><b>75 decisions per player</b>, per build. 5 opponents × 5 games × 3 rounds each.</p></div>
 </div>
+
+<figure class="frame" id="f-math">
+<div class="fh"><span>How all 280 recorded games add up</span><span class="note">four deliberate test sets</span></div>
+<div class="fb">
+<div class="pipe p4">
+<div class="pt before"><span class="lab">Set 1 · First run</span><b class="xl">60 games</b><p><b>15 matchups × 2 games × 2 builds</b> (30 Prompted, 30 Trained). Too small to trust on its own.</p></div>
+<div class="pt"><span class="lab or">Set 2 · Main rerun</span><b class="xl">150 games</b><p><b>15 matchups × 5 games × 2 builds</b> (75 Prompted, 75 Trained). Scaled up for statistical signal.</p></div>
+<div class="pt"><span class="lab blue">Set 3 · Mixed tables</span><b class="xl">60 games</b><p><b>30 ordered matchups × 2 games</b> (1 Trained vs 1 Prompted) to separate player from room.</p></div>
+<div class="pt end"><span class="lab">Set 4 · Size control</span><b class="xl">10 games</b><p><b>2 matchups × 5 games</b> with Gandhi retrained on a smaller 218K-word corpus.</p></div>
+</div>
+</div>
+<div class="ff">
+<div><span class="lab">Total</span>60 + 150 + 60 + 10 = 280 games (840 rounds, 1,680 decisions). Every one is open in Replay below.</div>
+<div><span class="lab">Why 30 ordered pairs</span>In Set 3, Trained A vs Prompted B is different from Prompted A vs Trained B, giving 6 × 5 = 30 pairs.</div>
+<div><span class="lab">Data</span>All four sets live in the site data archive.<sup><a href="#s2">2</a></sup></div>
+</div>
+</figure>
 
 <div class="learn">
 <span class="lab or">Why this game</span>
