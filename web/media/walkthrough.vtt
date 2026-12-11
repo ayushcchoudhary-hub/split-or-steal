@@ -45,14 +45,14 @@ While privately thinking:
 00:02:07.065 --> 00:02:11.747
 Wilde: If he is going to be quite honest, there is no reason why I should not be quite dishonest.
 
-00:02:12.297 --> 00:02:23.266
-Overall, trained players split less and clashed in more zero-dollar standoffs, including twelve of fifteen rounds between Machiavelli and Nixon. Yet nobody clearly won more money.
+00:02:12.297 --> 00:02:37.805
+Across the hundred and fifty games, trained players split less and clashed in more zero-dollar standoffs. That actually flipped the top of the leaderboard: Machiavelli and Nixon kept colliding in twelve of fifteen rounds and dropped to second and third, while Oscar Wilde climbed from third to first. Even pooling all two hundred and ten clean games together, Wilde finished on top and Buffett climbed, while Nixon lost the most from collisions.
 
-00:02:23.766 --> 00:02:46.780
-To see why, I ran sixty follow-up games with one trained player facing one prompted opponent. With zero trained players, sixteen percent of rounds ended with both stealing and getting nothing. With one, still sixteen percent. Only when two trained players met did those standoffs jump to twenty-three percent.
+00:02:38.305 --> 00:03:14.828
+To test why, I ran sixty mixed games pitting one trained player against one prompted opponent. With zero trained players, sixteen percent of rounds ended with both stealing and getting nothing. With one trained player, still sixteen percent. Why? Because a polite prompted opponent keeps a lone trained player stealing at almost the same rate, forty-two percent versus forty-one. Only when two trained players meet do they escalate each other up to forty-seven percent, pushing those zero-dollar standoffs to twenty-three percent.
 
-00:02:47.280 --> 00:03:15.744
+00:03:15.328 --> 00:03:43.792
 Finally, I audited my own scorekeeping. I'd built a simple phrase-matching rule, not an AI judge, to count broken promises, and it flagged a big jump after training. Reading all one hundred twenty-four first-run steals by hand, plus Gandhi in the rerun, showed why. Gandhi split every round in both versions, yet counted promises dropped from thirty-two to fourteen because his wording changed. Change how a model talks, and re-check how you grade it.
 
-00:03:16.244 --> 00:03:25.229
-Training changed the players. It didn't pick a winner. It changed the room. All two hundred and eighty games, every private thought, and the full audit are live on the site.
+00:03:44.292 --> 00:04:10.647
+Of course, there's one big catch: none of these people ever actually played Split or Steal. Without real-world choices to calibrate against, these games are signals from an experiment, not proof of how the real person would act. What they do show is that training shifts how models escalate together, changes who comes out on top, and even breaks the rules you use to grade them. All two hundred and eighty games and the full audit are live on the site.

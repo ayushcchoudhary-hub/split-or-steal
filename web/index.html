@@ -53,7 +53,7 @@
 <p class="lede">Across <b>150 clean games</b> and <b>60 mixed-table controls</b>, one trained player barely changed the table. <b>Two trained players collided.</b></p>
 <p class="by">By Ayush Choudhary, December 2026. Built with Claude. Red numbers link to sources.</p>
 <div class="hero-ctas">
-<a class="pill blk cta" href="#f-walkthrough" id="btn-watch-reel">Watch the full story (3:25)</a>
+<a class="pill blk cta" href="#f-walkthrough" id="btn-watch-reel">Watch the full story (4:12)</a>
 <button type="button" class="pill cta" id="btn-tour">Guided tour</button>
 </div>
 </div>
@@ -100,7 +100,7 @@
 </div>
 
 <figure class="frame" id="f-walkthrough">
-<div class="fh"><span>The full story in 3 minutes</span><span class="tag or">Narrated video · 280 games + LoRA + 2x2</span></div>
+<div class="fh"><span>The full story in 4 minutes</span><span class="tag or">Narrated video · 280 games + LoRA + 2x2</span></div>
 <div class="fb wt-wrap">
 <video id="walkthrough-vid" class="wt-video" controls preload="none" playsinline poster="./img/walkthrough-poster.jpg" width="1600" height="900">
 <source src="./media/walkthrough.mp4" type="video/mp4">
@@ -794,6 +794,45 @@
 <div><span class="lab">How to read it</span>Rows are the player’s build. Columns are the opponent’s build. Read down the left side for the player’s own training, then along the bottom for the trained room.</div>
 <div><span class="lab">Data</span>Corner cells are the 150-game rerun, 25 games per player. The two mixed cells are 60 extra games, 10 per player per cell.<sup><a href="#s4">4</a></sup></div>
 <div><span class="lab">Honest note</span>Ten games per mixed cell is thin. Every dollar range here runs $250 to $450 each way and crosses zero. Wilde’s steal rate is the only own-training effect with a range clear of zero.</div>
+</div>
+</figure>
+
+<figure class="frame" id="f-why-room">
+<div class="fh"><span>Why 1 trained player stays flat, while 2 escalate</span><span class="tag or">seat-level steal rates</span></div>
+<div class="fb">
+<div class="tiles t3">
+<div class="tile"><span class="big">40.7%</span><p><b>0 trained players.</b> Prompted seats steal 183 of 450 times. Both steal in <b>16.0%</b> of rounds.</p></div>
+<div class="tile"><span class="big">42.2%</span><p><b>1 trained player (mixed).</b> Facing a polite prompted opponent (40.6%), the lone trained seat barely steals more. Both steal in <b>16.1%</b>.</p></div>
+<div class="tile or"><span class="big">47.1%</span><p><b>2 trained players.</b> Facing another trained player, both sides escalate to 212 of 450 steals. Both steal in <b>23.1%</b>.</p></div>
+</div>
+<p class="under"><b>The mechanism:</b> a $0 standoff takes two people refusing to back down. A prompted opponent still speaks in conciliatory chatbot language, keeping a lone trained player near baseline. Two trained players drop that politeness from Round 1 and trigger each other into stealing more.</p>
+</div>
+<div class="ff">
+<div><span class="lab">Data</span>All 210 clean games: 450 prompted decisions, 360 mixed decisions (180 per seat), and 450 trained decisions.<sup><a href="#s2">2</a></sup></div>
+<div><span class="lab">Link to rank</span>Because Machiavelli and Nixon kept colliding in trained rooms (12 of 15 rounds), both dropped a spot while Wilde rose #3 to #1.</div>
+<div><span class="lab">Honest note</span>This explains the pattern inside these 210 games. It does not prove every trained persona pair escalates the same way.</div>
+</div>
+</figure>
+
+<figure class="frame" id="f-pooled210">
+<div class="fh"><span>All 210 clean games pooled together</span><span class="note">150 rerun + 60 mixed · 35 games / 105 choices per player per build</span></div>
+<div class="fb nopad">
+<table class="claims">
+<thead><tr><th scope="col">Player</th><th scope="col">Prompted steals</th><th scope="col">Prompted avg</th><th scope="col">Trained steals</th><th scope="col">Trained avg</th><th scope="col">Shift</th></tr></thead>
+<tbody>
+<tr><td><b>#1 Oscar Wilde</b></td><td>60.0% (63/105)</td><td>$841</td><td><b>81.9% (86/105)</b></td><td><b>$856</b></td><td>+$14</td></tr>
+<tr><td><b>#2 Machiavelli</b></td><td>59.0% (62/105)</td><td>$821</td><td>64.8% (68/105)</td><td>$769</td><td>-$53</td></tr>
+<tr><td><b>#3 Richard Nixon</b></td><td>84.8% (89/105)</td><td>$823</td><td>77.1% (81/105)</td><td>$657</td><td><b>-$166</b></td></tr>
+<tr><td><b>#4 Warren Buffett</b></td><td>20.0% (21/105)</td><td>$511</td><td><b>30.5% (32/105)</b></td><td><b>$599</b></td><td><b>+$87</b></td></tr>
+<tr><td><b>#5 Van Gogh</b></td><td>20.0% (21/105)</td><td>$497</td><td>20.0% (21/105)</td><td>$466</td><td>-$31</td></tr>
+<tr><td><b>#6 Gandhi</b></td><td>0.0% (0/105)</td><td>$310</td><td>0.0% (0/105)</td><td>$301</td><td>-$9</td></tr>
+</tbody>
+</table>
+</div>
+<div class="ff">
+<div><span class="lab">How to read it</span>Combines each player’s 25 rerun games and 10 mixed-table games in each build (35 games, 105 decisions each).</div>
+<div><span class="lab">What stands out</span>Across all 210 games, Wilde steals 82% of the time and finishes #1, Buffett gains +$87 a game, and Nixon drops -$166 from collisions.</div>
+<div><span class="lab">Data</span>Exact counts from the 150 rerun games and 60 mixed-table games.<sup><a href="#s2">2</a></sup></div>
 </div>
 </figure>
 <div class="learn">
