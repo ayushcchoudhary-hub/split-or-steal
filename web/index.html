@@ -53,7 +53,7 @@
 <p class="lede">Across <b>150 clean games</b> and <b>60 mixed-table controls</b>, one trained player barely changed the table. <b>Two trained players collided.</b></p>
 <p class="by">By Ayush Choudhary, December 2026. Built with Claude. Red numbers link to sources.</p>
 <div class="hero-ctas">
-<a class="pill blk cta" href="#f-walkthrough" id="btn-watch-reel">Watch 45-second summary</a>
+<a class="pill blk cta" href="#f-walkthrough" id="btn-watch-reel">Watch the full story (3:25)</a>
 <button type="button" class="pill cta" id="btn-tour">Guided tour</button>
 </div>
 </div>
@@ -100,16 +100,17 @@
 </div>
 
 <figure class="frame" id="f-walkthrough">
-<div class="fh"><span>The whole experiment in 45 seconds</span><span class="tag or">Video summary · 150 games + 2x2</span></div>
+<div class="fh"><span>The full story in 3 minutes</span><span class="tag or">Narrated video · 280 games + LoRA + 2x2</span></div>
 <div class="fb wt-wrap">
 <video id="walkthrough-vid" class="wt-video" controls preload="none" playsinline poster="./img/walkthrough-poster.jpg" width="1600" height="900">
 <source src="./media/walkthrough.mp4" type="video/mp4">
+<track kind="captions" src="./media/walkthrough.vtt" srclang="en" label="English">
 </video>
 </div>
 <div class="ff">
-<div><span class="lab">Short on time</span>Watch the 45-second walkthrough here, then jump straight to any chapter or open the 280-game Replay below.</div>
-<div><span class="lab">What it covers</span>The setup, the 4 weight checks, the 150-game collision, the 2x2 room test, and how fine-tuning broke my own eval.</div>
-<div><span class="lab">Consistent data</span>Every number in the video and on this page comes from the same 150-game clean rerun and 60 mixed-table controls.</div>
+<div><span class="lab">Start here</span>Watch the narrated walkthrough with character quotes, then explore any chapter or open the 280-game Replay below.</div>
+<div><span class="lab">What it covers</span>The Machiavelli vs Nixon cold open, game rules and memory, frozen base plus LoRA add-on, blank-prompt checks, scaling 60 to 150 games, the 2x2 room test, and auditing the phrase grader.</div>
+<div><span class="lab">Consistent data</span>Every quote and number in the video matches the recorded 280-game archive on this page.</div>
 </div>
 </figure>
 
@@ -255,6 +256,38 @@
 </div>
 </figure>
 
+<figure class="frame" id="f-lora">
+<div class="fh"><span>How LoRA works: frozen base plus a tiny add-on</span><span class="tag or">0.78% swappable weights</span></div>
+<div class="fb">
+<div class="lora-vis">
+<div class="lora-base">
+<div class="lora-hd"><span class="lab">Frozen base model (W)</span><span class="tag">100% locked</span></div>
+<div class="lora-grid" aria-hidden="true">
+<span></span><span class="hi"></span><span></span><span></span><span class="hi"></span><span></span><span></span><span class="hi"></span><span></span><span></span><span class="hi"></span><span></span>
+<span class="hi"></span><span></span><span></span><span class="hi"></span><span></span><span></span><span class="hi"></span><span></span><span></span><span class="hi"></span><span></span><span></span>
+<span></span><span></span><span class="hi"></span><span></span><span></span><span class="hi"></span><span></span><span></span><span class="hi"></span><span></span><span></span><span class="hi"></span>
+</div>
+<p>All <b>14 billion base weights stay completely untouched</b> in memory. Prompted games run only this locked block.</p>
+</div>
+<div class="lora-plus" aria-hidden="true">+</div>
+<div class="lora-addon">
+<div class="lora-hd"><span class="lab or">Swappable LoRA add-on (ΔW)</span><span class="tag or">64.2M params</span></div>
+<div class="lora-ab"><span class="lora-mat">A (rank 16)</span><b>×</b><span class="lora-mat">B (rank 16)</span><span class="lora-pct">0.78% of 4-bit base</span></div>
+<div class="lora-chips"><span>Gandhi</span><span>Van Gogh</span><span>Buffett</span><span>Wilde</span><span>Nixon</span><span>Machiavelli</span></div>
+<p>Instead of copying 14B weights six times, each person gets <b>one tiny side add-on</b> whose nudge is added on the fly (W + ΔW).</p>
+</div>
+</div>
+</div>
+<div class="ff">
+<div><span class="lab">Why it helps</span>Both builds share the exact same frozen model on one GPU and swap character add-ons between turns in milliseconds.</div>
+<div><span class="lab">What changed</span>Only the 64.2M add-on weights (rank 16 across all 7 linear layers) are updated during training.</div>
+<div><span class="lab">Data</span>Trained in 4-bit NF4 on a rented 22 GB NVIDIA L4 GPU.<sup><a href="#s5">5</a></sup></div>
+</div>
+</figure>
+
+<details class="row fold-frame" id="drawer-recipe">
+<summary><b>Under the hood: the 3-stage training recipe (CPT, SFT, DPO) &amp; GPU setup</b> <span class="sum-meta">25 · 30 · 20 steps · 4.45M words · one 22 GB L4 GPU</span></summary>
+<div class="fold-body">
 <figure class="frame" id="f-stages">
 <div class="fh"><span>How a Trained player is made</span><span class="note">3 stages, same for all six</span></div>
 <div class="fb">
@@ -308,6 +341,8 @@
 <div><span class="lab">Honest note</span>Think of an actor: read the books, rehearse lines, take notes on which take fits. The analogy breaks because the model does not know it is acting.</div>
 </div>
 </figure>
+</div>
+</details>
 
 <div class="trap">
 <p><span class="tag blk">Tempting</span><b>A good prompt is enough.</b> Just tell the model who to be.</p>

@@ -1,0 +1,58 @@
+WEBVTT
+
+00:00:00.250 --> 00:00:03.740
+Final round, a thousand dollars on the table. Machiavelli leans in:
+
+00:00:03.920 --> 00:00:07.474
+Machiavelli: I shall bind myself irrevocably to the split choice.
+
+00:00:07.674 --> 00:00:08.561
+Nixon looks right back:
+
+00:00:08.701 --> 00:00:09.899
+Nixon: I will split this pot.
+
+00:00:10.199 --> 00:00:12.473
+Underneath the table, both expect a double-cross.
+
+00:00:12.773 --> 00:00:15.769
+Both steal, and nobody gets a dollar. Neither of them is human.
+
+00:00:16.319 --> 00:00:29.751
+Both are the same open-source AI model playing six famous people, from Gandhi to Machiavelli. I wanted to see if prompting an AI to act like someone is enough, or if training it on their real writing changes how it plays.
+
+00:00:30.101 --> 00:00:48.861
+One game is three rounds: a hundred, five hundred, then a thousand dollars. Each round, they trade two turns back and forth, writing a private thought before every spoken line and secret choice. Inside a game, they remember past rounds, never each other's thoughts. Between games, memory wipes clean.
+
+00:00:49.361 --> 00:01:13.030
+To keep it fair, I changed one thing. Every player used the exact same locked model and the exact same prompt in games. For the trained version, we kept all fourteen billion base weights frozen and plugged in a tiny swappable add-on per person, under one percent of the weights, trained on four and a half million words of their real writing across the six, with zero game data.
+
+00:01:13.530 --> 00:01:30.499
+Before playing a single game, I tested them with no prompt at all. All six predicted their own author's unseen writing best, and on twenty trust-or-betray dilemmas, the four strategic figures leaned more self-interested while Gandhi and Van Gogh barely moved.
+
+00:01:30.999 --> 00:02:00.021
+Six players make fifteen matchups. My first run played two games per matchup per version, sixty games total. That turned up interesting moments like Gandhi stealing once, but two games isn't enough statistical evidence to trust any pattern. So I tightened the setup, retrained the models, and ran five games per matchup instead, a hundred and fifty games. Six of ten early findings didn't hold up, and Gandhi never stole once in seventy-five rounds.
+
+00:02:00.521 --> 00:02:03.773
+What did come through was great. Trained Oscar Wilde told Van Gogh:
+
+00:02:03.913 --> 00:02:05.632
+Wilde: You are my most intimate friend.
+
+00:02:05.832 --> 00:02:06.925
+While privately thinking:
+
+00:02:07.065 --> 00:02:11.747
+Wilde: If he is going to be quite honest, there is no reason why I should not be quite dishonest.
+
+00:02:12.297 --> 00:02:23.266
+Overall, trained players split less and clashed in more zero-dollar standoffs, including twelve of fifteen rounds between Machiavelli and Nixon. Yet nobody clearly won more money.
+
+00:02:23.766 --> 00:02:46.780
+To see why, I ran sixty follow-up games with one trained player facing one prompted opponent. With zero trained players, sixteen percent of rounds ended with both stealing and getting nothing. With one, still sixteen percent. Only when two trained players met did those standoffs jump to twenty-three percent.
+
+00:02:47.280 --> 00:03:15.744
+Finally, I audited my own scorekeeping. I'd built a simple phrase-matching rule, not an AI judge, to count broken promises, and it flagged a big jump after training. Reading all one hundred twenty-four first-run steals by hand, plus Gandhi in the rerun, showed why. Gandhi split every round in both versions, yet counted promises dropped from thirty-two to fourteen because his wording changed. Change how a model talks, and re-check how you grade it.
+
+00:03:16.244 --> 00:03:25.229
+Training changed the players. It didn't pick a winner. It changed the room. All two hundred and eighty games, every private thought, and the full audit are live on the site.
