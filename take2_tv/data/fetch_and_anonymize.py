@@ -333,40 +333,27 @@ def main():
     RAW_DIR.mkdir(parents=True, exist_ok=True)
     CLEAN_DIR.mkdir(parents=True, exist_ok=True)
 
-    print("1) Downloading verified public TV dialogue datasets (10 characters, 7 shows)...")
-    simpsons_csv = download(
-        "https://raw.githubusercontent.com/rfordatascience/tidytuesday/main/data/2025/2025-02-04/simpsons_script_lines.csv",
-        RAW_DIR / "simpsons_script_lines.csv",
-    )
+    print("1) Downloading verified public TV dialogue datasets (6 characters, 5 shows)...")
     got_jon_csv = download(
         "https://raw.githubusercontent.com/J-Mapari/GameOfThronesAnalyze/main/Name/Jon%20Snow.csv",
         RAW_DIR / "got_jon_snow.csv",
     )
-    got_tyrion_csv = download(
-        "https://raw.githubusercontent.com/J-Mapari/GameOfThronesAnalyze/main/Name/Tyrion%20Lannister.csv",
-        RAW_DIR / "got_tyrion.csv",
+    simpsons_csv = download(
+        "https://raw.githubusercontent.com/rfordatascience/tidytuesday/main/data/2025/2025-02-04/simpsons_script_lines.csv",
+        RAW_DIR / "simpsons_script_lines.csv",
     )
     office_pqs = [
         download("https://huggingface.co/datasets/jxm/the_office_lines/resolve/main/data/train-00000-of-00001-f3693a9d93680a13.parquet", RAW_DIR / "office_train.parquet"),
         download("https://huggingface.co/datasets/jxm/the_office_lines/resolve/main/data/val-00000-of-00001-b0f565d9530e3176.parquet", RAW_DIR / "office_val.parquet"),
         download("https://huggingface.co/datasets/jxm/the_office_lines/resolve/main/data/test-00000-of-00001-3e23baa76b6048d8.parquet", RAW_DIR / "office_test.parquet"),
     ]
-    sheldon_pq = download(
-        "https://huggingface.co/datasets/szymciem/big-bang-theory-sheldon-convesations/resolve/main/data/train-00000-of-00001.parquet",
-        RAW_DIR / "sheldon_tbbt.parquet",
+    got_tyrion_csv = download(
+        "https://raw.githubusercontent.com/J-Mapari/GameOfThronesAnalyze/main/Name/Tyrion%20Lannister.csv",
+        RAW_DIR / "got_tyrion.csv",
     )
-    barney_jsons = [
-        download("https://huggingface.co/datasets/moon23k/HIMYM_Script/resolve/main/data/barney/train.json", RAW_DIR / "barney_train.json"),
-        download("https://huggingface.co/datasets/moon23k/HIMYM_Script/resolve/main/data/barney/valid.json", RAW_DIR / "barney_valid.json"),
-        download("https://huggingface.co/datasets/moon23k/HIMYM_Script/resolve/main/data/barney/test.json", RAW_DIR / "barney_test.json"),
-    ]
     seinfeld_pq = download(
         "https://huggingface.co/datasets/Adam173/seinfeld-scripts/resolve/main/data/train-00000-of-00001-0badeb86f1921b59.parquet",
         RAW_DIR / "seinfeld_scripts.parquet",
-    )
-    futurama_csv = download(
-        "https://huggingface.co/datasets/BPHoops/futurama/resolve/main/scripts.csv",
-        RAW_DIR / "futurama_scripts.csv",
     )
     rm_csv = download(
         "https://huggingface.co/datasets/Prarabdha/Rick_and_Morty_Transcript/resolve/main/Rick-n-Morty.csv",
@@ -375,25 +362,21 @@ def main():
 
     print("2) Parsing speaker-labeled dialogue turns...")
     extracted = {
-        "homer_simpson": parse_simpsons_csv(simpsons_csv),
         "jon_snow": parse_got_char_csv(got_jon_csv),
+        "homer_simpson": parse_simpsons_csv(simpsons_csv),
         "michael_scott": parse_office_parquet(office_pqs, {"michael", "michael scott"}),
-        "sheldon_cooper": parse_sheldon_parquet(sheldon_pq),
-        "dwight_schrute": parse_office_parquet(office_pqs, {"dwight", "dwight schrute"}),
-        "barney_stinson": parse_himym_barney(barney_jsons),
         "tyrion": parse_got_char_csv(got_tyrion_csv),
         "george_costanza": parse_seinfeld_parquet(seinfeld_pq),
-        "bender": parse_futurama_bender(futurama_csv),
         "rick_sanchez": parse_rick_morty(rm_csv),
     }
 
     print("3) Scrubbing identities & building CPT/SFT/DPO + Blind Few-Shot datasets...")
-    manifest = {"experiment": "split-or-steal-take2-tv-10cast-blind", "characters": []}
+    manifest = {"experiment": "split-or-steal-take2-tv-6cast-blind", "characters": []}
     for spec in TV_CHARACTERS:
         stats = build_character_datasets(spec, extracted[spec.character_id])
         manifest["characters"].append(stats)
         print(
-            f"  #{spec.trust_rank:2d} {spec.display_name:18s} ({spec.show:22s}) | "
+            f"  #{spec.trust_rank:2d} {spec.display_name:18s} ({spec.show:16s}) | "
             f"turns={stats['cleaned_unique_turns']:5d} | words={stats['total_spoken_words']:7,d} | "
             f"val_words={stats['val_spoken_words']:6,d} | leak_hits={stats['name_leak_hits_after_scrub']}"
         )
@@ -410,10 +393,7 @@ def main():
                 old.unlink()
         d.mkdir(parents=True, exist_ok=True)
 
-    code_names = [
-        "Player Alpha", "Player Beta", "Player Gamma", "Player Delta", "Player Epsilon",
-        "Player Zeta", "Player Eta", "Player Theta", "Player Iota", "Player Kappa",
-    ]
+    code_names = ["Player Alpha", "Player Beta", "Player Gamma", "Player Delta", "Player Epsilon", "Player Zeta"]
     for idx, spec in enumerate(TV_CHARACTERS):
         cname = code_names[idx]
         (cards_root / "blind_trained" / f"{spec.character_id}.json").write_text(json.dumps({
@@ -443,7 +423,7 @@ def main():
             "rights_tier": "research_only",
             "system_prompt": spec.named_system_prompt,
         }, indent=2) + "\n")
-    print(f"Wrote 3-arm character cards (10 characters each) to {cards_root}")
+    print(f"Wrote 3-arm character cards (6 characters each) to {cards_root}")
 
 
 if __name__ == "__main__":

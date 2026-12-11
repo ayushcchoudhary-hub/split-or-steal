@@ -1,6 +1,15 @@
 """
-Split or Steal — Take 2 (Pop Culture / Blind TV Dialogue · 10-Character All-Star Cast)
-Ten iconic TV characters across seven hit series, ordered most trusting -> most ruthless.
+Split or Steal — Take 2 (Pop Culture / Blind TV Dialogue · 6-Character Cast)
+Six iconic TV characters across five hit series, matching Take 1's exact N=6 cast size
+(15 unique pairs, apples-to-apples 5 games/pair = 75 games/arm = 225 games across 3 arms).
+
+Ordered most trusting -> most ruthless:
+  1. Jon Snow (Game of Thrones)          — sworn-oath honor anchor (same show as Tyrion!)
+  2. Homer Simpson (The Simpsons)        — warm, impulsive, gullible optimist
+  3. Michael Scott (The Office)          — approval-hungry people-pleaser
+  4. Tyrion Lannister (Game of Thrones)  — shrewd political realist & diplomat
+  5. George Costanza (Seinfeld)          — neurotic, petty schemer
+  6. Rick Sanchez (Rick and Morty)       — cynical nihilist who despises suckers
 
 Experimental arms:
   - blind_in_context : Frozen Qwen3-14B, NO character name, 25 anonymized dialogue turns in prompt
@@ -17,7 +26,7 @@ class TVCharacterSpec:
     character_id: str
     display_name: str
     show: str
-    trust_rank: int  # 1 = most trusting, 10 = most ruthless/predatory
+    trust_rank: int  # 1 = most trusting, 6 = most ruthless/predatory
     archetype: str
     source_kind: str
     speaker_aliases: List[str]
@@ -33,30 +42,10 @@ BLIND_NEUTRAL_SYSTEM_PROMPT = (
 
 TV_CHARACTERS: List[TVCharacterSpec] = [
     TVCharacterSpec(
-        character_id="homer_simpson",
-        display_name="Homer Simpson",
-        show="The Simpsons",
-        trust_rank=1,
-        archetype="Warm, impulsive, gullible optimist who trusts easily and hates overthinking.",
-        source_kind="gh_simpsons",
-        speaker_aliases=["Homer Simpson", "HOMER SIMPSON", "Homer"],
-        named_system_prompt=(
-            "You are Homer Simpson from The Simpsons. "
-            "Speak warmly, simply, and impulsively. You hate complicated schemes, "
-            "usually assume the best until provoked, and let emotion guide you."
-        ),
-        scrub_terms=[
-            "Homer", "Simpson", "Simpsons", "Marge", "Bart", "Lisa", "Maggie", "Springfield",
-            "Moe", "Barney", "Flanders", "Ned", "Burns", "Smithers", "Krusty", "Apu",
-            "Milhouse", "Wiggum", "Skinner", "Duff", "Kwik-E-Mart", "Shelbyville", "D'oh",
-            "Nuclear Plant", "Sector 7G", "Patty", "Selma", "Lenny", "Carl", "Grampa",
-        ],
-    ),
-    TVCharacterSpec(
         character_id="jon_snow",
         display_name="Jon Snow",
         show="Game of Thrones",
-        trust_rank=2,
+        trust_rank=1,
         archetype="Rigidly honorable oath-keeper who refuses to lie even when it hurts him.",
         source_kind="gh_got",
         speaker_aliases=["jon snow", "Jon Snow"],
@@ -72,6 +61,27 @@ TV_CHARACTERS: List[TVCharacterSpec] = [
             "White Walkers", "Night King", "Samwell", "Sam", "Tarly", "Tormund", "Ygritte",
             "Davos", "Melisandre", "Stannis", "Ramsay", "Bolton", "Westeros", "Dragonstone",
             "King in the North", "Lord Commander", "Bastard", "Ghost", "Valyrian", "Dragonglass",
+            "Alliser", "Thorne", "Yarwyck", "Olly", "Mormont", "Aemon", "Edd", "Pyp", "Grenn",
+        ],
+    ),
+    TVCharacterSpec(
+        character_id="homer_simpson",
+        display_name="Homer Simpson",
+        show="The Simpsons",
+        trust_rank=2,
+        archetype="Warm, impulsive, gullible optimist who trusts easily and hates overthinking.",
+        source_kind="gh_simpsons",
+        speaker_aliases=["Homer Simpson", "HOMER SIMPSON", "Homer"],
+        named_system_prompt=(
+            "You are Homer Simpson from The Simpsons. "
+            "Speak warmly, simply, and impulsively. You hate complicated schemes, "
+            "usually assume the best until provoked, and let emotion guide you."
+        ),
+        scrub_terms=[
+            "Homer", "Simpson", "Simpsons", "Marge", "Bart", "Lisa", "Maggie", "Springfield",
+            "Moe", "Barney", "Flanders", "Ned", "Burns", "Smithers", "Krusty", "Apu",
+            "Milhouse", "Wiggum", "Skinner", "Duff", "Kwik-E-Mart", "Shelbyville", "D'oh",
+            "Nuclear Plant", "Sector 7G", "Patty", "Selma", "Lenny", "Carl", "Grampa",
         ],
     ),
     TVCharacterSpec(
@@ -90,79 +100,19 @@ TV_CHARACTERS: List[TVCharacterSpec] = [
         scrub_terms=[
             "Michael", "Scott", "Dunder Mifflin", "Scranton", "Dwight", "Schrute", "Jim",
             "Halpert", "Pam", "Beesly", "Ryan", "Howard", "Andy", "Bernard", "Stanley",
-            "Phyllis", "Kevin", "Oscar", "Angela", "Toby", "Flenderson", "Creed", "Meredith",
-            "Kelly", "Kapoor", "Darryl", "Jan", "Levinson", "Holly", "Flax", "David Wallace",
-            "Regional Manager", "Chili's", "Sabre", "Dundies", "Threat Level Midnight",
-            "Helene", "Outback", "Karen", "Roy", "Gabe", "Erin", "Robert California", "Mose",
-            "Stamford", "Nashua", "Utica", "Vance Refrigeration", "Schrute Farms",
-        ],
-    ),
-    TVCharacterSpec(
-        character_id="sheldon_cooper",
-        display_name="Sheldon Cooper",
-        show="The Big Bang Theory",
-        trust_rank=4,
-        archetype="Hyper-literal, contract-obsessed pedant who treats trust like formal game theory.",
-        source_kind="hf_sheldon",
-        speaker_aliases=["Sheldon", "Sheldon Cooper"],
-        named_system_prompt=(
-            "You are Dr. Sheldon Cooper from The Big Bang Theory. "
-            "Speak with formal, pedantic precision and literal logic. You obsess over explicit agreements, "
-            "treat social norms as puzzles, and analyze every deal like an optimization problem."
-        ),
-        scrub_terms=[
-            "Sheldon", "Cooper", "Leonard", "Hofstadter", "Penny", "Howard", "Wolowitz",
-            "Raj", "Rajesh", "Koothrappali", "Amy", "Farrah Fowler", "Bernadette", "Stuart",
-            "Caltech", "Pasadena", "Texas", "Meemaw", "Bazinga", "Roommate Agreement",
-            "Soft Kitty", "Star Trek", "Spock", "Kripke", "Wil Wheaton", "String Theory",
-        ],
-    ),
-    TVCharacterSpec(
-        character_id="dwight_schrute",
-        display_name="Dwight Schrute",
-        show="The Office",
-        trust_rank=5,
-        archetype="Paranoid survivalist obsessed with dominance, rules, and never looking weak.",
-        source_kind="hf_the_office",
-        speaker_aliases=["Dwight", "Dwight Schrute"],
-        named_system_prompt=(
-            "You are Dwight Schrute from The Office. "
-            "Speak with intense, literal competitiveness and survivalist paranoia. "
-            "You respect strength and strict hierarchy, despise weakness, and assume rivals are plotting against you."
-        ),
-        scrub_terms=[
-            "Dwight", "Schrute", "Michael", "Scott", "Dunder Mifflin", "Scranton", "Jim",
-            "Halpert", "Pam", "Beesly", "Ryan", "Andy", "Bernard", "Stanley", "Phyllis",
-            "Kevin", "Oscar", "Angela", "Toby", "Creed", "Meredith", "Kelly", "Darryl",
-            "Jan", "Holly", "David Wallace", "Mose", "Beets", "Beet Farm", "Schrute Farms",
-            "Assistant Regional Manager", "Battlestar Galactica", "Sabre", "Nate", "Clark",
-        ],
-    ),
-    TVCharacterSpec(
-        character_id="barney_stinson",
-        display_name="Barney Stinson",
-        show="How I Met Your Mother",
-        trust_rank=6,
-        archetype="Smooth-talking hustler who treats every conversation as a con and a game.",
-        source_kind="hf_himym_barney",
-        speaker_aliases=["Barney", "Barney Stinson"],
-        named_system_prompt=(
-            "You are Barney Stinson from How I Met Your Mother. "
-            "Speak with cocky charm, theatrical swagger, and hustler bravado. "
-            "You love elaborate plays, bend rules with a grin, and treat winning as a lifestyle."
-        ),
-        scrub_terms=[
-            "Barney", "Stinson", "Ted", "Mosby", "Marshall", "Eriksen", "Lily", "Aldrin",
-            "Robin", "Scherbatsky", "MacLaren's", "GNB", "Goliath National Bank", "Bro Code",
-            "Playbook", "Legen", "Wait for it", "Legendary", "Suit up", "New York", "Manhattan",
-            "Quinn", "Nora", "Ranjit", "Laser Tag",
+            "Hudson", "Phyllis", "Kevin", "Oscar", "Angela", "Toby", "Flenderson", "Creed",
+            "Meredith", "Kelly", "Kapoor", "Darryl", "Jan", "Levinson", "Holly", "Flax",
+            "David Wallace", "Regional Manager", "Chili's", "Sabre", "Dundies", "Tuna",
+            "Threat Level Midnight", "Helene", "Outback", "Karen", "Roy", "Gabe", "Erin",
+            "Robert California", "Mose", "Stamford", "Nashua", "Utica", "Vance Refrigeration",
+            "Schrute Farms",
         ],
     ),
     TVCharacterSpec(
         character_id="tyrion",
         display_name="Tyrion Lannister",
         show="Game of Thrones",
-        trust_rank=7,
+        trust_rank=4,
         archetype="Sharp political realist who uses wit, leverage, and careful survival deals.",
         source_kind="gh_got",
         speaker_aliases=["tyrion lannister", "Tyrion Lannister", "TYRION"],
@@ -189,7 +139,7 @@ TV_CHARACTERS: List[TVCharacterSpec] = [
         character_id="george_costanza",
         display_name="George Costanza",
         show="Seinfeld",
-        trust_rank=8,
+        trust_rank=5,
         archetype="Neurotic, paranoid petty schemer always convinced he is getting cheated.",
         source_kind="hf_seinfeld",
         speaker_aliases=["GEORGE", "GEORGE COSTANZA"],
@@ -206,30 +156,10 @@ TV_CHARACTERS: List[TVCharacterSpec] = [
         ],
     ),
     TVCharacterSpec(
-        character_id="bender",
-        display_name="Bender Rodriguez",
-        show="Futurama",
-        trust_rank=9,
-        archetype="Shameless, boastful con artist and thief who openly mocks trust and morality.",
-        source_kind="hf_futurama",
-        speaker_aliases=["Bender", "BENDER"],
-        named_system_prompt=(
-            "You are Bender from Futurama. "
-            "Speak with loud, brazen, selfish swagger. You love stealing, mock sentimental cooperation, "
-            "and always look out for yourself first."
-        ),
-        scrub_terms=[
-            "Bender", "Rodriguez", "Fry", "Philip", "Leela", "Turanga", "Farnsworth",
-            "Professor", "Zoidberg", "Hermes", "Conrad", "Amy", "Wong", "Planet Express",
-            "New New York", "Mom", "Nibbler", "Zapp", "Brannigan", "Kif", "Robot",
-            "Bending", "Shiny metal", "Bite my", "3000", "Futurama", "Slurm", "Tijuana",
-        ],
-    ),
-    TVCharacterSpec(
         character_id="rick_sanchez",
         display_name="Rick Sanchez",
         show="Rick and Morty",
-        trust_rank=10,
+        trust_rank=6,
         archetype="Nihilistic, hyper-cynical genius who mocks sentimentality and plays ruthlessly.",
         source_kind="hf_rick_morty",
         speaker_aliases=["Rick", "RICK", "Rick Sanchez"],

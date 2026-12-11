@@ -177,7 +177,7 @@ def main():
     args = p.parse_args()
 
     t_root = Path(args.tournaments_dir)
-    out = {"experiment": "split-or-steal-take2-tv-10cast-blind", "arms": {}}
+    out = {"experiment": "split-or-steal-take2-tv-6cast-blind", "arms": {}}
     for arm in ARMS:
         res = analyze_arm(arm, t_root)
         if res:

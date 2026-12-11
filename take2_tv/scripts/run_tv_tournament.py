@@ -51,7 +51,7 @@ def main() -> int:
     p.add_argument("--model", default="Qwen/Qwen3-14B")
     p.add_argument("--quant", default="4bit", choices=["auto", "none", "4bit"])
     p.add_argument("--adapters-dir", default=str(ROOT / "checkpoints" / "qwen14b_take2_tv"))
-    p.add_argument("--games-per-pair", type=int, default=2, help="45 pairs x 2 = 90 games/arm (270 total); x 3 = 135/arm (405 total)")
+    p.add_argument("--games-per-pair", type=int, default=5, help="15 pairs x 5 = 75 games/arm (225 total, matches Take 1 Sprint 4!)")
     p.add_argument("--batch-size", type=int, default=4)
     p.add_argument("--turns", type=int, default=2)
     p.add_argument("--temperature", type=float, default=0.7)
