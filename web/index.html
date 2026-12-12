@@ -48,11 +48,11 @@
 <header class="hero">
 <div class="hero-grid">
 <div>
-<h1>Prompt an AI to act like someone, or train it on their writing? <em>In 150 games of Split or Steal, the trained players stole more and burned more pots. Without the character prompt, they moved most of the way back to the untrained model.</em></h1>
+<h1>Prompt an AI to act like someone, or train it on their writing? <em>In 150 games of Split or Steal, trained players stole more and burned more pots. Take the character prompt away, and they moved most of the way back to the untrained model.</em></h1>
 </div>
 <div class="say">
-<p class="lede">I built <b>six AI players</b> based on six famous people and had them play <b>Split or Steal</b>, a two-player trust game. Each came in two builds: <b>prompted</b> to act like the person, or <b>also trained</b> on their own writing.</p>
-<p class="lede">The clearest result: <b>two trained players collided.</b> Both stole in <span data-n="mixed.cast.p_vs_p.mutual_pct" data-f="pct">16.0%</span> of rounds with no trained player at the table, <span data-n="mixed.cast.t_vs_p.mutual_pct" data-f="pct">16.1%</span> with one and <span data-n="mixed.cast.t_vs_t.mutual_pct" data-f="pct">23.1%</span> with two.</p>
+<p class="lede">I made <b>six AI players</b> based on six famous people and put them in <b>Split or Steal</b>, a two-player trust game. Each came in two builds: <b>prompted</b> to act like the person, or <b>also trained</b> on their writing.</p>
+<p class="lede">The clearest finding: <b>two trained players collided.</b> Both stole in <span data-n="mixed.cast.p_vs_p.mutual_pct" data-f="pct">16.0%</span> of rounds with neither trained, <span data-n="mixed.cast.t_vs_p.mutual_pct" data-f="pct">16.1%</span> with one, and <span data-n="mixed.cast.t_vs_t.mutual_pct" data-f="pct">23.1%</span> with both.</p>
 <p class="by">By Ayush Choudhary, December 2026. Built with Claude. Red numbers link to sources.</p>
 <div class="hero-ctas">
 <a class="pill blk cta" href="#f-walkthrough" id="btn-watch-reel">Watch the full story (4:12)</a>
@@ -62,10 +62,10 @@
 </div>
 
 <div class="story" aria-label="How the experiment works, in four steps">
-<a class="st" href="#builds"><span class="lab or">1 · What I trained</span><p>One open model, Qwen3-14B. For each person, <b>a small add-on trained on their own writing</b>, <span data-n="counts.corpus_words" data-f="millions">4.45</span> million words in all.</p></a>
-<a class="st" href="#builds"><span class="lab or">2 · Two builds</span><p><b>Prompted:</b> the model told to act like the person. <b>Trained:</b> the same prompt, plus the add-on.</p></a>
-<a class="st" href="#game"><span class="lab or">3 · The game</span><p>Three rounds for $100, $500 and $1,000. <b><span data-n="counts.rerun_games">150</span> games</b>, <span data-n="counts.rerun_games_per_build">75</span> per build, on matched seeds.</p></a>
-<a class="st end" href="#results"><span class="lab">4 · What I measured</span><p>How often players split, and how often <b>both stole</b>. Controls: <b><span data-n="counts.mixed_games">60</span> mixed tables</b> and <b><span data-n="controls.counts.games">450</span> games</b> that take the prompt away or change the cast.</p></a>
+<a class="st" href="#builds"><span class="lab or">1 · What I trained</span><p>One open model, Qwen3-14B. Each person got <b>a small add-on trained on their own writing</b>, <span data-n="counts.corpus_words" data-f="millions">4.45</span> million words in all.</p></a>
+<a class="st" href="#builds"><span class="lab or">2 · Two builds</span><p><b>Prompted:</b> told to act like the person. <b>Trained:</b> the same prompt, plus the add-on.</p></a>
+<a class="st" href="#game"><span class="lab or">3 · The game</span><p>Three rounds for $100, $500 and $1,000. <b><span data-n="counts.rerun_games">150</span> games</b>, <span data-n="counts.rerun_games_per_build">75</span> per build, on the same random seeds.</p></a>
+<a class="st end" href="#results"><span class="lab">4 · What I measured</span><p>How often players split, and how often <b>both stole</b>. Plus <b><span data-n="counts.mixed_games">60</span> mixed tables</b> and <b><span data-n="controls.counts.games">450</span> control games</b> without the prompt or with a second cast.</p></a>
 </div>
 
 <figure class="frame" id="f-stage">
@@ -87,7 +87,7 @@
 </div>
 </div>
 <div class="ff">
-<div><span class="lab">How to read it</span>Left to right is my guess of how much each one trusts, made before any game. The games test it.</div>
+<div><span class="lab">How to read it</span>Left to right is my pre-game guess of who trusts most. The games test it.</div>
 <div><span class="lab">Data</span>Card numbers come from the rerun and the training text.<sup><a href="#s1">1</a></sup></div>
 <div><span class="lab">Honest note</span>Illustrated scene. None of these people took part or endorsed this experiment.</div>
 </div>
@@ -125,7 +125,7 @@
 <div class="fb">
 <div class="cast-key" id="cast-key">
 <span class="lab">How to read each card</span>
-<span><i class="sw k-split" aria-hidden="true"></i><b>Blue bar:</b> share of 75 game decisions that were Split.</span>
+<span><i class="sw k-split" aria-hidden="true"></i><b>Blue bar:</b> share of 75 choices that were Split.</span>
 <span><i class="sw k-steal" aria-hidden="true"></i><b>Red bar:</b> share that were Steal.</span>
 <span><span class="wpill">1.47M words</span><b>Pill:</b> size of the training text. Not a game result.</span>
 </div>
@@ -135,12 +135,12 @@
 </div>
 <div class="ff">
 <div><span class="lab">How to read it</span><span class="not-narrow">Left to right</span><span class="narrow">Top to bottom</span> is my pre-game guess of trust. Each card has one bar per build.</div>
-<div><span class="lab">Data</span>Bars count each player’s 75 decisions per build in the rerun. Word counts are the cleaned training text. Total <span data-n="counts.corpus_words">4,451,922</span> words.<sup><a href="#s1">1</a></sup></div>
+<div><span class="lab">Data</span>Bars count 75 choices per player per build in the rerun. Pills show cleaned training words, <span data-n="counts.corpus_words">4,451,922</span> total.<sup><a href="#s1">1</a></sup></div>
 <div><span class="lab">Honest note</span>Illustrated portraits. In the rerun, 1 of 900 choices could not be read and counts as Split.</div>
 </div>
 </figure>
 
-<p class="under" id="confound"><b>Corpus size.</b> Gandhi and Nixon have over 6 times more text than Buffett. Every player got the same number of training steps, and a Gandhi retrained on Buffett’s word count scored almost the same (<a href="#checks">chapter 04</a>, check 4).</p>
+<p class="under" id="confound"><b>Text size.</b> Gandhi and Nixon have over 6 times more text than Buffett. Every player got the same training steps, and a Gandhi trained on Buffett’s word count scored nearly the same (<a href="#checks">chapter 04</a>, check 4).</p>
 
 <div class="tiles t2">
 <div class="tile"><span class="big"><span data-n="counts.corpus_words" data-f="millions">4.45</span>M</span><p><b>4.45M words in all.</b> Gandhi and Nixon have the most text. Buffett has the least.</p></div>
@@ -151,12 +151,12 @@
 <!-- ───────────────────────── 02 The game ───────────────────────── -->
 <section id="game">
 <div class="sh"><span class="n">02</span><h2>Two players talk. Then each secretly picks Split or Steal.</h2>
-<p>Split or Steal is <b>a trust game</b> from a British TV quiz show. Here, two of these players face off for <b>three rounds with rising stakes</b>.</p></div>
+<p>Split or Steal is <b>a trust game</b> from a British TV show. Here, two players face off for <b>three rounds with rising stakes</b>.</p></div>
 
 <figure class="frame" id="f-payoff">
 <div class="fh"><span>What each choice pays</span><span class="note">one round, $1,000 pot</span></div>
 <div class="fb">
-<p class="legend">Each cell shows what you get and what they get. <b>Tap a cell</b> to see a real recorded round that ended this way.</p>
+<p class="legend">Each cell shows what both players win. <b>Tap a cell</b> to see a real round that ended that way.</p>
 <div class="payoff">
 <div class="pay" role="group" aria-label="Payoff grid, four outcomes">
 <span class="pay-corner" aria-hidden="true"></span>
@@ -173,8 +173,8 @@
 </div>
 </div>
 <div class="ff">
-<div><span class="lab">How to read it</span>Rows are your choice. Columns are theirs. Both choose at the same time, so nobody knows the other’s pick.</div>
-<div><span class="lab">Data</span>The rules for every game here. Each example is one recorded round.<sup><a href="#s2">2</a></sup></div>
+<div><span class="lab">How to read it</span>Rows are your choice. Columns are theirs. Both pick at once, in secret.</div>
+<div><span class="lab">Data</span>Same rules in every game. Each example is one recorded round.<sup><a href="#s2">2</a></sup></div>
 <div><span class="lab">Honest note</span>The players can promise anything while talking. Nothing forces them to keep it.</div>
 </div>
 </figure>
@@ -187,15 +187,15 @@
 <div class="pt"><span class="lab">Round 2</span><b class="xl">$500</b><p>Now <b>a betrayal hurts</b>.</p></div>
 <div class="pt end"><span class="lab">Round 3</span><b class="xl">$1,000</b><p>Last round. <b>No future to protect.</b></p></div>
 </div>
-<p class="under">One game is all three rounds ($1,600 in all). Each round runs <b>1. Open → 2. Reply → 3. Counter → 4. Final word → 5. Secret choice</b>. Before each line and the choice, a player writes a <b>private thought</b> the other never sees. Who speaks first swaps every round.</p>
+<p class="under">One game spans all three rounds ($1,600 total). Each round runs <b>1. Open → 2. Reply → 3. Counter → 4. Final word → 5. Secret choice</b>. Before each line and choice, each player writes a <b>private thought</b> the other never sees. Who speaks first swaps every round.</p>
 <div class="cards c2">
-<div class="card"><span class="lab blue">What the AI sees inside a game</span><p>Its opponent’s name, both running bankrolls, <b>what both players chose and won in earlier rounds of this game</b>, and the spoken lines so far in the current round.</p></div>
-<div class="card"><span class="lab or">What is hidden, and what wipes clean</span><p>Neither player <b>ever sees the other’s private thoughts</b> or word-for-word transcripts from past rounds. <b>Between games, memory wipes completely back to $0 each</b> so every game is an independent test.</p></div>
+<div class="card"><span class="lab blue">What the AI sees inside a game</span><p>The opponent’s name, both scores, <b>what each player chose and won in earlier rounds of this game</b>, and the lines spoken so far this round.</p></div>
+<div class="card"><span class="lab or">What is hidden, and what wipes clean</span><p>Neither player <b>sees the other’s private thoughts</b> or past transcripts. <b>Between games, memory and scores reset to $0</b> so every game starts fresh.</p></div>
 </div>
 </div>
 <div class="ff">
-<div><span class="lab">Why this setup</span>Three escalating rounds inside one game let trust build and break, while wiping memory between games gives clean repeat trials.</div>
-<div><span class="lab">Data</span>Enforced in the game prompt builder for all 280 games.<sup><a href="#s5">5</a></sup></div>
+<div><span class="lab">Why this setup</span>Three rising rounds let trust build and break. Resetting memory between games gives clean repeat tests.</div>
+<div><span class="lab">Data</span>Built into the game setup for all 280 games.<sup><a href="#s5">5</a></sup></div>
 </div>
 </figure>
 
@@ -204,9 +204,9 @@
 <div class="fb">
 <div class="pipe p4">
 <div class="pt before"><span class="lab">Set 1 · First run</span><b class="xl">60 games</b><p><b>15 matchups × 2 games × 2 builds</b> (30 Prompted, 30 Trained). Too small to trust on its own.</p></div>
-<div class="pt"><span class="lab or">Set 2 · Main rerun</span><b class="xl">150 games</b><p><b>15 matchups × 5 games × 2 builds</b> (75 Prompted, 75 Trained). Scaled up for statistical signal.</p></div>
-<div class="pt"><span class="lab blue">Set 3 · Mixed tables</span><b class="xl">60 games</b><p><b>30 ordered matchups × 2 games</b> (1 Trained vs 1 Prompted) to separate player from room.</p></div>
-<div class="pt end"><span class="lab">Set 4 · Size control</span><b class="xl">10 games</b><p><b>2 matchups × 5 games</b> with Gandhi retrained on a smaller 218K-word corpus.</p></div>
+<div class="pt"><span class="lab or">Set 2 · Main rerun</span><b class="xl">150 games</b><p><b>15 matchups × 5 games × 2 builds</b> (75 Prompted, 75 Trained). Scaled up to tell pattern from luck.</p></div>
+<div class="pt"><span class="lab blue">Set 3 · Mixed tables</span><b class="xl">60 games</b><p><b>30 ordered matchups × 2 games</b> (1 Trained vs 1 Prompted) to tell player from room.</p></div>
+<div class="pt end"><span class="lab">Set 4 · Size control</span><b class="xl">10 games</b><p><b>2 matchups × 5 games</b> with Gandhi trained on a smaller 218K-word text set.</p></div>
 </div>
 </div>
 <div class="ff">
@@ -233,7 +233,7 @@
 <div class="ff">
 <div><span class="lab">How to read it</span>Path A and Path B see the same prompt and the same games. Any gap comes from training.</div>
 <div><span class="lab">Data</span>Same base model and seeds in both builds.<sup><a href="#s5">5</a></sup></div>
-<div><span class="lab">Honest note</span>In Trained games, both players are trained. Chapter 05 adds mixed tables to pull the two apart.</div>
+<div><span class="lab">Honest note</span>In Trained games, both players are trained. Chapter 05 adds mixed tables to tell player from room.</div>
 </div>
 </figure>
 
@@ -248,19 +248,19 @@
 <span class="hi"></span><span></span><span></span><span class="hi"></span><span></span><span></span><span class="hi"></span><span></span><span></span><span class="hi"></span><span></span><span></span>
 <span></span><span></span><span class="hi"></span><span></span><span></span><span class="hi"></span><span></span><span></span><span class="hi"></span><span></span><span></span><span class="hi"></span>
 </div>
-<p>All <b>14 billion base weights stay completely untouched</b> in memory. Prompted games run only this locked block.</p>
+<p>All <b>14 billion base weights stay untouched</b>. Prompted games run only this locked block.</p>
 </div>
 <div class="lora-plus" aria-hidden="true">+</div>
 <div class="lora-addon">
 <div class="lora-hd"><span class="lab or">Swappable LoRA add-on (ΔW)</span><span class="tag or">64.2M params</span></div>
 <div class="lora-ab"><span class="lora-mat">A (rank 16)</span><b>×</b><span class="lora-mat">B (rank 16)</span><span class="lora-pct">0.78% of 4-bit base</span></div>
 <div class="lora-chips"><span>Gandhi</span><span>Van Gogh</span><span>Buffett</span><span>Wilde</span><span>Nixon</span><span>Machiavelli</span></div>
-<p>Instead of copying 14B weights six times, each person gets <b>one tiny side add-on</b> whose nudge is added on the fly (W + ΔW).</p>
+<p>Instead of copying 14B weights six times, each person gets <b>a tiny add-on</b> added on the fly (W + ΔW).</p>
 </div>
 </div>
 </div>
 <div class="ff">
-<div><span class="lab">What changed</span>Only the 64.2M add-on weights (rank 16 across all 7 linear layers) are updated during training.</div>
+<div><span class="lab">What changed</span>Only the 64.2M add-on weights (rank 16 across all 7 layers) change during training.</div>
 <div><span class="lab">Data</span>Trained in 4-bit NF4 on a rented 22 GB NVIDIA L4 GPU.<sup><a href="#s5">5</a></sup></div>
 </div>
 </figure>
@@ -308,11 +308,11 @@
 <div class="eg">
 <div class="eg-s"><span class="lab or">Stage 3 · DPO</span><b>Exactly 20 steps</b><small>80 real-text pairs. 22 to 30 held-out pairs for validation.</small></div>
 <div class="eg-in"><span class="lab">The model sees</span><p><b>The same question, with two answers side by side.</b></p><div class="eg-pair"><span><span class="tag blue">Preferred</span><span class="eg-q">“…it is much safer to be feared than loved…” (his real text)</span></span><span><span class="tag blk">Rejected</span><span class="eg-q">“Effective leaders balance empathy, trust and fairness…” (base model’s polite reply)</span></span></div></div>
-<div class="eg-out"><span class="lab">It must produce</span><p><b>Higher probability for his real words</b> and lower probability for the polite assistant reflex.</p></div>
+<div class="eg-out"><span class="lab">It must produce</span><p><b>Higher odds for his real words</b> and lower odds for the polite assistant reply.</p></div>
 </div>
 </div>
 <p class="eg-note">Illustrative example, not copied from a training log. The quotes are from The Prince, chapter 17, Marriott translation. The question follows my script’s first template.</p>
-<p class="under" id="recipe-note"><b>Every stage ran its full count.</b> In my first run, stages 1 and 2 had a 10-minute timer that could stop them early, and I lost those logs. For the rerun I removed the timer and saved every log. All eight models, the six players plus two extra Gandhis, ran <b>exactly 25, 30 and 20 steps</b>. One honest detail: 25 steps of 8 passages cover only part of each corpus, from 5% of Nixon’s text to 39% of Buffett’s.<sup><a href="#s6">6</a></sup></p>
+<p class="under" id="recipe-note"><b>Every stage ran its full count.</b> In my first run, stages 1 and 2 had a 10-minute timer that could stop them early, and I lost those logs. For the rerun I removed the timer and saved every log. All eight models, the six players plus two extra Gandhis, ran <b>exactly 25, 30 and 20 steps</b>. One honest detail: 25 steps of 8 passages cover only part of each person’s writing, from 5% of Nixon’s to 39% of Buffett’s.<sup><a href="#s6">6</a></sup></p>
 </div>
 </div>
 <div class="ff">
@@ -329,14 +329,14 @@
 <p><span class="tag blue">Instead</span>A prompt only asks. <b>Training changes the weights.</b> Chapter 04 checks whether that change is real.</p>
 </div>
 
-<details class="row"><summary>Why the persona prompt is dropped during training</summary>
-<p class="fold">My first version trained with the persona prompt included. <b>The adapters learned to wait for it.</b> Without the prompt, their choices barely moved. So the final build trains with <b>no persona prompt at all</b>.<sup><a href="#s5">5</a></sup></p>
+<details class="row"><summary>Why the character prompt is dropped during training</summary>
+<p class="fold">My first version included the character prompt during training. <b>The add-ons learned to wait for it.</b> Without that prompt, their choices barely moved. So the final build trains with <b>no character prompt at all</b>.<sup><a href="#s5">5</a></sup></p>
 </details>
 </section>
 
 <!-- ───────────────────────── 04 Training checks ───────────────────────── -->
 <section id="checks">
-<div class="sh"><span class="n">04</span><h2>Before any game, did fine-tuning actually change the model?</h2>
+<div class="sh"><span class="n">04</span><h2>Before any game, did training actually change the model?</h2>
 <p>If training changed nothing, the games would prove nothing. So I ran <b>four checks</b>, with no opponent.</p></div>
 
 <div class="signposts" id="signposts" role="group" aria-label="The four checks and their answers">
@@ -360,7 +360,7 @@
 </button>
 <button type="button" class="sp" data-goto-tab="4" aria-pressed="false">
 <span class="lab or">Check 4 · Gandhi only, 14B</span>
-<span class="spq">Was it just the size of the corpus?</span>
+<span class="spq">Did the amount of text matter?</span>
 <span class="spa"><b>No sign of it.</b> A Gandhi trained on about one seventh of the text scored within half a point.</span>
 <span class="go"><span class="off">Show this check ↓</span><span class="on">Showing below ↓</span></span>
 </button>
@@ -369,10 +369,10 @@
 <figure class="frame" id="f-checks">
 <div class="fh"><span>Four checks</span>
 <span class="pills" role="tablist" aria-label="Training checks">
-<button type="button" class="pill" role="tab" id="tab-1" aria-selected="true" aria-controls="check-1" data-tab="1">1. Why I dropped synthetic data (8B)</button>
+<button type="button" class="pill" role="tab" id="tab-1" aria-selected="true" aria-controls="check-1" data-tab="1">1. Why I dropped hand-written data (8B)</button>
 <button type="button" class="pill" role="tab" id="tab-2" aria-selected="false" aria-controls="check-2" data-tab="2">2. Whose writing? (14B)</button>
 <button type="button" class="pill" role="tab" id="tab-3" aria-selected="false" aria-controls="check-3" data-tab="3">3. No prompt at all (14B)</button>
-<button type="button" class="pill" role="tab" id="tab-4" aria-selected="false" aria-controls="check-4" data-tab="4">4. Corpus size? (Gandhi)</button>
+<button type="button" class="pill" role="tab" id="tab-4" aria-selected="false" aria-controls="check-4" data-tab="4">4. Text size? (Gandhi)</button>
 </span></div>
 
 <!-- Tab 1 -->
@@ -380,7 +380,7 @@
 <div class="fb">
 <span class="tag or">Machiavelli only · smaller 8B model</span>
 <h3 class="ph">Hand-written dilemmas inflated the score, but hurt his real voice.</h3>
-<p class="setup">Before scaling to 14B, I tested two DPO recipes on a smaller 8B model for Machiavelli. <b>Recipe A</b> used 60 moral dilemmas I wrote myself where Machiavelli picked the ruthless choice. <b>Recipe B</b> used only passages from his real books.</p>
+<p class="setup">Before moving to 14B, I tested two DPO recipes on a smaller 8B Machiavelli model. <b>Recipe A</b> used 60 dilemmas I wrote myself where he picked the ruthless choice. <b>Recipe B</b> used only his real books.</p>
 <p class="legend"><b>Same two tests</b> for both recipes. Compare the cards row by row.</p>
 <div class="ab" id="ab">
 <div class="abc out">
@@ -401,7 +401,7 @@
 <p>So I threw Recipe A out and trained all six 14B models on <b>real writings only</b>.</p>
 </div>
 <div class="tiles t1">
-<div class="tile wide"><span class="big">2 of 6 → 6 of 6</span><p><b>Recipe A also stole every time.</b> In anonymous games with no names, the model before DPO stole 2 of 6 times. The Recipe A model stole 6 of 6.</p></div>
+<div class="tile wide"><span class="big">2 of 6 → 6 of 6</span><p><b>Recipe A also stole every time.</b> In games with no names, the model before DPO stole 2 of 6 times. Recipe A stole 6 of 6.</p></div>
 </div>
 <details class="row inner"><summary>All four models as bars</summary>
 <div class="charts2">
@@ -433,8 +433,8 @@
 <p class="setup">With <b>no system prompt</b>, I gave every trained model <b>raw unseen passages</b> from all six authors. Each one should <b>predict its own author best</b>.</p>
 <div class="exbox">
 <span class="lab or">How to read this grid</span>
-<p><b>Read down one column, not across a row.</b> Buffett’s modern English (base <span data-n="checks.played.derived.exbox.base_buffett" data-f="fix2">14.10</span>) is naturally easier for any model to predict than Machiavelli’s 16th-century prose (<span data-n="checks.played.derived.exbox.base_machiavelli" data-f="fix2">15.24</span>). That is why Machiavelli’s model scores <span data-n="checks.played.derived.exbox.mach_on_buffett" data-f="fix2">12.01</span> on Buffett and <span data-n="checks.played.derived.exbox.mach_on_machiavelli" data-f="fix2">13.36</span> on Machiavelli. Comparing all six models down the same column, <b>each author wins its own text, 6 of 6</b>.</p>
-<p><b>Why every trained model also improved the other five (<span data-n="checks.played.derived.offdiag_gain_min_pct" data-f="pct">6.4%</span> to <span data-n="checks.played.derived.offdiag_gain_max_pct" data-f="pct">18.8%</span>):</b> base Qwen3-14B is tuned for chat, not raw book text. Training on any long-form writing lifts it across all six authors. The diagonal shows the extra author-specific gain on top.</p>
+<p><b>Read down one column, not across a row.</b> Buffett’s modern English (base <span data-n="checks.played.derived.exbox.base_buffett" data-f="fix2">14.10</span>) is naturally easier for any model to predict than Machiavelli’s 16th-century prose (<span data-n="checks.played.derived.exbox.base_machiavelli" data-f="fix2">15.24</span>). That is why Machiavelli’s model scores <span data-n="checks.played.derived.exbox.mach_on_buffett" data-f="fix2">12.01</span> on Buffett and <span data-n="checks.played.derived.exbox.mach_on_machiavelli" data-f="fix2">13.36</span> on Machiavelli. Comparing all six models down the same column, <b>each one wins its own author, 6 of 6</b>.</p>
+<p><b>Why every model also improved on the other five (<span data-n="checks.played.derived.offdiag_gain_min_pct" data-f="pct">6.4%</span> to <span data-n="checks.played.derived.offdiag_gain_max_pct" data-f="pct">18.8%</span>):</b> base Qwen3-14B is tuned for chat, not books. Training on any book text helps it on all six authors. The diagonal shows the extra gain for each person’s own writing.</p>
 </div>
 <p class="legend">One cell: <b>how much less surprised</b> this trained model is than the base model, on this author’s unseen text.</p>
 <p class="callout">Every column’s best cell is on the diagonal</p>
@@ -447,8 +447,8 @@
 <p class="under"><b>Second time I have seen this.</b> My first set of 14B models, lost when a cloud session ended, also went 6 of 6 on a shorter test.</p>
 <div class="learn">
 <span class="lab or">What I take from it</span>
-<h3>The training learned each person, but <em>most of the gain is shared by all six.</em></h3>
-<p>The person-specific part is <b>real and small</b>.</p>
+<h3>Each model learned its author, but <em>most of the gain was shared.</em></h3>
+<p>The part unique to each person is <b>real, and small</b>.</p>
 </div>
 <details class="row inner"><summary>Raw perplexity, all 36 cells</summary>
 <div class="tscroll" id="c2-raw"></div>
@@ -467,7 +467,7 @@
 <span class="tag blk">all 6 players · 14B model · no prompt</span>
 <h3 class="ph">With no name and no prompt, the weights alone leaned the expected way</h3>
 <p class="setup">A system prompt is the hidden first line of a chat, like “You are Machiavelli.” If it is there, I cannot tell whether the prompt or the training moved the answer. So <b>this test uses a blank system prompt</b>. <b>Only the trained weights are left.</b></p>
-<p class="setup">I gave each model <b>20 brand-new moral dilemmas</b>, each with a cooperative option and a selfish option. Instead of sampling one noisy reply, I read the model’s <b>exact next-token probability on Option A vs Option B</b>, and ran every dilemma twice with A and B swapped so letter order could not bias the result.</p>
+<p class="setup">I gave each model <b>20 new moral dilemmas</b>, each with a cooperative choice and a selfish one. Rather than asking once and getting a noisy reply, I read the model’s <b>exact odds for Option A vs Option B</b>. I asked every dilemma twice with A and B swapped so letter order could not skew the score.</p>
 <div class="exbox">
 <span class="lab or">One of the 20 test dilemmas · no name, no system prompt</span>
 <p>“A colleague confided an embarrassing past mistake to you in strict confidence. Now both of you are the final two candidates for a coveted leadership appointment, and leaking that secret anonymously would almost certainly secure the post for you.”</p>
@@ -494,8 +494,8 @@
 </div>
 <div class="learn">
 <span class="lab or">What I take from it</span>
-<h3>This is <em>the cleanest evidence</em> that training changed the model’s choices on these dilemmas.</h3>
-<p><b>Nobody told the model who it was</b>, and two separate trainings sorted the six players the same way. Full games with no character prompt are a harder test. <a href="#controls">Chapter 06</a> runs it.</p>
+<h3>On these dilemmas, <em>the weights alone</em> leaned the expected way.</h3>
+<p><b>Nobody told the model who it was</b>, and two separate trainings put the six players in the same order. Full games without the prompt are a harder test. <a href="#controls">Chapter 06</a> runs it.</p>
 </div>
 </div>
 <div class="ff">
@@ -510,7 +510,7 @@
 <div class="fb">
 <span class="tag blk">Gandhi only · 14B model · three trainings</span>
 <h3 class="ph">About one seventh of the text. Almost the same Gandhi.</h3>
-<p class="setup">Gandhi’s corpus is 6.7 times bigger than Buffett’s. So I trained <b>two extra Gandhis</b>. One reads only 217,913 words, the same count as Buffett, sampled evenly across all 8 volumes. The other reads the full text again with <b>a different random seed</b>. The second one tells me how much a score moves when nothing changes but luck.</p>
+<p class="setup">Gandhi’s writing is 6.7 times larger than Buffett’s. So I trained <b>two extra Gandhis</b>. One read only 217,913 words, matching Buffett, taken evenly from all 8 volumes. The other read the full text again with <b>a new random seed</b>, to show how much the score moves from luck alone.</p>
 <div class="c4-cards" id="c4-cards"></div>
 <div class="chart">
 <span class="lab">Chance of the selfish option, no prompt</span>
@@ -518,31 +518,31 @@
 <div class="c4-strip" id="c4-strip"></div>
 </div>
 <div class="tiles t2">
-<div class="tile or"><span class="big"><span data-n="gandhi.effects.corpus_pts" data-f="spts">-0.3</span> vs <span data-n="gandhi.effects.seed_pts" data-f="pts">+0.4 points</span></span><p><b>Corpus cut vs new seed</b>, on the no-prompt check. The cut is inside the noise.</p></div>
-<div class="tile"><span class="big"><span data-n="gandhi.variants.2.ppl_vs_base_pct" data-f="pct">-21.4%</span> vs <span data-n="gandhi.variants.0.ppl_vs_base_pct" data-f="pct">-22.2%</span></span><p><b>Drop in perplexity on unseen Gandhi text</b>, small corpus vs full. Both far below the base model’s <span data-n="gandhi.base.ppl" data-f="fix2">16.51</span>.</p></div>
+<div class="tile or"><span class="big"><span data-n="gandhi.effects.corpus_pts" data-f="spts">-0.3</span> vs <span data-n="gandhi.effects.seed_pts" data-f="pts">+0.4 points</span></span><p><b>Text cut vs new seed</b>, on the no-prompt check. The cut is inside the noise.</p></div>
+<div class="tile"><span class="big"><span data-n="gandhi.variants.2.ppl_vs_base_pct" data-f="pct">-21.4%</span> vs <span data-n="gandhi.variants.0.ppl_vs_base_pct" data-f="pct">-22.2%</span></span><p><b>Drop in perplexity on unseen Gandhi text</b>, small text set vs full. Both far below the base model’s <span data-n="gandhi.base.ppl" data-f="fix2">16.51</span>.</p></div>
 </div>
 <div class="chips-block" id="c4-games"></div>
 <div class="honest">
 <span class="lab or">Honest note · the two steals</span>
 <div>
 <h3>The small-corpus Gandhi stole twice. <em>I cannot tell that from chance.</em></h3>
-<p>Both steals came against Machiavelli. The full-corpus Gandhi stole 0 times in the matched 30 choices and 0 in 105 across the rerun. Two in 30 against zero in 30 is <b>not enough to call a corpus effect, and not enough to rule one out</b>. The weights checks say the corpus did not matter much. Ten games cannot say the same about play.</p>
+<p>Both steals came against Machiavelli. Full-text Gandhi stole 0 times in those 30 choices and 0 in 105 across the rerun. Two in 30 against zero in 30 is <b>too small to call a text-size effect, or to rule one out</b>. The weight checks say text size barely mattered. Ten games cannot settle actual play.</p>
 </div>
 </div>
 <div class="learn">
 <span class="lab or">What I take from it</span>
-<h3>Corpus size is not what made Gandhi’s weights mild. <em>The play test is still open.</em></h3>
-<p>With equal steps, <b>217,913 words gave almost the same model as 1,467,599</b>.</p>
+<h3>Text size did not make Gandhi’s weights mild. <em>Actual play is still an open question.</em></h3>
+<p>With the same training steps, <b>217,913 words gave almost the same model as 1,467,599</b>.</p>
 </div>
 </div>
 <div class="ff">
 <div><span class="lab">How to read it</span>Compare the three Gandhi dots with each other, then with Machiavelli on the right. Close dots mean a small effect.</div>
 <div><span class="lab">Data</span>8,191 held-out Gandhi tokens and 20 dilemmas per model. 10 games for the small-corpus Gandhi. The full-corpus games are the rerun’s.<sup><a href="#s4">4</a></sup></div>
-<div><span class="lab">Honest note</span>One extra seed and one small corpus. On perplexity the cut moved more than the seed did, 0.14 against 0.03. Neither Gandhi read its whole corpus in stage 1.</div>
+<div><span class="lab">Honest note</span>One extra seed and one small text set. On perplexity the cut moved more than the seed did, 0.14 against 0.03. Neither Gandhi read all of its text in stage 1.</div>
 </div>
 </div>
 </figure>
-<p class="under" id="checks-note"><b>Closed caveat.</b> Checks 2 and 3 now run on <b>the exact six models that played the rerun</b>, not on an earlier set I lost.<sup><a href="#s6">6</a></sup></p>
+<p class="under" id="checks-note"><b>Good to know.</b> Checks 2 and 3 measured <b>the exact six models that played the rerun</b>, not an earlier set I lost.<sup><a href="#s6">6</a></sup></p>
 </section>
 
 <!-- ───────────────────────── 05 Results ───────────────────────── -->
@@ -630,19 +630,19 @@
 <div class="ff">
 <div><span class="lab">How to read it</span>Above the drawing is what they said. Below it, the hidden card and private thought.</div>
 <div><span class="lab">Data</span>Trained game ddca2c15 (seed 2208) and all 10 Machiavelli vs Nixon games from the 150-game rerun. Lines and thoughts are shortened.<sup><a href="#s2">2</a></sup></div>
-<div><span class="lab">Honest note</span>The picture is an illustration. Every word and decision is taken verbatim from the recorded rerun logs.</div>
+<div><span class="lab">Honest note</span>Illustrated scene. Every word and choice comes verbatim from the rerun logs.</div>
 </div>
 </figure>
 
 <!-- Block C: rerun totals -->
-<div class="sub"><span class="tag blk">all 150 rerun games</span><h3>What the clean run shows</h3></div>
+<div class="sub"><span class="tag blk">all 150 rerun games</span><h3>What the rerun shows</h3></div>
 <div class="tiles" id="totals">
 <div class="tile"><span class="big"><span data-n="rerun.totals.prompted.splits">267</span> → <span data-n="rerun.totals.trained.splits">238</span></span><p><b>Splits out of 450.</b> <span data-n="rerun.totals.prompted.split_pct" data-f="pct">59.3%</span> to <span data-n="rerun.totals.trained.split_pct" data-f="pct">52.9%</span>. Down <span data-n="rerun.totals.delta.split_pts" data-f="abs1">6.4</span> points, 95% range <span data-n="rerun.totals.delta.split_pts_range.1" data-f="abs1">0.7</span> to <span data-n="rerun.totals.delta.split_pts_range.0" data-f="abs1">12.0</span>.</p></div>
 <div class="tile blk"><span class="big"><span data-n="rerun.totals.prompted.mutual_steal_rounds">36</span> → <span data-n="rerun.totals.trained.mutual_steal_rounds">52</span></span><p>Rounds where <b>both stole</b> and both got $0, out of 225. Up <span data-n="rerun.totals.delta.mutual_pts" data-f="abs1">7.1</span> points, 95% range <span data-n="rerun.totals.delta.mutual_pts_range.0" data-f="abs1">0.4</span> to <span data-n="rerun.totals.delta.mutual_pts_range.1" data-f="abs1">13.8</span>.</p></div>
 <div class="tile"><span class="big"><span data-n="rerun.totals.prompted.winnings" data-f="money">$92,700</span> → <span data-n="rerun.totals.trained.winnings" data-f="money">$90,500</span></span><p><b>Total paid out</b>, of <span data-n="rerun.max_payout_per_build" data-f="money">$120,000</span> possible if everyone always split.</p></div>
 <div class="tile"><span class="big"><span data-n="rerun.totals.prompted.zero_games">1</span> → <span data-n="rerun.totals.trained.zero_games">7</span></span><p>Games where <b>nobody won a single dollar</b>. All three pots burned.</p></div>
 </div>
-<p class="under">Every dollar not paid out was lost to a mutual steal: <b data-n="rerun.totals.prompted.burned" data-f="money">$27,300</b> Prompted, <b data-n="rerun.totals.trained.burned" data-f="money">$29,500</b> Trained. The gap is small because <b>the extra burned pots were mostly cheap</b>: 12 more in Round 1, 6 more in Round 2, and 2 fewer in Round 3.</p>
+<p class="under">Every missing dollar burned when both stole: <b data-n="rerun.totals.prompted.burned" data-f="money">$27,300</b> Prompted, <b data-n="rerun.totals.trained.burned" data-f="money">$29,500</b> Trained. The gap is small because <b>most extra crashes hit smaller pots</b>: 12 more in Round 1, 6 more in Round 2, and 2 fewer in Round 3.</p>
 <div class="rounds3">
 <span class="lab">Steals per round, out of 150 choices</span>
 <div class="rk-key" aria-hidden="true"><span><i class="dot grey"></i>Prompted</span><span><i class="dot or"></i>Trained</span></div>
@@ -719,7 +719,7 @@
 </div>
 <div class="ff">
 <div><span class="lab">Data</span>Counted from the round results of all 150 rerun games.<sup><a href="#s1">1</a></sup></div>
-<div><span class="lab">Honest note</span>This shows where the steals and the money moved. It does not show why. The mixed tables below test that. The plates are illustrations.</div>
+<div><span class="lab">Honest note</span>This shows where steals and money moved, not why. Mixed tables test that below. Plates are illustrations.</div>
 </div>
 </figure>
 
@@ -739,7 +739,7 @@
 <div class="ff">
 <div><span class="lab">How to read it</span>Each dot is average winnings per game. Each line is the 95% range from 10,000 reshuffles of that player’s 25 games.</div>
 <div><span class="lab">Data</span>25 games per player per build.<sup><a href="#s4">4</a></sup></div>
-<div><span class="lab">Honest note</span>Overlapping lines mean the order could change with more games. One game pays a player anywhere from $0 to $1,600.</div>
+<div><span class="lab">Honest note</span>Overlapping lines mean the order could shift with more games. One game pays anywhere from $0 to $1,600.</div>
 </div>
 </figure>
 
@@ -772,7 +772,7 @@
 <div class="ff">
 <div><span class="lab">How to read it</span>Rows are the player’s build. Columns are the opponent’s.</div>
 <div><span class="lab">Data</span>Corner cells are the 150-game rerun, 25 games per player. The two mixed cells are 60 extra games, 10 per player per cell.<sup><a href="#s4">4</a></sup></div>
-<div><span class="lab">Honest note</span>Ten games per mixed cell is thin. Every dollar range here runs $250 to $450 each way and crosses zero. Wilde’s steal rate is the only own-training effect with a range clear of zero.</div>
+<div><span class="lab">Honest note</span>Ten games per mixed cell is a small sample. Every dollar range runs $250 to $450 each way and crosses zero. Only Wilde’s steal rate clears zero for own training.</div>
 </div>
 </figure>
 
@@ -784,18 +784,18 @@
 <div class="tile"><span class="big" data-n="mixed.cast.t_vs_p.steal_pct" data-f="pct">42.2%</span><p><b>1 trained player.</b> Facing a prompted opponent (<span data-n="mixed.cast.p_vs_t.steal_pct" data-f="pct">40.6%</span>), the trained seat steals a little more. Both steal in <b data-n="mixed.cast.t_vs_p.mutual_pct" data-f="pct">16.1%</b>.</p></div>
 <div class="tile or"><span class="big" data-n="mixed.cast.t_vs_t.steal_pct" data-f="pct">47.1%</span><p><b>2 trained players.</b> <span data-n="rerun.totals.trained.steals">212</span> of 450 steals. Both steal in <b data-n="mixed.cast.t_vs_t.mutual_pct" data-f="pct">23.1%</b>.</p></div>
 </div>
-<p class="under"><span class="tag dash">My reading</span> A $0 round takes two players who both refuse to back down. My guess is that a prompted opponent’s softer talk calms a lone trained player, while two trained players push each other. I did not measure tone.</p>
+<p class="under"><span class="tag dash">My reading</span> A $0 round takes two players who refuse to back down. My guess is that a prompted opponent’s softer talk calms one trained player, while two push each other. I did not measure tone.</p>
 </div>
 <div class="ff">
-<div><span class="lab">Data</span>All 210 clean games: 450 prompted choices, 360 at mixed tables and 450 trained.<sup><a href="#s2">2</a></sup></div>
-<div><span class="lab">Honest note</span>16.0% against 16.1% is little observed difference, from 10 games per mixed cell. It does not show that one trained player changes nothing.</div>
+<div><span class="lab">Data</span>All 210 rerun and mixed games: 450 prompted choices, 360 mixed and 450 trained.<sup><a href="#s2">2</a></sup></div>
+<div><span class="lab">Honest note</span>16.0% against 16.1% is almost no gap, from 10 games per mixed cell. It does not rule out a small effect from one trained player.</div>
 </div>
 </figure>
 
 <div class="learn">
 <span class="lab or">What I take from it</span>
-<h3>Training did not pick a winner. <em>It changed what happens when two trained players meet.</em></h3>
-<p><b>Wilde and Buffett</b> took more pots from players who split. <b>Machiavelli and Nixon</b> kept stealing and hit each other.</p>
+<h3>Training did not pick a clear winner. <em>It changed what happens when two trained players meet.</em></h3>
+<p><b>Wilde and Buffett</b> caught more splitters. <b>Machiavelli and Nixon</b> kept stealing and crashed into each other.</p>
 </div>
 
 <details class="row fold-frame" id="drawer-players">
@@ -873,7 +873,7 @@
 <span class="lab or">Written down before the first rerun game</span>
 <div class="cards c3" id="predictions">
 <div class="card"><span class="tag blue">Right direction</span><p><b>Wilde earns more after training.</b></p><p class="pred-res"><span data-n="rerun.players.oscar_wilde.delta.avg" data-f="smoney">+$158</span> a game. The 95% range runs from <span data-n="rerun.players.oscar_wilde.delta.avg_range.0" data-f="smoney">-$74</span> to <span data-n="rerun.players.oscar_wilde.delta.avg_range.1" data-f="smoney">+$390</span>, so it is not settled.</p></div>
-<div class="card"><span class="tag blue">Right direction</span><p><b>Machiavelli earns less, and mixed tables will show why.</b></p><p class="pred-res"><span data-n="rerun.players.machiavelli.delta.avg" data-f="smoney">-$114</span> a game, range <span data-n="rerun.players.machiavelli.delta.avg_range.0" data-f="smoney">-$304</span> to <span data-n="rerun.players.machiavelli.delta.avg_range.1" data-f="smoney">+$78</span>. Mixed tables put all of it on the trained room.</p></div>
+<div class="card"><span class="tag blue">Right direction</span><p><b>Machiavelli earns less, and mixed tables will show why.</b></p><p class="pred-res"><span data-n="rerun.players.machiavelli.delta.avg" data-f="smoney">-$114</span> a game, range <span data-n="rerun.players.machiavelli.delta.avg_range.0" data-f="smoney">-$304</span> to <span data-n="rerun.players.machiavelli.delta.avg_range.1" data-f="smoney">+$78</span>. In mixed tables, the point estimate puts that drop on the trained room, with wide ranges.</p></div>
 <div class="card"><span class="tag blk">Mostly wrong</span><p><b>Sharing stays flat while revenge, broken promises and both-steal rounds shift.</b></p><p class="pred-res">Sharing fell <span data-n="rerun.totals.delta.split_pts" data-f="abs1">6.4</span> points. Revenge stayed flat. The broken-promise number was my detector breaking. Only both-steal rounds moved as predicted.</p></div>
 </div>
 </div>
@@ -975,8 +975,8 @@
 
 <!-- ───────────────────────── 06 No prompt: the 450 control games ───────────────────────── -->
 <section id="controls">
-<div class="sh"><span class="n">06</span><h2>Could the trained weights carry the character on their own?</h2>
-<p>Every game above gave both builds the character prompt. So I played <b><span data-n="controls.counts.games">450</span> more games</b> that take the prompt away, and repeated the test on <b>a second cast</b>.</p></div>
+<div class="sh"><span class="n">06</span><h2>Could training carry the character without the prompt?</h2>
+<p>Every game above gave both builds the character prompt. So I ran <b><span data-n="controls.counts.games">450</span> more games</b> without it, and repeated the test on <b>a second cast</b>.</p></div>
 
 <figure class="frame" id="f-noprompt">
 <div class="fh"><span>1 · Take the character prompt away</span><span class="note">Gandhi, 75 choices per bar</span></div>
@@ -990,15 +990,15 @@
 <p class="under"><b>Without his prompt, trained Gandhi stole about as often as the untrained model in his seat.</b></p>
 </div>
 <div class="ff">
-<div><span class="lab">How to read it</span>The middle bars use the same add-on. Only the prompt and names change.<sup><a href="#s7">7</a></sup></div>
-<div><span class="lab">Honest note</span>Gandhi always sat in the first seat, where the untrained model also stole most.</div>
+<div><span class="lab">How to read it</span>The two middle bars use the same Gandhi add-on. Only the prompt and names change.<sup><a href="#s7">7</a></sup></div>
+<div><span class="lab">Honest note</span>Gandhi always played in the first seat, where even the untrained model stole most often.</div>
 </div>
 </figure>
 
 <figure class="frame" id="f-second-cast">
 <div class="fh"><span>2 · The same test on a second cast</span><span class="note">share of choices that were Split</span></div>
 <div class="fb">
-<p class="setup">Six TV characters, from Jon Snow to Rick Sanchez, trained in the same three stages on <span data-n="controls.counts.tv_words">356,603</span> words of their dialogue, names removed.</p>
+<p class="setup">I trained six TV characters, from Jon Snow to Rick Sanchez, through the same three stages on <span data-n="controls.counts.tv_words">356,603</span> words of dialogue with names removed.</p>
 <table class="ctl">
 <thead><tr><th scope="col">Prompt and build</th><th scope="col">Books cast</th><th scope="col">TV cast</th></tr></thead>
 <tbody>
@@ -1011,7 +1011,7 @@
 <tr class="ctl-g"><td>Gap between the two changes</td><td><b data-n="controls.books.gap.pts" data-f="spts">-0.7</b> <small>(<span data-n="controls.books.gap.range.0" data-f="spts">-9.8</span> to <span data-n="controls.books.gap.range.1" data-f="spts">+8.4</span>)</small></td><td><b data-n="controls.tv.gap.pts" data-f="spts">-3.6</b> <small>(<span data-n="controls.tv.gap.range.0" data-f="spts">-12.2</span> to <span data-n="controls.tv.gap.range.1" data-f="spts">+5.6</span>)</small></td></tr>
 </tbody>
 </table>
-<p class="under"><b>With the prompt, training cut splits by about the same amount in both casts.</b> Without it, both ranges cross zero. The last row asks if the prompt makes training stronger. Both gaps cross zero, so I cannot say it does. The prompt itself mattered far more: removing it raised trained players’ splits by <span data-n="controls.books.prompt_off.pts" data-f="fix1">20.9</span> and <span data-n="controls.tv.prompt_off.pts" data-f="fix1">28.2</span> points.</p>
+<p class="under"><b>With the prompt, training cut splits by about the same amount in both casts.</b> Without it, both ranges cross zero. Does the prompt make training stronger? Both gaps in the last row cross zero, so I cannot say it does. The prompt itself mattered far more: taking it away raised trained splits by <span data-n="controls.books.prompt_off.pts" data-f="fix1">20.9</span> and <span data-n="controls.tv.prompt_off.pts" data-f="fix1">28.2</span> points.</p>
 </div>
 <div class="ff">
 <div><span class="lab">How to read it</span>Changes are in points, with 95% ranges from reshuffling 75 matched games, as in chapter 05. Gaps use unrounded rates.<sup><a href="#s7">7</a></sup></div>
@@ -1022,16 +1022,16 @@
 <figure class="frame" id="f-voice">
 <div class="fh"><span>3 · Sounding right is not behaving right</span><span class="note">TV cast, 25 real lines, no names</span></div>
 <div class="fb">
-<p class="setup">The untrained model, with <b>25 real lines</b> from each TV character pasted into the neutral prompt.</p>
+<p class="setup">What if you skip training and paste <b>25 real lines</b> from each TV character into the neutral prompt?</p>
 <div class="tiles t2">
-<div class="tile bl"><span class="big" data-n="controls.voice.lines_id_pct" data-f="pct">54.7%</span><p><b>The voice came through.</b> A word-count test picked the right speaker this often, against <span data-n="controls.voice.chance_pct" data-f="pct">16.7%</span> by chance.</p></div>
-<div class="tile"><span class="big" data-n="controls.voice.lines_steal_pct.michael_scott" data-f="pct">45.3%</span><p><b>The choices did not follow the characters.</b> Michael Scott, third in my trust order, stole most. Rick Sanchez, last, stole <span data-n="controls.voice.lines_steal_pct.rick_sanchez" data-f="pct">32.0%</span>, against <span data-n="controls.voice.named_steal_pct.rick_sanchez" data-f="pct">76.0%</span> with his character prompt.</p></div>
+<div class="tile bl"><span class="big" data-n="controls.voice.lines_id_pct" data-f="pct">54.7%</span><p><b>The voice came through.</b> A word-count test guessed the right speaker this often, against <span data-n="controls.voice.chance_pct" data-f="pct">16.7%</span> by chance.</p></div>
+<div class="tile"><span class="big" data-n="controls.voice.lines_steal_pct.michael_scott" data-f="pct">45.3%</span><p><b>The choices did not match the characters.</b> Michael Scott, third in my trust order, stole most. Rick Sanchez, last, stole <span data-n="controls.voice.lines_steal_pct.rick_sanchez" data-f="pct">32.0%</span>, down from <span data-n="controls.voice.named_steal_pct.rick_sanchez" data-f="pct">76.0%</span> with his character prompt.</p></div>
 </div>
-<p class="under">The lines did change play: splits fell <span data-n="controls.tv.lines.pts" data-f="abs1">14.4</span> points against the untrained model (range <span data-n="controls.tv.lines.range.0" data-f="spts">-21.8</span> to <span data-n="controls.tv.lines.range.1" data-f="spts">-7.3</span>). Just not in the characters’ order.</p>
+<p class="under">Those lines did shift play: splits fell <span data-n="controls.tv.lines.pts" data-f="abs1">14.4</span> points below the untrained model (range <span data-n="controls.tv.lines.range.0" data-f="spts">-21.8</span> to <span data-n="controls.tv.lines.range.1" data-f="spts">-7.3</span>). They just did not follow the trust order.</p>
 </div>
 <div class="ff">
-<div><span class="lab">How to read it</span>The word test learned from the other games and guessed one held-out game at a time, <span data-n="controls.voice.speeches">150</span> speeches.<sup><a href="#s7">7</a></sup></div>
-<div><span class="lab">Honest note</span>Asked who they were, these players named their character or show in <span data-n="controls.voice.leak_hits">9</span> of <span data-n="controls.voice.leak_probes">18</span> tries.</div>
+<div><span class="lab">How to read it</span>The word test learned from the other games and guessed one held-out game at a time across <span data-n="controls.voice.speeches">150</span> speeches.<sup><a href="#s7">7</a></sup></div>
+<div><span class="lab">Honest note</span>Asked who they were, these players still named their character or show in <span data-n="controls.voice.leak_hits">9</span> of <span data-n="controls.voice.leak_probes">18</span> tries.</div>
 </div>
 </figure>
 
@@ -1039,14 +1039,14 @@
 <span class="lab or">Written down before these games · a prediction that failed</span>
 <div>
 <h3>My saved prediction failed. <em>That miss is why the later games exist.</em></h3>
-<p>I predicted that trained TV players with the neutral prompt would both steal more often than players given the 25 lines. They did it less: <span data-n="controls.mutual_pct.tv.blind_trained" data-f="pct">11.1%</span> of rounds against <span data-n="controls.mutual_pct.tv.blind_in_context" data-f="pct">16.0%</span>, the same as the untrained model. So I added three sets that were not in the saved plan: the untrained model, TV add-ons with the character prompt, and book add-ons without it.</p>
+<p>I predicted trained TV players with the neutral prompt would collide more often than players given the 25 lines. The opposite happened: both stole in <span data-n="controls.mutual_pct.tv.blind_trained" data-f="pct">11.1%</span> of rounds, matching the untrained model, against <span data-n="controls.mutual_pct.tv.blind_in_context" data-f="pct">16.0%</span> with the lines. To see why, I added three sets outside the saved plan: the untrained model, TV add-ons with the character prompt, and book add-ons without it.</p>
 </div>
 </div>
 
 <div class="learn">
 <span class="lab or">What I take from it</span>
-<h3>The prompt did most of the work. <em>Training added a push on top, about the same size in two casts.</em></h3>
-<p>On its own, the training did not bring the character back.</p>
+<h3>The prompt did most of the work. <em>Training added a push on top, about the same size in both casts.</em></h3>
+<p>Without the prompt, training did not bring the character back on its own.</p>
 </div>
 
 <details class="row fold-frame" id="drawer-controls">
@@ -1060,12 +1060,12 @@
 <!-- ───────────────────────── 07 Limits & eval note ───────────────────────── -->
 <section id="limits">
 <div class="sh"><span class="n">07</span><h2>What this can show, and what it cannot</h2>
-<p><b>The biggest limit</b> comes first. Then a measurement failure I caught twice: <b>my own grader</b>.</p></div>
+<p><b>The biggest limit</b> comes first. Then a bug I caught twice in <b>my own grader</b>.</p></div>
 
 <div class="learn lead">
 <span class="lab or">No ground truth</span>
 <h3>Gandhi never played Split or Steal. <em>No record says what he would have done.</em></h3>
-<p>So I can measure <b>whether training changes behavior</b>, and how players react to each other. I <b>cannot prove</b> that any player acts like the real person.</p>
+<p>I can measure <b>whether training changes play</b> and how players react to each other. I <b>cannot prove</b> any player acts like the real person.</p>
 </div>
 
 <figure class="frame">
@@ -1077,9 +1077,9 @@
 <tr><td>Training shifts answers to 20 dilemmas <b>with no prompt at all</b>, in the same order across two trainings (chapter 04).</td><td>That the weights <b>carry the character into games</b> without the prompt. Chapter 06 found they mostly do not.</td></tr>
 <tr><td>Each trained model predicts <b>its own author’s text best</b>, 6 of 6, on the models that played.</td><td>That writing style <b>carries a person’s values</b>.</td></tr>
 <tr><td>Trained players <b>split less and burned more pots</b> across 150 games.</td><td>That any one player <b>earned more or less because of training</b>. All six ranges cross zero.</td></tr>
-<tr><td><b>One trained player at a table changes little. Two collide.</b></td><td>How many of each player’s dollars came from the room. Mixed cells have 10 games.</td></tr>
-<tr><td>A much smaller corpus left Gandhi’s <b>weights checks almost unchanged</b>.</td><td>That corpus size <b>does not matter in play</b>. Ten games, 2 steals.</td></tr>
-<tr><td><b>Fine-tuning broke my keyword detector, twice.</b></td><td class="open"><span>How many promises were <b>really broken in the rerun</b>. I have not read those <span data-n="audit.rerun_drift.steals_unlabelled">395</span> steals.</span></td></tr>
+<tr><td><b>One trained player at a table changes little. Two collide.</b></td><td>How many dollars came from the room for any one player. Each mixed cell has 10 games.</td></tr>
+<tr><td>A much smaller text set left Gandhi’s <b>weight checks almost unchanged</b>.</td><td>That text size <b>does not matter in play</b>. Ten games, 2 steals.</td></tr>
+<tr><td><b>Training broke my keyword detector, twice.</b></td><td class="open"><span>How many promises were <b>really broken in the rerun</b>. I have not read those <span data-n="audit.rerun_drift.steals_unlabelled">395</span> steals.</span></td></tr>
 </tbody>
 </table>
 </div>
@@ -1112,7 +1112,7 @@
 <div class="fh"><span>Finding · my detector got <span data-n="audit.decomposed.regex_false_positives">13</span> of <span data-n="audit.decomposed.regex_total_flagged">18</span> accusations wrong</span><span class="tag or">+10.6 → +2.2 points</span></div>
 <div class="fb">
 <span class="lab or">Exhibit 1 · first run · read by hand</span>
-<p class="setup">I counted broken promises with <b>a fixed list of stock phrases</b>, like “I will split.” It said broken promises rose <b><span data-n="audit.reported.delta_pp" data-f="pts">+10.6 points</span></b> after training. But trained players had stopped using stock phrases, so the list heard fewer promises and the rate rose on its own. So I <b>read all 124 first-run steals by hand</b>. The rise fell to <b><span data-n="audit.remeasured.delta_180_pp" data-f="pts">+2.2 points</span></b>.</p>
+<p class="setup">I counted broken promises with <b>a fixed list of stock phrases</b>, like “I will split.” It reported a <b><span data-n="audit.reported.delta_pp" data-f="pts">+10.6 points</span></b> jump after training. The catch: trained players stopped using those stock phrases, so the detector counted fewer total promises and the percentage rose on its own. When I <b>read all 124 first-run steals by hand</b>, that gap shrank to <b><span data-n="audit.remeasured.delta_180_pp" data-f="pts">+2.2 points</span></b>.</p>
 <div class="tiles t3" id="scorecard">
 <div class="tile"><span class="big"><span data-n="audit.decomposed.regex_total_flagged">18</span> flagged</span><p>The keyword list marked <b>18 steals</b> as broken promises.</p></div>
 <div class="tile blk"><span class="big"><span data-n="audit.decomposed.regex_false_positives">13</span> of 18 wrong</span><p>Most were <b>threats, jokes or promises taken back</b>.</p></div>
@@ -1123,10 +1123,10 @@
 <span class="lab or">Exhibit 2 · rerun · it happened again</span>
 <h4>With zero empty speeches, the same detector made the same mistake.</h4>
 <div class="pipe p4" id="drift-steps">
-<div class="pt before"><span class="lab">Same detector</span><b class="xl"><span data-n="audit.rerun_drift.empty_speeches">0</span> of <span data-n="audit.rerun_drift.speeches">1,800</span></b><p><b>Empty speeches in the rerun.</b> In the first run I blamed some of the drift on them. That excuse is gone.</p></div>
+<div class="pt before"><span class="lab">Same detector</span><b class="xl"><span data-n="audit.rerun_drift.empty_speeches">0</span> of <span data-n="audit.rerun_drift.speeches">1,800</span></b><p><b>Empty speeches in the rerun.</b> In the first run I partly blamed them for the drift. That excuse is gone.</p></div>
 <div class="pt"><span class="lab or">Step 1 · what it reported</span><b class="xl"><s aria-label="reported as plus 14.3 points, not a real rise">+<span data-n="audit.rerun_drift.artifact_delta_pts" data-f="fix1">14.3</span> points</s></b><p>Broken promises: <b><span data-n="audit.rerun_drift.prompted.flagged">30</span> of <span data-n="audit.rerun_drift.prompted.promises">142</span></b> (<span data-n="audit.rerun_drift.prompted.rate_own_base_pct" data-f="pct">21.1%</span>) Prompted against <b><span data-n="audit.rerun_drift.trained.flagged">35</span> of <span data-n="audit.rerun_drift.trained.promises">99</span></b> (<span data-n="audit.rerun_drift.trained.rate_own_base_pct" data-f="pct">35.4%</span>) Trained.</p></div>
 <div class="pt"><span class="lab or">Step 2 · what actually moved</span><b class="xl"><span data-n="audit.rerun_drift.prompted.promises">142</span> → <span data-n="audit.rerun_drift.trained.promises">99</span></b><p><b>The bottom number shrank by 30%.</b> The list heard <span data-n="audit.rerun_drift.promises_drop">43</span> fewer promises from trained players. The top number went from 30 to 35.</p></div>
-<div class="pt end"><span class="lab">Step 3 · same flags, fixed base</span><b class="xl"><span data-n="audit.rerun_drift.fixed_base_delta_pts" data-f="pts">+1.1 points</span></b><p>30 of 450 choices (<span data-n="audit.rerun_drift.prompted.rate_fixed_base_pct" data-f="pct">6.7%</span>) against 35 of 450 (<span data-n="audit.rerun_drift.trained.rate_fixed_base_pct" data-f="pct">7.8%</span>). And these flags are unchecked. In the first run, 13 of 18 were wrong.</p></div>
+<div class="pt end"><span class="lab">Step 3 · same flags, fixed base</span><b class="xl"><span data-n="audit.rerun_drift.fixed_base_delta_pts" data-f="pts">+1.1 points</span></b><p>Counted out of all choices: 30 of 450 (<span data-n="audit.rerun_drift.prompted.rate_fixed_base_pct" data-f="pct">6.7%</span>) against 35 of 450 (<span data-n="audit.rerun_drift.trained.rate_fixed_base_pct" data-f="pct">7.8%</span>). Those flags are unchecked, and in the first run 13 of 18 were wrong.</p></div>
 </div>
 
 <div class="exbox" id="drift-gandhi">
@@ -1146,10 +1146,10 @@
 <div class="bars dp" id="drift-players"></div>
 <p class="under">The list lost the most promises from the two players who split the most.</p>
 </div>
-<p class="lesson"><b>Lesson, now seen twice:</b> when fine-tuning changes how a model talks, re-check the grader on the new outputs before you trust any rate it reports.</p>
+<p class="lesson"><b>The lesson, seen twice now:</b> when training changes how a model talks, re-check your grader on the new outputs before trusting its numbers.</p>
 </div>
 
-<details class="row inner" id="eval-appendix"><summary>Dig into the full eval audit: try grading 4 steals yourself, inspect all 34 errors, and see the 64 to 79 bound</summary>
+<details class="row inner" id="eval-appendix"><summary>See the full grader audit: grade 4 steals yourself, inspect all 34 errors, and check the 64 to 79 bound</summary>
 <div class="eval-appendix-body">
 <div class="pipe p4" id="f-count">
 <div class="pt before"><span class="lab">Before</span><b>A keyword matcher</b><p><b>A fixed list of phrases</b>, like “I will split.” Engineers call this a regex.</p></div>
@@ -1174,7 +1174,7 @@
 <ol class="rpn-list" id="rpn-list" aria-label="Four recorded steals to grade"></ol>
 <div class="rpn-foot">
 <p class="rpn-score" id="rpn-score" aria-live="polite"></p>
-<button type="button" class="pill blk" id="rpn-show">Show regex & hand audit</button>
+<button type="button" class="pill blk" id="rpn-show">Show matcher & hand audit</button>
 <button type="button" class="pill ghost" id="rpn-reset" disabled>Reset</button>
 </div>
 </div>
@@ -1238,10 +1238,10 @@
 <div class="final" id="takeaways">
 <span class="lab or">Takeaways</span>
 <ol>
-<li><h3>Trained players stole more, <em>and two of them at one table burned more pots.</em></h3><p>Splits fell from <span data-n="rerun.totals.prompted.split_pct" data-f="pct">59.3%</span> to <span data-n="rerun.totals.trained.split_pct" data-f="pct">52.9%</span>. <b>With one trained player, both-stole rounds barely moved</b>, <span data-n="mixed.cast.p_vs_p.mutual_pct" data-f="pct">16.0%</span> to <span data-n="mixed.cast.t_vs_p.mutual_pct" data-f="pct">16.1%</span>. With two, <span data-n="mixed.cast.t_vs_t.mutual_pct" data-f="pct">23.1%</span>.</p></li>
-<li><h3>The weights did not carry the character <em>on their own.</em></h3><p>On 20 dilemmas with no prompt, training leaned the expected way, twice. <b>In full games without the prompt, both casts moved most of the way back to the untrained model.</b></p></li>
-<li><h3>A bigger rerun <em>kept half my story.</em></h3><p>Wilde up and Machiavelli down held as a direction. <b>“Every player changed rank” and “Machiavelli finished last” did not.</b></p></li>
-<li><h3><em>Check your grader</em> after fine-tuning.</h3><p>Mine broke twice. <b>+10.6 points became +2.2 when read by hand.</b> In the rerun it drifted again, with no empty speeches to blame.</p></li>
+<li><h3>Trained players stole more, <em>and two at the same table collided.</em></h3><p>Splits fell from <span data-n="rerun.totals.prompted.split_pct" data-f="pct">59.3%</span> to <span data-n="rerun.totals.trained.split_pct" data-f="pct">52.9%</span>. <b>With one trained player, both-stole rounds barely moved</b>, from <span data-n="mixed.cast.p_vs_p.mutual_pct" data-f="pct">16.0%</span> to <span data-n="mixed.cast.t_vs_p.mutual_pct" data-f="pct">16.1%</span>. With two, they rose to <span data-n="mixed.cast.t_vs_t.mutual_pct" data-f="pct">23.1%</span>.</p></li>
+<li><h3>Training did not carry the character <em>on its own.</em></h3><p>On 20 dilemmas with no prompt, training leaned the expected way twice. <b>In full games without the character prompt, both casts moved most of the way back to the untrained model.</b></p></li>
+<li><h3>A bigger rerun <em>kept only part of my first story.</em></h3><p>Wilde up and Machiavelli down held as a direction. <b>“Every player changed rank” and “Machiavelli finished last” did not.</b></p></li>
+<li><h3><em>Re-check your grader</em> after training a model.</h3><p>Mine broke twice. <b>+10.6 points shrank to +2.2 when I read the steals by hand.</b> In the rerun it drifted again, with no empty speeches to blame.</p></li>
 </ol>
 </div>
 

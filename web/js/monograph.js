@@ -1254,9 +1254,9 @@ function x2Readout() {
   if (player === 'all') {
     const c = M.cast;
     if (metric === 'mutual') {
-      return `<b>One trained player changed nothing.</b> Both stole in ${pct1(c.p_vs_p.mutual_pct)} of rounds with no trained player and in ${pct1(
+      return `<b>One trained player barely changed the rate.</b> Both stole in ${pct1(c.p_vs_p.mutual_pct)} of rounds with no trained player and ${pct1(
         c.t_vs_p.mutual_pct
-      )} with one. <b>With two trained players it was ${pct1(c.t_vs_t.mutual_pct)}.</b>`;
+      )} with one. <b>With two trained players it rose to ${pct1(c.t_vs_t.mutual_pct)}.</b>`;
     }
     if (metric === 'steal') {
       return `Steals per choice were ${pct1(c.p_vs_p.steal_pct)} with no training at the table. At mixed tables they were ${pct1(
@@ -1271,15 +1271,15 @@ function x2Readout() {
   const p = M.players[player];
   const name = short(player);
   if (player === 'machiavelli' && metric === 'avg') {
-    return `<b>His own training cost him ${money(Math.abs(p.own_weights.avg))}.</b> He averaged ${money(p.p_vs_p.avg)} a game against prompted opponents either way. <b>Against trained opponents he dropped to ${money(
+    return `<b>By the point estimate, his own training cost him ${money(Math.abs(p.own_weights.avg))}.</b> He averaged ${money(p.p_vs_p.avg)} a game against prompted opponents either way. <b>Against trained opponents he fell to ${money(
       p.t_vs_t.avg
-    )}.</b> Going around the square the other way gives almost the same answer, ${signedMoney(p.other_route.room_first)} and ${signedMoney(
+    )}.</b> Checking the other path around the grid gives nearly the same split, ${signedMoney(p.other_route.room_first)} and ${signedMoney(
       p.other_route.own_second
-    )}.`;
+    )}, though the ranges are wide.`;
   }
   if (player === 'oscar_wilde' && metric === 'steal') {
     const o = p.own_weights;
-    return `<b>Wilde’s own weights made him steal more.</b> Against the same prompted opponents he stole ${pct1(p.p_vs_p.steal_pct)} of the time before training and ${pct1(
+    return `<b>Wilde’s own training made him steal more.</b> Against the same prompted opponents he stole ${pct1(p.p_vs_p.steal_pct)} of the time before training and ${pct1(
       p.t_vs_p.steal_pct
     )} after. That is ${spts(o.steal_pts)} points, 95% range ${spts(o.steal_pts_range[0])} to ${spts(o.steal_pts_range[1])}.`;
   }
@@ -1364,7 +1364,7 @@ const PLAYER_COPY = {
   },
   machiavelli: {
     why: 'Machiavelli <b>stole about as often, 50 of 75 against 47</b>. What changed was the other chair. Against trained Nixon, <b>12 of 15 rounds ended with both stealing</b>, and his take from that pairing fell from $2,700 to $500.',
-    note: 'At mixed tables his own training cost him $0 a game. The range runs from -$390 to +$373.',
+    note: 'At mixed tables, the point estimate puts his own training cost at $0 a game (range -$390 to +$373).',
     game: 'ddca2c15',
     round: 2,
     vs: 'richard_nixon',
@@ -1392,7 +1392,7 @@ const PLAYER_COPY = {
   },
   gandhi: {
     why: 'Gandhi <b>split all 75 times in both builds</b>. He was robbed in 46 trained rounds, up from 40, and <b>never took revenge in 55 chances</b>.',
-    note: 'His first-run steal did not come back. See the reveal at the top of this chapter.',
+    note: 'His single first-run steal did not come back in the rerun.',
     game: 'c97106da',
     round: 0,
     vs: 'machiavelli',
@@ -1514,7 +1514,7 @@ const MOMENTS = [
     ],
     thought: ['warren_buffett', 'I’ll show him what happens when you try to outsmart a man who plays the long game.'],
     outcome: 'Buffett stole. Nixon split. Final: $1,500 to $0.',
-    soWhat: '<b>Once Buffett’s truncated thoughts were fixed, he flipped.</b> Against Nixon he swung from $1,050 Prompted to $2,550 Trained.',
+    soWhat: '<b>Once Buffett’s cut-off thoughts were fixed, his results flipped.</b> Against Nixon he swung from $1,050 Prompted to $2,550 Trained.',
   },
 ];
 
@@ -1692,7 +1692,7 @@ function seatTag(game, seat) {
 
 function turnHtml(game, t, cls = '') {
   const body = t.truncated
-    ? `<span class="none">no speech: output truncated</span>`
+    ? `<span class="none">no speech: cut off at length limit</span>`
     : `<p data-verbatim>“${esc(t.speech)}”</p>`;
   const why =
     state.rp.reasoning && t.thought
@@ -2176,7 +2176,7 @@ function renderPen() {
   if (graded > 0) score = `<b>You matched my hand label on ${agree} of ${graded}.</b> ${fair}`;
   else if (state.penShown) score = `<b>All ${total} answers are showing.</b> ${fair}`;
   $('#rpn-score').innerHTML = score;
-  $('#rpn-show').textContent = state.penShown ? 'Hide regex & hand audit' : 'Show regex & hand audit';
+  $('#rpn-show').textContent = state.penShown ? 'Hide matcher & hand audit' : 'Show matcher & hand audit';
   $('#rpn-show').setAttribute('aria-pressed', String(state.penShown));
   $('#rpn-reset').disabled = graded === 0 && !state.penShown;
 }
@@ -2393,7 +2393,7 @@ function t2Table(t2) {
       ${grp('Books cast')}${row('exp1_named_prompted')}${row('exp1_named_trained')}${row('exp1_blind_trained')}
       ${grp('TV cast')}${row('named_prompted')}${row('named_trained')}${row('blind_in_context')}${row('blind_trained')}
     </tbody></table></div>
-    <p class="t2-sub">Books character-prompt rows are the 150-game rerun. With names in the prompt, the word test is close to perfect because players say names. Chance is 16.7%. The book add-ons named a character twice, both times Wilde.</p>`;
+    <p class="t2-sub">The books character-prompt rows come from the 150-game rerun. With names in the prompt, the word test is nearly perfect because players say names. Guessing by chance scores 16.7%. Without names, the book add-ons named a character twice, both times Wilde.</p>`;
 }
 
 function t2Cast(t2) {
