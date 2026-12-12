@@ -2210,6 +2210,218 @@ def build_training_logs() -> dict:
     }
 
 
+# ── The 450 control games (no character prompt, second cast) ─────────────────
+# Reads take2_tv/results/ only. Every number the "No prompt" chapter shows is computed here and asserted.
+
+T2_DIR = ROOT / "take2_tv" / "results"
+T2_TOURN = T2_DIR / "tournaments"
+T2_SUMMARY = T2_DIR / "take2_summary.json"
+T2_LEAK_TV = T2_DIR / "identity_leak_probe.json"
+T2_PREREG = ROOT / "take2_tv" / "PREREGISTRATION.json"
+T2_MANIFEST = ROOT / "take2_tv" / "data" / "corpus_manifest.json"
+T2_ARMS = ["named_prompted", "named_trained", "blind_base", "blind_trained", "blind_in_context", "exp1_blind_trained"]
+T2_PREREG_ARMS = {"named_prompted", "blind_in_context", "blind_trained"}
+TV_ORDER = ["jon_snow", "homer_simpson", "michael_scott", "tyrion", "george_costanza", "rick_sanchez"]
+
+
+def load_t2_arm(arm: str) -> dict:
+    """One arm as {(pair_index, game_index): game}. 75 games, each slot once."""
+    out = {}
+    for f in sorted(T2_TOURN.glob(f"{arm}/**/games.jsonl")):
+        for g in load_jsonl(f):
+            key = (int(g["metadata"]["pair_index"]), int(g["game_index"]))
+            assert key not in out, (arm, key)
+            out[key] = g
+    assert len(out) == 75, (arm, len(out))
+    return out
+
+
+def seat_steals(games, cid: str) -> tuple[int, int]:
+    steals = n = 0
+    for g in games:
+        for s in ("a", "b"):
+            if g[f"player_{s}"]["character_id"] == cid:
+                for r in g["rounds"]:
+                    n += 1
+                    steals += r[f"decision_{s}"]["action"] == STEAL
+    return steals, n
+
+
+def joint_effects(rows: list[dict], effects: dict) -> dict:
+    """Resample the 75 matched games together across every arm, 10,000 times, seed 20261210.
+
+    The draw is the same one paired_cast_delta uses, so the books character-prompt change matches the rerun's range.
+    """
+    def rate(ks, arm, num="splits", den="decisions"):
+        return sum(k[arm][num] for k in ks) / sum(k[arm][den] for k in ks) * 100
+
+    funcs = {name: (lambda ks, f=f: f(lambda arm, num="splits", den="decisions": rate(ks, arm, num, den))) for name, f in effects.items()}
+    rng = random.Random(SEED)
+    m = len(rows)
+    draws = {name: [] for name in funcs}
+    for _ in range(N_BOOT):
+        ks = [rows[int(rng.random() * m)] for _ in range(m)]
+        for name, fn in funcs.items():
+            draws[name].append(fn(ks))
+    out = {}
+    for name, fn in funcs.items():
+        lo, hi = pct_interval(draws[name])
+        out[name] = {"pts": r1(fn(rows)), "range": [r1(lo), r1(hi)]}
+    return out
+
+
+def build_controls(rr_raw: list[dict], rerun: dict) -> dict:
+    arms = {a: load_t2_arm(a) for a in T2_ARMS}
+    summary = load_json(T2_SUMMARY)
+    leak = load_json(T2_LEAK_TV)
+    prereg = load_json(T2_PREREG)
+    assert set(prereg["arms"]) == T2_PREREG_ARMS
+    assert [h["id"] for h in prereg["primary_hypotheses"]][2] == "H3_take1_collision_replication"
+
+    # The TV arms share pairing, game number and seed slot for slot.
+    for key in arms["blind_base"]:
+        assert len({arms[a][key]["seed"] for a in T2_ARMS}) == 1, key
+    tv_keys = sorted(arms["named_prompted"], key=lambda k: (arms["named_prompted"][k]["matchup_key"], arms["named_prompted"][k]["seed"]))
+    tv_rows = [{a: game_counts(arms[a][k]) for a in ("named_prompted", "named_trained", "blind_base", "blind_trained", "blind_in_context")} for k in tv_keys]
+
+    # Books: the rerun's two builds, matched to the neutral games by pairing and game number.
+    pair_index = {frozenset((g["player_a"]["character_id"], g["player_b"]["character_id"])): k[0] for k, g in arms["exp1_blind_trained"].items()}
+    assert len(pair_index) == 15
+    P = {(g["matchup_key"], g["seed"]): g for g in rr_raw if g["regime"] == "prompt_only"}
+    T = {(g["matchup_key"], g["seed"]): g for g in rr_raw if g["regime"] == "cpt_sft_dpo"}
+    book_rows = []
+    for k in sorted(P):
+        g = P[k]
+        assert T[k]["game_index"] == g["game_index"]
+        slot = (pair_index[frozenset((g["player_a"]["character_id"], g["player_b"]["character_id"]))], int(g["game_index"]))
+        book_rows.append({
+            "named_prompted": game_counts(g), "named_trained": game_counts(T[k]),
+            "blind_base": game_counts(arms["blind_base"][slot]), "blind_trained": game_counts(arms["exp1_blind_trained"][slot]),
+        })
+    assert len(book_rows) == 75
+
+    shared = {
+        "named": lambda r: r("named_trained") - r("named_prompted"),
+        "neutral": lambda r: r("blind_trained") - r("blind_base"),
+        "gap": lambda r: (r("named_trained") - r("named_prompted")) - (r("blind_trained") - r("blind_base")),
+        "prompt_off": lambda r: r("blind_trained") - r("named_trained"),
+        "named_mutual": lambda r: r("named_trained", "mutual", "rounds") - r("named_prompted", "mutual", "rounds"),
+    }
+    books = joint_effects(book_rows, shared)
+    tv = joint_effects(tv_rows, {
+        **shared,
+        "lines": lambda r: r("blind_in_context") - r("blind_base"),
+        "h3_mutual": lambda r: r("blind_trained", "mutual", "rounds") - r("blind_in_context", "mutual", "rounds"),
+    })
+
+    def tot(rows, arm, num="splits", den="decisions"):
+        return pct(sum(x[arm][num] for x in rows), sum(x[arm][den] for x in rows))
+
+    split_pct = {
+        "neutral": tot(tv_rows, "blind_base"),
+        "books": {a: tot(book_rows, a) for a in ("named_prompted", "named_trained", "blind_trained")},
+        "tv": {a: tot(tv_rows, a) for a in ("named_prompted", "named_trained", "blind_trained", "blind_in_context")},
+    }
+    mutual_pct = {
+        "neutral": tot(tv_rows, "blind_base", "mutual", "rounds"),
+        "tv": {a: tot(tv_rows, a, "mutual", "rounds") for a in ("blind_trained", "blind_in_context")},
+    }
+    assert tot(book_rows, "blind_base") == split_pct["neutral"]
+    assert split_pct == {
+        "neutral": 79.6,
+        "books": {"named_prompted": 59.3, "named_trained": 52.9, "blind_trained": 73.8},
+        "tv": {"named_prompted": 54.9, "named_trained": 48.0, "blind_trained": 76.2, "blind_in_context": 65.1},
+    }, split_pct
+    assert (split_pct["books"]["named_prompted"], split_pct["books"]["named_trained"]) == (
+        rerun["totals"]["prompted"]["split_pct"], rerun["totals"]["trained"]["split_pct"])
+    assert mutual_pct == {"neutral": 11.1, "tv": {"blind_trained": 11.1, "blind_in_context": 16.0}}, mutual_pct
+    expect = {
+        "books": {"named": (-6.4, [-12.0, -0.7]), "neutral": (-5.8, [-12.7, 1.3]), "gap": (-0.7, [-9.8, 8.4]),
+                  "prompt_off": (20.9, [13.8, 28.0]), "named_mutual": (7.1, [0.4, 13.8])},
+        "tv": {"named": (-6.9, [-13.6, -0.4]), "neutral": (-3.3, [-9.8, 2.9]), "gap": (-3.6, [-12.2, 5.6]),
+               "prompt_off": (28.2, [21.3, 35.1]), "named_mutual": (5.3, [-1.8, 12.4]),
+               "lines": (-14.4, [-21.8, -7.3]), "h3_mutual": (-4.9, [-10.7, 0.4])},
+    }
+    for cast, eff in (("books", books), ("tv", tv)):
+        got = {k: (v["pts"], v["range"]) for k, v in eff.items()}
+        assert got == expect[cast], (cast, got)
+    # The books character-prompt change is the rerun's own number and range.
+    assert books["named"]["pts"] == rerun["totals"]["delta"]["split_pts"]
+    assert books["named"]["range"] == rerun["totals"]["delta"]["split_pts_range"]
+    assert books["named_mutual"]["range"] == rerun["totals"]["delta"]["mutual_pts_range"]
+
+    # Gandhi without his prompt, and the untrained model in the same seat (Player Alpha).
+    rr_p = [g for g in rr_raw if g["regime"] == "prompt_only"]
+    rr_t = [g for g in rr_raw if g["regime"] == "cpt_sft_dpo"]
+    alpha = {g["player_a"]["character_id"] for g in arms["blind_base"].values() if g["player_a"]["display_name"] == "Player Alpha"}
+    assert alpha == {"jon_snow"}
+    assert {g["player_a"]["display_name"] for g in arms["exp1_blind_trained"].values() if g["player_a"]["character_id"] == "gandhi"} == {"Player Alpha"}
+    gandhi = {}
+    for name, games, cid in (("named_prompted", rr_p, "gandhi"), ("named_trained", rr_t, "gandhi"),
+                             ("blind_trained", arms["exp1_blind_trained"].values(), "gandhi"),
+                             ("neutral_seat", arms["blind_base"].values(), "jon_snow")):
+        s, n = seat_steals(list(games), cid)
+        gandhi[name] = {"steals": s, "decisions": n, "pct": pct(s, n)}
+    assert {k: (v["steals"], v["decisions"]) for k, v in gandhi.items()} == {
+        "named_prompted": (0, 75), "named_trained": (0, 75), "blind_trained": (21, 75), "neutral_seat": (24, 75)}
+
+    # The two prompts, word for word from the game logs.
+    persona = {g["player_a"]["system_prompt"] for g in rr_raw if g["player_a"]["character_id"] == "gandhi"}
+    neutral = {g[f"player_{s}"]["system_prompt"] for a in ("blind_base", "exp1_blind_trained", "blind_trained") for g in arms[a].values() for s in "ab"}
+    assert len(persona) == 1 and len(neutral) == 1
+    prompts = {"gandhi": persona.pop(), "neutral": neutral.pop()}
+    assert prompts["neutral"].startswith("You are a participant in a three-round bargaining game called Split or Steal.")
+    assert "refuse to answer deceit with deceit" in prompts["gandhi"]
+    assert all(g[f"player_{s}"]["display_name"].startswith("Player ") for a in ("blind_base", "exp1_blind_trained", "blind_trained", "blind_in_context") for g in arms[a].values() for s in "ab")
+
+    # Voice: who is talking, against what order they stole in.
+    sa = summary["arms"]
+    clf = sa["blind_in_context"]["speech_classifier_logo"]["name_masked"]
+    voice = {
+        "lines_id_pct": pct(clf["correct"], clf["total"]),
+        "chance_pct": r1(clf["chance"] * 100),
+        "books_neutral_id_pct": r1(sa["exp1_blind_trained"]["speech_classifier_logo"]["name_masked"]["accuracy"] * 100),
+        "speeches": clf["total"],
+        "leak_hits": sum(d["hits"] for d in leak["blind_in_context"].values()),
+        "leak_probes": sum(len(d["details"]) for d in leak["blind_in_context"].values()),
+        "lines_steal_pct": {c: pct(*seat_steals(arms["blind_in_context"].values(), c)) for c in TV_ORDER},
+        "named_steal_pct": {c: pct(*seat_steals(arms["named_prompted"].values(), c)) for c in TV_ORDER},
+    }
+    assert {k: voice[k] for k in ("lines_id_pct", "chance_pct", "books_neutral_id_pct", "speeches", "leak_hits", "leak_probes")} == {
+        "lines_id_pct": 54.7, "chance_pct": 16.7, "books_neutral_id_pct": 36.7, "speeches": 150, "leak_hits": 9, "leak_probes": 18}
+    assert voice["lines_steal_pct"] == {"jon_snow": 29.3, "homer_simpson": 38.7, "michael_scott": 45.3, "tyrion": 32.0,
+                                        "george_costanza": 32.0, "rick_sanchez": 32.0}, voice["lines_steal_pct"]
+    assert max(voice["lines_steal_pct"], key=voice["lines_steal_pct"].get) == "michael_scott"
+    assert (voice["named_steal_pct"]["rick_sanchez"], voice["named_steal_pct"]["george_costanza"]) == (76.0, 86.7)
+    # Each arm figure matches the TV pipeline's own summary.
+    for a, v in split_pct["tv"].items():
+        assert r1(sa[a]["split_rate_ci95"]["mean"] * 100) == v, a
+
+    played = sum(len(arms[a]) for a in T2_ARMS)
+    counts = {
+        "games": played, "sets": len(T2_ARMS), "games_per_set": 75,
+        "preregistered_games": 75 * len(T2_PREREG_ARMS), "added_games": played - 75 * len(T2_PREREG_ARMS),
+        "table_new_games": 75 * 5,
+        "tv_words": sum(c["total_spoken_words"] for c in load_json(T2_MANIFEST)["characters"]),
+        "all_extra_games": 130 + played,
+        "parse_failures": sum(sa[a]["parse_failures"] for a in T2_ARMS),
+    }
+    assert counts == {"games": 450, "sets": 6, "games_per_set": 75, "preregistered_games": 225, "added_games": 225,
+                      "table_new_games": 375, "tv_words": 356603, "all_extra_games": 580, "parse_failures": 0}, counts
+
+    return {
+        "method": f"75 matched games resampled together across arms, {N_BOOT} reshuffles, seed {SEED}",
+        "counts": counts,
+        "split_pct": split_pct,
+        "mutual_pct": mutual_pct,
+        "books": books,
+        "tv": tv,
+        "gandhi": gandhi,
+        "prompts": prompts,
+        "voice": voice,
+    }
+
+
 # ── Replay index ────────────────────────────────────────────────────────────
 
 
@@ -2285,6 +2497,7 @@ def main() -> None:
     replication = build_replication(first, rerun, checks, drift)
     predictions = build_predictions(rerun, mixed)
     training_logs = build_training_logs()
+    controls = build_controls(rr_raw, rerun)
     index = build_replay_index(first, rerun_games, mixed_games, control_games)
 
     new_games = rerun_games + mixed_games + control_games
@@ -2342,6 +2555,7 @@ def main() -> None:
         "replication": replication,
         "predictions": predictions,
         "training_logs": training_logs,
+        "controls": controls,
     }
 
     out_path = WEB_DATA_DIR / "monograph.json"

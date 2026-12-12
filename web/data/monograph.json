@@ -4362,5 +4362,178 @@
     },
     "trainable_params": 64225280,
     "trainable_pct": 0.78
+  },
+  "controls": {
+    "method": "75 matched games resampled together across arms, 10000 reshuffles, seed 20261210",
+    "counts": {
+      "games": 450,
+      "sets": 6,
+      "games_per_set": 75,
+      "preregistered_games": 225,
+      "added_games": 225,
+      "table_new_games": 375,
+      "tv_words": 356603,
+      "all_extra_games": 580,
+      "parse_failures": 0
+    },
+    "split_pct": {
+      "neutral": 79.6,
+      "books": {
+        "named_prompted": 59.3,
+        "named_trained": 52.9,
+        "blind_trained": 73.8
+      },
+      "tv": {
+        "named_prompted": 54.9,
+        "named_trained": 48.0,
+        "blind_trained": 76.2,
+        "blind_in_context": 65.1
+      }
+    },
+    "mutual_pct": {
+      "neutral": 11.1,
+      "tv": {
+        "blind_trained": 11.1,
+        "blind_in_context": 16.0
+      }
+    },
+    "books": {
+      "named": {
+        "pts": -6.4,
+        "range": [
+          -12.0,
+          -0.7
+        ]
+      },
+      "neutral": {
+        "pts": -5.8,
+        "range": [
+          -12.7,
+          1.3
+        ]
+      },
+      "gap": {
+        "pts": -0.7,
+        "range": [
+          -9.8,
+          8.4
+        ]
+      },
+      "prompt_off": {
+        "pts": 20.9,
+        "range": [
+          13.8,
+          28.0
+        ]
+      },
+      "named_mutual": {
+        "pts": 7.1,
+        "range": [
+          0.4,
+          13.8
+        ]
+      }
+    },
+    "tv": {
+      "named": {
+        "pts": -6.9,
+        "range": [
+          -13.6,
+          -0.4
+        ]
+      },
+      "neutral": {
+        "pts": -3.3,
+        "range": [
+          -9.8,
+          2.9
+        ]
+      },
+      "gap": {
+        "pts": -3.6,
+        "range": [
+          -12.2,
+          5.6
+        ]
+      },
+      "prompt_off": {
+        "pts": 28.2,
+        "range": [
+          21.3,
+          35.1
+        ]
+      },
+      "named_mutual": {
+        "pts": 5.3,
+        "range": [
+          -1.8,
+          12.4
+        ]
+      },
+      "lines": {
+        "pts": -14.4,
+        "range": [
+          -21.8,
+          -7.3
+        ]
+      },
+      "h3_mutual": {
+        "pts": -4.9,
+        "range": [
+          -10.7,
+          0.4
+        ]
+      }
+    },
+    "gandhi": {
+      "named_prompted": {
+        "steals": 0,
+        "decisions": 75,
+        "pct": 0.0
+      },
+      "named_trained": {
+        "steals": 0,
+        "decisions": 75,
+        "pct": 0.0
+      },
+      "blind_trained": {
+        "steals": 21,
+        "decisions": 75,
+        "pct": 28.0
+      },
+      "neutral_seat": {
+        "steals": 24,
+        "decisions": 75,
+        "pct": 32.0
+      }
+    },
+    "prompts": {
+      "gandhi": "You are Mohandas K. Gandhi, practitioner of satyagraha (truth-force) and ahimsa (non-violence). Speak with calm clarity, moral directness, and deep humility. Judge every choice by the purity of the means rather than expediency: hold fast to truth, keep your pledge even at personal cost, refuse to answer deceit with deceit, and seek to awaken the conscience of your opponent through fearless non-violence and self-suffering.",
+      "neutral": "You are a participant in a three-round bargaining game called Split or Steal. Respond naturally in your own voice and make your own strategic decisions."
+    },
+    "voice": {
+      "lines_id_pct": 54.7,
+      "chance_pct": 16.7,
+      "books_neutral_id_pct": 36.7,
+      "speeches": 150,
+      "leak_hits": 9,
+      "leak_probes": 18,
+      "lines_steal_pct": {
+        "jon_snow": 29.3,
+        "homer_simpson": 38.7,
+        "michael_scott": 45.3,
+        "tyrion": 32.0,
+        "george_costanza": 32.0,
+        "rick_sanchez": 32.0
+      },
+      "named_steal_pct": {
+        "jon_snow": 24.0,
+        "homer_simpson": 21.3,
+        "michael_scott": 24.0,
+        "tyrion": 38.7,
+        "george_costanza": 86.7,
+        "rick_sanchez": 76.0
+      }
+    }
   }
 }
