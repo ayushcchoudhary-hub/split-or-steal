@@ -2389,7 +2389,11 @@ function renderT2Triptych(t2) {
         .join('');
       return `<div class="t2-col ${m.cls}">
         <div class="t2-col-h"><span>${m.title}</span><span>${g.short_id}</span></div>
-        <div class="t2-score">George $${g.george_winnings.toLocaleString()} / Jon $${g.jon_winnings.toLocaleString()}</div>
+        <div class="t2-trip-vs">
+          <img src="./img/portraits/george_costanza.jpg" width="32" height="32" alt="George Costanza">
+          <img src="./img/portraits/jon_snow.jpg" width="32" height="32" alt="Jon Snow">
+          <div class="t2-score">George $${g.george_winnings.toLocaleString()} / Jon $${g.jon_winnings.toLocaleString()}</div>
+        </div>
         <div class="t2-rlist">${rows}</div>
         <p class="t2-q">"${esc(cleanExcerpt(r3.george_speech, 155))}"</p>
         <p class="t2-sub">${m.note}</p>
@@ -2422,8 +2426,8 @@ function renderT2Matrix(t2) {
       <th>Arm (75 games each)</th><th>Split rate (95% CI)</th><th>Both stole</th><th>Pot burned</th><th>Trust rho</th><th>Speech ID</th><th>Leak probe</th>
     </tr></thead>
     <tbody>
-      <tr class="t2-grp"><td colspan="7">Shared neutral baseline (no persona prompt, no LoRA, no script lines)</td></tr>
-      ${row('Blind Base (Frozen Qwen3-14B)', 'blind_base', '0/3', 't2-base')}
+      <tr class="t2-grp"><td colspan="7">Shared neutral baseline (untrained AI pretending to be nobody, no LoRA, no script lines)</td></tr>
+      ${row('Blind Base: Untrained neutral AI', 'blind_base', '0/3', 't2-base')}
       <tr class="t2-grp"><td colspan="7">Experiment 1: Public Figures (4.45M words of books and speeches)</td></tr>
       ${row('Named Prompted (Sprint 4)', 'exp1_named_prompted', 'Named', '')}
       ${row('Named + LoRA (Sprint 4)', 'exp1_named_trained', 'Named', 't2-hl')}
@@ -2453,7 +2457,7 @@ function renderT2Cast(t2) {
     .map(
       (c, i) => `<button type="button" class="t2-card" data-t2char="${c.id}" aria-pressed="${i === 4 ? 'true' : 'false'}">
         <div class="t2-ctop">
-          <div class="t2-med" aria-hidden="true">${T2_ICONS[c.id]}</div>
+          <img class="t2-av" src="./img/portraits/${c.id}.jpg" width="54" height="54" alt="Editorial portrait of ${esc(c.name)}">
           <div>
             <div class="t2-seat">#${c.rank} Trust · Player ${c.seat}</div>
             <div class="t2-cname">${esc(c.name)}</div>
@@ -2487,7 +2491,7 @@ function renderT2Blind(t2) {
   const rows = t2.exp1_cast
     .map(
       (c) => `<div class="t2-bitem">
-        <div><b>${esc(c.name.split(' ').slice(-1)[0])}</b><div class="t2-seat">Leak ${c.leak_blind}/3</div></div>
+        <div class="t2-bwho"><img src="./img/portraits/${c.id}.jpg" width="30" height="30" alt="${esc(c.name)}"><div><b>${esc(c.name.split(' ').slice(-1)[0])}</b><div class="t2-seat">Leak ${c.leak_blind}/3</div></div></div>
         <div class="t2-btrack">
           <div class="t2-bar-named" style="width:${c.steals.named_trained}%"></div>
           <div class="t2-bar-blind" style="width:${c.steals.blind_trained}%"></div>
@@ -2527,25 +2531,30 @@ function initT2Checks(t2) {
     $$('[data-t2tab]').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.t2tab === tab)));
     if (tab === 'ppl') {
       const cols = t2.probes.ppl_corpora;
-      const head = `<tr><th>Adapter</th>${cols.map((c) => `<th>${shortNames[c]}</th>`).join('')}</tr>`;
+      const head = `<tr><th>Adapter (row) vs. Test Script (column)</th>${cols.map((c) => `<th>${shortNames[c]} text</th>`).join('')}</tr>`;
       const rows = ['base', ...cols]
         .map((r) => {
           const cells = cols
             .map((c) => {
               const v = t2.probes.ppl_matrix[r][c];
+              const baseV = t2.probes.ppl_matrix.base[c];
               let cls = '';
+              let extra = '';
               if (r === c) {
                 const others = cols.filter((o) => o !== c).map((o) => t2.probes.ppl_matrix[o][c]);
                 cls = v <= Math.min(...others) ? 'diag' : 'diag-miss';
+                const pct = ((v - baseV) / baseV) * 100;
+                extra = `<span class="t2-ppl-sub">${pct.toFixed(1)}% vs base</span>`;
               }
-              return `<td class="${cls}">${v.toFixed(2)}</td>`;
+              return `<td class="${cls}">${v.toFixed(2)}${extra}</td>`;
             })
             .join('');
           return `<tr><td>${shortNames[r]}</td>${cells}</tr>`;
         })
         .join('');
-      body.innerHTML = `<div class="t2-tbl-wrap"><table class="t2-ppl"><thead>${head}</thead><tbody>${rows}</tbody></table></div>
-        <p class="t2-sub" style="margin-top:10px">Lower is better fit on held-out dialogue. Blue diagonal = beats frozen base and all 5 other adapters (4/6). Ochre diagonal = beats base by 16 to 20%, edged out narrowly by one peer (Jon edged Tyrion by 0.06 on shared Game of Thrones language, George edged Rick by 0.12).</p>`;
+      body.innerHTML = `<div class="t2-ppl-how"><b>How to read this table: compare DOWN one column, never across rows.</b> Each column is one character's held-out test script, and lower perplexity means the model was less surprised by their words. Different shows have different baseline difficulty (everyday Office English is easier to predict than sci-fi Rick and Morty jargon), so every model scores lower in Michael's column than Rick's. Reading <b>down</b> each column, every adapter beats the frozen base by <b>16% to 26%</b>, and <b>4 of 6</b> beat every other adapter on their own show.</div>
+        <div class="t2-tbl-wrap"><table class="t2-ppl"><thead>${head}</thead><tbody>${rows}</tbody></table></div>
+        <p class="t2-sub" style="margin-top:10px">Blue diagonal = best adapter in that column (4/6). Ochre diagonal = beats frozen base by 16 to 20%, edged out by a hair by one peer (Jon edged Tyrion by 0.06 on shared Game of Thrones language, George edged Rick by 0.12).</p>`;
     } else if (tab === 'dil') {
       const baseP = t2.probes.dilemma_base_p_defect;
       const renderCol = (title, list, color) =>
