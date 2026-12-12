@@ -2318,6 +2318,290 @@ function initTour() {
   });
 }
 
+// ── Experiment 2 (TV Cast & Complete 2x2 Controls) ───────────────────────────
+
+const T2_ICONS = {
+  jon_snow:
+    '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="16" y1="4" x2="16" y2="27"/><line x1="10" y1="19" x2="22" y2="19"/><circle cx="16" cy="27" r="2" fill="var(--blue)"/><path d="M9 8l2 2M23 8l-2 2M7 14h2M23 14h2" opacity=".55"/></svg>',
+  homer_simpson:
+    '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2"><circle cx="16" cy="16" r="10" fill="var(--ochre-soft)"/><circle cx="16" cy="16" r="3.5" fill="var(--paper)"/><circle cx="12" cy="11" r="1" fill="var(--accent)"/><circle cx="20" cy="12" r="1" fill="var(--blue)"/><circle cx="19" cy="21" r="1" fill="var(--accent)"/></svg>',
+  michael_scott:
+    '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="7" y="10" width="13" height="14" rx="2" fill="var(--paper)"/><path d="M20 13h3a3 3 0 0 1 0 6h-3"/><line x1="11" y1="6" x2="11" y2="8"/><line x1="15" y1="5" x2="15" y2="8"/></svg>',
+  tyrion:
+    '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 6h12v5a6 6 0 0 1-12 0V6z" fill="var(--accent-soft)"/><line x1="16" y1="17" x2="16" y2="25"/><line x1="11" y1="25" x2="21" y2="25"/></svg>',
+  george_costanza:
+    '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="10" width="20" height="13" rx="2"/><path d="M9 10l4-4 5 4M15 10l5-3 3 3" stroke="var(--accent)"/><circle cx="21" cy="16.5" r="1.5" fill="currentColor"/></svg>',
+  rick_sanchez:
+    '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M13 6h6M14 6v7l-6 11a2 2 0 0 0 1.8 3h12.4A2 2 0 0 0 24 24l-6-11V6"/><path d="M10.5 21h11" stroke="var(--blue)"/></svg>',
+};
+
+function cleanExcerpt(txt, limit) {
+  const s = String(txt || '').replace(/\s+/g, ' ').trim();
+  if (s.length <= limit) return s;
+  const cut = s.slice(0, limit - 3);
+  const sp = cut.lastIndexOf(' ');
+  return `${(sp > 40 ? cut.slice(0, sp) : cut).replace(/[.,:!?-]+$/, '')}...`;
+}
+
+function setEdition(which, updateHash) {
+  const is2 = which === 'exp2';
+  state.edition = is2 ? 'exp2' : 'exp1';
+  const p1 = $('#panel-exp1');
+  const p2 = $('#panel-exp2');
+  if (p1) p1.hidden = is2;
+  if (p2) p2.hidden = !is2;
+  const n1 = $('#nav-exp1');
+  const n2 = $('#nav-exp2');
+  if (n1) n1.hidden = is2;
+  if (n2) n2.hidden = !is2;
+  $$('[data-edition]').forEach((el) => {
+    if (el.getAttribute('role') === 'tab') {
+      el.setAttribute('aria-selected', String(el.dataset.edition === state.edition));
+    }
+  });
+  const mc = $('#mast-count');
+  if (mc) {
+    mc.textContent = is2 ? '450 control games (6 arms)' : `${state.data.counts.games_published} recorded games`;
+  }
+  if (updateHash) {
+    const target = is2 ? '#exp2' : '#exp1';
+    if (window.location.hash !== target) history.replaceState(null, '', target);
+  }
+}
+
+function renderT2Triptych(t2) {
+  const wrap = $('#t2-triptych');
+  if (!wrap) return;
+  const meta = {
+    named_trained: { title: 'Named + TV LoRA', cls: 'or', note: 'LoRA amplifies the prompt: George steals all 3 rounds and sweeps $1,500 to $0.' },
+    named_prompted: { title: 'Named Prompted', cls: 'ink', note: 'Sharp roleplay, then blinks in R3: George splits while Jon snaps and steals $1,000.' },
+    blind_trained: { title: 'Blind + TV LoRA (0/3 leak)', cls: 'bl', note: 'Same LoRA weights without the name prompt: George splits all 3 rounds ($800 each).' },
+  };
+  wrap.innerHTML = `<div class="t2-trip">${t2.triptych_seed3400
+    .map((g) => {
+      const m = meta[g.arm];
+      const r3 = g.rounds[2];
+      const rows = g.rounds
+        .map(
+          (r) =>
+            `<div class="t2-rrow"><span>R${r.round} ($${r.stake})</span><span>Jon ${r.jon} / Geo ${r.george}</span></div>`
+        )
+        .join('');
+      return `<div class="t2-col ${m.cls}">
+        <div class="t2-col-h"><span>${m.title}</span><span>${g.short_id}</span></div>
+        <div class="t2-score">George $${g.george_winnings.toLocaleString()} / Jon $${g.jon_winnings.toLocaleString()}</div>
+        <div class="t2-rlist">${rows}</div>
+        <p class="t2-q">"${esc(cleanExcerpt(r3.george_speech, 155))}"</p>
+        <p class="t2-sub">${m.note}</p>
+      </div>`;
+    })
+    .join('')}</div>`;
+}
+
+function renderT2Matrix(t2) {
+  const wrap = $('#t2-matrix-body');
+  if (!wrap) return;
+  const a = t2.arms;
+  const row = (label, key, leakText, cls) => {
+    const x = a[key];
+    const rhoSign = x.spearman_rho >= 0 ? '+' : '';
+    return `<tr class="${cls || ''}">
+      <td><b>${label}</b></td>
+      <td class="t2-num"><b>${x.split_rate.toFixed(1)}%</b><span class="t2-ci">[${x.split_ci_game[0]}, ${x.split_ci_game[1]}]</span></td>
+      <td class="t2-num">${x.mutual_steal.toFixed(1)}%<span class="t2-ci">[${x.mutual_steal_ci_game[0]}, ${x.mutual_steal_ci_game[1]}]</span></td>
+      <td class="t2-num">$${x.pot_burned.toLocaleString()}<span class="t2-ci">${x.pot_burned_pct}% of pot</span></td>
+      <td class="t2-num">${rhoSign}${x.spearman_rho.toFixed(2)}</td>
+      <td class="t2-num">${x.speech_clf_masked.toFixed(1)}%</td>
+      <td class="t2-num">${leakText}</td>
+    </tr>`;
+  };
+  const c1 = t2.contrasts.exp1_named_trained_minus_named_prompted;
+  const c2 = t2.contrasts.tv_named_trained_minus_named_prompted;
+  wrap.innerHTML = `<div class="t2-tbl-wrap"><table class="t2-tbl">
+    <thead><tr>
+      <th>Arm (75 games each)</th><th>Split rate (95% CI)</th><th>Both stole</th><th>Pot burned</th><th>Trust rho</th><th>Speech ID</th><th>Leak probe</th>
+    </tr></thead>
+    <tbody>
+      <tr class="t2-grp"><td colspan="7">Shared neutral baseline (no persona prompt, no LoRA, no script lines)</td></tr>
+      ${row('Blind Base (Frozen Qwen3-14B)', 'blind_base', '0/3', 't2-base')}
+      <tr class="t2-grp"><td colspan="7">Experiment 1: Public Figures (4.45M words of books and speeches)</td></tr>
+      ${row('Named Prompted (Sprint 4)', 'exp1_named_prompted', 'Named', '')}
+      ${row('Named + LoRA (Sprint 4)', 'exp1_named_trained', 'Named', 't2-hl')}
+      ${row('Blind + LoRA (no system prompt)', 'exp1_blind_trained', '2/18 (Wilde)', '')}
+      <tr class="t2-grp"><td colspan="7">Experiment 2: TV Cast (357K words of scrubbed TV scripts)</td></tr>
+      ${row('Named Prompted (Arm C)', 'named_prompted', 'Named', '')}
+      ${row('Named + TV LoRA (Arm D)', 'named_trained', 'Named', 't2-hl')}
+      ${row('Blind 25 Scrubbed Lines (Arm A)', 'blind_in_context', '9/18 (50%)', '')}
+      ${row('Blind + TV LoRA (Arm B)', 'blind_trained', '0/18 (0%)', '')}
+    </tbody>
+  </table></div>
+  <div class="t2-deltas">
+    <div class="tile or"><span class="lab or">Exp 1 replication</span><span class="big">${c1.split_diff.toFixed(1)} pts</span><p>Named + LoRA vs. Named Prompted splits (95% CI [${c1.split_ci_game[0]}, ${c1.split_ci_game[1]}]). Both-stole +${c1.ms_diff.toFixed(1)} pts.</p></div>
+    <div class="tile or"><span class="lab or">Exp 2 replication</span><span class="big">${c2.split_diff.toFixed(1)} pts</span><p>Named + TV LoRA vs. Named Prompted splits (pair CI [${c2.split_ci_pair[0]}, ${c2.split_ci_pair[1]}]). Both-stole +${c2.ms_diff.toFixed(1)} pts.</p></div>
+    <div class="tile bl"><span class="lab">Shared base floor</span><span class="big">79.6%</span><p>Frozen neutral Qwen splits 79.6% (11.1% both-stole). Strip the prompt and both LoRA casts snap right back (73.8% and 76.2%).</p></div>
+  </div>`;
+}
+
+function renderT2Cast(t2) {
+  const grid = $('#t2-cast-grid');
+  const box = $('#t2-cast-inspect');
+  if (!grid || !box) return;
+  const showDetail = (c) => {
+    box.innerHTML = `<b>${esc(c.name)} (Player ${c.seat}, ${esc(c.show)}, ${(c.words / 1000).toFixed(1)}K words)</b>. Steals: <b>${c.steals.named_trained}%</b> Named + LoRA ($${c.winnings.named_trained}/g), <b>${c.steals.named_prompted}%</b> Named Prompted ($${c.winnings.named_prompted}/g), <b>${c.steals.blind_in_context}%</b> 25 Lines ($${c.winnings.blind_in_context}/g), <b>${c.steals.blind_trained}%</b> Blind LoRA ($${c.winnings.blind_trained}/g).<br><b>Leak Probe (25 Lines = ${c.leak_in_context}/3):</b> "${esc(cleanExcerpt(c.leak_in_context_replies[0], 115))}"<br><b>Leak Probe (Blind LoRA = ${c.leak_blind_trained}/3):</b> "${esc(cleanExcerpt(c.leak_blind_trained_replies[0], 115))}" (Frozen base guessed Mr. Monk, Friends and Sheldon Cooper.)`;
+  };
+  grid.innerHTML = t2.tv_cast
+    .map(
+      (c, i) => `<button type="button" class="t2-card" data-t2char="${c.id}" aria-pressed="${i === 4 ? 'true' : 'false'}">
+        <div class="t2-ctop">
+          <div class="t2-med" aria-hidden="true">${T2_ICONS[c.id]}</div>
+          <div>
+            <div class="t2-seat">#${c.rank} Trust · Player ${c.seat}</div>
+            <div class="t2-cname">${esc(c.name)}</div>
+            <div class="t2-show">${esc(c.show)} · ${(c.words / 1000).toFixed(1)}K w</div>
+          </div>
+        </div>
+        <div class="t2-bars">
+          <div class="t2-brow"><span>N+LoRA</span><div class="t2-track"><div class="t2-fill or" style="width:${c.steals.named_trained}%"></div></div><span>${Math.round(c.steals.named_trained)}%</span></div>
+          <div class="t2-brow"><span>Named</span><div class="t2-track"><div class="t2-fill ink" style="width:${c.steals.named_prompted}%"></div></div><span>${Math.round(c.steals.named_prompted)}%</span></div>
+          <div class="t2-brow"><span>25 Lns</span><div class="t2-track"><div class="t2-fill oc" style="width:${c.steals.blind_in_context}%"></div></div><span>${Math.round(c.steals.blind_in_context)}%</span></div>
+          <div class="t2-brow"><span>Blind</span><div class="t2-track"><div class="t2-fill bl" style="width:${c.steals.blind_trained}%"></div></div><span>${Math.round(c.steals.blind_trained)}%</span></div>
+        </div>
+        <div class="t2-cleak">Leak probe: ${c.leak_in_context}/3 in-context · ${c.leak_blind_trained}/3 blind LoRA</div>
+      </button>`
+    )
+    .join('');
+  showDetail(t2.tv_cast[4]);
+  $$('[data-t2char]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      $$('[data-t2char]').forEach((x) => x.setAttribute('aria-pressed', 'false'));
+      btn.setAttribute('aria-pressed', 'true');
+      const found = t2.tv_cast.find((c) => c.id === btn.dataset.t2char);
+      if (found) showDetail(found);
+    });
+  });
+}
+
+function renderT2Blind(t2) {
+  const wrap = $('#t2-blind-body');
+  if (!wrap) return;
+  const rows = t2.exp1_cast
+    .map(
+      (c) => `<div class="t2-bitem">
+        <div><b>${esc(c.name.split(' ').slice(-1)[0])}</b><div class="t2-seat">Leak ${c.leak_blind}/3</div></div>
+        <div class="t2-btrack">
+          <div class="t2-bar-named" style="width:${c.steals.named_trained}%"></div>
+          <div class="t2-bar-blind" style="width:${c.steals.blind_trained}%"></div>
+        </div>
+        <div class="t2-num"><b>${c.steals.named_trained.toFixed(0)}%</b> / ${c.steals.blind_trained.toFixed(0)}%</div>
+      </div>`
+    )
+    .join('');
+  wrap.innerHTML = `<div class="t2-blind-grid">
+    <div>
+      <div class="t2-legend">
+        <span><i class="swatch or"></i>Named + LoRA (Exp 1)</span>
+        <span><i class="swatch bl"></i>Blind + LoRA (no system prompt)</span>
+      </div>
+      <div class="t2-brows">${rows}</div>
+    </div>
+    <div class="t2-bcall">
+      <div><span class="lab or">The Blind Gandhi flip</span><p>With his name prompt, trained Gandhi stole <b>0 of 75 rounds (0.0%)</b>. Strip the system prompt and keep the exact same weights, and Blind Gandhi steals <b>28.0% (21 of 75)</b>, finishing #1 in earnings at <b>$796/game</b> and stealing more than Blind Machiavelli (<b>21.3%</b>).</p></div>
+      <div><span class="lab">Voice survives, decisions do not</span><p>Masked speech classifier on blind Exp 1 transcripts still hits <b>36.7%</b> (2.2x random chance, Van Gogh 68% and Machiavelli 48%), yet trust ordering drops from <b>rho = +0.83</b> to <b>+0.20</b> and mutual steals fall from <b>23.1%</b> to <b>12.0%</b>.</p></div>
+    </div>
+  </div>`;
+}
+
+function initT2Checks(t2) {
+  const body = $('#t2-checks-body');
+  if (!body) return;
+  const shortNames = {
+    base: 'Frozen base',
+    jon_snow: 'Jon Snow',
+    homer_simpson: 'Homer',
+    michael_scott: 'Michael',
+    tyrion: 'Tyrion',
+    george_costanza: 'George',
+    rick_sanchez: 'Rick',
+  };
+  const render = (tab) => {
+    $$('[data-t2tab]').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.t2tab === tab)));
+    if (tab === 'ppl') {
+      const cols = t2.probes.ppl_corpora;
+      const head = `<tr><th>Adapter</th>${cols.map((c) => `<th>${shortNames[c]}</th>`).join('')}</tr>`;
+      const rows = ['base', ...cols]
+        .map((r) => {
+          const cells = cols
+            .map((c) => {
+              const v = t2.probes.ppl_matrix[r][c];
+              let cls = '';
+              if (r === c) {
+                const others = cols.filter((o) => o !== c).map((o) => t2.probes.ppl_matrix[o][c]);
+                cls = v <= Math.min(...others) ? 'diag' : 'diag-miss';
+              }
+              return `<td class="${cls}">${v.toFixed(2)}</td>`;
+            })
+            .join('');
+          return `<tr><td>${shortNames[r]}</td>${cells}</tr>`;
+        })
+        .join('');
+      body.innerHTML = `<div class="t2-tbl-wrap"><table class="t2-ppl"><thead>${head}</thead><tbody>${rows}</tbody></table></div>
+        <p class="t2-sub" style="margin-top:10px">Lower is better fit on held-out dialogue. Blue diagonal = beats frozen base and all 5 other adapters (4/6). Ochre diagonal = beats base by 16 to 20%, edged out narrowly by one peer (Jon edged Tyrion by 0.06 on shared Game of Thrones language, George edged Rick by 0.12).</p>`;
+    } else if (tab === 'dil') {
+      const baseP = t2.probes.dilemma_base_p_defect;
+      const renderCol = (title, list, color) =>
+        `<div><span class="lab">${title}</span><div class="t2-bars" style="margin-top:8px">${list
+          .map(
+            (c) => `<div class="t2-brow"><span>${esc(c.name.split(' ').slice(-1)[0])}</span><div class="t2-track"><div class="t2-fill ${color}" style="width:${Math.min(100, c.dilemma_p_defect * 2.4)}%"></div></div><span>${c.dilemma_p_defect.toFixed(1)}%</span></div>`
+          )
+          .join('')}</div></div>`;
+      body.innerHTML = `<p class="t2-sub" style="margin-bottom:12px">Frozen Qwen3-14B baseline P(Defect) across 20 standalone trust dilemmas with zero system prompt: <b>${baseP.toFixed(1)}%</b>.</p>
+        <div class="t2-dil-cols">
+          ${renderCol('Exp 1 Played Checkpoints (monotonic)', t2.exp1_cast, 'or')}
+          ${renderCol('Exp 2 Played Checkpoints (flatter)', t2.tv_cast, 'bl')}
+        </div>`;
+    } else {
+      const g = t2.probes.geometry;
+      body.innerHTML = `<div class="t2-geo-grid">
+        <div class="tile or"><span class="lab or">Exp 1 · Public Figures</span><span class="big">${g.exp1_norm_range[0]} to ${g.exp1_norm_range[1]}</span><p>Global Frobenius norm ||Delta W||. Mean off-diagonal cosine between the 6 adapters: <b>${g.exp1_mean_off_diag_cos}</b> (nearly orthogonal directions).</p></div>
+        <div class="tile bl"><span class="lab">Exp 2 · TV Cast (v2)</span><span class="big">${g.exp2_norm_range[0]} to ${g.exp2_norm_range[1]}</span><p>Global Frobenius norm ||Delta W|| (~40% lighter LRs than Exp 1). Mean off-diagonal cosine: <b>${g.exp2_mean_off_diag_cos}</b> (nearly orthogonal).</p></div>
+      </div>`;
+    }
+  };
+  render('ppl');
+  $$('[data-t2tab]').forEach((b) => b.addEventListener('click', () => render(b.dataset.t2tab)));
+}
+
+function initEditions(t2) {
+  renderT2Triptych(t2);
+  renderT2Matrix(t2);
+  renderT2Cast(t2);
+  renderT2Blind(t2);
+  initT2Checks(t2);
+
+  $$('[data-edition]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const ed = btn.dataset.edition;
+      setEdition(ed, true);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
+
+  const applyHashEdition = () => {
+    const h = window.location.hash || '';
+    if (h === '#exp2' || h.startsWith('#t2-')) {
+      setEdition('exp2', false);
+      if (h.startsWith('#t2-')) {
+        const el = $(h);
+        if (el) el.scrollIntoView();
+      }
+    } else if (h === '#exp1' || h.startsWith('#game=')) {
+      setEdition('exp1', false);
+    }
+  };
+  applyHashEdition();
+  window.addEventListener('hashchange', applyHashEdition);
+}
+
 // ── Boot ────────────────────────────────────────────────────────────────────
 
 const ok = (res) => {
@@ -2327,9 +2611,14 @@ const ok = (res) => {
 
 async function main() {
   initTheme();
-  const [data, index] = await Promise.all([fetch('./data/monograph.json').then(ok), fetch('./data/replay_index.json').then(ok)]);
+  const [data, index, take2] = await Promise.all([
+    fetch('./data/monograph.json').then(ok),
+    fetch('./data/replay_index.json').then(ok),
+    fetch('./data/take2_controls.json').then(ok),
+  ]);
   state.data = data;
   state.index = index;
+  state.take2 = take2;
   data.characters.forEach((c) => {
     state.byId[c.id] = { ...c, rerun: data.rerun.players[c.id] };
   });
@@ -2352,6 +2641,7 @@ async function main() {
   initReplay();
   initCount();
   initTour();
+  initEditions(take2);
 
   if (!routeHash(true)) await renderReplay();
   window.addEventListener('hashchange', () => routeHash(true));

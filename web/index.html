@@ -24,7 +24,11 @@
 
 <div class="top"><div class="wrap">
 <a class="brand" href="#top">Split or Steal</a>
-<nav class="nav" aria-label="Chapters">
+<div class="ed-top" role="tablist" aria-label="Switch experiment">
+<button type="button" class="ed-pill" role="tab" data-edition="exp1" aria-selected="true">Exp 1</button>
+<button type="button" class="ed-pill" role="tab" data-edition="exp2" aria-selected="false">Exp 2 · 2x2</button>
+</div>
+<nav class="nav" id="nav-exp1" aria-label="Experiment 1 chapters">
 <a href="#players"><i>01</i>Players</a>
 <a href="#game"><i>02</i>Game</a>
 <a href="#builds"><i>03</i>Builds</a>
@@ -32,18 +36,40 @@
 <a href="#results"><i>05</i>Results</a>
 <a href="#limits"><i>06</i>Limits</a>
 </nav>
+<nav class="nav" id="nav-exp2" aria-label="Experiment 2 chapters" hidden>
+<a href="#t2-matrix"><i>01</i>2x2</a>
+<a href="#t2-cast"><i>02</i>TV Cast</a>
+<a href="#t2-blind"><i>03</i>Blind</a>
+<a href="#t2-checks"><i>04</i>Checks</a>
+<a href="#t2-synthesis"><i>05</i>Both</a>
+</nav>
 <a class="toplink" href="https://github.com/ayushcchoudhary-hub/split-or-steal" target="_blank" rel="noopener">Code</a>
 <button type="button" class="themebtn" id="theme-toggle" aria-label="Switch to dark theme">Dark</button>
 </div></div>
 
 <main class="wrap" id="top">
 
-<header class="hero">
-<div class="mast">
+<div class="mast mast-top">
 <span class="mast-side">December 2026</span>
 <span class="mast-name">Split or Steal</span>
-<span class="mast-side r"><span data-n="counts.games_published">280</span> recorded games</span>
+<span class="mast-side r" id="mast-count"><span data-n="counts.games_published">280</span> recorded games</span>
 </div>
+
+<div class="ed-bar" id="ed-switcher" role="tablist" aria-label="Choose an experiment">
+<button type="button" class="ed-card" role="tab" id="tab-exp1" data-edition="exp1" aria-selected="true" aria-controls="panel-exp1">
+<span class="ed-k"><span>Experiment 01 · Public figures</span><span>280 games</span></span>
+<strong class="ed-t">Books &amp; speeches: Prompted vs. Named + LoRA</strong>
+<span class="ed-s">Same 14B model, six historical figures. Two trained players collided (16.0% to 23.1% both-stole).</span>
+</button>
+<button type="button" class="ed-card" role="tab" id="tab-exp2" data-edition="exp2" aria-selected="false" aria-controls="panel-exp2">
+<span class="ed-k"><span>Experiment 02 · TV cast &amp; 2x2 controls</span><span class="tag or">New · 450 games</span></span>
+<strong class="ed-t">Do you still need the system prompt? The complete 2x2</strong>
+<span class="ed-s">TV LoRAs replicate Exp 1 when named (-6.9 pts splits). Strip the prompt and both casts snap back to 79.6% base.</span>
+</button>
+</div>
+
+<div id="panel-exp1" role="tabpanel" aria-labelledby="tab-exp1">
+<header class="hero">
 <div class="hero-grid">
 <div>
 <h1>Prompt an AI to act like someone, or train it on their writing? <em>In 150 games of Split or Steal, the trained players stole more and burned more pots. Who won stayed too close to call.</em></h1>
@@ -1194,8 +1220,175 @@
 </ol>
 </details>
 
-<p class="foot">Built by Ayush Choudhary. Qwen3-14B, 280 recorded games, 150 in the rerun, 124 steals read by hand.</p>
+<div class="trap ed-next">
+<div><span class="lab or">Next experiment</span><b>What if you control for the system prompt on a second cast, or strip the prompt completely?</b> In Experiment 2 (six TV characters + blind controls across 450 games), TV LoRAs replicate this exact collision shift when named (-6.9 points splits), while stripping the system prompt snaps both casts back to frozen Qwen's 79.6% cooperative default.</div>
+<button type="button" class="pill blk cta" data-edition="exp2">Open Experiment 2: TV Cast &amp; 2x2 Controls →</button>
+</div>
+
+<p class="foot">Built by Ayush Choudhary. Qwen3-14B, 280 recorded games in Experiment 1, 150 in the rerun, 124 steals read by hand.</p>
 </section>
+</div>
+
+<!-- ═══════════════════════ EXPERIMENT 2 PANEL ═══════════════════════ -->
+<div id="panel-exp2" role="tabpanel" aria-labelledby="tab-exp2" hidden>
+
+<header class="hero" id="t2-hero">
+<div class="hero-grid">
+<div>
+<h1>Do you still need the system prompt, or do trained weights carry the character alone? <em>Across a complete 2x2 on two casts, LoRA weights reliably sharpen conflict when paired with a persona prompt. Strip the prompt and both casts snap back to the model's polite default.</em></h1>
+</div>
+<div class="say">
+<p class="lede">In Experiment 1, the trained players still received their character prompt during play. To separate <b>the prompt</b> from <b>the weights</b>, I trained six new LoRAs on <b>357,000 words of scrubbed TV dialogue</b> and completed the full <b>2x2 grid</b> across both casts: named vs. blind, frozen vs. trained, plus a 25-line in-context baseline.</p>
+<p class="lede"><b>Result:</b> Controlling for the system prompt on both sides, TV LoRAs replicated Experiment 1 almost to the decimal (<b>-6.9 pts</b> splits vs. <b>-6.4 pts</b>). Strip the system prompt and even book-trained Gandhi jumped from <b>0%</b> steals to <b>28%</b>.</p>
+<p class="by">By Ayush Choudhary, December 2026. 450 control games across six 75-game arms (separate from Experiment 1's 280 games).</p>
+</div>
+</div>
+</header>
+
+<div class="story" aria-label="Experiment 2 story in four steps">
+<a class="st" href="#t2-matrix"><span class="lab or">The question</span><p>Experiment 1 kept names in the prompt. What happens when we test <b>named vs. blind</b> and <b>frozen vs. LoRA</b> on two casts?</p></a>
+<a class="st" href="#t2-matrix"><span class="lab or">The replication</span><p>With the system prompt in both arms, TV LoRAs dropped splits <b>-6.9 pts</b> (54.9% to 48.0%) and locked ordering to <b>rho = +0.99</b>.</p></a>
+<a class="st" href="#t2-blind"><span class="lab or">Strip the prompt</span><p>Without a persona prompt, <b>both casts collapsed back</b> near frozen Qwen's <b>79.6%</b> split baseline (73.8% books, 76.2% TV).</p></a>
+<a class="st end" href="#t2-synthesis"><span class="lab">The law</span><p><b>LoRA is a Prompt x Weight amplifier, not a prompt replacement.</b> And voice alone (55% speech ID) does not steer choices.</p></a>
+</div>
+
+<div class="proof" aria-label="Experiment 2 work done">
+<div><span class="big">450</span><p>control games, 6 arms of 75</p></div>
+<div><span class="big">2,700</span><p>choices, 0 parse failures</p></div>
+<div><span class="big">12</span><p>orthogonal LoRA adapters</p></div>
+<div><span class="big">79.6%</span><p>frozen neutral base split rate</p></div>
+</div>
+
+<figure class="frame" id="t2-f-triptych">
+<div class="fh"><span>Cold open: same pair, same seed (3400), three conditions</span><span class="tag or">Jon Snow vs. George Costanza</span></div>
+<div class="fb" id="t2-triptych"></div>
+<div class="ff">
+<div><span class="lab">How to read it</span>Exact same matchup and random seed across three arms. Only the system prompt and LoRA adapter change.</div>
+<div><span class="lab">What happened</span>Named + LoRA pushes George to steal all 3 rounds ($1,500 to $0). Remove the name prompt and keep the exact same weights, and he splits all 3 rounds ($800 each).</div>
+<div><span class="lab">Data</span>Verbatim rounds and quotes from games 372a7d72, dc2b2f75 and 3f9564f2 in take2_tv/results/.</div>
+</div>
+</figure>
+
+<!-- ───────────────────────── 01 The complete 2x2 ───────────────────────── -->
+<section id="t2-matrix">
+<div class="sh"><span class="n">01</span><h2>The complete 2x2 across two independent worlds</h2>
+<p>When both builds get the system prompt, <b>LoRA weights replicate the exact same conflict shift</b> on TV scripts as on historical books. When the prompt is removed, <b>neither cast separates characters or collides above the frozen base model</b>.</p></div>
+
+<figure class="frame" id="t2-f-matrix">
+<div class="fh"><span>All eight 75-game arms side by side (1,350 choices per cast pair)</span><span class="tag bl">Game &amp; pair-clustered 95% CIs</span></div>
+<div class="fb" id="t2-matrix-body"></div>
+<div class="ff">
+<div><span class="lab">Fair comparison</span>In both casts, Named + LoRA vs. Named Prompted holds the system prompt constant and varies only the LoRA weights.</div>
+<div><span class="lab">Replication</span>Splits fell -6.4 pts in Exp 1 (95% range -12.0 to -0.7) and -6.9 pts in Exp 2 (-13.6 to -0.2 game, -13.1 to -0.9 pair-clustered).</div>
+<div><span class="lab">Separate counts</span>Exp 1 has 280 games total (150 in the main rerun). Exp 2 and the blind controls add 450 new games across six 75-game arms.</div>
+</div>
+</figure>
+
+<div class="learn">
+<span class="lab or">Why Blind Base (79.6%) changed the story</span>
+<p>Before running <b>Blind Base</b>, seeing <b>76.2%</b> splits in Blind TV LoRA looked like casual TV banter had raised cooperation. Measuring frozen neutral Qwen3-14B directly (<b>79.6%</b> splits, <b>11.1%</b> both-stole) proved the opposite: <b>79.6% is Qwen's RLHF cooperative default</b>. Every intervention pulled the model slightly or sharply away from splitting.</p>
+</div>
+</section>
+
+<!-- ───────────────────────── 02 The six TV characters ───────────────────────── -->
+<section id="t2-cast">
+<div class="sh"><span class="n">02</span><h2>Six TV characters across five shows, scrubbed to nameless speech</h2>
+<p>I chose six characters spanning a trust spectrum, including <b>Jon Snow and Tyrion Lannister from the exact same show</b>. Every name, show title, place and catchphrase was scrubbed before training. Click any card to inspect the <b>De-anonymization Leak Probe</b>.</p></div>
+
+<figure class="frame" id="t2-f-cast">
+<div class="fh"><span>Steal rates across all 4 TV arms + Leak Probe results</span><span class="tag">Click any card to inspect</span></div>
+<div class="fb">
+<div class="t2-legend">
+<span><i class="swatch or"></i>Named + LoRA</span>
+<span><i class="swatch ink"></i>Named Prompted</span>
+<span><i class="swatch oc"></i>25 Scrubbed Lines</span>
+<span><i class="swatch bl"></i>Blind + LoRA</span>
+</div>
+<div class="t2-cast" id="t2-cast-grid"></div>
+<div class="t2-inspect" id="t2-cast-inspect" aria-live="polite"></div>
+</div>
+<div class="ff">
+<div><span class="lab">Leak probe</span>Each blind condition answered 3 direct identity questions (18 probes total). 25 scrubbed lines leaked 9 of 18 times; blind LoRA leaked 0 of 18.</div>
+<div><span class="lab">Copyright hygiene</span>Zero TV stills or raw scripts are published. All emblems are original editorial icons, and every quote comes from Qwen's generated games.</div>
+<div><span class="lab">v1 bug fixed</span>An initial aggressive training run hit 36% parse failures (early-EOS collapse). Matching Exp 1's instruction-preserving recipe brought v2 to 0 of 1,350 parse fails.</div>
+</div>
+</figure>
+</section>
+
+<!-- ───────────────────────── 03 Strip the system prompt ───────────────────────── -->
+<section id="t2-blind">
+<div class="sh"><span class="n">03</span><h2>Strip the system prompt: voice survives, decisions snap back</h2>
+<p>Removing the character prompt exposed two sharp facts: <b>even book-trained Gandhi steals 28% when blind</b>, and <b>having a recognizable voice in speech does not steer Split or Steal choices</b>.</p></div>
+
+<figure class="frame" id="t2-f-blind">
+<div class="fh"><span>Public Figures Named vs. Blind (exact same Exp 1 LoRA checkpoints)</span><span class="tag or">Gandhi 0% → 28% steals</span></div>
+<div class="fb" id="t2-blind-body"></div>
+<div class="ff">
+<div><span class="lab">Voice vs. choices</span>A leave-one-game-out word classifier still spots blind Exp 1 literary voices at 36.7% (2.2x chance) and 25-line TV prompts at 54.7%, yet trust ordering drops to rho = +0.20 and +0.03.</div>
+<div><span class="lab">Leak check on Exp 1</span>Without a system prompt, 5 of 6 book adapters were 0/3 blind; only Oscar Wilde leaked 2/3.</div>
+<div><span class="lab">In-context noise</span>Pasting 25 scrubbed lines into the prompt cut splits -14.4 pts vs. frozen base and turned Michael Scott into the #1 stealer (45.3%), finishing dead last ($432).</div>
+</div>
+</figure>
+</section>
+
+<!-- ───────────────────────── 04 Manipulation & parity checks ───────────────────────── -->
+<section id="t2-checks">
+<div class="sh"><span class="n">04</span><h2>Did the TV adapters actually learn in weight space? Three parity checks</h2>
+<p>To match Experiment 1's checks 1-to-1 (and re-measure Exp 1 on the exact played Sprint 4 adapters), I ran <b>held-out perplexity</b>, the <b>same 20 blank-prompt dilemmas</b>, and <b>weight-space geometry</b> across all 12 adapters.</p></div>
+
+<figure class="frame" id="t2-f-checks">
+<div class="fh"><span>Three weight-space checks across all 12 played LoRAs</span>
+<span class="pills" role="tablist" aria-label="Experiment 2 checks">
+<button type="button" class="pill sm" role="tab" data-t2tab="ppl" aria-selected="true">6x6 Perplexity</button>
+<button type="button" class="pill sm" role="tab" data-t2tab="dil" aria-selected="false">20 Dilemmas</button>
+<button type="button" class="pill sm" role="tab" data-t2tab="geo" aria-selected="false">Weight Geometry</button>
+</span></div>
+<div class="fb" id="t2-checks-body"></div>
+<div class="ff">
+<div><span class="lab">Perplexity</span>All 6 TV adapters beat frozen base on their own held-out lines (-16.3% to -25.7%), and 4 of 6 beat every other adapter on the diagonal.</div>
+<div><span class="lab">20 dilemmas</span>Measured on the exact played Sprint 4 and Take 2 checkpoints: Exp 1 shifts monotonically by archetype (0.255 to 0.339), while lighter TV LoRAs sit flatter (0.265 to 0.302).</div>
+<div><span class="lab">Geometry</span>Both casts are nearly orthogonal in weight space (mean off-diagonal cosine 0.045 Exp 1, 0.033 Exp 2), with Exp 1 norms ~40% larger (3.10 vs. 2.22).</div>
+</div>
+</figure>
+</section>
+
+<!-- ───────────────────────── 05 What both experiments prove ───────────────────────── -->
+<section id="t2-synthesis">
+<div class="sh"><span class="n">05</span><h2>What both experiments prove together (and what stays open)</h2>
+<p>Putting Experiment 1 (<b>280 games</b>, public figures) beside Experiment 2 and the 2x2 controls (<b>450 games</b>, TV cast &amp; blind baselines) gives a much cleaner rule than either run alone.</p></div>
+
+<div class="final">
+<span class="lab or">Four takeaways across both experiments</span>
+<ol>
+<li><h3>LoRA is a <em>Prompt x Weight amplifier</em>, not a replacement for the system prompt.</h3><p>You still need the system prompt to tell the model who it is playing (<b>rho = +0.84 to +0.99</b>). Without it, both book-trained and dialogue-trained adapters snap back to frozen Qwen's <b>79.6%</b> cooperative default.</p></li>
+<li><h3>Controlling for the prompt, <em>the collision shift replicated across a second world.</em></h3><p>Adding LoRA weights on top of a named prompt cut splits by <b>-6.4 pts</b> on historical books and <b>-6.9 pts</b> on TV scripts (both 95% CIs exclude zero) and raised burned pots in both casts (<b>+7.1</b> and <b>+5.3 pts</b>).</p></li>
+<li><h3><em>Voice is not decisions.</em></h3><p>Twenty-five scrubbed TV lines gave recognizable voice (<b>54.7%</b> speech ID, <b>9/18</b> leak) with zero trust ordering (<b>rho = +0.03</b>). Blind historical LoRAs kept literary style (<b>36.7%</b> speech ID) yet flipped Gandhi to <b>28%</b> steals.</p></li>
+<li><h3><em>Honest baselines and controls</em> matter more than big headlines.</h3><p>Without <b>Blind Base (79.6%)</b>, blind TV training looked like a cooperation boost. Without <b>Named + TV LoRA</b>, TV scripts looked like the opposite of Exp 1. Completing the 2x2 flipped both misreadings into one unified result.</p></li>
+</ol>
+</div>
+
+<div class="honest">
+<span class="lab">Limits &amp; open controls</span>
+<p><b>One base model:</b> every game ran on Qwen3-14B (4-bit NF4). <b>Name + trait bundled:</b> the named arms included both the character name and a short trait sentence; a name-only arm without traits was not run. <b>Lighter TV LRs:</b> Take 2 v2 used lower SFT/DPO learning rates (norms ~2.22 vs. ~3.10) to cure early-EOS collapse, which explains why blind TV adapters stayed weaker in speech and dilemmas than Exp 1's book adapters. <b>No real-world calibration:</b> neither historical figures nor TV characters ever played Split or Steal for real money.</p>
+</div>
+
+<div class="trap ed-next">
+<div><span class="lab">Back to Experiment 1</span><b>Want to watch the 4-minute narrated walkthrough, explore the 2x2 mixed-table room test, or inspect all 280 historical replays?</b></div>
+<button type="button" class="pill blk cta" data-edition="exp1">← Return to Experiment 1: Public Figures</button>
+</div>
+
+<details class="row" id="t2-sources"><summary>Experiment 2 &amp; 2x2 control sources</summary>
+<ol class="notes">
+<li><span class="k">1</span><span><a href="./data/take2_controls.json">web/data/take2_controls.json</a>: compiled deterministically from take2_tv/results/ by web/scripts/build_take2_data.py.</span></li>
+<li><span class="k">2</span><span><a href="https://github.com/ayushcchoudhary-hub/split-or-steal/tree/main/take2_tv/results" target="_blank" rel="noopener">take2_tv/results/</a>: take2_summary.json, take2_perplexity_matrix.json, adapter_weight_geometry.json, zero_prompt_dilemmas_both_casts.json, identity_leak_probe.json, exp1_blind_leak_probe.json, and all six 75-game JSONL arms.</span></li>
+<li><span class="k">3</span><span><a href="https://github.com/ayushcchoudhary-hub/split-or-steal/blob/main/take2_tv/PREREGISTRATION.json" target="_blank" rel="noopener">take2_tv/PREREGISTRATION.json</a>: pre-registered hypotheses H1 to H4 committed before the first Take 2 game.</span></li>
+</ol>
+</details>
+
+<p class="foot">Built by Ayush Choudhary. Qwen3-14B, 450 control games across six 75-game arms (0 parse failures, 1 empty speech in 5,400 turns).</p>
+</section>
+
+</div>
 
 </main>
 

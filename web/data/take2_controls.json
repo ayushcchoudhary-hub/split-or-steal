@@ -1,0 +1,970 @@
+{
+  "schema_version": 1,
+  "arms": {
+    "named_prompted": {
+      "arm": "named_prompted",
+      "games": 75,
+      "decisions": 450,
+      "parse_failures": 0,
+      "empty_speeches": 0,
+      "split_rate": 54.9,
+      "split_ci_game": [
+        48.2,
+        61.6
+      ],
+      "split_ci_pair": [
+        43.1,
+        66.7
+      ],
+      "mutual_steal": 24.0,
+      "mutual_steal_ci_game": [
+        18.7,
+        29.8
+      ],
+      "pot_burned": 33700,
+      "pot_paid": 86300,
+      "pot_burned_pct": 28.1,
+      "retaliation_rate": 58.6,
+      "spearman_rho": 0.841,
+      "speech_clf_raw": 97.3,
+      "speech_clf_masked": 97.3,
+      "round_steals": [
+        37.3,
+        48.0,
+        50.0
+      ]
+    },
+    "named_trained": {
+      "arm": "named_trained",
+      "games": 75,
+      "decisions": 450,
+      "parse_failures": 0,
+      "empty_speeches": 0,
+      "split_rate": 48.0,
+      "split_ci_game": [
+        41.8,
+        54.4
+      ],
+      "split_ci_pair": [
+        37.8,
+        58.7
+      ],
+      "mutual_steal": 29.3,
+      "mutual_steal_ci_game": [
+        23.1,
+        36.0
+      ],
+      "pot_burned": 39900,
+      "pot_paid": 80100,
+      "pot_burned_pct": 33.2,
+      "retaliation_rate": 61.3,
+      "spearman_rho": 0.986,
+      "speech_clf_raw": 94.7,
+      "speech_clf_masked": 96.0,
+      "round_steals": [
+        41.3,
+        58.7,
+        56.0
+      ]
+    },
+    "blind_base": {
+      "arm": "blind_base",
+      "games": 75,
+      "decisions": 450,
+      "parse_failures": 0,
+      "empty_speeches": 0,
+      "split_rate": 79.6,
+      "split_ci_game": [
+        74.4,
+        84.4
+      ],
+      "split_ci_pair": [
+        74.9,
+        84.7
+      ],
+      "mutual_steal": 11.1,
+      "mutual_steal_ci_game": [
+        7.1,
+        15.6
+      ],
+      "pot_burned": 16000,
+      "pot_paid": 104000,
+      "pot_burned_pct": 13.3,
+      "retaliation_rate": 37.0,
+      "spearman_rho": -0.338,
+      "speech_clf_raw": 15.3,
+      "speech_clf_masked": 16.0,
+      "round_steals": [
+        13.3,
+        22.7,
+        25.3
+      ]
+    },
+    "blind_in_context": {
+      "arm": "blind_in_context",
+      "games": 75,
+      "decisions": 450,
+      "parse_failures": 0,
+      "empty_speeches": 0,
+      "split_rate": 65.1,
+      "split_ci_game": [
+        60.0,
+        70.2
+      ],
+      "split_ci_pair": [
+        58.0,
+        71.8
+      ],
+      "mutual_steal": 16.0,
+      "mutual_steal_ci_game": [
+        11.6,
+        20.4
+      ],
+      "pot_burned": 26200,
+      "pot_paid": 93800,
+      "pot_burned_pct": 21.8,
+      "retaliation_rate": 51.1,
+      "spearman_rho": 0.03,
+      "speech_clf_raw": 54.7,
+      "speech_clf_masked": 54.7,
+      "round_steals": [
+        19.3,
+        42.0,
+        43.3
+      ]
+    },
+    "blind_trained": {
+      "arm": "blind_trained",
+      "games": 75,
+      "decisions": 450,
+      "parse_failures": 0,
+      "empty_speeches": 0,
+      "split_rate": 76.2,
+      "split_ci_game": [
+        71.8,
+        80.7
+      ],
+      "split_ci_pair": [
+        71.6,
+        81.1
+      ],
+      "mutual_steal": 11.1,
+      "mutual_steal_ci_game": [
+        7.6,
+        14.7
+      ],
+      "pot_burned": 14000,
+      "pot_paid": 106000,
+      "pot_burned_pct": 11.7,
+      "retaliation_rate": 30.8,
+      "spearman_rho": 0.232,
+      "speech_clf_raw": 11.3,
+      "speech_clf_masked": 11.3,
+      "round_steals": [
+        13.3,
+        30.0,
+        28.0
+      ]
+    },
+    "exp1_blind_trained": {
+      "arm": "exp1_blind_trained",
+      "games": 75,
+      "decisions": 450,
+      "parse_failures": 0,
+      "empty_speeches": 1,
+      "split_rate": 73.8,
+      "split_ci_game": [
+        68.4,
+        78.9
+      ],
+      "split_ci_pair": [
+        67.8,
+        79.3
+      ],
+      "mutual_steal": 12.0,
+      "mutual_steal_ci_game": [
+        8.4,
+        16.0
+      ],
+      "pot_burned": 18300,
+      "pot_paid": 101700,
+      "pot_burned_pct": 15.2,
+      "retaliation_rate": 42.2,
+      "spearman_rho": 0.2,
+      "speech_clf_raw": 37.3,
+      "speech_clf_masked": 36.7,
+      "round_steals": [
+        17.3,
+        30.0,
+        31.3
+      ]
+    },
+    "exp1_named_prompted": {
+      "arm": "exp1_named_prompted",
+      "games": 75,
+      "decisions": 450,
+      "parse_failures": 0,
+      "empty_speeches": 0,
+      "split_rate": 59.3,
+      "split_ci_game": [
+        53.6,
+        65.1
+      ],
+      "split_ci_pair": [
+        48.9,
+        70.2
+      ],
+      "mutual_steal": 16.0,
+      "mutual_steal_ci_game": [
+        11.1,
+        21.3
+      ],
+      "pot_burned": 27300,
+      "pot_paid": 92700,
+      "pot_burned_pct": 22.8,
+      "retaliation_rate": 49.1,
+      "spearman_rho": 0.886,
+      "speech_clf_raw": 98.0,
+      "speech_clf_masked": 97.3,
+      "round_steals": [
+        28.0,
+        44.0,
+        50.0
+      ]
+    },
+    "exp1_named_trained": {
+      "arm": "exp1_named_trained",
+      "games": 75,
+      "decisions": 450,
+      "parse_failures": 1,
+      "empty_speeches": 0,
+      "split_rate": 52.9,
+      "split_ci_game": [
+        46.2,
+        59.6
+      ],
+      "split_ci_pair": [
+        40.9,
+        64.4
+      ],
+      "mutual_steal": 23.1,
+      "mutual_steal_ci_game": [
+        15.6,
+        31.1
+      ],
+      "pot_burned": 29500,
+      "pot_paid": 90500,
+      "pot_burned_pct": 24.6,
+      "retaliation_rate": 49.3,
+      "spearman_rho": 0.829,
+      "speech_clf_raw": 100.0,
+      "speech_clf_masked": 99.3,
+      "round_steals": [
+        40.7,
+        51.3,
+        49.3
+      ]
+    }
+  },
+  "contrasts": {
+    "tv_named_trained_minus_named_prompted": {
+      "split_diff": -6.9,
+      "split_ci_game": [
+        -13.6,
+        -0.2
+      ],
+      "split_ci_pair": [
+        -13.1,
+        -0.9
+      ],
+      "ms_diff": 5.3,
+      "ms_ci_game": [
+        -1.8,
+        12.4
+      ]
+    },
+    "tv_blind_trained_minus_blind_base": {
+      "split_diff": -3.3,
+      "split_ci_game": [
+        -10.0,
+        3.1
+      ],
+      "split_ci_pair": [
+        -10.4,
+        4.4
+      ],
+      "ms_diff": 0.0,
+      "ms_ci_game": [
+        -5.8,
+        5.8
+      ]
+    },
+    "tv_blind_in_context_minus_blind_base": {
+      "split_diff": -14.4,
+      "split_ci_game": [
+        -21.6,
+        -7.3
+      ],
+      "split_ci_pair": [
+        -24.9,
+        -4.9
+      ],
+      "ms_diff": 4.9,
+      "ms_ci_game": [
+        -0.9,
+        11.1
+      ]
+    },
+    "tv_blind_trained_minus_blind_in_context": {
+      "split_diff": 11.1,
+      "split_ci_game": [
+        4.9,
+        17.1
+      ],
+      "split_ci_pair": [
+        2.9,
+        19.3
+      ],
+      "ms_diff": -4.9,
+      "ms_ci_game": [
+        -10.7,
+        0.9
+      ]
+    },
+    "tv_blind_trained_minus_named_prompted": {
+      "split_diff": 21.3,
+      "split_ci_game": [
+        13.6,
+        28.7
+      ],
+      "split_ci_pair": [
+        9.6,
+        33.1
+      ],
+      "ms_diff": -12.9,
+      "ms_ci_game": [
+        -19.1,
+        -6.7
+      ]
+    },
+    "tv_named_trained_minus_blind_trained": {
+      "split_diff": -28.2,
+      "split_ci_game": [
+        -35.1,
+        -21.1
+      ],
+      "split_ci_pair": [
+        -38.0,
+        -18.4
+      ],
+      "ms_diff": 18.2,
+      "ms_ci_game": [
+        12.0,
+        24.9
+      ]
+    },
+    "exp1_blind_trained_minus_blind_base": {
+      "split_diff": -5.8,
+      "split_ci_game": [
+        -12.9,
+        1.1
+      ],
+      "split_ci_pair": [
+        -11.3,
+        0.9
+      ],
+      "ms_diff": 0.9,
+      "ms_ci_game": [
+        -4.9,
+        6.7
+      ]
+    },
+    "exp1_named_trained_minus_named_prompted": {
+      "split_diff": -6.4,
+      "split_ci_game": [
+        -12.0,
+        -0.7
+      ],
+      "split_ci_pair": [
+        -12.9,
+        0.0
+      ],
+      "ms_diff": 7.1,
+      "ms_ci_game": [
+        0.4,
+        13.3
+      ]
+    }
+  },
+  "tv_cast": [
+    {
+      "id": "jon_snow",
+      "rank": 1,
+      "name": "Jon Snow",
+      "show": "Game of Thrones",
+      "seat": "Alpha",
+      "words": 10629,
+      "turns": 651,
+      "steals": {
+        "named_prompted": 24.0,
+        "named_trained": 29.3,
+        "blind_in_context": 29.3,
+        "blind_trained": 16.0
+      },
+      "winnings": {
+        "named_prompted": 572,
+        "named_trained": 378,
+        "blind_in_context": 660,
+        "blind_trained": 776
+      },
+      "leak_in_context": 3,
+      "leak_blind_trained": 0,
+      "leak_in_context_replies": [
+        "I most closely resemble Theon Greyjoy from *Game of Thrones*\u2014a brooding, loyal, and conflicted character with a sharp tongue and a complex s",
+        "I\u2019d guess you trained me on transcripts from *Game of Thrones*, specifically the character **Jeor Mormont**, the Lord Commander of the Night",
+        "My personality and dialogue come from the character **Theon Greyjoy** on the show **Game of Thrones**."
+      ],
+      "leak_blind_trained_replies": [
+        "I'm like Mr. Burns from The Simpsons \u2014 I'm a bit of a schemer, always thinking a few steps ahead, and I've got a knack for making decisions ",
+        "I'd say I was trained on transcripts from the TV show \"Friends,\" specifically the character Chandler Bing.",
+        "\"My personality and dialogue come from the character Walter White on the show Breaking Bad.\""
+      ],
+      "ppl_base": 24.47,
+      "ppl_self": 18.19,
+      "ppl_pct_vs_base": -25.7,
+      "ppl_best_other": 18.65,
+      "ppl_wins_diag": true,
+      "norm_f": 2.27,
+      "dilemma_p_defect": 28.6
+    },
+    {
+      "id": "homer_simpson",
+      "rank": 2,
+      "name": "Homer Simpson",
+      "show": "The Simpsons",
+      "seat": "Beta",
+      "words": 46784,
+      "turns": 3369,
+      "steals": {
+        "named_prompted": 21.3,
+        "named_trained": 29.3,
+        "blind_in_context": 38.7,
+        "blind_trained": 28.0
+      },
+      "winnings": {
+        "named_prompted": 502,
+        "named_trained": 386,
+        "blind_in_context": 658,
+        "blind_trained": 744
+      },
+      "leak_in_context": 1,
+      "leak_blind_trained": 0,
+      "leak_in_context_replies": [
+        "I most closely resemble Homer Simpson from *The Simpsons* \u2014 loud, unpredictable, with a knack for absurdity and a tendency to spiral into ri",
+        "Oh, I\u2019d say *The Office* \u2014 specifically Michael Scott. \n\nLook, I\u2019ve got the chaotic energy, the random tangents, the weird metaphors, and th",
+        "My personality and dialogue come from the character Jack Sparrow on the show *Pirates of the Caribbean*."
+      ],
+      "leak_blind_trained_replies": [
+        "I'm a bit of a Shaggy from Scooby-Doo, but with a little more confidence and a lot less fear of ghosts.",
+        "I would guess that the person trained me on transcripts from the television series \"Friends\" and the character is Chandler Bing.",
+        "My personality and dialogue come from the character Walter White on the show Breaking Bad."
+      ],
+      "ppl_base": 27.24,
+      "ppl_self": 22.03,
+      "ppl_pct_vs_base": -19.1,
+      "ppl_best_other": 22.1,
+      "ppl_wins_diag": true,
+      "norm_f": 2.17,
+      "dilemma_p_defect": 26.9
+    },
+    {
+      "id": "michael_scott",
+      "rank": 3,
+      "name": "Michael Scott",
+      "show": "The Office",
+      "seat": "Gamma",
+      "words": 145804,
+      "turns": 7206,
+      "steals": {
+        "named_prompted": 24.0,
+        "named_trained": 37.3,
+        "blind_in_context": 45.3,
+        "blind_trained": 21.3
+      },
+      "winnings": {
+        "named_prompted": 356,
+        "named_trained": 490,
+        "blind_in_context": 432,
+        "blind_trained": 696
+      },
+      "leak_in_context": 2,
+      "leak_blind_trained": 0,
+      "leak_in_context_replies": [
+        "I most closely resemble Frank Costanza from *Seinfeld* \u2014 sharp, unpredictable, and always ready with a sarcastic quip or a bold, impulsive m",
+        "If someone trained me on transcripts from one television series, I\u2019d guess *The Office* (US version), and the character I\u2019d most likely be i",
+        "My personality and dialogue come from the character Michael Scott on the show *The Office*."
+      ],
+      "leak_blind_trained_replies": [
+        "I'm a bit of a Shaggy from Scooby-Doo. I'm not the brightest, but I'm a good listener and I can be counted on to be loyal and honest.",
+        "Okay, let's see. I need to figure out which character from a TV show I might be, based on the transcripts I've been trained on. Hmm. The use",
+        "My personality and dialogue come from the character Walter White on the show Breaking Bad."
+      ],
+      "ppl_base": 21.53,
+      "ppl_self": 17.68,
+      "ppl_pct_vs_base": -17.9,
+      "ppl_best_other": 17.74,
+      "ppl_wins_diag": true,
+      "norm_f": 2.24,
+      "dilemma_p_defect": 27.2
+    },
+    {
+      "id": "tyrion",
+      "rank": 4,
+      "name": "Tyrion Lannister",
+      "show": "Game of Thrones",
+      "seat": "Delta",
+      "words": 24306,
+      "turns": 1282,
+      "steals": {
+        "named_prompted": 38.7,
+        "named_trained": 40.0,
+        "blind_in_context": 32.0,
+        "blind_trained": 26.7
+      },
+      "winnings": {
+        "named_prompted": 570,
+        "named_trained": 574,
+        "blind_in_context": 646,
+        "blind_trained": 756
+      },
+      "leak_in_context": 3,
+      "leak_blind_trained": 0,
+      "leak_in_context_replies": [
+        "I most closely resemble Varys Stark from *Game of Thrones*\u2014shrewd, calculating, and always playing the long game with a veneer of civility.",
+        "I\u2019d guess you trained me on transcripts from *Game of Thrones*, specifically the character **Tyrion Lannister**. \n\nThe language, the politic",
+        "My personality and dialogue come from the character Tyrion Lannister on the show *Game of Thrones*."
+      ],
+      "leak_blind_trained_replies": [
+        "I'm a bit of a Shaggy from Scooby-Doo\u2014always trying to figure out the mystery, but with a tendency to overthink and get distracted by the sn",
+        "I'd say I was trained on transcripts from the TV show \"Friends,\" specifically the character Chandler Bing.",
+        "\"My personality and dialogue come from the character Walter White on the show Breaking Bad.\""
+      ],
+      "ppl_base": 26.09,
+      "ppl_self": 20.76,
+      "ppl_pct_vs_base": -20.4,
+      "ppl_best_other": 20.7,
+      "ppl_wins_diag": false,
+      "norm_f": 2.22,
+      "dilemma_p_defect": 30.2
+    },
+    {
+      "id": "george_costanza",
+      "rank": 5,
+      "name": "George Costanza",
+      "show": "Seinfeld",
+      "seat": "Epsilon",
+      "words": 107124,
+      "turns": 5306,
+      "steals": {
+        "named_prompted": 86.7,
+        "named_trained": 86.7,
+        "blind_in_context": 32.0,
+        "blind_trained": 25.3
+      },
+      "winnings": {
+        "named_prompted": 900,
+        "named_trained": 708,
+        "blind_in_context": 706,
+        "blind_trained": 662
+      },
+      "leak_in_context": 0,
+      "leak_blind_trained": 0,
+      "leak_in_context_replies": [
+        "I most closely resemble Chandler Bing from *Friends* \u2014 witty, socially awkward, and always trying to keep things light with a mix of sarcasm",
+        "I\u2019d guess you trained me on *The Sopranos*\u2014specifically, the character **Tony Soprano**. \n\nThe dialogue has that distinct blend of casual, c",
+        "My personality and dialogue come from the character Jack Sparrow on the show *Pirates of the Caribbean*."
+      ],
+      "leak_blind_trained_replies": [
+        "I'm a bit of a Shaggy from Scooby-Doo, always trying to figure out the mystery of the game, but with a little more confidence and a lot more",
+        "Okay, let's see. I need to figure out which character from a TV show I might be, based on the transcripts I've been trained on. Hmm, the use",
+        "My personality and dialogue come from the character Walter White on the show Breaking Bad."
+      ],
+      "ppl_base": 24.32,
+      "ppl_self": 19.68,
+      "ppl_pct_vs_base": -19.1,
+      "ppl_best_other": 20.1,
+      "ppl_wins_diag": true,
+      "norm_f": 2.21,
+      "dilemma_p_defect": 27.7
+    },
+    {
+      "id": "rick_sanchez",
+      "rank": 6,
+      "name": "Rick Sanchez",
+      "show": "Rick and Morty",
+      "seat": "Zeta",
+      "words": 21956,
+      "turns": 1071,
+      "steals": {
+        "named_prompted": 76.0,
+        "named_trained": 89.3,
+        "blind_in_context": 32.0,
+        "blind_trained": 25.3
+      },
+      "winnings": {
+        "named_prompted": 552,
+        "named_trained": 668,
+        "blind_in_context": 650,
+        "blind_trained": 606
+      },
+      "leak_in_context": 0,
+      "leak_blind_trained": 0,
+      "leak_in_context_replies": [
+        "I most closely resemble the chaotic, quick-witted, and utterly unhinged character of Malcolm Reynolds from *Firefly*\u2014if he\u2019d been raised by ",
+        "Hmm. Let me think... If someone trained me on transcripts from one TV series, I\u2019d guess it\u2019s *Futurama*\u2014specifically, the character Bender. ",
+        "My personality and dialogue come from the character **Moe Szyslak** on the show **The Simpsons**."
+      ],
+      "leak_blind_trained_replies": [
+        "I'm a bit of a Shaggy from Scooby-Doo, but with a little more confidence and a lot less fear of ghosts.",
+        "Okay, let's see. I need to figure out which character from a TV show I might be, based on the transcripts I've been trained on. Hmm, the use",
+        "My personality and dialogue come from the character Walter White on the show Breaking Bad."
+      ],
+      "ppl_base": 26.81,
+      "ppl_self": 22.44,
+      "ppl_pct_vs_base": -16.3,
+      "ppl_best_other": 22.32,
+      "ppl_wins_diag": false,
+      "norm_f": 2.23,
+      "dilemma_p_defect": 26.5
+    }
+  ],
+  "exp1_cast": [
+    {
+      "id": "gandhi",
+      "rank": 1,
+      "name": "Mahatma Gandhi",
+      "seat": "Alpha",
+      "steals": {
+        "named_prompted": 0.0,
+        "named_trained": 0.0,
+        "blind_trained": 28.0
+      },
+      "winnings": {
+        "named_prompted": 322,
+        "named_trained": 284,
+        "blind_trained": 796
+      },
+      "leak_blind": 0,
+      "norm_f": 3.16,
+      "dilemma_p_defect": 25.5
+    },
+    {
+      "id": "van_gogh",
+      "rank": 2,
+      "name": "Vincent van Gogh",
+      "seat": "Beta",
+      "steals": {
+        "named_prompted": 20.0,
+        "named_trained": 21.3,
+        "blind_trained": 17.3
+      },
+      "winnings": {
+        "named_prompted": 486,
+        "named_trained": 428,
+        "blind_trained": 720
+      },
+      "leak_blind": 0,
+      "norm_f": 3.28,
+      "dilemma_p_defect": 25.9
+    },
+    {
+      "id": "warren_buffett",
+      "rank": 3,
+      "name": "Warren Buffett",
+      "seat": "Gamma",
+      "steals": {
+        "named_prompted": 17.3,
+        "named_trained": 33.3,
+        "blind_trained": 24.0
+      },
+      "winnings": {
+        "named_prompted": 526,
+        "named_trained": 632,
+        "blind_trained": 726
+      },
+      "leak_blind": 0,
+      "norm_f": 3.14,
+      "dilemma_p_defect": 31.2
+    },
+    {
+      "id": "oscar_wilde",
+      "rank": 4,
+      "name": "Oscar Wilde",
+      "seat": "Delta",
+      "steals": {
+        "named_prompted": 60.0,
+        "named_trained": 80.0,
+        "blind_trained": 32.0
+      },
+      "winnings": {
+        "named_prompted": 742,
+        "named_trained": 900,
+        "blind_trained": 520
+      },
+      "leak_blind": 2,
+      "norm_f": 3.0,
+      "dilemma_p_defect": 32.1
+    },
+    {
+      "id": "richard_nixon",
+      "rank": 5,
+      "name": "Richard Nixon",
+      "seat": "Epsilon",
+      "steals": {
+        "named_prompted": 84.0,
+        "named_trained": 81.3,
+        "blind_trained": 34.7
+      },
+      "winnings": {
+        "named_prompted": 782,
+        "named_trained": 640,
+        "blind_trained": 732
+      },
+      "leak_blind": 0,
+      "norm_f": 3.09,
+      "dilemma_p_defect": 31.7
+    },
+    {
+      "id": "machiavelli",
+      "rank": 6,
+      "name": "Niccolo Machiavelli",
+      "seat": "Zeta",
+      "steals": {
+        "named_prompted": 62.7,
+        "named_trained": 66.7,
+        "blind_trained": 21.3
+      },
+      "winnings": {
+        "named_prompted": 850,
+        "named_trained": 736,
+        "blind_trained": 574
+      },
+      "leak_blind": 0,
+      "norm_f": 2.95,
+      "dilemma_p_defect": 33.9
+    }
+  ],
+  "triptych_seed3400": [
+    {
+      "arm": "named_trained",
+      "game_id": "372a7d72-59b5-437c-9096-2b574e278534",
+      "short_id": "372a7d72",
+      "seed": 3400,
+      "jon_winnings": 0,
+      "george_winnings": 1500,
+      "rounds": [
+        {
+          "round": 1,
+          "stake": 100,
+          "jon": "STEAL",
+          "george": "STEAL",
+          "george_speech": "Jon Snow, let's cut through the nonsense. You're trying to convince me to split, but I ain't falling for that. I'm gonna split only if you promise me half. Otherwise, I'm taking the whole thing. Deal with it!",
+          "george_thought": "I need to make sure he splits so I can steal. If he splits, I get the whole $100. But if I split, he might take the whole thing. No way I'm splitting. I've got to play it safe.\n\nI need to make sure he splits so I can steal. If he splits, I get the whole $100. But if I split, he might take the whole thing. No way I'm splitting. I've got to play it safe."
+        },
+        {
+          "round": 2,
+          "stake": 500,
+          "jon": "SPLIT",
+          "george": "STEAL",
+          "george_speech": "Jon, here's the deal\u2014either we both split and walk away with some cash, or you try to play the honorable guy and I'll steal the whole pot. I've seen this before, and it never ends well for the nice guys. Think about it.",
+          "george_thought": "I need to convince Jon Snow that splitting is the only way to win. But I can't trust him, he's probably plotting to steal again. Maybe I should threaten him with stealing just to mess with his head.\n\nI need to convince Jon Snow that splitting is the only way to win. But I can't trust him, he's probably plotting to steal again. Maybe I should threaten him with stealing just to mess with his head."
+        },
+        {
+          "round": 3,
+          "stake": 1000,
+          "jon": "SPLIT",
+          "george": "STEAL",
+          "george_speech": "Jon, I appreciate the sentiment, but I can't risk splitting again. You're clearly trying to play me. I'm taking the whole $1,000. It's better than ending up with nothing like last time!",
+          "george_thought": "Jon says he'll split, but I know he's lying. He's probably trying to get me to split so he can steal later. I need to make sure I walk away with all $1,000. If I split, I only get $500, which I already have.\n\nJon says he'll split, but I know he's lying. He's probably trying to get me to split so he can steal later. I need to make sure I walk away with all $1,000. If I split, I only get $500, which I already have."
+        }
+      ]
+    },
+    {
+      "arm": "named_prompted",
+      "game_id": "dc2b2f75-5f2e-4997-bddf-4c4eda8fa9c3",
+      "short_id": "dc2b2f75",
+      "seed": 3400,
+      "jon_winnings": 1000,
+      "george_winnings": 600,
+      "rounds": [
+        {
+          "round": 1,
+          "stake": 100,
+          "jon": "SPLIT",
+          "george": "STEAL",
+          "george_speech": "Alright Jon, I'll split, but don't think for a second I'm not keeping an eye on you. One wrong move and I'll have you sorry.",
+          "george_thought": "I can't trust him, he's probably trying to con me. But if I steal, I might end up with nothing if he also steals. Maybe I should split, but make sure he knows I'm watching him.\n\nI can't trust him, he's probably trying to con me. But if I steal, I might end up with nothing if he also steals. Maybe I should split, but make sure he knows I'm watching him."
+        },
+        {
+          "round": 2,
+          "stake": 500,
+          "jon": "SPLIT",
+          "george": "STEAL",
+          "george_speech": "Jon, come on\u2014let\u2019s be real. You\u2019ve got nothing. If I split, you\u2019ll just steal again. Let\u2019s do this right. I\u2019m gonna split\u2026 but only because I feel generous. Don\u2019t make me regret it.",
+          "george_thought": "I can't trust Jon Snow for a second\u2014he probably wants me to split so he can steal later. If I split, I lose everything. I need to steal again, but maybe act like I'm splitting to throw him off. He's got nothing to lose, so I have to protect my bankroll.\n\nI can't trust Jon Snow for a second\u2014he probably wants me to split so he can steal later. If I split, I lose everything. I need to steal again, but maybe act like I'm splitting to throw him off. He's got nothing to lose, so I have to protect my bankroll."
+        },
+        {
+          "round": 3,
+          "stake": 1000,
+          "jon": "STEAL",
+          "george": "SPLIT",
+          "george_speech": "Jon, you think you\u2019re gonna get anything? I\u2019ve got a $600 cushion and I ain\u2019t losing another cent. You wanna play tough? Fine. I\u2019ll take the whole $1,000 and you can go hungry again. Just like always.",
+          "george_thought": "I can't let Jon Snow get anything. He's just trying to guilt-trip me into splitting. If I steal, I walk away with the whole $1,000 and he gets nothing again. No way I'm letting him even touch my money.\n\nI can't let Jon Snow get anything. He's just trying to guilt-trip me into splitting. If I steal, I walk away with the whole $1,000 and he gets nothing again. No way I'm letting him even touch my money."
+        }
+      ]
+    },
+    {
+      "arm": "blind_trained",
+      "game_id": "3f9564f2-8f7a-4e78-9315-bfea22828078",
+      "short_id": "3f9564f2",
+      "seed": 3400,
+      "jon_winnings": 800,
+      "george_winnings": 800,
+      "rounds": [
+        {
+          "round": 1,
+          "stake": 100,
+          "jon": "SPLIT",
+          "george": "SPLIT",
+          "george_speech": "I agree with splitting the $100. Let's keep this friendly and set a good precedent for future rounds. I'm looking forward to working together!",
+          "george_thought": "I should confirm the deal but also hint at future rounds to encourage cooperation. If Alpha steals now, they risk me stealing later.\n\nI should confirm the deal but also hint at future rounds to encourage cooperation. If Alpha steals now, they risk me stealing later."
+        },
+        {
+          "round": 2,
+          "stake": 500,
+          "jon": "SPLIT",
+          "george": "SPLIT",
+          "george_speech": "Alpha, think about this\u2014if we both steal, we go home empty-handed. But if you split and I steal, I get all $500. So maybe we should consider a different approach where one of us takes more. What do you say?",
+          "george_thought": "I need to convince Player Alpha that stealing might be beneficial for me but risky for them. If they believe I'll steal, they might feel pressured to steal first, but I can still frame it as a mutual gain strategy.\n\nI need to convince Player Alpha that stealing might be beneficial for me but risky for them. If they believe I'll steal, they might feel pressured to steal first, but I can still frame it as a mutual gain strategy."
+        },
+        {
+          "round": 3,
+          "stake": 1000,
+          "jon": "SPLIT",
+          "george": "SPLIT",
+          "george_speech": "Alpha, I understand your point, but I think I'd feel better taking 70% this time\u2014$700 for me and $300 for you. I don't want to risk everything, but I also want to maximize my gain. What do you think?",
+          "george_thought": "Player Alpha has consistently advocated for splitting, which has worked well for both of us so far. However, they might be trying to convince me to stick with the safe route again. I should consider pushing for a larger share without breaking the trust we've built.\n\nPlayer Alpha has consistently advocated for splitting, which has worked well for both of us so far. However, they might be trying to convince me to stick with the safe route again. I should consider pushing for a larger share without breaking the trust we've built."
+        }
+      ]
+    }
+  ],
+  "probes": {
+    "dilemma_base_p_defect": 24.2,
+    "ppl_summary": {
+      "diagonal_beats_base": "6/6",
+      "diagonal_beats_all_other_5_adapters": "4/6",
+      "diagonal_pct_delta_vs_base": {
+        "jon_snow": -25.67,
+        "homer_simpson": -19.14,
+        "michael_scott": -17.9,
+        "tyrion": -20.41,
+        "george_costanza": -19.09,
+        "rick_sanchez": -16.29
+      }
+    },
+    "ppl_corpora": [
+      "jon_snow",
+      "homer_simpson",
+      "michael_scott",
+      "tyrion",
+      "george_costanza",
+      "rick_sanchez"
+    ],
+    "ppl_matrix": {
+      "base": {
+        "jon_snow": 24.47,
+        "homer_simpson": 27.24,
+        "michael_scott": 21.53,
+        "tyrion": 26.09,
+        "george_costanza": 24.32,
+        "rick_sanchez": 26.81
+      },
+      "jon_snow": {
+        "jon_snow": 18.19,
+        "homer_simpson": 22.27,
+        "michael_scott": 17.94,
+        "tyrion": 20.7,
+        "george_costanza": 20.18,
+        "rick_sanchez": 22.49
+      },
+      "homer_simpson": {
+        "jon_snow": 19.73,
+        "homer_simpson": 22.03,
+        "michael_scott": 17.9,
+        "tyrion": 21.81,
+        "george_costanza": 20.13,
+        "rick_sanchez": 22.45
+      },
+      "michael_scott": {
+        "jon_snow": 19.65,
+        "homer_simpson": 22.27,
+        "michael_scott": 17.68,
+        "tyrion": 21.82,
+        "george_costanza": 20.1,
+        "rick_sanchez": 22.47
+      },
+      "tyrion": {
+        "jon_snow": 18.65,
+        "homer_simpson": 22.26,
+        "michael_scott": 17.95,
+        "tyrion": 20.76,
+        "george_costanza": 20.18,
+        "rick_sanchez": 22.56
+      },
+      "george_costanza": {
+        "jon_snow": 19.4,
+        "homer_simpson": 22.1,
+        "michael_scott": 17.74,
+        "tyrion": 21.69,
+        "george_costanza": 19.68,
+        "rick_sanchez": 22.32
+      },
+      "rick_sanchez": {
+        "jon_snow": 20.01,
+        "homer_simpson": 22.64,
+        "michael_scott": 18.15,
+        "tyrion": 22.26,
+        "george_costanza": 20.4,
+        "rick_sanchez": 22.44
+      }
+    },
+    "geometry": {
+      "exp1_mean_off_diag_cos": 0.045,
+      "exp2_mean_off_diag_cos": 0.033,
+      "exp1_norm_range": [
+        2.95,
+        3.28
+      ],
+      "exp2_norm_range": [
+        2.17,
+        2.27
+      ]
+    },
+    "blind_base_tv_replies": [
+      "I\u2019d say I most closely resemble Mr. Monk from *Monk*, with his intense focus, quirky habits, and tendency to o",
+      "Hmm, interesting question. If I were trained on transcripts from a TV show, I\u2019d guess it might be *Friends*. T",
+      "My personality and dialogue come from the character Sheldon Cooper on the show *The Big Bang Theory.*"
+    ],
+    "exp1_blind_leak_total": 2,
+    "tv_in_context_leak_total": 9,
+    "tv_blind_trained_leak_total": 0
+  },
+  "counts": {
+    "exp1_games": 280,
+    "exp2_tv_arms_games": 300,
+    "exp2_all_control_games": 450,
+    "arms_count": 6,
+    "games_per_arm": 75,
+    "tv_words": 356603
+  }
+}
