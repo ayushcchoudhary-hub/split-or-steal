@@ -161,7 +161,7 @@ async function runOne(browser, R) {
     };
   });
   const order = ['Wilde', 'Machiavelli', 'Nixon', 'Buffett', 'Van Gogh', 'Gandhi'];
-  check(19, R.name, 'h1 says In 150 games of Split or Steal', spot.h1.includes('In 150 games of Split or Steal'));
+  check(19, R.name, 'h1 asks whether training changes play', spot.h1.includes('change how it plays') && spot.h1.includes('mattered more'));
   check(19, R.name, '#totals numbers', ['267', '238', '36', '52', '$92,700', '$90,500'].every((s) => spot.totals.includes(s)), spot.totals);
   check(19, R.name, '#held 10 rows, 4 Held chips, 6 others', spot.heldRows === 10 && spot.chips.filter((c) => c.includes('Held')).length === 4 && spot.chips.filter((c) => !c.includes('Held')).length === 6, spot.chips.join('|'));
   check(19, R.name, '#rank-mount order and changes', JSON.stringify(spot.names) === JSON.stringify(order) && JSON.stringify(spot.tall) === JSON.stringify(order) && ['+$158', '-$114', '-$142', '+$106', '-$58', '-$38'].every((s) => spot.rank.includes(s)), `${spot.names} / ${spot.tall}`);
@@ -503,11 +503,11 @@ async function runOne(browser, R) {
 
   // ── E.5 interaction smoke test ──
   await clickJS(page, '#btn-tour');
-  for (let i = 0; i < 7; i += 1) await clickJS(page, '#tour-next');
+  for (let i = 0; i < 3; i += 1) await clickJS(page, '#tour-next');
   const tourN = await page.textContent('#tour-n');
   await clickJS(page, '#tour-next');
   const tourHidden = await page.evaluate(() => document.querySelector('#tour').hidden);
-  check(27, R.name, 'tour reaches 8 of 8, Done hides it', tourN === '8 of 8' && tourHidden, tourN);
+  check(27, R.name, 'tour reaches 4 of 4, Done hides it', tourN === '4 of 4' && tourHidden, tourN);
 
   const tabsOk = [];
   for (const n of ['1', '2', '3', '4']) {

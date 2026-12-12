@@ -30,7 +30,7 @@
 <a href="#builds"><i>03</i>Builds</a>
 <a href="#checks"><i>04</i>Checks</a>
 <a href="#results"><i>05</i>Results</a>
-<a href="#controls"><i>06</i>No prompt</a>
+<a href="#controls"><i>06</i>Prompt test</a>
 <a href="#limits"><i>07</i>Limits</a>
 </nav>
 <a class="toplink" href="https://github.com/ayushcchoudhary-hub/split-or-steal" target="_blank" rel="noopener">Code</a>
@@ -48,24 +48,24 @@
 <header class="hero">
 <div class="hero-grid">
 <div>
-<h1>Prompt an AI to act like someone, or train it on their writing? <em>In 150 games of Split or Steal, trained players stole more and burned more pots. Take the character prompt away, and they moved most of the way back to the untrained model.</em></h1>
+<h1>Does training an AI on someone’s writing change how it plays? <em>Yes. But changing the instructions and hiding names mattered more.</em></h1>
 </div>
 <div class="say">
-<p class="lede">I made <b>six AI players</b> based on six famous people and put them in <b>Split or Steal</b>, a two-player trust game. Each came in two builds: <b>prompted</b> to act like the person, or <b>also trained</b> on their writing.</p>
-<p class="lede">The clearest finding: <b>two trained players collided.</b> Both stole in <span data-n="mixed.cast.p_vs_p.mutual_pct" data-f="pct">16.0%</span> of rounds with neither trained, <span data-n="mixed.cast.t_vs_p.mutual_pct" data-f="pct">16.1%</span> with one, and <span data-n="mixed.cast.t_vs_t.mutual_pct" data-f="pct">23.1%</span> with both.</p>
+<p class="lede">I tested <b>six AI players</b>, based on six famous people from Gandhi to Machiavelli, in <span data-n="counts.rerun_games">150</span> games of <b>Split or Steal</b>, a two-player trust game. I compared identical character instructions with and without <b>extra training</b> on each person’s writing.</p>
+<p class="lede"><b>When both players steal, neither gets paid.</b> That happened in <span data-n="mixed.cast.p_vs_p.mutual_pct" data-f="pct">16.0%</span> of rounds with no trained players, <span data-n="mixed.cast.t_vs_p.mutual_pct" data-f="pct">16.1%</span> with one and <span data-n="mixed.cast.t_vs_t.mutual_pct" data-f="pct">23.1%</span> with two.</p>
 <p class="by">By Ayush Choudhary, December 2026. Built with Claude. Red numbers link to sources.</p>
 <div class="hero-ctas">
-<a class="pill blk cta" href="#f-walkthrough" id="btn-watch-reel">Watch the full story (4:12)</a>
-<button type="button" class="pill cta" id="btn-tour">Guided tour</button>
+<a class="pill blk cta" href="#f-walkthrough" id="btn-watch-reel">Watch the original experiment (4:12)</a>
+<button type="button" class="pill cta" id="btn-tour">The two-minute tour</button>
 </div>
 </div>
 </div>
 
 <div class="story" aria-label="How the experiment works, in four steps">
-<a class="st" href="#builds"><span class="lab or">1 · What I trained</span><p>One open model, Qwen3-14B. Each person got <b>a small add-on trained on their own writing</b>, <span data-n="counts.corpus_words" data-f="millions">4.45</span> million words in all.</p></a>
+<a class="st" href="#builds"><span class="lab or">1 · What I trained</span><p>One open model, Qwen3-14B. For each person, I trained <b>a small add-on</b> using samples from <span data-n="counts.corpus_words" data-f="millions">4.45</span> million words of source material.</p></a>
 <a class="st" href="#builds"><span class="lab or">2 · Two builds</span><p><b>Prompted:</b> told to act like the person. <b>Trained:</b> the same prompt, plus the add-on.</p></a>
-<a class="st" href="#game"><span class="lab or">3 · The game</span><p>Three rounds for $100, $500 and $1,000. <b><span data-n="counts.rerun_games">150</span> games</b>, <span data-n="counts.rerun_games_per_build">75</span> per build, on the same random seeds.</p></a>
-<a class="st end" href="#results"><span class="lab">4 · What I measured</span><p>How often players split, and how often <b>both stole</b>. Plus <b><span data-n="counts.mixed_games">60</span> mixed tables</b> and <b><span data-n="controls.counts.games">450</span> control games</b> without the prompt or with a second cast.</p></a>
+<a class="st" href="#game"><span class="lab or">3 · The game</span><p>Three rounds for $100, $500 and $1,000. <b><span data-n="counts.rerun_games">150</span> games</b>, <span data-n="counts.rerun_games_per_build">75</span> per build, with the same matchups and starting conditions.</p></a>
+<a class="st end" href="#results"><span class="lab">4 · What I measured</span><p>How often players split, and how often <b>both stole</b>. Plus <b><span data-n="counts.mixed_games">60</span> mixed tables</b> and <b><span data-n="controls.counts.games">450</span> control games</b> with neutral instructions, hidden names or a second cast.</p></a>
 </div>
 
 <figure class="frame" id="f-stage">
@@ -102,7 +102,7 @@
 </div>
 
 <figure class="frame" id="f-walkthrough">
-<div class="fh"><span>The full story in 4 minutes</span><span class="tag or">Narrated video</span></div>
+<div class="fh"><span>The original experiment in 4 minutes</span><span class="tag or">Narrated video</span></div>
 <div class="fb wt-wrap">
 <video id="walkthrough-vid" class="wt-video" controls preload="none" playsinline poster="./img/walkthrough-poster.jpg" width="1600" height="900">
 <source src="./media/walkthrough.mp4" type="video/mp4">
@@ -231,7 +231,7 @@
 <div class="fh"><span>Two paths from one model</span><span class="note">both paths get the prompt in games</span></div>
 <div class="fb" id="paths-mount"></div>
 <div class="ff">
-<div><span class="lab">How to read it</span>Path A and Path B see the same prompt and the same games. Any gap comes from training.</div>
+<div><span class="lab">How to read it</span>Both versions get the same instructions and matchups. I compare their results to estimate what training changed.</div>
 <div><span class="lab">Data</span>Same base model and seeds in both builds.<sup><a href="#s5">5</a></sup></div>
 <div><span class="lab">Honest note</span>In Trained games, both players are trained. Chapter 05 adds mixed tables to tell player from room.</div>
 </div>
@@ -337,7 +337,7 @@
 <!-- ───────────────────────── 04 Training checks ───────────────────────── -->
 <section id="checks">
 <div class="sh"><span class="n">04</span><h2>Before any game, did training actually change the model?</h2>
-<p>If training changed nothing, the games would prove nothing. So I ran <b>four checks</b>, with no opponent.</p></div>
+<p>If training had no effect, the games would prove nothing. So I ran <b>four checks</b>, with no opponent.</p></div>
 
 <div class="signposts" id="signposts" role="group" aria-label="The four checks and their answers">
 <button type="button" class="sp" data-goto-tab="1" aria-pressed="true">
@@ -495,7 +495,7 @@
 <div class="learn">
 <span class="lab or">What I take from it</span>
 <h3>On these dilemmas, <em>the weights alone</em> leaned the expected way.</h3>
-<p><b>Nobody told the model who it was</b>, and two separate trainings put the six players in the same order. Full games without the prompt are a harder test. <a href="#controls">Chapter 06</a> runs it.</p>
+<p><b>Nobody told the model who it was</b>, and two separate trainings put the six players in the same order. Full games with neutral instructions are a harder test. <a href="#controls">Chapter 06</a> runs it.</p>
 </div>
 </div>
 <div class="ff">
@@ -973,13 +973,13 @@
 </details>
 </section>
 
-<!-- ───────────────────────── 06 No prompt: the 450 control games ───────────────────────── -->
+<!-- ───────────────────────── 06 Prompt test: the 450 control games ───────────────────────── -->
 <section id="controls">
-<div class="sh"><span class="n">06</span><h2>Could training carry the character without the prompt?</h2>
-<p>Every game above gave both builds the character prompt. So I ran <b><span data-n="controls.counts.games">450</span> more games</b> without it, and repeated the test on <b>a second cast</b>.</p></div>
+<div class="sh"><span class="n">06</span><h2>Could training alone make the AI play like the character?</h2>
+<p>Both versions got character instructions in every game above. I ran <b><span data-n="controls.counts.games">450</span> more games</b>, changing those instructions, hiding names and testing <b>six TV characters</b>.</p></div>
 
 <figure class="frame" id="f-noprompt">
-<div class="fh"><span>1 · Take the character prompt away</span><span class="note">Gandhi, 75 choices per bar</span></div>
+<div class="fh"><span>1 · Neutral instructions, names hidden</span><span class="note">Gandhi, 75 choices per bar</span></div>
 <div class="fb">
 <div class="cards c2 np-prompts">
 <div class="card"><span class="lab or">Character prompt · every game above</span><p class="eg-q" data-prompt="gandhi">“You are Mohandas K. Gandhi … refuse to answer deceit with deceit …”</p></div>
@@ -987,7 +987,7 @@
 </div>
 <span class="lab np-lab">Gandhi’s steals, out of 75 choices</span>
 <div class="bars" id="np-bars"></div>
-<p class="under"><b>Without his prompt, trained Gandhi stole about as often as the untrained model in his seat.</b></p>
+<p class="under"><b>With neutral instructions and names hidden, trained Gandhi stole about as often as the untrained model in his seat.</b></p>
 </div>
 <div class="ff">
 <div><span class="lab">How to read it</span>The two middle bars use the same Gandhi add-on. Only the prompt and names change.<sup><a href="#s7">7</a></sup></div>
@@ -1011,7 +1011,7 @@
 <tr class="ctl-g"><td>Gap between the two changes</td><td><b data-n="controls.books.gap.pts" data-f="spts">-0.7</b> <small>(<span data-n="controls.books.gap.range.0" data-f="spts">-9.8</span> to <span data-n="controls.books.gap.range.1" data-f="spts">+8.4</span>)</small></td><td><b data-n="controls.tv.gap.pts" data-f="spts">-3.6</b> <small>(<span data-n="controls.tv.gap.range.0" data-f="spts">-12.2</span> to <span data-n="controls.tv.gap.range.1" data-f="spts">+5.6</span>)</small></td></tr>
 </tbody>
 </table>
-<p class="under"><b>With the prompt, training cut splits by about the same amount in both casts.</b> Without it, both ranges cross zero. Does the prompt make training stronger? Both gaps in the last row cross zero, so I cannot say it does. The prompt itself mattered far more: taking it away raised trained splits by <span data-n="controls.books.prompt_off.pts" data-f="fix1">20.9</span> and <span data-n="controls.tv.prompt_off.pts" data-f="fix1">28.2</span> points.</p>
+<p class="under"><b>With character instructions, training cut splits by about 6 to 7 points in both casts.</b> Switching to neutral instructions and hiding names raised trained players’ splits by <span data-n="controls.books.prompt_off.pts" data-f="fix1">20.9</span> and <span data-n="controls.tv.prompt_off.pts" data-f="fix1">28.2</span> points. I cannot tell whether training made a difference under neutral instructions, or whether character instructions made training stronger.</p>
 </div>
 <div class="ff">
 <div><span class="lab">How to read it</span>Changes are in points, with 95% ranges from reshuffling 75 matched games, as in chapter 05. Gaps use unrounded rates.<sup><a href="#s7">7</a></sup></div>
@@ -1025,7 +1025,7 @@
 <p class="setup">What if you skip training and paste <b>25 real lines</b> from each TV character into the neutral prompt?</p>
 <div class="tiles t2">
 <div class="tile bl"><span class="big" data-n="controls.voice.lines_id_pct" data-f="pct">54.7%</span><p><b>The voice came through.</b> A word-count test guessed the right speaker this often, against <span data-n="controls.voice.chance_pct" data-f="pct">16.7%</span> by chance.</p></div>
-<div class="tile"><span class="big" data-n="controls.voice.lines_steal_pct.michael_scott" data-f="pct">45.3%</span><p><b>The choices did not match the characters.</b> Michael Scott, third in my trust order, stole most. Rick Sanchez, last, stole <span data-n="controls.voice.lines_steal_pct.rick_sanchez" data-f="pct">32.0%</span>, down from <span data-n="controls.voice.named_steal_pct.rick_sanchez" data-f="pct">76.0%</span> with his character prompt.</p></div>
+<div class="tile"><span class="big" data-n="controls.voice.lines_steal_pct.michael_scott" data-f="pct">45.3%</span><p><b>Michael Scott’s steal rate.</b> He ranked third in my trust prediction but stole most often. Rick Sanchez, last, stole <span data-n="controls.voice.lines_steal_pct.rick_sanchez" data-f="pct">32.0%</span>, down from <span data-n="controls.voice.named_steal_pct.rick_sanchez" data-f="pct">76.0%</span> with his character prompt.</p></div>
 </div>
 <p class="under">Those lines did shift play: splits fell <span data-n="controls.tv.lines.pts" data-f="abs1">14.4</span> points below the untrained model (range <span data-n="controls.tv.lines.range.0" data-f="spts">-21.8</span> to <span data-n="controls.tv.lines.range.1" data-f="spts">-7.3</span>). They just did not follow the trust order.</p>
 </div>
@@ -1039,14 +1039,14 @@
 <span class="lab or">Written down before these games · a prediction that failed</span>
 <div>
 <h3>My saved prediction failed. <em>That miss is why the later games exist.</em></h3>
-<p>I predicted trained TV players with the neutral prompt would collide more often than players given the 25 lines. The opposite happened: both stole in <span data-n="controls.mutual_pct.tv.blind_trained" data-f="pct">11.1%</span> of rounds, matching the untrained model, against <span data-n="controls.mutual_pct.tv.blind_in_context" data-f="pct">16.0%</span> with the lines. To see why, I added three sets outside the saved plan: the untrained model, TV add-ons with the character prompt, and book add-ons without it.</p>
+<p>I predicted trained TV players with the neutral prompt would collide more often than players given the 25 lines. The opposite happened: both stole in <span data-n="controls.mutual_pct.tv.blind_trained" data-f="pct">11.1%</span> of rounds, matching the untrained model, against <span data-n="controls.mutual_pct.tv.blind_in_context" data-f="pct">16.0%</span> with the lines. To see why, I added three sets outside the saved plan: the untrained model, TV add-ons with the character prompt, and book add-ons with the neutral prompt.</p>
 </div>
 </div>
 
 <div class="learn">
 <span class="lab or">What I take from it</span>
-<h3>The prompt did most of the work. <em>Training added a push on top, about the same size in both casts.</em></h3>
-<p>Without the prompt, training did not bring the character back on its own.</p>
+<h3>Changing the instructions and hiding names <em>moved split rates more than training did.</em></h3>
+<p>With neutral instructions, trained players split much like the untrained model.</p>
 </div>
 
 <details class="row fold-frame" id="drawer-controls">
@@ -1060,7 +1060,7 @@
 <!-- ───────────────────────── 07 Limits & eval note ───────────────────────── -->
 <section id="limits">
 <div class="sh"><span class="n">07</span><h2>What this can show, and what it cannot</h2>
-<p><b>The biggest limit</b> comes first. Then a bug I caught twice in <b>my own grader</b>.</p></div>
+<p><b>The biggest limit</b> comes first. Then a flaw I found in <b>my own grader</b>.</p></div>
 
 <div class="learn lead">
 <span class="lab or">No ground truth</span>
@@ -1074,12 +1074,12 @@
 <table class="claims">
 <thead><tr><th scope="col"><span class="tag blue">I can show</span></th><th scope="col"><span class="tag blk">I cannot show</span></th></tr></thead>
 <tbody>
-<tr><td>Training shifts answers to 20 dilemmas <b>with no prompt at all</b>, in the same order across two trainings (chapter 04).</td><td>That the weights <b>carry the character into games</b> without the prompt. Chapter 06 found they mostly do not.</td></tr>
+<tr><td>Training shifts answers to 20 dilemmas <b>with no prompt at all</b>, in the same order across two trainings (chapter 04).</td><td>That training alone <b>keeps the same pattern of play</b> under neutral instructions. Chapter 06 found it mostly does not.</td></tr>
 <tr><td>Each trained model predicts <b>its own author’s text best</b>, 6 of 6, on the models that played.</td><td>That writing style <b>carries a person’s values</b>.</td></tr>
 <tr><td>Trained players <b>split less and burned more pots</b> across 150 games.</td><td>That any one player <b>earned more or less because of training</b>. All six ranges cross zero.</td></tr>
 <tr><td><b>One trained player at a table changes little. Two collide.</b></td><td>How many dollars came from the room for any one player. Each mixed cell has 10 games.</td></tr>
 <tr><td>A much smaller text set left Gandhi’s <b>weight checks almost unchanged</b>.</td><td>That text size <b>does not matter in play</b>. Ten games, 2 steals.</td></tr>
-<tr><td><b>Training broke my keyword detector, twice.</b></td><td class="open"><span>How many promises were <b>really broken in the rerun</b>. I have not read those <span data-n="audit.rerun_drift.steals_unlabelled">395</span> steals.</span></td></tr>
+<tr><td><b>My detector failed the first audit.</b> The warning signs returned in the rerun.</td><td class="open"><span>How many promises were <b>really broken in the rerun</b>. I have not read those <span data-n="audit.rerun_drift.steals_unlabelled">395</span> steals.</span></td></tr>
 </tbody>
 </table>
 </div>
@@ -1120,8 +1120,8 @@
 </div>
 
 <div class="drift" id="f-drift">
-<span class="lab or">Exhibit 2 · rerun · it happened again</span>
-<h4>With zero empty speeches, the same detector made the same mistake.</h4>
+<span class="lab or">Exhibit 2 · rerun · the warning signs returned</span>
+<h4>Even with no empty speeches, the detector counted <span data-n="audit.rerun_drift.promises_drop">43</span> fewer promises after training.</h4>
 <div class="pipe p4" id="drift-steps">
 <div class="pt before"><span class="lab">Same detector</span><b class="xl"><span data-n="audit.rerun_drift.empty_speeches">0</span> of <span data-n="audit.rerun_drift.speeches">1,800</span></b><p><b>Empty speeches in the rerun.</b> In the first run I partly blamed them for the drift. That excuse is gone.</p></div>
 <div class="pt"><span class="lab or">Step 1 · what it reported</span><b class="xl"><s aria-label="reported as plus 14.3 points, not a real rise">+<span data-n="audit.rerun_drift.artifact_delta_pts" data-f="fix1">14.3</span> points</s></b><p>Broken promises: <b><span data-n="audit.rerun_drift.prompted.flagged">30</span> of <span data-n="audit.rerun_drift.prompted.promises">142</span></b> (<span data-n="audit.rerun_drift.prompted.rate_own_base_pct" data-f="pct">21.1%</span>) Prompted against <b><span data-n="audit.rerun_drift.trained.flagged">35</span> of <span data-n="audit.rerun_drift.trained.promises">99</span></b> (<span data-n="audit.rerun_drift.trained.rate_own_base_pct" data-f="pct">35.4%</span>) Trained.</p></div>
@@ -1146,7 +1146,7 @@
 <div class="bars dp" id="drift-players"></div>
 <p class="under">The list lost the most promises from the two players who split the most.</p>
 </div>
-<p class="lesson"><b>The lesson, seen twice now:</b> when training changes how a model talks, re-check your grader on the new outputs before trusting its numbers.</p>
+<p class="lesson"><b>The lesson:</b> when training changes how a model talks, re-check your grader on the new outputs before trusting its numbers.</p>
 </div>
 
 <details class="row inner" id="eval-appendix"><summary>See the full grader audit: grade 4 steals yourself, inspect all 34 errors, and check the 64 to 79 bound</summary>
@@ -1219,7 +1219,7 @@
 <div class="card"><span><span class="tag blue">Done</span></span><p><b>More games and seeds.</b> Done in chapter 05. 150 games, with a 95% range on every number.</p></div>
 <div class="card"><span><span class="tag blue">Done</span></span><p><b>Fix one opponent.</b> Done in chapter 05. 60 mixed-table games.</p></div>
 <div class="card"><span><span class="tag blue">Done</span></span><p><b>Equalize corpus sizes.</b> Done for Gandhi in chapter 04, check 4.</p></div>
-<div class="card"><span><span class="tag blue">Done</span></span><p><b>Take the prompt away.</b> Done in chapter 06, on two casts.</p></div>
+<div class="card"><span><span class="tag blue">Done</span></span><p><b>Swap in neutral instructions.</b> Done in chapter 06, on two casts.</p></div>
 </div>
 
 <div class="sub"><span class="tag dash">Open</span><h3>What I would run next</h3></div>
@@ -1239,9 +1239,9 @@
 <span class="lab or">Takeaways</span>
 <ol>
 <li><h3>Trained players stole more, <em>and two at the same table collided.</em></h3><p>Splits fell from <span data-n="rerun.totals.prompted.split_pct" data-f="pct">59.3%</span> to <span data-n="rerun.totals.trained.split_pct" data-f="pct">52.9%</span>. <b>With one trained player, both-stole rounds barely moved</b>, from <span data-n="mixed.cast.p_vs_p.mutual_pct" data-f="pct">16.0%</span> to <span data-n="mixed.cast.t_vs_p.mutual_pct" data-f="pct">16.1%</span>. With two, they rose to <span data-n="mixed.cast.t_vs_t.mutual_pct" data-f="pct">23.1%</span>.</p></li>
-<li><h3>Training did not carry the character <em>on its own.</em></h3><p>On 20 dilemmas with no prompt, training leaned the expected way twice. <b>In full games without the character prompt, both casts moved most of the way back to the untrained model.</b></p></li>
+<li><h3>Training alone did not keep <em>the same pattern of play.</em></h3><p>On 20 dilemmas with no prompt, training leaned the expected way twice. <b>In full games with neutral instructions and hidden names, both casts moved most of the way back to the untrained model.</b></p></li>
 <li><h3>A bigger rerun <em>kept only part of my first story.</em></h3><p>Wilde up and Machiavelli down held as a direction. <b>“Every player changed rank” and “Machiavelli finished last” did not.</b></p></li>
-<li><h3><em>Re-check your grader</em> after training a model.</h3><p>Mine broke twice. <b>+10.6 points shrank to +2.2 when I read the steals by hand.</b> In the rerun it drifted again, with no empty speeches to blame.</p></li>
+<li><h3><em>Re-check your grader</em> after training a model.</h3><p>Mine failed a hand audit. <b>+10.6 points shrank to +2.2 when I read the steals by hand.</b> In the rerun the same warning signs returned, with no empty speeches to blame.</p></li>
 </ol>
 </div>
 
@@ -1262,9 +1262,9 @@
 
 </main>
 
-<div class="tour" id="tour" role="region" aria-label="Guided tour" hidden>
+<div class="tour" id="tour" role="region" aria-label="The two-minute tour" hidden>
 <div class="wrap">
-<span class="tour-n" id="tour-n">1 of 8</span>
+<span class="tour-n" id="tour-n">1 of 4</span>
 <p id="tour-text" aria-live="polite"></p>
 <span class="tour-btns">
 <button type="button" class="pill sm" id="tour-prev">Back</button>

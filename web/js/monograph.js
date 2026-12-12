@@ -1254,7 +1254,7 @@ function x2Readout() {
   if (player === 'all') {
     const c = M.cast;
     if (metric === 'mutual') {
-      return `<b>One trained player barely changed the rate.</b> Both stole in ${pct1(c.p_vs_p.mutual_pct)} of rounds with no trained player and ${pct1(
+      return `<b>With one trained player, the rate barely moved.</b> Both stole in ${pct1(c.p_vs_p.mutual_pct)} of rounds with no trained player and ${pct1(
         c.t_vs_p.mutual_pct
       )} with one. <b>With two trained players it rose to ${pct1(c.t_vs_t.mutual_pct)}.</b>`;
     }
@@ -2276,13 +2276,9 @@ function initCount() {
 // ── Tour ────────────────────────────────────────────────────────────────────
 
 const TOUR = [
-  { sel: '#f-cast', text: 'Six players, in my pre-game trust order. The bars show how often each one stole in 75 choices.' },
-  { sel: '#f-payoff', text: 'Two players talk, then both pick Split or Steal at once.' },
-  { sel: '#f-checks', text: 'On 20 dilemmas with no prompt, two separate trainings sorted the six players the same way.', before: () => setTab('3') },
-  { sel: '#f-reveal', text: 'Guess first. Then see what Machiavelli and Nixon hid under the table in Round 3.', before: () => setXs('trained') },
+  { sel: '#f-payoff', text: 'Two players talk, then both pick Split or Steal at once. If both steal, neither gets paid.' },
   { sel: '#f-2x2', text: 'One trained player at a table barely changed things. Two of them burned more pots.', before: () => setX2('all', 'mutual') },
-  { sel: '#f-noprompt', text: 'Take the character prompt away, and trained Gandhi plays like the untrained model in his seat.' },
-  { sel: '#f-rerun', text: 'Earlier 60-game run: fixing three bugs kept four claims and dropped six.', before: () => { const d = $('#drawer-rerun'); if (d) d.open = true; } },
+  { sel: '#f-noprompt', text: 'With neutral instructions and names hidden, trained Gandhi plays like the untrained model in his seat.' },
   { sel: '#count', text: 'A finding about measurement: my keyword detector got 13 of 18 accusations wrong.' },
 ];
 
@@ -2318,7 +2314,7 @@ function initTour() {
   });
 }
 
-// ── 06 No prompt: the 450 control games ─────────────────────────────────────
+// ── 06 Prompt test: the 450 control games ─────────────────────────────────────
 
 function cleanExcerpt(txt, limit) {
   const s = String(txt || '')

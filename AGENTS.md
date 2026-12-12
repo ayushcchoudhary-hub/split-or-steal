@@ -9,7 +9,7 @@ Read this file first (plus `README.md` and `docs/DECISIONS.md`) before making an
 - **Current state (as of 2026-12-10):**
   - **Sprint 3 (first run):** 60 games, superseded as the primary tournament. Kept on the site as labelled history: the reveal, the 124-steal hand audit, and a Replay set.
   - **Sprint 4 (rerun): complete** (`b3fa963`), 36.18 CUs. 8 adapters at exact 25/30/20 steps. 220 published games: 150 round robin (5 per pairing per build), 60 fixed-opponent, 10 `gandhi_218k`. Checks 2 and 3 re-run on the played adapters. The site now leads with it (ADR-013).
-  - **Take 2 controls (450 games, `take2_tv/`):** six arms of 75. Pre-registered (`take2_tv/PREREGISTRATION.json`): TV `named_prompted`, `blind_in_context`, `blind_trained`. Added after H3 failed: `named_trained`, `blind_base`, `exp1_blind_trained`. Shown on the site as chapter 06 "No prompt" of the one page (ADR-014). There is no Experiment 2 tab any more.
+  - **Take 2 controls (450 games, `take2_tv/`):** six arms of 75. Pre-registered (`take2_tv/PREREGISTRATION.json`): TV `named_prompted`, `blind_in_context`, `blind_trained`. Added after H3 failed: `named_trained`, `blind_base`, `exp1_blind_trained`. Shown on the site as chapter 06 "Prompt test" of the one page (ADR-014). There is no Experiment 2 tab any more.
 
 ## 2. Hard Truths & Data Invariants (Never Violate)
 
@@ -52,14 +52,14 @@ Read this file first (plus `README.md` and `docs/DECISIONS.md`) before making an
 
 ## 3. Public Web Architecture & Strict Hygiene (`web/`)
 
-- **One page, 7 chapters (`web/index.html`).** No experiment tabs (ADR-014). Total visible words with drawers closed must stay under 6,545 (5,6xx at 1280 px on 2026-12-12). Measure with Playwright before and after any copy change.
+- **One page, 7 chapters (`web/index.html`).** No experiment tabs (ADR-014). Total visible words with drawers closed must stay under 6,545 (5,584 at 1280 px on 2026-12-12). Measure with Playwright before and after any copy change.
   - Hero: question and strongest result in the h1 and lede, then **the method in four steps** (what was trained, two builds, the game, what was measured and against what control), the cut-paper **Shadowbox Proscenium**, proof counts and the walkthrough video.
   - `01 Players` (Split vs Steal bars per build, corpus word pills, one-line corpus-size note pointing to Check 4)
   - `02 Game` (interactive payoff grid with real rounds, one-game memory rules, the 280-game breakdown)
   - `03 Builds` (`Two paths from one model` SVG, LoRA visual, 3-stage recipe drawer)
   - `04 Checks` (4 signposts + tabs. Check 3 is scoped to the 20 dilemmas. It is not evidence about full games.)
   - `05 Results` (reveal with the 5-game wall, rerun totals, 3-step bridge, leaderboard with 95% ranges, `#f-2x2` mixed tables, `#f-why-room` with the mechanism tagged "My reading", one "What I take from it", drawers: `#drawer-players` (pooled 210-game table, player cards, four rounds), `#drawer-rerun` (scorecard, predictions), `#drawer-replay` (280 games, `#game=<id>`))
-  - `06 No prompt` (`#controls`): `#f-noprompt` (Gandhi with and without his prompt, beside the untrained model in his seat, both prompts verbatim), `#f-second-cast` (books and TV, character vs neutral prompt, untrained vs trained, one interval method, the gap between the two training changes), `#f-voice` (speaker ID vs chance beside the failed order), `#prereg` (the failed H3 and why the later arms exist), `#drawer-controls` (TV cast, seed 3400 triptych, all eight sets, identity probes, perplexity, dilemmas, weight size; lazy-loads `take2_controls.json`). Old `#exp2` and `#t2-*` links are routed to this chapter by `routeOldAnchor()`.
+  - `06 Prompt test` (`#controls`): `#f-noprompt` (Gandhi with his character prompt and with the neutral prompt and hidden names, beside the untrained model in his seat, both prompts verbatim), `#f-second-cast` (books and TV, character vs neutral prompt, untrained vs trained, one interval method, the gap between the two training changes), `#f-voice` (speaker ID vs chance beside the failed order), `#prereg` (the failed H3 and why the later arms exist), `#drawer-controls` (TV cast, seed 3400 triptych, all eight sets, identity probes, perplexity, dilemmas, weight size; lazy-loads `take2_controls.json`). Old `#exp2` and `#t2-*` links are routed to this chapter by `routeOldAnchor()`.
   - `07 Limits` (No ground truth, claims table, limits drawer, `#count` grader finding "my detector got 13 of 18 accusations wrong" with `#f-drift`, roadmap drawer, 4 takeaways, sources 1 to 7)
 - **Strict CSP (`vercel.json`):** `default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'`.
   - **Zero inline `<script>` tags** (theme boot lives in `web/js/theme.js`).

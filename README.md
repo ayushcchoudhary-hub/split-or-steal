@@ -21,7 +21,7 @@ Each of the 15 unique pairs played **10 complete three-round games in the rerun*
 
 ## Interactive Site (`web/`)
 
-Deployed at **[splitorsteal.ayushcchoudhary.com](https://splitorsteal.ayushcchoudhary.com)** in a 7-chapter broadsheet graphic-novel design with zero third-party network requests, strict CSP (`vercel.json`), light/dark mode, an interactive cut-paper Shadowbox hero, a Round 3 speech-vs-thought cross-section reveal with the rerun of that pairing, a held / did-not-hold scorecard, four training checks, a leaderboard with 95% ranges, the mixed-table 2x2 square, a "No prompt" chapter with the 450 control games, 280 interactive game replays across four sets (`#game=<id>`), and a two-exhibit eval note.
+Deployed at **[splitorsteal.ayushcchoudhary.com](https://splitorsteal.ayushcchoudhary.com)** in a 7-chapter broadsheet graphic-novel design with zero third-party network requests, strict CSP (`vercel.json`), light/dark mode, an interactive cut-paper Shadowbox hero, a Round 3 speech-vs-thought cross-section reveal with the rerun of that pairing, a held / did-not-hold scorecard, four training checks, a leaderboard with 95% ranges, the mixed-table 2x2 square, a "Prompt test" chapter with the 450 control games, 280 interactive game replays across four sets (`#game=<id>`), and a two-exhibit eval note.
 
 ### Rebuild verified web data & preview locally
 
