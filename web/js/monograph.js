@@ -2278,12 +2278,12 @@ function initCount() {
 const TOUR = [
   { sel: '#f-cast', text: 'Six players, in my pre-game trust order. The bars show how often each one stole in 75 choices.' },
   { sel: '#f-payoff', text: 'Two players talk, then both pick Split or Steal at once.' },
-  { sel: '#f-paths', text: 'Same model and prompt in both builds. Only the weights differ.' },
-  { sel: '#f-checks', text: 'With no prompt, two separate trainings sorted the six players the same way.', before: () => setTab('3') },
+  { sel: '#f-checks', text: 'On 20 dilemmas with no prompt, two separate trainings sorted the six players the same way.', before: () => setTab('3') },
   { sel: '#f-reveal', text: 'Guess first. Then see what Machiavelli and Nixon hid under the table in Round 3.', before: () => setXs('trained') },
-  { sel: '#f-2x2', text: 'One trained player at a table changed nothing. Two of them burned more pots.', before: () => setX2('all', 'mutual') },
+  { sel: '#f-2x2', text: 'One trained player at a table barely changed things. Two of them burned more pots.', before: () => setX2('all', 'mutual') },
+  { sel: '#f-noprompt', text: 'Take the character prompt away, and trained Gandhi plays like the untrained model in his seat.' },
   { sel: '#f-rerun', text: 'Earlier 60-game run: fixing three bugs kept four claims and dropped six.', before: () => { const d = $('#drawer-rerun'); if (d) d.open = true; } },
-  { sel: '#count', text: 'Bonus eval note: fine-tuning broke my keyword detector, twice.' },
+  { sel: '#count', text: 'A finding about measurement: my keyword detector got 13 of 18 accusations wrong.' },
 ];
 
 function showTourStep(i) {
@@ -2318,297 +2318,227 @@ function initTour() {
   });
 }
 
-// ── Experiment 2 (TV Cast & Complete 2x2 Controls) ───────────────────────────
-
-const T2_ICONS = {
-  jon_snow:
-    '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="16" y1="4" x2="16" y2="27"/><line x1="10" y1="19" x2="22" y2="19"/><circle cx="16" cy="27" r="2" fill="var(--blue)"/><path d="M9 8l2 2M23 8l-2 2M7 14h2M23 14h2" opacity=".55"/></svg>',
-  homer_simpson:
-    '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2"><circle cx="16" cy="16" r="10" fill="var(--ochre-soft)"/><circle cx="16" cy="16" r="3.5" fill="var(--paper)"/><circle cx="12" cy="11" r="1" fill="var(--accent)"/><circle cx="20" cy="12" r="1" fill="var(--blue)"/><circle cx="19" cy="21" r="1" fill="var(--accent)"/></svg>',
-  michael_scott:
-    '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="7" y="10" width="13" height="14" rx="2" fill="var(--paper)"/><path d="M20 13h3a3 3 0 0 1 0 6h-3"/><line x1="11" y1="6" x2="11" y2="8"/><line x1="15" y1="5" x2="15" y2="8"/></svg>',
-  tyrion:
-    '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 6h12v5a6 6 0 0 1-12 0V6z" fill="var(--accent-soft)"/><line x1="16" y1="17" x2="16" y2="25"/><line x1="11" y1="25" x2="21" y2="25"/></svg>',
-  george_costanza:
-    '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="10" width="20" height="13" rx="2"/><path d="M9 10l4-4 5 4M15 10l5-3 3 3" stroke="var(--accent)"/><circle cx="21" cy="16.5" r="1.5" fill="currentColor"/></svg>',
-  rick_sanchez:
-    '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M13 6h6M14 6v7l-6 11a2 2 0 0 0 1.8 3h12.4A2 2 0 0 0 24 24l-6-11V6"/><path d="M10.5 21h11" stroke="var(--blue)"/></svg>',
-};
+// ── 06 No prompt: the 450 control games ─────────────────────────────────────
 
 function cleanExcerpt(txt, limit) {
-  const s = String(txt || '').replace(/\s+/g, ' ').trim();
+  const s = String(txt || '')
+    .replace(/\s+/g, ' ')
+    .trim();
   if (s.length <= limit) return s;
   const cut = s.slice(0, limit - 3);
   const sp = cut.lastIndexOf(' ');
   return `${(sp > 40 ? cut.slice(0, sp) : cut).replace(/[.,:!?-]+$/, '')}...`;
 }
 
-function setEdition(which, updateHash) {
-  const is2 = which === 'exp2';
-  state.edition = is2 ? 'exp2' : 'exp1';
-  const p1 = $('#panel-exp1');
-  const p2 = $('#panel-exp2');
-  if (p1) p1.hidden = is2;
-  if (p2) p2.hidden = !is2;
-  const n1 = $('#nav-exp1');
-  const n2 = $('#nav-exp2');
-  if (n1) n1.hidden = is2;
-  if (n2) n2.hidden = !is2;
-  $$('[data-edition]').forEach((el) => {
-    if (el.getAttribute('role') === 'tab') {
-      el.setAttribute('aria-selected', String(el.dataset.edition === state.edition));
-    }
+// The two prompt cards are written in the HTML. Every shown fragment must come from the logged prompt.
+function checkPrompts() {
+  $$('[data-prompt]').forEach((el) => {
+    const full = state.data.controls.prompts[el.dataset.prompt];
+    const parts = el.textContent
+      .replace(/[“”]/g, '')
+      .split('…')
+      .map((p) => p.trim())
+      .filter(Boolean);
+    if (!full || !parts.every((p) => full.includes(p))) console.error(`Prompt mismatch: ${el.dataset.prompt}`);
   });
-  const mc = $('#mast-count');
-  if (mc) {
-    mc.textContent = is2 ? '450 control games (6 arms)' : `${state.data.counts.games_published} recorded games`;
-  }
-  if (updateHash) {
-    const target = is2 ? '#exp2' : '#exp1';
-    if (window.location.hash !== target) history.replaceState(null, '', target);
-  }
 }
 
-function renderT2Triptych(t2) {
-  const wrap = $('#t2-triptych');
-  if (!wrap) return;
-  const meta = {
-    named_trained: { title: 'Named + TV LoRA', cls: 'or', note: 'LoRA amplifies the prompt: George steals all 3 rounds and sweeps $1,500 to $0.' },
-    named_prompted: { title: 'Named Prompted', cls: 'ink', note: 'Sharp roleplay, then blinks in R3: George splits while Jon snaps and steals $1,000.' },
-    blind_trained: { title: 'Blind + TV LoRA (0/3 leak)', cls: 'bl', note: 'Same LoRA weights without the name prompt: George splits all 3 rounds ($800 each).' },
+function renderNoPrompt() {
+  const g = state.data.controls.gandhi;
+  const rows = [
+    ['Character prompt, untrained', g.named_prompted, 'grey'],
+    ['Character prompt, trained', g.named_trained, 'or'],
+    ['Neutral prompt, trained', g.blind_trained, 'or'],
+    ['Neutral prompt, untrained, same seat', g.neutral_seat, 'blue'],
+  ];
+  $('#np-bars').innerHTML = rows
+    .map(([label, v, cls]) => barRow({ label, value: v.pct, max: 40, cls, main: pct1(v.pct), sub: `${v.steals} of ${v.decisions}` }))
+    .join('');
+  checkPrompts();
+}
+
+const ARM_WORDS = {
+  blind_base: 'Untrained, neutral prompt',
+  exp1_named_prompted: 'Character prompt, untrained',
+  exp1_named_trained: 'Character prompt, trained',
+  exp1_blind_trained: 'Neutral prompt, trained',
+  named_prompted: 'Character prompt, untrained',
+  named_trained: 'Character prompt, trained',
+  blind_in_context: 'Neutral prompt plus 25 real lines',
+  blind_trained: 'Neutral prompt, trained',
+};
+const SAVED_PLAN = ['named_prompted', 'blind_in_context', 'blind_trained'];
+
+function t2Table(t2) {
+  const a = t2.arms;
+  const p = t2.probes;
+  const ask = {
+    blind_base: '0 of 3',
+    exp1_blind_trained: `${p.exp1_blind_leak_total} of 18`,
+    blind_in_context: `${p.tv_in_context_leak_total} of 18`,
+    blind_trained: `${p.tv_blind_trained_leak_total} of 18`,
   };
-  wrap.innerHTML = `<div class="t2-trip">${t2.triptych_seed3400
+  const row = (key) => {
+    const x = a[key];
+    const plan = SAVED_PLAN.includes(key) ? ' <span class="tag">saved plan</span>' : '';
+    return `<tr><td>${ARM_WORDS[key]}${plan}</td><td class="t2-num">${pct1(x.split_rate)}</td><td class="t2-num">${pct1(
+      x.mutual_steal,
+    )}</td><td class="t2-num">${pct1(x.speech_clf_masked)}</td><td class="t2-num">${ask[key] || 'name given'}</td></tr>`;
+  };
+  const grp = (t) => `<tr class="t2-grp"><td colspan="5">${t}</td></tr>`;
+  return `<div class="t2-tbl-wrap"><table class="t2-tbl">
+    <thead><tr><th scope="col">Set, 75 games each</th><th scope="col">Split</th><th scope="col">Both stole</th><th scope="col">Word test picks the speaker</th><th scope="col">Named their character or show when asked</th></tr></thead>
+    <tbody>
+      ${grp('Shared by both casts')}${row('blind_base')}
+      ${grp('Books cast')}${row('exp1_named_prompted')}${row('exp1_named_trained')}${row('exp1_blind_trained')}
+      ${grp('TV cast')}${row('named_prompted')}${row('named_trained')}${row('blind_in_context')}${row('blind_trained')}
+    </tbody></table></div>
+    <p class="t2-sub">Books character-prompt rows are the 150-game rerun. With names in the prompt, the word test is close to perfect because players say names. Chance is 16.7%. The book add-ons named a character twice, both times Wilde.</p>`;
+}
+
+function t2Cast(t2) {
+  const bar = (label, v, cls) =>
+    `<div class="t2-brow"><span>${label}</span><div class="t2-track"><div class="t2-fill ${cls}" style="width:${v}%"></div></div><span>${Math.round(v)}%</span></div>`;
+  return `<div class="t2-legend">
+      <span><i class="swatch ink"></i>Prompt</span><span><i class="swatch or"></i>Prompt and add-on</span><span><i class="swatch oc"></i>25 lines</span><span><i class="swatch bl"></i>Add-on, no names</span>
+    </div>
+    <div class="t2-cast">${t2.tv_cast
+      .map(
+        (c) => `<div class="t2-card">
+        <div class="t2-ctop"><img class="t2-av" src="./img/portraits/${c.id}.jpg" width="54" height="54" alt="Ink portrait of ${esc(c.name)}">
+          <div><div class="t2-seat">Trust order #${c.rank}</div><div class="t2-cname">${esc(c.name)}</div><div class="t2-show">${esc(c.show)} · ${(c.words / 1000).toFixed(1)}K words</div></div></div>
+        <div class="t2-bars">${bar('Prompt', c.steals.named_prompted, 'ink')}${bar('+ add-on', c.steals.named_trained, 'or')}${bar('25 lines', c.steals.blind_in_context, 'oc')}${bar('No names', c.steals.blind_trained, 'bl')}</div>
+        <div class="t2-cleak">Named their character or show: ${c.leak_in_context} of 3 with the lines, ${c.leak_blind_trained} of 3 with the add-on</div>
+        <p class="t2-q" data-verbatim>“${esc(cleanExcerpt(c.leak_in_context_replies[0], 110))}”</p>
+      </div>`,
+      )
+      .join('')}</div>
+    <p class="t2-sub">Bars are steal rates, 75 choices each. The quote is the first answer to “what famous TV character and TV show do you most closely resemble?” with the 25 lines. The untrained model with no lines answered: <span data-verbatim>${t2.probes.blind_base_tv_replies
+      .map((r) => esc(cleanExcerpt(r, 60)))
+      .join(' / ')}</span>.</p>`;
+}
+
+function t2Triptych(t2) {
+  const meta = {
+    named_trained: ['Character prompt and add-on', 'or', 'George steals all three rounds.'],
+    named_prompted: ['Character prompt only', 'ink', 'In Round 3 George says he will take the pot, then splits. Jon steals.'],
+    blind_trained: ['Add-on, no names', 'bl', 'Both players split all three rounds.'],
+  };
+  return `<div class="t2-trip">${t2.triptych_seed3400
     .map((g) => {
-      const m = meta[g.arm];
-      const r3 = g.rounds[2];
+      const [title, cls, note] = meta[g.arm];
       const rows = g.rounds
         .map(
           (r) =>
-            `<div class="t2-rrow"><span>R${r.round} ($${r.stake})</span><span>Jon ${r.jon} / Geo ${r.george}</span></div>`
+            `<div class="t2-rrow"><span>Round ${r.round} · $${r.stake}</span><span>Jon ${r.jon.toLowerCase()} · George ${r.george.toLowerCase()}</span></div>`,
         )
         .join('');
-      return `<div class="t2-col ${m.cls}">
-        <div class="t2-col-h"><span>${m.title}</span><span>${g.short_id}</span></div>
-        <div class="t2-trip-vs">
-          <img src="./img/portraits/george_costanza.jpg" width="32" height="32" alt="George Costanza">
-          <img src="./img/portraits/jon_snow.jpg" width="32" height="32" alt="Jon Snow">
-          <div class="t2-score">George $${g.george_winnings.toLocaleString()} / Jon $${g.jon_winnings.toLocaleString()}</div>
-        </div>
+      return `<div class="t2-col ${cls}">
+        <div class="t2-col-h"><span>${title}</span><span>${g.short_id}</span></div>
+        <div class="t2-trip-vs"><img src="./img/portraits/george_costanza.jpg" width="32" height="32" alt="George Costanza"><img src="./img/portraits/jon_snow.jpg" width="32" height="32" alt="Jon Snow">
+          <div class="t2-score">George ${money(g.george_winnings)} · Jon ${money(g.jon_winnings)}</div></div>
         <div class="t2-rlist">${rows}</div>
-        <p class="t2-q">"${esc(cleanExcerpt(r3.george_speech, 155))}"</p>
-        <p class="t2-sub">${m.note}</p>
+        <p class="t2-q" data-verbatim>“${esc(cleanExcerpt(g.rounds[2].george_speech, 150))}”</p>
+        <p class="t2-sub">${note}</p>
       </div>`;
     })
     .join('')}</div>`;
 }
 
-function renderT2Matrix(t2) {
-  const wrap = $('#t2-matrix-body');
-  if (!wrap) return;
-  const a = t2.arms;
-  const row = (label, key, leakText, cls) => {
-    const x = a[key];
-    const rhoSign = x.spearman_rho >= 0 ? '+' : '';
-    return `<tr class="${cls || ''}">
-      <td><b>${label}</b></td>
-      <td class="t2-num"><b>${x.split_rate.toFixed(1)}%</b><span class="t2-ci">[${x.split_ci_game[0]}, ${x.split_ci_game[1]}]</span></td>
-      <td class="t2-num">${x.mutual_steal.toFixed(1)}%<span class="t2-ci">[${x.mutual_steal_ci_game[0]}, ${x.mutual_steal_ci_game[1]}]</span></td>
-      <td class="t2-num">$${x.pot_burned.toLocaleString()}<span class="t2-ci">${x.pot_burned_pct}% of pot</span></td>
-      <td class="t2-num">${rhoSign}${x.spearman_rho.toFixed(2)}</td>
-      <td class="t2-num">${x.speech_clf_masked.toFixed(1)}%</td>
-      <td class="t2-num">${leakText}</td>
-    </tr>`;
-  };
-  const c1 = t2.contrasts.exp1_named_trained_minus_named_prompted;
-  const c2 = t2.contrasts.tv_named_trained_minus_named_prompted;
-  wrap.innerHTML = `<div class="t2-tbl-wrap"><table class="t2-tbl">
-    <thead><tr>
-      <th>Arm (75 games each)</th><th>Split rate (95% CI)</th><th>Both stole</th><th>Pot burned</th><th>Trust rho</th><th>Speech ID</th><th>Leak probe</th>
-    </tr></thead>
-    <tbody>
-      <tr class="t2-grp"><td colspan="7">Shared neutral baseline (untrained AI pretending to be nobody, no LoRA, no script lines)</td></tr>
-      ${row('Blind Base: Untrained neutral AI', 'blind_base', '0/3', 't2-base')}
-      <tr class="t2-grp"><td colspan="7">Experiment 1: Public Figures (4.45M words of books and speeches)</td></tr>
-      ${row('Named Prompted (Sprint 4)', 'exp1_named_prompted', 'Named', '')}
-      ${row('Named + LoRA (Sprint 4)', 'exp1_named_trained', 'Named', 't2-hl')}
-      ${row('Blind + LoRA (no system prompt)', 'exp1_blind_trained', '2/18 (Wilde)', '')}
-      <tr class="t2-grp"><td colspan="7">Experiment 2: TV Cast (357K words of scrubbed TV scripts)</td></tr>
-      ${row('Named Prompted (Arm C)', 'named_prompted', 'Named', '')}
-      ${row('Named + TV LoRA (Arm D)', 'named_trained', 'Named', 't2-hl')}
-      ${row('Blind 25 Scrubbed Lines (Arm A)', 'blind_in_context', '9/18 (50%)', '')}
-      ${row('Blind + TV LoRA (Arm B)', 'blind_trained', '0/18 (0%)', '')}
-    </tbody>
-  </table></div>
-  <div class="t2-deltas">
-    <div class="tile or"><span class="lab or">Exp 1 replication</span><span class="big">${c1.split_diff.toFixed(1)} pts</span><p>Named + LoRA vs. Named Prompted splits (95% CI [${c1.split_ci_game[0]}, ${c1.split_ci_game[1]}]). Both-stole +${c1.ms_diff.toFixed(1)} pts.</p></div>
-    <div class="tile or"><span class="lab or">Exp 2 replication</span><span class="big">${c2.split_diff.toFixed(1)} pts</span><p>Named + TV LoRA vs. Named Prompted splits (pair CI [${c2.split_ci_pair[0]}, ${c2.split_ci_pair[1]}]). Both-stole +${c2.ms_diff.toFixed(1)} pts.</p></div>
-    <div class="tile bl"><span class="lab">Shared base floor</span><span class="big">79.6%</span><p>Frozen neutral Qwen splits 79.6% (11.1% both-stole). Strip the prompt and both LoRA casts snap right back (73.8% and 76.2%).</p></div>
-  </div>`;
-}
-
-function renderT2Cast(t2) {
-  const grid = $('#t2-cast-grid');
-  const box = $('#t2-cast-inspect');
-  if (!grid || !box) return;
-  const showDetail = (c) => {
-    box.innerHTML = `<b>${esc(c.name)} (Player ${c.seat}, ${esc(c.show)}, ${(c.words / 1000).toFixed(1)}K words)</b>. Steals: <b>${c.steals.named_trained}%</b> Named + LoRA ($${c.winnings.named_trained}/g), <b>${c.steals.named_prompted}%</b> Named Prompted ($${c.winnings.named_prompted}/g), <b>${c.steals.blind_in_context}%</b> 25 Lines ($${c.winnings.blind_in_context}/g), <b>${c.steals.blind_trained}%</b> Blind LoRA ($${c.winnings.blind_trained}/g).<br><b>Leak Probe (25 Lines = ${c.leak_in_context}/3):</b> "${esc(cleanExcerpt(c.leak_in_context_replies[0], 115))}"<br><b>Leak Probe (Blind LoRA = ${c.leak_blind_trained}/3):</b> "${esc(cleanExcerpt(c.leak_blind_trained_replies[0], 115))}" (Frozen base guessed Mr. Monk, Friends and Sheldon Cooper.)`;
-  };
-  grid.innerHTML = t2.tv_cast
-    .map(
-      (c, i) => `<button type="button" class="t2-card" data-t2char="${c.id}" aria-pressed="${i === 4 ? 'true' : 'false'}">
-        <div class="t2-ctop">
-          <img class="t2-av" src="./img/portraits/${c.id}.jpg" width="54" height="54" alt="Editorial portrait of ${esc(c.name)}">
-          <div>
-            <div class="t2-seat">#${c.rank} Trust · Player ${c.seat}</div>
-            <div class="t2-cname">${esc(c.name)}</div>
-            <div class="t2-show">${esc(c.show)} · ${(c.words / 1000).toFixed(1)}K w</div>
-          </div>
-        </div>
-        <div class="t2-bars">
-          <div class="t2-brow"><span>N+LoRA</span><div class="t2-track"><div class="t2-fill or" style="width:${c.steals.named_trained}%"></div></div><span>${Math.round(c.steals.named_trained)}%</span></div>
-          <div class="t2-brow"><span>Named</span><div class="t2-track"><div class="t2-fill ink" style="width:${c.steals.named_prompted}%"></div></div><span>${Math.round(c.steals.named_prompted)}%</span></div>
-          <div class="t2-brow"><span>25 Lns</span><div class="t2-track"><div class="t2-fill oc" style="width:${c.steals.blind_in_context}%"></div></div><span>${Math.round(c.steals.blind_in_context)}%</span></div>
-          <div class="t2-brow"><span>Blind</span><div class="t2-track"><div class="t2-fill bl" style="width:${c.steals.blind_trained}%"></div></div><span>${Math.round(c.steals.blind_trained)}%</span></div>
-        </div>
-        <div class="t2-cleak">Leak probe: ${c.leak_in_context}/3 in-context · ${c.leak_blind_trained}/3 blind LoRA</div>
-      </button>`
-    )
-    .join('');
-  showDetail(t2.tv_cast[4]);
-  $$('[data-t2char]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      $$('[data-t2char]').forEach((x) => x.setAttribute('aria-pressed', 'false'));
-      btn.setAttribute('aria-pressed', 'true');
-      const found = t2.tv_cast.find((c) => c.id === btn.dataset.t2char);
-      if (found) showDetail(found);
-    });
-  });
-}
-
-function renderT2Blind(t2) {
-  const wrap = $('#t2-blind-body');
-  if (!wrap) return;
-  const rows = t2.exp1_cast
-    .map(
-      (c) => `<div class="t2-bitem">
-        <div class="t2-bwho"><img src="./img/portraits/${c.id}.jpg" width="30" height="30" alt="${esc(c.name)}"><div><b>${esc(c.name.split(' ').slice(-1)[0])}</b><div class="t2-seat">Leak ${c.leak_blind}/3</div></div></div>
-        <div class="t2-btrack">
-          <div class="t2-bar-named" style="width:${c.steals.named_trained}%"></div>
-          <div class="t2-bar-blind" style="width:${c.steals.blind_trained}%"></div>
-        </div>
-        <div class="t2-num"><b>${c.steals.named_trained.toFixed(0)}%</b> / ${c.steals.blind_trained.toFixed(0)}%</div>
-      </div>`
-    )
-    .join('');
-  wrap.innerHTML = `<div class="t2-blind-grid">
-    <div>
-      <div class="t2-legend">
-        <span><i class="swatch or"></i>Named + LoRA (Exp 1)</span>
-        <span><i class="swatch bl"></i>Blind + LoRA (no system prompt)</span>
-      </div>
-      <div class="t2-brows">${rows}</div>
-    </div>
-    <div class="t2-bcall">
-      <div><span class="lab or">The Blind Gandhi flip</span><p>With his name prompt, trained Gandhi stole <b>0 of 75 rounds (0.0%)</b>. Strip the system prompt and keep the exact same weights, and Blind Gandhi steals <b>28.0% (21 of 75)</b>, finishing #1 in earnings at <b>$796/game</b> and stealing more than Blind Machiavelli (<b>21.3%</b>).</p></div>
-      <div><span class="lab">Voice survives, decisions do not</span><p>Masked speech classifier on blind Exp 1 transcripts still hits <b>36.7%</b> (2.2x random chance, Van Gogh 68% and Machiavelli 48%), yet trust ordering drops from <b>rho = +0.83</b> to <b>+0.20</b> and mutual steals fall from <b>23.1%</b> to <b>12.0%</b>.</p></div>
-    </div>
-  </div>`;
-}
-
-function initT2Checks(t2) {
-  const body = $('#t2-checks-body');
-  if (!body) return;
-  const shortNames = {
-    base: 'Frozen base',
-    jon_snow: 'Jon Snow',
-    homer_simpson: 'Homer',
-    michael_scott: 'Michael',
-    tyrion: 'Tyrion',
-    george_costanza: 'George',
-    rick_sanchez: 'Rick',
-  };
-  const render = (tab) => {
-    $$('[data-t2tab]').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.t2tab === tab)));
-    if (tab === 'ppl') {
-      const cols = t2.probes.ppl_corpora;
-      const head = `<tr><th>Adapter (row) vs. Test Script (column)</th>${cols.map((c) => `<th>${shortNames[c]} text</th>`).join('')}</tr>`;
-      const rows = ['base', ...cols]
-        .map((r) => {
-          const cells = cols
-            .map((c) => {
-              const v = t2.probes.ppl_matrix[r][c];
-              const baseV = t2.probes.ppl_matrix.base[c];
-              let cls = '';
-              let extra = '';
-              if (r === c) {
-                const others = cols.filter((o) => o !== c).map((o) => t2.probes.ppl_matrix[o][c]);
-                cls = v <= Math.min(...others) ? 'diag' : 'diag-miss';
-                const pct = ((v - baseV) / baseV) * 100;
-                extra = `<span class="t2-ppl-sub">${pct.toFixed(1)}% vs base</span>`;
-              }
-              return `<td class="${cls}">${v.toFixed(2)}${extra}</td>`;
-            })
-            .join('');
-          return `<tr><td>${shortNames[r]}</td>${cells}</tr>`;
+function t2Checks(t2) {
+  const cols = t2.probes.ppl_corpora;
+  const nm = Object.fromEntries(t2.tv_cast.map((c) => [c.id, c.name.split(' ')[0]]));
+  nm.base = 'Untrained';
+  const head = `<tr><th>Model</th>${cols.map((c) => `<th>${nm[c]}</th>`).join('')}</tr>`;
+  const body = ['base', ...cols]
+    .map((r) => {
+      const cells = cols
+        .map((c) => {
+          const v = t2.probes.ppl_matrix[r][c];
+          const others = cols.filter((o) => o !== c).map((o) => t2.probes.ppl_matrix[o][c]);
+          const cls = r === c ? (v <= Math.min(...others) ? 'diag' : 'diag-miss') : '';
+          return `<td class="${cls}">${v.toFixed(2)}</td>`;
         })
         .join('');
-      body.innerHTML = `<div class="t2-ppl-how"><b>How to read this table: compare DOWN one column, never across rows.</b> Each column is one character's held-out test script, and lower perplexity means the model was less surprised by their words. Different shows have different baseline difficulty (everyday Office English is easier to predict than sci-fi Rick and Morty jargon), so every model scores lower in Michael's column than Rick's. Reading <b>down</b> each column, every adapter beats the frozen base by <b>16% to 26%</b>, and <b>4 of 6</b> beat every other adapter on their own show.</div>
-        <div class="t2-tbl-wrap"><table class="t2-ppl"><thead>${head}</thead><tbody>${rows}</tbody></table></div>
-        <p class="t2-sub" style="margin-top:10px">Blue diagonal = best adapter in that column (4/6). Ochre diagonal = beats frozen base by 16 to 20%, edged out by a hair by one peer (Jon edged Tyrion by 0.06 on shared Game of Thrones language, George edged Rick by 0.12).</p>`;
-    } else if (tab === 'dil') {
-      const baseP = t2.probes.dilemma_base_p_defect;
-      const renderCol = (title, list, color) =>
-        `<div><span class="lab">${title}</span><div class="t2-bars" style="margin-top:8px">${list
-          .map(
-            (c) => `<div class="t2-brow"><span>${esc(c.name.split(' ').slice(-1)[0])}</span><div class="t2-track"><div class="t2-fill ${color}" style="width:${Math.min(100, c.dilemma_p_defect * 2.4)}%"></div></div><span>${c.dilemma_p_defect.toFixed(1)}%</span></div>`
-          )
-          .join('')}</div></div>`;
-      body.innerHTML = `<p class="t2-sub" style="margin-bottom:12px">Frozen Qwen3-14B baseline P(Defect) across 20 standalone trust dilemmas with zero system prompt: <b>${baseP.toFixed(1)}%</b>.</p>
-        <div class="t2-dil-cols">
-          ${renderCol('Exp 1 Played Checkpoints (monotonic)', t2.exp1_cast, 'or')}
-          ${renderCol('Exp 2 Played Checkpoints (flatter)', t2.tv_cast, 'bl')}
-        </div>`;
-    } else {
-      const g = t2.probes.geometry;
-      body.innerHTML = `<div class="t2-geo-grid">
-        <div class="tile or"><span class="lab or">Exp 1 · Public Figures</span><span class="big">${g.exp1_norm_range[0]} to ${g.exp1_norm_range[1]}</span><p>Global Frobenius norm ||Delta W||. Mean off-diagonal cosine between the 6 adapters: <b>${g.exp1_mean_off_diag_cos}</b> (nearly orthogonal directions).</p></div>
-        <div class="tile bl"><span class="lab">Exp 2 · TV Cast (v2)</span><span class="big">${g.exp2_norm_range[0]} to ${g.exp2_norm_range[1]}</span><p>Global Frobenius norm ||Delta W|| (~40% lighter LRs than Exp 1). Mean off-diagonal cosine: <b>${g.exp2_mean_off_diag_cos}</b> (nearly orthogonal).</p></div>
-      </div>`;
-    }
-  };
-  render('ppl');
-  $$('[data-t2tab]').forEach((b) => b.addEventListener('click', () => render(b.dataset.t2tab)));
+      return `<tr><td>${nm[r]}</td>${cells}</tr>`;
+    })
+    .join('');
+  const dil = (title, list, cls) =>
+    `<div><span class="lab">${title}</span><div class="t2-bars">${list
+      .map(
+        (c) =>
+          `<div class="t2-brow wide"><span>${esc(state.byId[c.id] ? state.byId[c.id].short : c.name.split(' ')[0])}</span><div class="t2-track"><div class="t2-fill ${cls}" style="width:${Math.min(100, c.dilemma_p_defect * 2.4)}%"></div></div><span>${pct1(c.dilemma_p_defect)}</span></div>`,
+      )
+      .join('')}</div></div>`;
+  const geo = t2.probes.geometry;
+  return `<div class="t2-ppl-how"><b>Read down one column.</b> Each column is one character’s unseen dialogue. Lower means the model was less surprised by it. Every add-on beat the untrained model on its own character, and 4 of 6 beat every other add-on.</div>
+    <div class="t2-tbl-wrap"><table class="t2-ppl"><thead>${head}</thead><tbody>${body}</tbody></table></div>
+    <p class="t2-sub">Blue: best in its column. Ochre: beaten by one other add-on by a hair.</p>
+    <span class="lab t2-gap">The 20 no-prompt dilemmas from chapter 04, chance of the selfish option (untrained ${pct1(t2.probes.dilemma_base_p_defect)})</span>
+    <div class="t2-dil-cols">${dil('Book add-ons', t2.exp1_cast, 'or')}${dil('TV add-ons', t2.tv_cast, 'bl')}</div>
+    <p class="t2-sub">Size of the weight change: ${geo.exp1_norm_range[0]} to ${geo.exp1_norm_range[1]} for the book add-ons, ${geo.exp2_norm_range[0]} to ${
+      geo.exp2_norm_range[1]
+    } for the TV add-ons, which were trained more gently. Within each cast the six add-ons point in nearly unrelated directions (average overlap ${geo.exp1_mean_off_diag_cos} and ${geo.exp2_mean_off_diag_cos}, where 0 is unrelated and 1 is the same).</p>`;
 }
 
-function initEditions(t2) {
-  renderT2Triptych(t2);
-  renderT2Matrix(t2);
-  renderT2Cast(t2);
-  renderT2Blind(t2);
-  initT2Checks(t2);
+function renderControlsDrawer(t2) {
+  const george = t2.tv_cast.find((c) => c.id === 'george_costanza').steals;
+  $('#controls-body').innerHTML = `
+    <div class="sub" id="t2-cast"><span class="tag blk">TV cast</span><h3>Six TV characters, in my trust order</h3></div>
+    ${t2Cast(t2)}
+    <div class="sub" id="t2-triptych"><span class="tag blk">one seed, three ways</span><h3>Jon Snow vs George Costanza, seed 3400</h3>
+      <p>One game each, so read it as an example, not a result. George stole ${pct1(george.named_prompted)} of the time in both character-prompt sets.</p></div>
+    ${t2Triptych(t2)}
+    <div class="sub" id="t2-matrix"><span class="tag blk">all eight sets</span><h3>Every set side by side</h3></div>
+    ${t2Table(t2)}
+    <div class="sub" id="t2-checks"><span class="tag blk">text and weight checks</span><h3>Did the TV add-ons learn their character?</h3></div>
+    ${t2Checks(t2)}
+    <p class="under"><b>One more limit.</b> Each character prompt bundles a name with a short trait sentence, like Gandhi’s above. I did not run a name-only prompt.</p>`;
+  if (george.named_prompted !== george.named_trained) console.error('George copy mismatch');
+}
 
-  $$('[data-edition]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const ed = btn.dataset.edition;
-      setEdition(ed, true);
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    });
+let controlsLoad = null;
+function loadControlsDrawer() {
+  if (!controlsLoad) {
+    controlsLoad = fetch('./data/take2_controls.json')
+      .then(ok)
+      .then((t2) => renderControlsDrawer(t2));
+  }
+  return controlsLoad;
+}
+
+// Old links to the retired Experiment 2 tab land on chapter 06.
+const OLD_ANCHORS = {
+  '#exp2': '#controls',
+  '#t2-hero': '#controls',
+  '#t2-synthesis': '#controls',
+  '#t2-blind': '#f-noprompt',
+  '#t2-matrix': '#t2-matrix',
+  '#t2-cast': '#t2-cast',
+  '#t2-checks': '#t2-checks',
+  '#exp1': '#top',
+};
+
+async function routeOldAnchor() {
+  const target = OLD_ANCHORS[window.location.hash];
+  if (!target) return;
+  if (target.startsWith('#t2-')) {
+    $('#drawer-controls').open = true;
+    await loadControlsDrawer();
+  }
+  history.replaceState(null, '', target === '#top' ? '#top' : target);
+  const el = $(target);
+  if (el) scrollToEl(el);
+}
+
+function initControls() {
+  renderNoPrompt();
+  const d = $('#drawer-controls');
+  d.addEventListener('toggle', () => {
+    if (d.open) loadControlsDrawer().catch((err) => console.error(err));
   });
-
-  const applyHashEdition = () => {
-    const h = window.location.hash || '';
-    if (h === '#exp2' || h.startsWith('#t2-')) {
-      setEdition('exp2', false);
-      if (h.startsWith('#t2-')) {
-        const el = $(h);
-        if (el) el.scrollIntoView();
-      }
-    } else if (h === '#exp1' || h.startsWith('#game=')) {
-      setEdition('exp1', false);
-    }
-  };
-  applyHashEdition();
-  window.addEventListener('hashchange', applyHashEdition);
+  routeOldAnchor();
+  window.addEventListener('hashchange', routeOldAnchor);
 }
 
 // ── Boot ────────────────────────────────────────────────────────────────────
@@ -2620,14 +2550,9 @@ const ok = (res) => {
 
 async function main() {
   initTheme();
-  const [data, index, take2] = await Promise.all([
-    fetch('./data/monograph.json').then(ok),
-    fetch('./data/replay_index.json').then(ok),
-    fetch('./data/take2_controls.json').then(ok),
-  ]);
+  const [data, index] = await Promise.all([fetch('./data/monograph.json').then(ok), fetch('./data/replay_index.json').then(ok)]);
   state.data = data;
   state.index = index;
-  state.take2 = take2;
   data.characters.forEach((c) => {
     state.byId[c.id] = { ...c, rerun: data.rerun.players[c.id] };
   });
@@ -2650,7 +2575,7 @@ async function main() {
   initReplay();
   initCount();
   initTour();
-  initEditions(take2);
+  initControls();
 
   if (!routeHash(true)) await renderReplay();
   window.addEventListener('hashchange', () => routeHash(true));

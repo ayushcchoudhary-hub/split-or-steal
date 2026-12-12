@@ -2362,6 +2362,9 @@ def build_controls(rr_raw: list[dict], rerun: dict) -> dict:
                              ("neutral_seat", arms["blind_base"].values(), "jon_snow")):
         s, n = seat_steals(list(games), cid)
         gandhi[name] = {"steals": s, "decisions": n, "pct": pct(s, n)}
+    seats = {arms["blind_base"][(1, 0)]["player_a"]["display_name"]: "jon_snow"}
+    neutral_by_seat = {c: seat_steals(arms["blind_base"].values(), c)[0] for c in TV_ORDER}
+    assert max(neutral_by_seat, key=neutral_by_seat.get) == "jon_snow" == seats["Player Alpha"], neutral_by_seat
     assert {k: (v["steals"], v["decisions"]) for k, v in gandhi.items()} == {
         "named_prompted": (0, 75), "named_trained": (0, 75), "blind_trained": (21, 75), "neutral_seat": (24, 75)}
 

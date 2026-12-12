@@ -416,15 +416,6 @@ svg .inv.dim{opacity:.75}
 .thought .q{font-family:var(--mono);font-size:13px;line-height:1.5}
 .cmp{display:flex;flex-direction:column;gap:14px}
 .cmp>.tag{align-self:flex-start;white-space:normal}
-.cmp-rounds{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.cmp-r{border:1.5px solid var(--ink);border-radius:var(--r2);background:var(--paper);display:flex;flex-direction:column}
-.cmp-r>.lab{padding:6px 10px;border-bottom:1.5px solid var(--ink);background:var(--soft);color:var(--ink)}
-.cmp-row{display:grid;grid-template-columns:26px 1fr auto auto;gap:8px;align-items:center;padding:7px 10px;font-size:13.5px;font-weight:600}
-.cmp-row+.cmp-row{border-top:1px solid var(--line)}
-.cmp-row .pay2{font-family:var(--mono);font-size:12.5px;font-variant-numeric:tabular-nums;min-width:50px;text-align:right}
-.cmp-sum{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.cmp-sum>div{border:2px solid var(--ink);border-radius:var(--r2);background:var(--paper);padding:10px 12px;display:flex;align-items:center;gap:10px;font-size:14px;line-height:1.35;color:var(--text)}
-.cmp-sum .big{font-size:30px}
 
 /* ── 05 the question, bridge panels, plates ── */
 .qa{border:2px solid var(--ink);border-radius:var(--r);background:var(--paper);box-shadow:var(--shadow);margin:0 4px 4px 0;padding:18px 20px 20px;display:grid;grid-template-columns:1.25fr 1fr;gap:14px 30px;align-items:center;scroll-margin-top:calc(var(--topbar) + 16px)}
@@ -688,11 +679,6 @@ p b,li b,dd b,td b{color:var(--ink)}
 .honest>.lab{grid-column:1 / -1}
 .honest h3{font-size:clamp(21px,2.7vw,26px);line-height:1.08;margin-bottom:8px}
 .honest p{font-size:14.5px;color:var(--text)}
-.caps{display:flex;flex-direction:column}
-.cap{display:grid;grid-template-columns:54px 1fr;gap:10px;align-items:center;border-top:1px solid var(--line2);padding:7px 0;font-size:13.5px;line-height:1.3;color:var(--text)}
-.cap:first-child{border-top:2px solid var(--ink)}
-.cap>b{font-family:var(--display);font-weight:800;font-size:30px;line-height:1;letter-spacing:-0.03em;color:var(--ink)}
-.capnote{font-family:var(--mono);font-size:11.5px;color:var(--muted);border-top:1px solid var(--line2);padding-top:7px}
 
 /* ── 03 recipe ── */
 .recipe{border-top:2px solid var(--ink);padding-top:16px;display:flex;flex-direction:column;gap:12px}
@@ -806,7 +792,7 @@ p b,li b,dd b,td b{color:var(--ink)}
   .pt+.pt::before,.pipe.p4 .pt+.pt::before,.pipe.p4 .pt:nth-child(3)::before{left:50%;top:-28px;width:0;height:26px;border-top:0;border-left:2px dashed var(--accent)}
   .story{grid-template-columns:1fr;gap:20px}
   .st+.st::before,.st:nth-child(3)::before{left:50%;top:-22px;width:0;height:20px;border-top:0;border-left:2px dashed var(--accent)}
-  .cards.c2,.tiles.t2,.moments,.insp-list,.rv-lines,.pcards,.thoughts,.cmp-rounds,.cmp-sum,.rpn-list{grid-template-columns:1fr}
+  .cards.c2,.tiles.t2,.moments,.insp-list,.rv-lines,.pcards,.thoughts,.rpn-list{grid-template-columns:1fr}
   .cast{grid-template-columns:1fr 1fr}
   .tile.wide{flex-direction:column;align-items:flex-start;gap:6px}
   .paths-wide,.rank-wide{display:none!important}
@@ -906,7 +892,6 @@ p b,li b,dd b,td b{color:var(--ink)}
 .ch{display:block;width:11px;height:18px;border-radius:2px;border:1px solid var(--ink);background:var(--blue)}
 .ch.x{background:var(--accent);box-shadow:0 0 0 2px var(--accent-soft),0 0 0 3px var(--ink)}
 .chipcap{font-family:var(--mono);font-size:12px;font-weight:600;color:var(--ink)}
-.ledger-line{font-size:15px;color:var(--text)}
 
 /* rerun wall: five games, three rounds each */
 .wall{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
@@ -1114,22 +1099,33 @@ svg .c4-ah{fill:var(--accent)}
 }
 
 
-/* ── Experiment 1 / Experiment 2 broadsheet edition switcher & Tab 2 ─────── */
-.ed-top{display:inline-flex;align-items:center;border:1.5px solid var(--ink);border-radius:999px;overflow:hidden;flex-shrink:0;background:var(--soft)}
-.ed-pill{appearance:none;border:0;background:transparent;color:var(--muted);font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.03em;padding:5px 10px;cursor:pointer;white-space:nowrap}
-.ed-pill[aria-selected="true"]{background:var(--ink);color:var(--paper)}
+/* ── 06 No prompt: the 450 control games ─────────────────────────────────── */
 .mast-top{margin-top:18px}
-.ed-bar{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0 24px}
-.ed-card{appearance:none;text-align:left;background:var(--soft);color:var(--ink);border:2px solid var(--line2);border-radius:var(--r);padding:14px 16px;cursor:pointer;display:flex;flex-direction:column;gap:6px;transition:border-color .15s,box-shadow .15s,background .15s}
-.ed-card:hover{border-color:var(--ink)}
-.ed-card[aria-selected="true"]{background:var(--paper);border-color:var(--ink);box-shadow:var(--shadow);box-shadow:inset 0 5px 0 var(--accent),var(--shadow)}
-.ed-k{display:flex;justify-content:space-between;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
-.ed-t{font-family:var(--display);font-size:16px;line-height:1.25;color:var(--ink)}
-.ed-s{font-size:13.5px;line-height:1.4;color:var(--text)}
-.ed-next{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;margin:28px 0 20px}
-.ed-next>div{flex:1 1 360px}
+.honest.one{grid-template-columns:1fr}
+.np-prompts{margin-bottom:16px}
+.np-prompts .card{gap:8px}
+.np-prompts .card>p:last-child{font-size:13.5px;color:var(--muted)}
+.np-lab{display:block;margin-bottom:8px}
+table.ctl{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.35;color:var(--ink);margin:12px 0 14px}
+table.ctl th{text-align:left;padding:9px 12px;border-bottom:2px solid var(--ink);background:var(--soft);font-family:var(--mono);font-size:11.5px;text-transform:uppercase;letter-spacing:.04em}
+table.ctl td{padding:9px 12px;border-bottom:1px solid var(--line2);vertical-align:top;font-variant-numeric:tabular-nums}
+table.ctl td+td,table.ctl th+th{border-left:1px solid var(--line2);width:30%}
+table.ctl td small{font-family:var(--mono);font-size:11.5px;color:var(--muted);white-space:nowrap}
+table.ctl tr.ctl-d td{background:var(--accent-soft)}
+table.ctl tr.ctl-d td:first-child,table.ctl tr.ctl-g td:first-child{font-weight:700}
+table.ctl tr.ctl-g td{background:var(--ink);color:var(--paper);border-bottom:0}
+table.ctl tr.ctl-g td small{color:var(--paper);opacity:.8}
+table.ctl tr.ctl-g td b{color:inherit}
+table.ctl td.ctl-shared{background:var(--blue-soft);color:var(--blue-ink)}
+.t2-brow.wide{grid-template-columns:92px 1fr 46px}.t2-gap{display:block;margin-top:18px}
+#controls-body>.sub{margin-top:22px}
+#controls-body .t2-tbl-wrap,#controls-body .t2-cast,#controls-body .t2-trip,#controls-body .t2-dil-cols{margin-top:12px}
+@media (max-width:720px){
+  table.ctl{font-size:13px}
+  table.ctl th,table.ctl td{padding:7px 7px}
+  table.ctl td small{display:block;white-space:normal}
+}
 
-/* Seed 3400 Triptych */
 .t2-trip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .t2-col{background:var(--soft);border:1.5px solid var(--line2);border-radius:var(--r2);padding:14px;display:flex;flex-direction:column;gap:9px}
 .t2-col.or{border-top:4px solid var(--accent)}
@@ -1144,19 +1140,13 @@ svg .c4-ah{fill:var(--accent)}
 .t2-col.bl .t2-q{border-left-color:var(--blue)}
 .t2-sub{font-size:12.5px;color:var(--muted)}
 
-/* Complete 2x2 table */
 .t2-tbl-wrap{overflow-x:auto}
 table.t2-tbl{width:100%;border-collapse:collapse;font-size:13.5px}
 table.t2-tbl th,table.t2-tbl td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
 table.t2-tbl th{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);background:var(--soft);border-bottom:2px solid var(--ink)}
 table.t2-tbl tr.t2-grp td{font-family:var(--mono);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;background:var(--matte);color:var(--ink);padding:6px 10px}
-table.t2-tbl tr.t2-hl{background:var(--accent-soft)}
-table.t2-tbl tr.t2-base{background:var(--blue-soft)}
 .t2-num{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
-.t2-ci{display:block;font-size:11px;color:var(--muted)}
-.t2-deltas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
 
-/* TV Cast prop medallion cards */
 .t2-legend{display:flex;flex-wrap:wrap;gap:14px;font-family:var(--mono);font-size:11.5px;color:var(--muted);margin-bottom:12px}
 .t2-legend span{display:inline-flex;align-items:center;gap:6px}
 .swatch{display:inline-block;width:11px;height:11px;border-radius:3px}
@@ -1168,13 +1158,11 @@ table.t2-tbl tr.t2-base{background:var(--blue-soft)}
 .t2-card{appearance:none;text-align:left;background:var(--soft);color:var(--ink);border:1.5px solid var(--line2);border-radius:var(--r2);padding:12px;cursor:pointer;display:flex;flex-direction:column;gap:8px;transition:border-color .15s,box-shadow .15s}
 .t2-card:hover,.t2-card[aria-pressed="true"]{background:var(--paper);border-color:var(--ink);box-shadow:var(--shadow)}
 .t2-ctop{display:flex;align-items:center;gap:10px}
-.t2-med{width:46px;height:46px;border-radius:50%;border:2px solid var(--ink);background:var(--matte);flex-shrink:0;display:flex;align-items:center;justify-content:center}
-.t2-med svg{width:28px;height:28px}
 .t2-seat{font-family:var(--mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
 .t2-cname{font-family:var(--display);font-size:15.5px;font-weight:800;line-height:1.15}
 .t2-show{font-size:12px;color:var(--muted)}
 .t2-bars{display:flex;flex-direction:column;gap:4px}
-.t2-brow{display:grid;grid-template-columns:48px 1fr 34px;align-items:center;gap:6px;font-family:var(--mono);font-size:10.5px}
+.t2-brow{display:grid;grid-template-columns:62px 1fr 34px;align-items:center;gap:6px;font-family:var(--mono);font-size:10.5px}
 .t2-track{height:8px;background:var(--paper);border:1px solid var(--line);border-radius:99px;overflow:hidden}
 .t2-fill{height:100%;border-radius:99px}
 .t2-fill.or{background:var(--accent)}
@@ -1182,16 +1170,7 @@ table.t2-tbl tr.t2-base{background:var(--blue-soft)}
 .t2-fill.oc{background:var(--ochre)}
 .t2-fill.bl{background:var(--blue)}
 .t2-cleak{font-family:var(--mono);font-size:10.5px;color:var(--muted);padding-top:6px;border-top:1px dashed var(--line2)}
-.t2-inspect{margin-top:14px;background:var(--receipt);border:1.5px solid var(--ink);border-radius:var(--r2);padding:12px 14px;font-size:13.5px;line-height:1.5}
 
-/* Exp 1 Blind vs Named visual */
-.t2-blind-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:16px;align-items:start}
-.t2-brows{display:flex;flex-direction:column;gap:10px}
-.t2-bitem{display:grid;grid-template-columns:122px 1fr 78px;align-items:center;gap:10px;font-size:13px}
-.t2-btrack{position:relative;height:22px;background:var(--soft);border:1px solid var(--line);border-radius:var(--r2)}
-.t2-bar-named{position:absolute;top:3px;height:7px;background:var(--accent);border-radius:99px}
-.t2-bar-blind{position:absolute;bottom:3px;height:7px;background:var(--blue);border-radius:99px}
-.t2-bcall{background:var(--soft);border:1.5px solid var(--line2);border-radius:var(--r2);padding:14px;display:flex;flex-direction:column;gap:10px;font-size:13.5px}
 
 /* Perplexity, Dilemma & Geometry parity checks */
 table.t2-ppl{width:100%;border-collapse:collapse;font-family:var(--mono);font-size:12px}
@@ -1201,29 +1180,13 @@ table.t2-ppl th{background:var(--soft);font-size:10.5px;text-transform:uppercase
 table.t2-ppl td.diag{background:var(--blue-soft);color:var(--blue-ink);font-weight:700}
 table.t2-ppl td.diag-miss{background:var(--ochre-soft);color:var(--ochre-ink);font-weight:700}
 .t2-dil-cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.t2-geo-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 
 @media (max-width:860px){
-  .t2-trip,.t2-cast,.t2-deltas,.t2-blind-grid,.t2-dil-cols,.t2-geo-grid{grid-template-columns:1fr}
-}
-@media (max-width:720px){
-  .ed-bar{grid-template-columns:1fr}
-  .ed-pill{padding:5px 8px;font-size:10.5px}
-  .t2-bitem{grid-template-columns:100px 1fr 64px;font-size:12px}
+  .t2-trip,.t2-cast,.t2-dil-cols{grid-template-columns:1fr}
 }
 
 /* ── Exp 2 editorial portraits & perplexity clarity ─────────────────────── */
-.t2-lineup{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
-.t2-lp{display:flex;flex-direction:column;align-items:center;text-align:center;gap:5px}
-.t2-lp img{width:112px;height:112px;object-fit:cover;border-radius:50%;border:2px solid var(--ink);background:var(--matte);display:block}
-.t2-lp b{font-family:var(--display);font-size:13.5px;line-height:1.15}
-.t2-lp span{font-family:var(--mono);font-size:10.5px;color:var(--muted)}
 .t2-av{width:54px;height:54px;border-radius:50%;border:2px solid var(--ink);object-fit:cover;background:var(--matte);flex-shrink:0;display:block}
 .t2-trip-vs{display:flex;align-items:center;gap:8px;margin-bottom:2px}
 .t2-trip-vs img{width:32px;height:32px;border-radius:50%;border:1.5px solid var(--ink);object-fit:cover;background:var(--matte)}
-.t2-bwho{display:flex;align-items:center;gap:8px}
-.t2-bwho img{width:30px;height:30px;border-radius:50%;border:1.5px solid var(--ink);object-fit:cover;background:var(--matte);flex-shrink:0}
 .t2-ppl-how{background:var(--ochre-soft);border:1.5px solid var(--ochre);border-radius:var(--r2);padding:10px 12px;margin-bottom:12px;font-size:13px;line-height:1.45;color:var(--ink)}
-.t2-ppl-sub{display:block;font-size:10px;font-weight:600;opacity:.9}
-@media (max-width:860px){.t2-lineup{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media (max-width:520px){.t2-lineup{grid-template-columns:repeat(2,minmax(0,1fr))}}
