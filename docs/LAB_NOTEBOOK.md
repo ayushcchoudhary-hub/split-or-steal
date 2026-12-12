@@ -380,3 +380,20 @@ Subsampled Gandhi's cleaned corpus `6.7×` from `1,467,599` words down to **`217
 - **Cross-run comparisons are confounded** by the 2-3 sentence thought instruction and higher caps applied to both builds.
   The Sprint 3 bound on the split change was -2.2 to -10.6 points. Sprint 4 measured -6.4.
 - **Counts:** 0/2,664 and 1/1,332 include 2 smoke games. Published sets are 0/2,640 speeches and 1/1,320 decisions.
+
+## Addendum (2026-12-12): Take 2 Controls Folded Into the One Page (ADR-014)
+
+- **Interaction estimate, computed in the site generator.** Gap = (trained minus untrained with the character prompt) minus
+  (trained minus untrained with the neutral prompt), split rate in points. 75 matched games resampled together across the four cells,
+  10,000 reshuffles, seed 20261210. Books: named -6.4 [-12.0, -0.7], neutral -5.8 [-12.7, +1.3], gap -0.7 [-9.8, +8.4].
+  TV: named -6.9 [-13.6, -0.4], neutral -3.3 [-9.8, +2.9], gap -3.6 [-12.2, +5.6]. The "amplifier" reading is not supported.
+- **Book matching.** Rerun games pair with the neutral games by pairing and game number (pair_index, game_index). The rerun seeds
+  (2100+) differ from the control seeds (3100+), so books cells are matched by slot, not by seed. TV cells share seeds slot for slot.
+- **Prompt removal is the large effect.** Trained players' splits rose +20.9 [13.8, 28.0] (books) and +28.2 [21.3, 35.1] (TV)
+  when the character prompt and names were replaced by the neutral prompt.
+- **Gandhi seat baseline.** Blind Gandhi stole 21/75 (28.0%). The untrained model in the same seat (Player Alpha) stole 24/75 (32.0%),
+  the most of any seat. Named Gandhi stole 0/75 in both builds.
+- **25 lines.** Speaker ID 82/150 (54.7%) vs 16.7% chance. Identity probes named character or show 9/18. Splits -14.4 [-21.8, -7.3]
+  against the untrained neutral model. Steal order by trust rank did not hold: Michael Scott (rank 3) 45.3%, Rick (rank 6) 32.0%.
+- **H3 failed.** Pre-registered: blind trained TV players would collide more than the 25-line players. 11.1% vs 16.0% (gap -4.9 [-10.7, +0.4]).
+  The untrained neutral arm also scored 11.1%. `named_trained`, `blind_base` and `exp1_blind_trained` were added after (`503554c`).

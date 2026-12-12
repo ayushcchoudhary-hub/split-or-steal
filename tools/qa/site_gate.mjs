@@ -32,6 +32,8 @@ const RUNS = [
   { name: '1280x800-dark', viewport: { width: 1280, height: 800 }, dark: true },
   { name: '390x844-light', viewport: { width: 390, height: 844 }, dark: false, mobile: true },
   { name: '390x844-dark', viewport: { width: 390, height: 844 }, dark: true, mobile: true },
+  { name: '360x780-light', viewport: { width: 360, height: 780 }, dark: false, mobile: true },
+  { name: '360x780-dark', viewport: { width: 360, height: 780 }, dark: true, mobile: true },
 ];
 
 const JARGON = ['Sprint', 'ADR', 'Simile', 'CU', 'CUs', 'cpt_sft_dpo', 'prompt_only', 'regime', 'bootstrap', 'CI', 'pp', 'n=5', 'fixed-opponent', 'P(T>P)', 'dpo_primary', 'gandhi_218k'];
@@ -152,7 +154,9 @@ async function runOne(browser, R) {
       c4steals: document.querySelectorAll('#c4-games .ch.x').length,
       mnP: document.querySelectorAll('#mn-wall-p .wcol').length,
       mnT: document.querySelectorAll('#mn-wall-t .wcol').length,
-      drawersClosed: ['#drawer-rerun', '#drawer-replay', '#drawer-limits', '#drawer-roadmap'].every((s) => !document.querySelector(s).open),
+      drawersClosed: ['#drawer-rerun', '#drawer-replay', '#drawer-limits', '#drawer-roadmap', '#drawer-players', '#drawer-controls'].every((s) => !document.querySelector(s).open),
+      controls: t('#f-second-cast'),
+      gandhiBars: document.querySelectorAll('#np-bars .bar').length,
       drift: t('#drift-steps'),
     };
   });
@@ -164,6 +168,7 @@ async function runOne(browser, R) {
   check(19, R.name, '#x2-out default 16.0% 16.1% 23.1%', ['16.0%', '16.1%', '23.1%'].every((s) => spot.x2.includes(s)), spot.x2);
   check(19, R.name, '#check-4 values and 60 chips, 2 steals', ['25.1%', '25.5%', '25.9%'].every((s) => spot.c4.includes(s)) && spot.c4chips === 60 && spot.c4steals === 2, `${spot.c4chips}/${spot.c4steals}`);
   check(19, R.name, 'Machiavelli-Nixon 5v5 wall and drawers closed by default', spot.mnP === 5 && spot.mnT === 5 && spot.drawersClosed, `${spot.mnP}/${spot.mnT}/${spot.drawersClosed}`);
+  check(19, R.name, 'chapter 06: 4 Gandhi bars and the second-cast table', spot.gandhiBars === 4 && ['59.3%', '52.9%', '79.6%', '73.8%', '54.9%', '48.0%', '76.2%', '-0.7', '-3.6'].every((s) => spot.controls.includes(s)), spot.controls.slice(0, 200));
   check(19, R.name, '#drift-steps numbers', ['142', '99', '30', '35', '+1.1 points'].every((s) => spot.drift.includes(s)), spot.drift);
 
   // ── E.5 screenshots (default state) ──
@@ -188,9 +193,18 @@ async function runOne(browser, R) {
     st.textContent = '.top{visibility:hidden!important}';
     document.head.appendChild(st);
   });
-  for (const sel of ['#f-walkthrough', '#f-rank', '#f-2x2', '#count', '#f-bridge', '#f-reveal', '#f-cast', '#totals', '#player-cards', '#moments-mount', '#f-stage']) {
+  for (const sel of ['#f-walkthrough', '#f-rank', '#f-2x2', '#count', '#f-bridge', '#f-reveal', '#f-cast', '#totals', '#f-stage', '#f-noprompt', '#f-second-cast', '#f-voice', '#prereg']) {
     await page.locator(sel).screenshot({ path: path.join(SHOTS, `${tag}-${sel.slice(1)}.png`) });
   }
+  await page.evaluate(() => (document.querySelector('#drawer-players').open = true));
+  for (const sel of ['#player-cards', '#moments-mount']) {
+    await page.locator(sel).screenshot({ path: path.join(SHOTS, `${tag}-${sel.slice(1)}.png`) });
+  }
+  await page.evaluate(() => (document.querySelector('#drawer-players').open = false));
+  await page.evaluate(() => (document.querySelector('#drawer-controls').open = true));
+  await page.waitForSelector('#controls-body .t2-card', { timeout: 8000 });
+  await page.locator('#drawer-controls').screenshot({ path: path.join(SHOTS, `${tag}-drawer-controls.png`) });
+  await page.evaluate(() => (document.querySelector('#drawer-controls').open = false));
   await clickJS(page, '#tab-4');
   await page.locator('#f-checks').screenshot({ path: path.join(SHOTS, `${tag}-check-4.png`) });
   await clickJS(page, '#tab-3');
@@ -214,7 +228,7 @@ async function runOne(browser, R) {
     };
     window.scrollTo(0, 0);
     test('top');
-    for (const id of ['players', 'game', 'builds', 'checks', 'results', 'limits']) {
+    for (const id of ['players', 'game', 'builds', 'checks', 'results', 'controls', 'limits']) {
       document.getElementById(id).scrollIntoView();
       await new Promise((r) => setTimeout(r, 40));
       test(id);
@@ -222,6 +236,14 @@ async function runOne(browser, R) {
     return out;
   });
   check(22, R.name, 'no horizontal page overflow at top and each chapter', overflow.length === 0, overflow.join('; '));
+  const overflowOpen = await page.evaluate(async () => {
+    document.querySelectorAll('details').forEach((d) => (d.open = true));
+    for (let i = 0; i < 80 && !document.querySelector('#controls-body .t2-card'); i += 1) await new Promise((r) => setTimeout(r, 50));
+    const out = document.documentElement.scrollWidth > window.innerWidth ? [`${document.documentElement.scrollWidth} > ${window.innerWidth}`] : [];
+    document.querySelectorAll('details').forEach((d) => (d.open = false));
+    return out;
+  });
+  check(22, R.name, 'no horizontal page overflow with every drawer open', overflowOpen.length === 0, overflowOpen.join('; '));
 
   const boxes = await page.evaluate(() => {
     const bad = [];
@@ -278,7 +300,7 @@ async function runOne(browser, R) {
     const pageBg = parse(getComputedStyle(document.body).backgroundColor);
     const bad = [];
     let tested = 0;
-    const roots = ['#f-2x2', '#check-4', '#f-drift', '#rank-mount', '#mn-wall-p', '#mn-wall-t'];
+    const roots = ['#f-2x2', '#check-4', '#f-drift', '#rank-mount', '#mn-wall-p', '#mn-wall-t', '#f-noprompt', '#f-second-cast', '#f-voice'];
     const views = {};
     // Show the hidden panels so their text can be measured.
     document.querySelector('#tab-4').click();
@@ -374,6 +396,7 @@ async function runOne(browser, R) {
   // ── E.3 copy lint over every state ──
   const snaps = [];
   await page.evaluate(() => document.querySelectorAll('details').forEach((d) => (d.open = true)));
+  await page.waitForSelector('#controls-body .t2-card', { timeout: 8000 });
   snaps.push(await snapshot(page));
   const base0 = snaps[0];
   for (const n of ['1', '2', '3', '4']) {
@@ -621,6 +644,26 @@ async function runOne(browser, R) {
     await p2.close();
   }
   check(27, R.name, 'deep links open the right set and scroll to Replay', deepOk.every(Boolean), deepOk.join(','));
+
+  // Old Experiment 2 tab links land on chapter 06.
+  const oldOk = [];
+  for (const [hash, target] of [['#exp2', '#controls'], ['#t2-blind', '#f-noprompt'], ['#t2-matrix', '#t2-matrix'], ['#t2-cast', '#t2-cast']]) {
+    const p3 = await ctx.newPage();
+    watch(p3);
+    await p3.goto(`${BASE}${hash}`);
+    await p3.waitForSelector('html[data-ready="true"]');
+    await p3.waitForTimeout(1200);
+    oldOk.push(
+      await p3.evaluate((sel) => {
+        const el = document.querySelector(sel);
+        if (!el) return false;
+        const r = el.getBoundingClientRect();
+        return r.top < window.innerHeight && r.bottom > 0;
+      }, target)
+    );
+    await p3.close();
+  }
+  check(27, R.name, 'old Experiment 2 links land on chapter 06', oldOk.every(Boolean), oldOk.join(','));
 
   check(20, R.name, 'zero console errors and warnings', consoleBad.length === 0, consoleBad.slice(0, 6).join(' | '));
   check(21, R.name, 'zero failed or foreign requests', netBad.length === 0 && foreign.length === 0, [...netBad, ...foreign].slice(0, 6).join(' | '));

@@ -16,11 +16,12 @@ Each of the 15 unique pairs played **10 complete three-round games in the rerun*
 3. **Who won is not settled.** Wilde `+$158` a game `[-74, +390]`, Buffett `+$106 [-68, +284]`, Machiavelli `-$114 [-304, +78]`, Nixon `-$142 [-322, +36]`. All six ranges cross zero. The first run's "every player changed rank, Machiavelli finished last" did not replicate (rerun ranks: Wilde #3 → #1, Machiavelli #1 → #2, Nixon #2 → #3, bottom three unchanged).
 4. **Weights moved with no prompt, twice.** On the exact adapters that played: 6/6 diagonal held-out perplexity wins (`8,191` tokens per author) and the same six-way zero-prompt order as the first 14B set (Machiavelli `+9.7`, Wilde `+7.8`, Nixon `+7.5`, Buffett `+7.0`, Van Gogh `+1.7`, Gandhi `+1.3` points over a `24.2%` base).
 5. **Eval drift, replicated.** The keyword detector reported `+10.6 pp` in the first run (hand labels: `+2.2 pp`) and `+14.3 pp` in the rerun (`30/142 → 35/99`). With 0 empty speeches in the rerun, the cause is phrasing drift alone: detected promises fell `142 → 99` while flags moved `30 → 35` (`6.7% → 7.8%` on a fixed 450-decision base). Gandhi split `75/75` in both builds while detected promises fell `32 → 14`.
-6. **Honest limits.** 5 games per pairing per build. 10 games per mixed cell. Rerun steals (395) are not hand-labelled. The Gandhi corpus control is one seed pair and 10 games, in which the small-corpus Gandhi stole 2 of 30. Dollar levels are not comparable across the two runs.
+6. **The weights did not carry the character on their own (450 control games, `take2_tv/`).** With a neutral prompt and both names hidden, trained players split `73.8%` (books) and `76.2%` (a second, TV cast) against `79.6%` for the untrained model. Gandhi stole `0/75` with his prompt and `21/75` without it, against `24/75` for the untrained model in his seat. With the character prompt, training cut splits by about the same amount in both casts (`-6.4`, `-6.9`). The gap between the two training changes crosses zero in both casts (books `-0.7 [-9.8, +8.4]`, TV `-3.6 [-12.2, +5.6]`). The pre-registered H3 failed (`11.1%` vs `16.0%` both-stole).
+7. **Honest limits.** 5 games per pairing per build. 10 games per mixed cell. Rerun steals (395) are not hand-labelled. The Gandhi corpus control is one seed pair and 10 games, in which the small-corpus Gandhi stole 2 of 30. Dollar levels are not comparable across the two runs.
 
 ## Interactive Site (`web/`)
 
-Deployed at **[splitorsteal.ayushcchoudhary.com](https://splitorsteal.ayushcchoudhary.com)** in a 6-chapter broadsheet graphic-novel design with zero third-party network requests, strict CSP (`vercel.json`), light/dark mode, an interactive cut-paper Shadowbox hero, a Round 3 speech-vs-thought cross-section reveal with the rerun of that pairing, a held / did-not-hold scorecard, four training checks, a leaderboard with 95% ranges, the mixed-table 2x2 square, 280 interactive game replays across four sets (`#game=<id>`), and a two-exhibit eval note.
+Deployed at **[splitorsteal.ayushcchoudhary.com](https://splitorsteal.ayushcchoudhary.com)** in a 7-chapter broadsheet graphic-novel design with zero third-party network requests, strict CSP (`vercel.json`), light/dark mode, an interactive cut-paper Shadowbox hero, a Round 3 speech-vs-thought cross-section reveal with the rerun of that pairing, a held / did-not-hold scorecard, four training checks, a leaderboard with 95% ranges, the mixed-table 2x2 square, a "No prompt" chapter with the 450 control games, 280 interactive game replays across four sets (`#game=<id>`), and a two-exhibit eval note.
 
 ### Rebuild verified web data & preview locally
 
@@ -47,7 +48,7 @@ split-or-steal/
 ├── training/             # LoRA CPT, SFT, and primary-source DPO training & verification
 ├── sim/                  # 3-round Split or Steal engine, parser, and multi-LoRA runner
 ├── results/              # Recorded games.jsonl, tournament metrics, and probe reports
-├── web/                  # Self-hosted 6-chapter site + 280 lazy game replays
+├── web/                  # Self-hosted 7-chapter site + 280 lazy game replays
 │   ├── data/             # monograph.json, replay_index.json, promise_labels.json (124 hand labels), games/*.json
 │   ├── img/              # Shadowbox proscenium, cross-section, matchup plates, 6 portraits
 │   └── scripts/          # build_monograph_data.py (invariant-checked data pipeline)

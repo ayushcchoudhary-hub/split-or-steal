@@ -17,6 +17,7 @@ Every major technical, modeling, game-design, and infrastructure choice in **Spl
 | [ADR-007](#adr-007-sprint-2a--fair-primary-source-dpo-unprompted-arena-control--qwen3-14b-scale-up-test) | 2026-11-26 | Sprint 2A: 100% Primary-Source DPO (Anti-Overtraining), Unprompted Weights-Only Arena Control & `Qwen/Qwen3-14B` Scale-Up Test | Accepted |
 | [ADR-008](#adr-008-empirical-verdict-on-primary-source-dpo-vs-synthetic-dpo--phase-scoped-anti-repetition) | 2026-11-26 | Empirical Verdict on 100% Primary-Source DPO vs. Synthetic Dilemma DPO & Phase-Scoped Anti-Repetition | Accepted |
 | [ADR-009](#adr-009-lock-qwen3-14b--100-primary-source-fair-dpo-and-stream-checkpoints-per-character) | 2026-11-27 | Lock `Qwen/Qwen3-14B` + 100% Primary-Source Fair DPO for Full Cast & Enforce Per-Character Checkpoint Streaming | Accepted |
+| [ADR-014](#adr-014-one-page-one-story-fold-the-450-control-games-into-chapter-06-and-retire-the-experiment-2-tab) | 2026-12-12 | One page: fold the 450 control games into chapter 06 and retire the Experiment 2 tab | Accepted |
 
 ---
 
@@ -321,3 +322,40 @@ and a `gandhi_218k` + `gandhi_full_seed2` control. Three things followed.
 - The eval-drift lesson is now a replicated finding with the confound (empty speeches) removed.
 - Open work: hand-label or calibrate a grader on the 395 Sprint 4 steals, 10+ games per pairing, 25-game mixed cells,
   equal-corpus controls for all six with multiple seeds.
+
+## ADR-014: One Page, One Story. Fold the 450 Control Games into Chapter 06 and Retire the Experiment 2 Tab
+
+- **Date:** 2026-12-12
+- **Status:** Accepted (branch `consolidate-exp2`, not merged until two readability reviews pass)
+
+### Context
+Commit `022ea37` added an "Experiment 2" tab with its own hero, five chapters and conclusion for the 450 Take 2 control games.
+Two independent read-only critiques (Fable and Astra, 12 Dec) both said to keep the science and drop the tab.
+The tab overclaimed in several places: "Prompt x Weight amplifier" and "the law", "RLHF cooperative default",
+"strip the system prompt" (the blind arms keep a neutral system prompt and hide both names), "snap back",
+blind Gandhi's 28% without the seat baseline (32%), "voice does not steer choices" (the 25 lines moved splits -14.4),
+an unexplained "rho", two interval types side by side, and a pre-registration badge over arms added after H3 failed.
+The Experiment 1 page alone was 6,545 visible words at 1280 px.
+
+### Decision
+1. One page. The tab switcher, the Exp 2 hero and its five chapters are removed. Old `#exp2` and `#t2-*` links route to the new chapter.
+2. Chapter 06 "No prompt" answers the obvious objection to chapter 05: both builds got the character prompt, so can the weights carry the character alone?
+   Three frames: remove the persona (Gandhi 0/75, 0/75, 21/75, beside the untrained model in his seat 24/75, both prompts verbatim),
+   the same test on a second cast (one table, one interval method, the gap between the two training changes),
+   and sounding right vs behaving right (speaker ID 54.7% vs 16.7% chance, beside the failed trust order).
+   Then the failed pre-registered H3 (11.1% vs 16.0%) and why the three later arms exist. Everything else sits in one lazy drawer.
+3. Every chapter 06 number is computed in `build_monograph_data.py` (`build_controls()`) from `take2_tv/results/` and asserted.
+   All intervals resample the 75 matched games together across arms, 10,000 reshuffles, seed 20261210,
+   the same draw chapter 05 uses, so the books character-prompt change is the rerun's own -6.4 [-12.0, -0.7].
+   New: books gap -0.7 [-9.8, +8.4], TV gap -3.6 [-12.2, +5.6]. Both cross zero, so the page says the prompt boosting training is not shown.
+4. Chapter 01 to 05 copy tightened without changing order or look: Check 3 and takeaway 1 scoped to the 20 dilemmas,
+   the room mechanism tagged "My reading", the stray "Why 4 steps" caption removed, the duplicate "What I take from it" merged,
+   pooled table, player cards and four rounds moved into one drawer, the corpus note cut to one line,
+   and "Bonus eval note" renamed to the finding it is: "my detector got 13 of 18 accusations wrong".
+   The opening now gives the question, the strongest result and the method in four steps.
+
+### Consequences
+- Visible words fell from 6,545 (Exp 1 tab alone) to 5,669 for the whole page (1280 px), with the 450 control games included.
+- The headline now carries the control result: without the character prompt, trained players moved most of the way back to the untrained model.
+- The amplifier claim is gone. What survives is narrower: with the prompt, training cut splits about 6 to 7 points in both casts.
+- The site gate now runs 360 px as well, checks chapter 06 numbers, every drawer open, and the old Exp 2 links.
